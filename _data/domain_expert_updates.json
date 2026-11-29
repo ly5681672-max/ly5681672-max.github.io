@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T07:56:14+00:00",
+  "generated_at": "2026-11-29T07:35:57+00:00",
   "window_days": 180,
   "papers": [
     {
@@ -1064,25 +1064,6 @@
       ],
       "author_names": [
         "Núria López"
-      ]
-    },
-    {
-      "title": "Trace Sulfur‐Doping Boosts NiCo Heterostructured Catalyst for Selective Glycerol‐to‐Formic Acid Electroreforming",
-      "doi": "10.1002/adfm.76286",
-      "doi_url": "https://doi.org/10.1002/adfm.76286",
-      "source_url": "https://openalex.org/W7163184350",
-      "publication_date": "2026-06-01",
-      "journal": "Advanced Functional Materials",
-      "priority_journal": false,
-      "publication_type": "article",
-      "group": "epox",
-      "group_label": "烯烃环氧化",
-      "relevance": "中",
-      "match_tags": [
-        "选择性氧化"
-      ],
-      "author_names": [
-        "Graham J. Hutchings"
       ]
     }
   ],
