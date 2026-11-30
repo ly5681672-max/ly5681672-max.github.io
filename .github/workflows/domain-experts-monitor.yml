@@ -114,7 +114,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "research: weekly sync verified domain-expert DOI metadata"
-          git pull --rebase origin main
+          # If the formatter concurrently updates a curated JSON file, preserve the newer main-branch version on that path; non-conflicting candidate/update data still rebases and commits.
+          git pull --rebase -X ours origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Rebuild GitHub Pages after bot commit
