@@ -124,6 +124,16 @@ nav_order: 5
 {% endif %}
 {% for person in site.data.domain_experts %}
 {% assign candidate_count = 0 %}
+{% for item in person.candidate_publications %}
+{% assign candidate_count = candidate_count | plus: 1 %}
+{% if candidate_count == 1 %}<h3 data-person-group="{{ person.group }}">{{ person.name | escape }} · 候选研究</h3>{% endif %}
+<article class="domain-paper" data-paper-group="{{ person.group }}">
+<p class="domain-paper-meta">{{ item.year | escape }} · {{ item.journal | escape }} · OpenAlex 引用记录 {{ item.cited_by_count | escape }} · PROVISIONAL</p>
+<h4><a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a></h4>
+<p>主题线索：{{ item.relevance_tags | join: '、' | escape }}</p>
+<p class="domain-help">{{ item.review_note | escape }} · <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">{{ item.source_label | default: "OpenAlex 书目" }}</a> · <a href="{{ item.doi_url }}" target="_blank" rel="noopener noreferrer">DOI</a></p>
+</article>
+{% endfor %}
 {% for item in candidate_data.candidates %}
 {% if item.expert_id == person.id %}
 {% assign candidate_count = candidate_count | plus: 1 %}
