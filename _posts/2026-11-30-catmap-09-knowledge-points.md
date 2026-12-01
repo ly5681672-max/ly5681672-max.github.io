@@ -22,3 +22,8 @@ https://chatgpt.com/s/t_6b0d288ea15c8191a23f4cfa4934dc38
 https://chatgpt.com/s/t_6b0d2b4ef4708191b5e8dd5a206bc8c3
 ![2026-11-30-catmap-09-knowledge-points.md-2026-11-30_15-55-54-7062d840](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-11-30-catmap-09-knowledge-points.md-2026-11-30_15-55-54-7062d840.png)
 ![2026-11-30-catmap-09-knowledge-points.md-2026-11-30_15-59-52-0bea33dc](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-11-30-catmap-09-knowledge-points.md-2026-11-30_15-59-52-0bea33dc.png)
+
+2.完美收官
+![2026-11-30-catmap-09-knowledge-points.md-2026-12-01_10-58-14-fc37f0d0](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-11-30-catmap-09-knowledge-points.md-2026-12-01_10-58-14-fc37f0d0.png)
+H:\catmap\Official_catmap_epoxidation\hexene_epoxidation\2-creating_microkinetic_model\runs\run_20261201_101955_694
+H:\Doctoral_PPT\汇报2026_12_4.pptx
