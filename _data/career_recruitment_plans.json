@@ -125,11 +125,12 @@
       "fit": "广州与博士学历、化工专业均有明确计划依据，优先跟踪具体研发方向",
       "source_label": "天津大学就业指导中心：天赐材料2027届秋季校园招聘",
       "evidence_url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
-      "monitor_url": "https://tinci.com/",
+      "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
       "markers": [
-        "天赐"
+        "天赐",
+        "博士"
       ],
-      "next_action": "通过企业正式校招系统核对博士研发岗位是否仍开放"
+      "next_action": "已定位企业招聘系统中的研发/工艺博士岗位索引；人工核对当前广州岗位是否开放后再进入在招清单。"
     },
     {
       "id": "lushan-2027",
@@ -147,7 +148,7 @@
       "markers": [
         "鹿山"
       ],
-      "next_action": "核对企业人事正式招聘渠道、博士岗位及截止时间"
+      "next_action": "企业官网为常设观察入口；具体博士岗位、招聘计划新批次及截止时间需向企业正式招聘渠道核实。"
     }
   ]
 }
