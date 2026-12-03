@@ -13,6 +13,7 @@ OUTPUT = DATA / "career_notifications.json"
 GROUPS = {"soe": "career-soe", "foreign": "career-foreign", "listed": "career-listed", "postdoc": "career-postdoc", "parttime": "career-parttime"}
 FIELDS = {
   "role": [
+    "professional_fit_verified", "fit_evidence_quote",
     "position",
     "unit",
     "status",
@@ -58,9 +59,10 @@ FIELDS = {
     "location",
     "monitor_url"
   ],
-  "policy": ["version", "sections"],
+  "policy": ["version", "sections", "professional_fit_gate"],
   "weekly": ["reviewed_on", "summary", "new_leads", "reclassified", "unresolved"],
   "active": [
+    "professional_fit_verified", "matched_position", "fit_evidence_quote", "personal_advantage",
     "title",
     "application_start",
     "application_deadline",
@@ -78,7 +80,7 @@ def make_snapshot(feed, plans, units, config):
 
     def add(kind, row, title, anchor, fallback, source_state=""):
         rows[kind + ":" + row["id"]] = {
-            "kind": kind, "title": title, "anchor": anchor, "fallback": fallback,
+            "kind": kind, "title": title, "anchor": anchor, "fallback": fallback, "recommendation": True,
             "values": [row.get(field) for field in FIELDS[kind]],
             "source_state": source_state,
             "deadline": row.get("application_deadline", "") if kind == "active" else "",
@@ -92,21 +94,16 @@ def make_snapshot(feed, plans, units, config):
         add("weekly", dict(weekly, id="latest"), "周度深度调研 · " + weekly["reviewed_on"], "career-weekly-review", "career-weekly-review")
 
     for row in plans.get("position_evidence", []):
-        add("role", row, row["unit"] + " · " + row["position"], "position-" + row["id"], GROUPS.get(row["group"], "career-match"),
-            feed.get("position_evidence_checks", {}).get(row["id"], {}).get("state", ""))
-    for row in plans.get("records", []):
-        add("plan", row, row["name"] + " · " + row["kind"], "plan-" + row["id"], GROUPS.get(row["group"], "career-match"),
-            feed.get("plan_channel_checks", {}).get(row["id"], {}).get("state", ""))
-    for row in units.get("units", []):
-        if row.get("group") == "soe":
-            add("institute", row, row["name"], "institute-" + row["id"], "career-institutes")
-    for row in config.get("postdoc_sources", []):
-        add("postdoc", row, row["name"], "source-" + row["id"], "career-postdoc",
-            feed.get("postdoc_source_checks", {}).get(row["id"], {}).get("state", ""))
+        if (row.get("professional_fit_verified") is True and row.get("review_track") == "investigate"
+                and row.get("fit_evidence_quote") and row.get("personal_advantage") and row.get("source_url")):
+            add("role", row, row["unit"] + " · " + row["position"], "position-" + row["id"], GROUPS.get(row["group"], "career-match"),
+                feed.get("position_evidence_checks", {}).get(row["id"], {}).get("state", ""))
     for row in feed.get("jobs", []):
-        if row.get("recruitment_status") == "ANNOUNCED_OPEN":
+        if (row.get("recruitment_status") == "ANNOUNCED_OPEN" and row.get("professional_fit_verified") is True
+                and row.get("fit_evidence_quote") and row.get("personal_advantage")
+                and "role:" + str(row.get("matched_role_id")) in rows):
             group = "postdoc" if row.get("display_group") == "postdoc" else row.get("employer_group")
-            add("active", row, row["title"], "job-" + row["id"], GROUPS.get(group, "career-match"))
+            add("active", row, row.get("matched_position", row["title"]), "job-" + row["id"], GROUPS.get(group, "career-match"))
     return rows
 
 
@@ -122,7 +119,7 @@ def update(previous, current, now):
         event_id = hashlib.sha256((identity or "|".join((key, kind, stamp, detail))).encode()).hexdigest()[:24]
         if event_id not in seen:
             events.append({"id": event_id, "key": key, "kind": kind, "label": label,
-                           "title": row["title"], "detail": detail, "at": stamp, "fallback": row["fallback"]})
+                           "title": row["title"], "detail": detail, "at": stamp, "fallback": row["fallback"], "recommendation": True})
             seen.add(event_id)
 
     for key, row in current.items():
@@ -134,7 +131,7 @@ def update(previous, current, now):
             elif row["kind"] == "weekly":
                 emit(key, row, "new", "周度深度调研已记录", "查看实际完成的新增机会、复评结果和未核实事项；不代表所有岗位均在招。")
             elif row["kind"] == "active":
-                emit(key, row, "new", "新增报名期内公告", "官方公告通过现有报名期核验；实际岗位、资格及系统受理仍须确认。")
+                emit(key, row, "new", "新增报名期内公告", "具体科研岗位与个人优势已核验，官方公告通过报名期核验；个人资格及系统受理仍须确认。")
             else:
                 emit(key, row, "new", "新增" + label, "新增网站收录记录，非已核验在招岗位。")
         elif before["values"] != row["values"] or before["kind"] != row["kind"]:
@@ -171,6 +168,9 @@ def read(name):
 def main():
     previous = read("career_notifications")
     feed = read("career_job_updates")
+    # Preserve the historical event archive, but do not emit migration removals for legacy channel rows.
+    previous["snapshot"] = {key: row for key, row in previous["snapshot"].items()
+                            if row.get("recommendation") is True or row.get("kind") in ("policy", "weekly")}
     current = make_snapshot(feed, read("career_recruitment_plans"), read("career_target_units"), read("career_job_sources"))
     now = datetime.now(timezone.utc)
     result = update(previous, current, now)
