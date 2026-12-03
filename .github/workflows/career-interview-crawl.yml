@@ -41,7 +41,7 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_crawl_career_interview.py' -v
           python scripts/check_career_interview.py
-          python scripts/crawl_career_interview.py
+          python -m scripts.crawl_career_interview
       - uses: actions/upload-artifact@v4
         if: always() && steps.gate.outputs.run == 'true'
         with:

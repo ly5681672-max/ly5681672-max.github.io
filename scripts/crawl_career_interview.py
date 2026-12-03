@@ -43,6 +43,69 @@ async def fetch_source(crawler, url, config, sleep=asyncio.sleep, include_eviden
     return row
 
 
+# Only the repeatedly timing-out official notice is eligible for this same-URL fallback.
+LPEC_URL = "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"
+LPEC_MARKERS = ("反应动力学", "化学反应工程", "博士后")
+
+
+def fetch_lpec_static(url):
+    """Reuse the existing official notice reader; honor robots and verify identity."""
+    import re
+    from urllib.error import HTTPError
+    from urllib.request import Request, urlopen
+    from urllib.robotparser import RobotFileParser
+    from scripts.update_career_jobs import USER_AGENT, fetch_official_notice
+
+    if url != LPEC_URL:
+        raise ValueError("Fallback not configured for this source")
+    robots_url = "https://lpec.sinopec.com/robots.txt"
+    robot = RobotFileParser(robots_url)
+    try:
+        with urlopen(Request(robots_url, headers={"User-Agent": USER_AGENT}), timeout=15) as response:
+            if urlparse(response.geturl()).hostname != "lpec.sinopec.com":
+                raise ValueError("Unexpected robots redirect")
+            raw = response.read(500001)
+            if len(raw) > 500000:
+                raise ValueError("Robots response too large")
+            robot.parse(raw.decode("utf-8", errors="strict").splitlines())
+    except HTTPError as exc:
+        if exc.code not in (404, 410):
+            raise
+        robot.parse([])
+    if not robot.can_fetch(USER_AGENT, url):
+        raise PermissionError("Robots policy disallows fallback")
+    final_url, heading, body = fetch_official_notice(url, {"official_domains": ["lpec.sinopec.com"]})
+    if final_url.rstrip("/") != url.rstrip("/"):
+        raise ValueError("Unexpected notice redirect")
+    text = heading + " " + body
+    normalized = re.sub(r"\s+", "", text)
+    if len(normalized) < 100 or not all(marker in normalized for marker in LPEC_MARKERS):
+        raise ValueError("Official notice identity markers missing")
+    return text
+
+
+async def recover_lpec(row, reader=fetch_lpec_static):
+    """Recover only browser navigation timeouts, never explicit access denials."""
+    if row["success"] or row["url"] != LPEC_URL:
+        return row
+    errors = " ".join(str(a.get("error") or "") for a in row["attempts"]).lower()
+    if not errors or "timeout" not in errors:
+        return row
+    if any(a.get("status_code") in (401, 403, 404, 410, 429) for a in row["attempts"]):
+        return row
+    if any(x in errors for x in ("robots", "forbidden", "captcha", "access denied")):
+        return row
+    try:
+        body = await asyncio.to_thread(reader, row["url"])
+        row.update(success=True, state="FETCHED_STATIC_FALLBACK",
+                   method="official_notice_http", browser_success=False,
+                   content_sha256=hashlib.sha256(body.encode()).hexdigest(),
+                   text_length=len(body), error=None)
+    except Exception as exc:
+        row["fallback_error"] = type(exc).__name__ + ": " + str(exc)[:400]
+    return row
+
+
 def summarize(rows):
     successful = sum(row["success"] for row in rows)
     return {"total": len(rows), "successful": successful, "failed": len(rows) - successful,
@@ -59,11 +122,14 @@ async def main():
     config = CrawlerRunConfig(cache_mode=CacheMode.BYPASS, check_robots_txt=True, page_timeout=45000)
     async with AsyncWebCrawler(config=BrowserConfig(headless=True)) as crawler:
         for url in urls:
-            report["sources"].append(await fetch_source(crawler, url, config))
+            row = await fetch_source(crawler, url, config)
+            report["sources"].append(await recover_lpec(row))
     report["summary"] = summarize(report["sources"])
     target = ROOT / "career-interview-crawl-report.json"
     target.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps(report["summary"], ensure_ascii=False))
+    for row in report["sources"]:
+        print(json.dumps({"url": row["url"], "state": row["state"], "fallback_error": row.get("fallback_error")}, ensure_ascii=False))
     for row in report["sources"]:
         if not row["success"]:
             print(f"::warning::Source requires manual review: {row['url']}")

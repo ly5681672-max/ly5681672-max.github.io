@@ -1,7 +1,7 @@
 import unittest
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
-from scripts.crawl_career_interview import fetch_source, summarize
+from unittest.mock import AsyncMock, Mock
+from scripts.crawl_career_interview import fetch_source, summarize, recover_lpec, LPEC_URL
 
 
 def result(success=True, status=200, text="x"*150, error=None):
@@ -39,3 +39,25 @@ class CrawlTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(summarize([{"success": False}])["state"], "FAILED")
         self.assertEqual(summarize([{"success": True}])["state"], "COMPLETE")
         self.assertEqual(summarize([])["state"], "FAILED")
+
+    async def test_same_source_fallback(self):
+        row = {"url": LPEC_URL, "success": False, "attempts": [{"error": "Timeout 45000ms", "status_code": None}]}
+        reader = Mock(return_value="verified notice text")
+        result_row = await recover_lpec(row, reader)
+        self.assertTrue(result_row["success"])
+        self.assertFalse(result_row["browser_success"])
+        self.assertEqual(result_row["state"], "FETCHED_STATIC_FALLBACK")
+        reader.assert_called_once_with(LPEC_URL)
+
+    async def test_no_fallback_for_denial(self):
+        row = {"url": LPEC_URL, "success": False, "attempts": [{"error": "timeout", "status_code": 403}]}
+        reader = Mock()
+        self.assertFalse((await recover_lpec(row, reader))["success"])
+        reader.assert_not_called()
+
+    async def test_failed_fallback_preserves_failure(self):
+        row = {"url": LPEC_URL, "success": False, "attempts": [{"error": "timeout", "status_code": None}]}
+        reader = Mock(side_effect=ValueError("markers absent"))
+        result_row = await recover_lpec(row, reader)
+        self.assertFalse(result_row["success"])
+        self.assertIn("markers absent", result_row["fallback_error"])
