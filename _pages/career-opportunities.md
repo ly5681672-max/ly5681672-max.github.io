@@ -41,57 +41,66 @@ nav_order: 4.5
 </article>
 {% endfor %}
 
-## 每日发现的岗位与招聘线索
+## 当前在招岗位（以官方公告报名期为准）
 
-每日检索近一年（365 天）的公告，优先关注应届毕业生校招。近期校招及摘要明确显示截止日期尚未过去的校招置顶；历史公告保留供了解历年招聘批次、单位与专业要求。校招届别及个人毕业时间是否匹配须以原公告核实，不将历史公告当作当前可投递岗位。
+近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不展示。校招优先；毕业届别及个人资格以公告为准。
 
-<p class="career-jobs-note">自动检索结果分为两类：PROVISIONAL 表示发布来源属于白名单官方域名，但岗位细节仍需打开公告核实；UNVERIFIED 表示第三方平台线索，必须回溯用人单位官方公告。自动发现不等于招聘仍在有效期，也不等于已确认适合投递。</p>
-
-{% assign groups = "campus,other,archive" | split: "," %}
+{% assign groups = "campus,other" | split: "," %}
 {% for group in groups %}
   {% case group %}
   {% when "campus" %}
-    <h3>优先关注 · 校园招聘</h3>
+    <h3>优先关注 · 在招校园招聘</h3>
   {% when "other" %}
-    <h3>其他近期招聘线索 · 研发、博士后及实习</h3>
-  {% when "archive" %}
-    <h3>近一年历史招聘参考 · 非当前有效岗位清单</h3>
+    <h3>其他在招岗位 · 研发、博士后及实习</h3>
   {% endcase %}
-  {% assign jobs = feed.jobs | where: "display_group", group | sort: "publication_date" | reverse %}
-  {% if jobs.size > 0 %}
+  {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", group | sort: "publication_date" | reverse %}
+  <div class="career-active-group">
   {% for job in jobs %}
-  <article class="career-job-card">
+  <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
     <div class="career-job-meta">
       <span>{{ job.publication_date | default: "发布日期待核实" | escape }}</span>
-      <span class="career-job-status">{{ job.status | escape }}</span>
-      <span>{{ job.recruitment_type | default: "招聘类型待核实" | escape }}</span>
-      <span>匹配分 {{ job.match_score }}</span>
+      <span class="career-job-status">公告报名期内</span>
+      <span>{{ job.recruitment_type | escape }}</span>
     </div>
     <h3>{{ job.title | escape }}</h3>
     <p><strong>发布来源：</strong>{{ job.publisher | escape }}（{{ job.publisher_domain | escape }}）</p>
     <p><strong>方向：</strong>{% for tag in job.industry_tags %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
     <p><strong>地点线索：</strong>{{ job.location | escape }}</p>
-    {% if job.summary != "" %}<p>{{ job.summary | escape }}</p>{% endif %}
-    <p><strong>报名时间：</strong>{{ job.application_deadline | default: "截止日期待核实" | escape }}（摘要线索）</p>
+    <p><strong>报名期：</strong>{{ job.application_start | escape }} 至 {{ job.application_deadline | escape }}</p>
+    <p><strong>最近核验：</strong>{{ job.verified_at | escape }}</p>
     <p class="career-job-note">{{ job.timing_note | escape }}</p>
-    <p class="career-job-note">{{ job.status_note | escape }}</p>
-    {% if job.official_notice_url != "" %}
-      <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">打开原始招聘公告 ↗</a></p>
-    {% elsif job.publisher_url != "" %}
-      <p><a href="{{ job.publisher_url | escape }}" target="_blank" rel="noopener noreferrer">打开发布单位官网 ↗</a> · <a href="{{ job.discovery_url | escape }}" target="_blank" rel="noopener noreferrer">查看检索线索 ↗</a></p>
-    {% else %}
-      <p><a href="{{ job.discovery_url | escape }}" target="_blank" rel="noopener noreferrer">查看检索线索 ↗</a></p>
-    {% endif %}
+    <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">打开在招官方公告 ↗</a></p>
   </article>
   {% endfor %}
-  {% else %}
-  <p>本组暂无符合筛选条件的线索；不代表相关单位没有招聘计划。</p>
-  {% endif %}
+  <p class="career-no-active">本组暂无已核验的在招岗位；不代表相关单位没有招聘计划。</p>
+  </div>
 {% endfor %}
+
+<script>
+(function () {
+  function refreshActiveNotices() {
+    const now = Date.now();
+    const chinaDate = new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+    document.querySelectorAll(".career-active-group").forEach(function (group) {
+      let count = 0;
+      group.querySelectorAll("[data-active-deadline]").forEach(function (card) {
+        const checked = Date.parse(card.dataset.verifiedAt);
+        const fresh = Number.isFinite(checked) && now >= checked && now - checked < 24 * 3600000;
+        const valid = fresh && card.dataset.activeStart < chinaDate && chinaDate < card.dataset.activeDeadline;
+        card.hidden = !valid;
+        if (valid) count++;
+      });
+      group.querySelector(".career-no-active").hidden = count > 0;
+    });
+  }
+  refreshActiveNotices();
+  window.setInterval(refreshActiveNotices, 60000);
+})();
+</script>
 
 ## 重点官方招聘入口
 
-以下入口用于二次核验，岗位详情、报名条件及截止日期以用人单位原始公告为准。
+以下为常设官网入口，并非在招岗位链接；仅用于了解企业及核验招聘信息。
 
 - [中国石化招聘平台](https://job.sinopec.com/)
 - [中国石油官网](https://www.cnpc.com.cn/)
@@ -120,7 +129,7 @@ nav_order: 4.5
 - `UNVERIFIED`：第三方招聘线索，未回溯官方公告。
 - `OUTDATED`：招聘已截止或信息过期。
 
-自动检索每日运行；仅在发现可追溯来源的招聘线索时更新数据。没有新信息时保留已有有效记录，不生成虚构岗位。
+自动检索每日运行。每次重新核验现有岗位；核验失败、超过24小时未核验或不再处于明确报名期内的岗位不展示。历史线索仅用于内部检索分析，不发布历史招聘链接。
 
 ## 企业深度背调
 
