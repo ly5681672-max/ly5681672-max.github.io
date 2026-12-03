@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03T03:36:41+00:00",
+  "generated_at": "2026-12-03T03:58:52+00:00",
   "location_priority": "广东省广州市",
   "lookback_days": 45,
   "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
-  "queries_succeeded": 14,
-  "queries_total": 14,
+  "queries_succeeded": 13,
+  "queries_total": 13,
   "jobs": []
 }
