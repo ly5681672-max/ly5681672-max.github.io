@@ -66,9 +66,9 @@ nav_order: 4.5
   <p class="career-plan-status">{{ plan.status | escape }}</p>
   <p>{{ plan.scope | escape }}</p>
   <p class="career-plan-roles">{{ plan.roles | escape }}</p>
+  <p class="career-jobs-meta">时间：{{ plan.cycle | escape }}</p>
   <details class="career-more">
-    <summary>时间、匹配分析与招聘渠道</summary>
-    <p><strong>招聘周期：</strong>{{ plan.cycle | escape }}</p>
+    <summary>匹配分析与招聘渠道</summary>
     <p><strong>匹配分析：</strong>{{ plan.fit | escape }}</p>
     <p><strong>后续关注：</strong>{{ plan.next_action | escape }}</p>
     <p class="career-job-note">计划依据：{{ plan.source_label | escape }} · 资料核查：{{ site.data.career_recruitment_plans.reviewed_on | escape }}</p>
