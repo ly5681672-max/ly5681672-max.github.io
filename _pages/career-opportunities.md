@@ -14,12 +14,12 @@ nav_order: 4.5
 <div class="career-jobs-summary">
   <p><strong>首选地点：</strong>广东省广州市</p>
   <p><strong>重点对象：</strong>央企总部及下属单位、国有企业、企业研究院、技术中心、博士后工作站</p>
-  <p><strong>岗位优先级：</strong>博士/博士后、催化剂研发、计算化学、化工工艺和 AI 辅助化工研发岗位</p>
+  <p><strong>岗位优先级：</strong>在读博士优先关注应届生校园招聘（含春招、秋招、提前批、补录），同时跟踪博士后、研发社招和科研实习</p>
 </div>
 
 {% assign feed = site.data.career_job_updates %}
 {% if feed.generated_at %}
-<p class="career-jobs-meta">最近自动检索：{{ feed.generated_at | escape }} · 检索成功 {{ feed.queries_succeeded }}/{{ feed.queries_total }} 组查询 · 近 {{ feed.lookback_days }} 天信息</p>
+<p class="career-jobs-meta">最近自动检索：{{ feed.generated_at | escape }} · 检索成功 {{ feed.queries_succeeded }}/{{ feed.queries_total }} 组查询 · 近 {{ feed.lookback_days }} 天回溯窗口（非招聘有效期）</p>
 {% else %}
 <p class="career-jobs-meta">自动检索数据尚未首次生成；首次定时任务运行后将在此显示结果。</p>
 {% endif %}
@@ -43,15 +43,28 @@ nav_order: 4.5
 
 ## 每日发现的岗位与招聘线索
 
+每日检索近一年（365 天）的公告，优先关注应届毕业生校招。近期校招及摘要明确显示截止日期尚未过去的校招置顶；历史公告保留供了解历年招聘批次、单位与专业要求。校招届别及个人毕业时间是否匹配须以原公告核实，不将历史公告当作当前可投递岗位。
+
 <p class="career-jobs-note">自动检索结果分为两类：PROVISIONAL 表示发布来源属于白名单官方域名，但岗位细节仍需打开公告核实；UNVERIFIED 表示第三方平台线索，必须回溯用人单位官方公告。自动发现不等于招聘仍在有效期，也不等于已确认适合投递。</p>
 
-{% assign jobs = feed.jobs | sort: "match_score" | reverse %}
-{% if jobs.size > 0 %}
+{% assign groups = "campus,other,archive" | split: "," %}
+{% for group in groups %}
+  {% case group %}
+  {% when "campus" %}
+    <h3>优先关注 · 校园招聘</h3>
+  {% when "other" %}
+    <h3>其他近期招聘线索 · 研发、博士后及实习</h3>
+  {% when "archive" %}
+    <h3>近一年历史招聘参考 · 非当前有效岗位清单</h3>
+  {% endcase %}
+  {% assign jobs = feed.jobs | where: "display_group", group | sort: "publication_date" | reverse %}
+  {% if jobs.size > 0 %}
   {% for job in jobs %}
   <article class="career-job-card">
     <div class="career-job-meta">
       <span>{{ job.publication_date | default: "发布日期待核实" | escape }}</span>
       <span class="career-job-status">{{ job.status | escape }}</span>
+      <span>{{ job.recruitment_type | default: "招聘类型待核实" | escape }}</span>
       <span>匹配分 {{ job.match_score }}</span>
     </div>
     <h3>{{ job.title | escape }}</h3>
@@ -59,6 +72,8 @@ nav_order: 4.5
     <p><strong>方向：</strong>{% for tag in job.industry_tags %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
     <p><strong>地点线索：</strong>{{ job.location | escape }}</p>
     {% if job.summary != "" %}<p>{{ job.summary | escape }}</p>{% endif %}
+    <p><strong>报名时间：</strong>{{ job.application_deadline | default: "截止日期待核实" | escape }}（摘要线索）</p>
+    <p class="career-job-note">{{ job.timing_note | escape }}</p>
     <p class="career-job-note">{{ job.status_note | escape }}</p>
     {% if job.official_notice_url != "" %}
       <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">打开原始招聘公告 ↗</a></p>
@@ -69,9 +84,10 @@ nav_order: 4.5
     {% endif %}
   </article>
   {% endfor %}
-{% else %}
-<p>当前数据集中暂无符合筛选条件的岗位线索。系统不会为了填充页面而编造岗位；请同时查看下方官方招聘入口。</p>
-{% endif %}
+  {% else %}
+  <p>本组暂无符合筛选条件的线索；不代表相关单位没有招聘计划。</p>
+  {% endif %}
+{% endfor %}
 
 ## 重点官方招聘入口
 
