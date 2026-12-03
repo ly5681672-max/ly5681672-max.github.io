@@ -20,18 +20,20 @@ nav_order: 4.5
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
   <p><strong>推荐门槛：</strong>具体博士科研岗位、独立热催化或非电催化计算任务、实际地点及招聘主体均有原文依据；不因国企身份、化工专业可报或公告关键词入选。无合格机会时明确显示暂无。</p>
-  <p class="career-overview"><strong id="career-total-active">—</strong> 已核实专业匹配且报名期内的公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
+  <p class="career-overview"><strong id="career-total-active">—</strong> 已核实专业匹配且报名期内的公告</p>
+  <p><strong>匹配标杆：</strong>上海石化院 AI 多相催化博士后——明确分子筛反应数据库、AI4S、催化模拟。无具体任务或实际招聘为业务经理，不推荐；通用企业渠道仅在折叠档案留存。</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
   <nav class="career-quick-nav" aria-label="企业分类">
   {% for employer_group in site.data.career_job_sources.employer_groups %}
   {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
-  <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}<small>{{ plans.size }} 条计划</small></a>
+  <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}</a>
   {% endfor %}
-  <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
+  <a href="#career-postdoc">博士后</a>
   </nav>
   <p><a href="#career-parttime"><strong>计算模拟与科研技术服务兼职 →</strong></a> · 独立监测</p>
   <p><a href="#career-ai-catalysis"><strong>AI for Catalysis · 智能催化剂设计专项 →</strong></a></p>
-  <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
+  {% assign confirmed_roles = site.data.career_recruitment_plans.position_evidence | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
+  <p class="career-jobs-meta"><strong>{{ confirmed_roles.size }}</strong> 条通过专业匹配核验的岗位线索（报名状态另行核实）。</p>
   <p><strong>专业边界：明确排除电催化。</strong></p><details class="career-more"><summary>完整专业筛选范围</summary><p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p></details>
 </div>
 
@@ -53,7 +55,7 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-institutes">
 <h2>首选 · 央国企研究院与设计院</h2>
 {% assign institute_units = site.data.career_target_units.units | where: "group", "soe" | sort: "watch_rank" %}
-<p class="career-jobs-meta">{{ institute_units.size }} 家重点跟踪单位 · 单位顺序是调研优先级，不是专业匹配等级或录用概率。先核实目标城市博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
+<p class="career-jobs-meta">以具体岗位为推荐对象；单位档案仅供后台监测。先核实目标城市博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
 {% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
 {% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
 <h3>重点联系 · 有具体研究任务依据</h3>
@@ -190,10 +192,11 @@ nav_order: 4.5
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true | where: "employer_group", employer_group.id | where: "display_group", group | sort: "research_priority" | reverse %}
 {% for job in jobs %}
 <article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
-  <h4>{{ job.title | escape }}</h4>
+  <h4>{{ job.matched_position | default: job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">专业方向已核验 · 公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
-  <p><strong>公告原文线索：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p><strong>公告原文线索：</strong>{{ job.fit_evidence_quote | escape }}</p>
+  <p><strong>个人科研竞争优势：</strong>{{ job.personal_advantage | escape }}</p>
   <p class="career-jobs-meta">已核实科研方向与实际地点；个人资格、待遇及最终投递决定仍须复核。</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
@@ -222,7 +225,7 @@ nav_order: 4.5
 <details class="career-source-fold"><summary>企业观察名单与招聘计划（不代表专业匹配）</summary>
 {% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
 {% if targets.size > 0 %}
-<h3>优先关注单位（非在招）</h3>
+<h3>后台观察单位（不推荐）</h3>
 {% for target in targets %}
 <p><strong class="career-unit-name">{{ target.name | escape }}</strong> · {{ target.watch_roles | join: "、" | escape }}<br><small>{{ target.location | escape }}</small></p>
 {% endfor %}
@@ -296,10 +299,11 @@ nav_order: 4.5
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true | where: "display_group", "postdoc" | sort: "research_priority" | reverse %}
 {% for job in jobs %}
 <article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
-  <h4>{{ job.title | escape }}</h4>
+  <h4>{{ job.matched_position | default: job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">专业方向已核验 · 公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
-  <p><strong>公告原文线索：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p><strong>公告原文线索：</strong>{{ job.fit_evidence_quote | escape }}</p>
+  <p><strong>个人科研竞争优势：</strong>{{ job.personal_advantage | escape }}</p>
   <p class="career-jobs-meta">已核实科研方向与实际地点；个人资格、待遇及最终投递决定仍须复核。</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
