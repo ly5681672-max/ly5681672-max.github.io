@@ -35,9 +35,12 @@ class CareerJobDiscoveryTests(unittest.TestCase):
         self.assertTrue(mod.classify("广州炼化工艺开发博士", self.config))
         self.assertTrue(mod.classify("广州化工新材料研发", self.config))
 
-    def test_requires_explicit_guangzhou_evidence(self):
-        self.assertTrue(mod.has_guangzhou_evidence("工作地点：广州市黄埔区", self.config))
-        self.assertFalse(mod.has_guangzhou_evidence("工作地点：深圳市", self.config))
+    def test_requires_target_city_evidence(self):
+        self.assertTrue(mod.has_target_city_evidence("工作地点：广州市黄埔区", self.config))
+        self.assertTrue(mod.has_target_city_evidence("工作地点：深圳市", self.config))
+        for city in ("佛山", "东莞", "惠州", "中山市", "珠海"):
+            self.assertTrue(mod.has_target_city_evidence("工作地点：" + city, self.config))
+        self.assertFalse(mod.has_target_city_evidence("工作地点：北京市", self.config))
 
     def test_requires_recruitment_signal(self):
         self.assertTrue(mod.is_role_notice("博士后招聘公告", self.config))
@@ -64,7 +67,8 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             result = mod.item_to_record(item("广州研究院招聘博士：催化剂研发与DFT"), "广州", self.config, now)
             self.assertIsNotNone(result)
             self.assertEqual(result["status"], "PROVISIONAL")
-            self.assertIsNone(mod.item_to_record(item("深圳催化剂研发博士招聘"), "广州", self.config, now))
+            self.assertIsNotNone(mod.item_to_record(item("深圳催化剂研发博士招聘"), "深圳", self.config, now))
+            self.assertIsNone(mod.item_to_record(item("北京催化剂研发博士招聘"), "深圳", self.config, now))
             self.assertIsNone(mod.item_to_record(item("广州虚拟电厂人工智能岗位招聘"), "广州", self.config, now))
             self.assertIsNone(mod.item_to_record(item("广州通用大模型算法招聘"), "广州", self.config, now))
 

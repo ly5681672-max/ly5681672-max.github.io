@@ -2,7 +2,7 @@
 layout: page
 title: 意向企业动态
 permalink: /career-opportunities/
-description: 每日追踪广州央国企、外企及上市企业的催化化工博士与研发岗位
+description: 每日追踪广州、深圳及周边城市央国企、外企及上市企业的催化化工博士与研发岗位
 nav: true
 nav_order: 4.5
 ---
@@ -13,7 +13,7 @@ nav_order: 4.5
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
   <p><a data-career-notification-link href="{{ '/career-notifications/' | relative_url }}"><strong>招聘通知中心</strong></a> · 新增、变化与报名截止记录</p>
-  <p class="career-focus"><strong>广州 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
+  <p class="career-focus"><strong>广州、深圳及周边 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
   <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
@@ -35,11 +35,11 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-institutes">
 <h2>首选 · 央国企研究院与设计院</h2>
 {% assign institute_units = site.data.career_target_units.units | where: "group", "soe" | sort: "watch_rank" %}
-<p class="career-jobs-meta">{{ institute_units.size }} 家重点跟踪单位 · 单位顺序是调研优先级，不是专业匹配等级或录用概率。先核实广州博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
+<p class="career-jobs-meta">{{ institute_units.size }} 家重点跟踪单位 · 单位顺序是调研优先级，不是专业匹配等级或录用概率。先核实目标城市博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
 {% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
 {% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
 <h3>重点联系 · 有具体研究任务依据</h3>
-<p class="career-jobs-meta">仅列有明确科研课题或技术任务依据的首选单位线索；目前尚无广州已核实直接需要烯烃环氧化、DFT或AI热催化设计的央国企岗位。下列课题仍须确认实际任务和资格。</p>
+<p class="career-jobs-meta">仅列有明确科研课题或技术任务依据的首选单位线索；目前尚无目标城市已核实直接需要烯烃环氧化、DFT或AI热催化设计的央国企岗位。下列课题仍须确认实际任务和资格。</p>
 {% assign institute_roles = institute_roles | concat: enterprise_postdocs | sort: "priority" | reverse %}
 {% assign priority_institutes = institute_roles | where: "review_track", "investigate" %}
 {% for role in priority_institutes %}
@@ -93,9 +93,9 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-match">
 <h2>专业匹配优先看</h2>
 <p><strong>核心机会：</strong>工业热催化剂计算设计、热催化反应动力学、AI 辅助催化剂筛选。具体岗位需能发挥上述科研能力，而不只是符合化工专业。下列排序是已收录招聘线索的研究相关性排序，不是录用概率或正式投递推荐。</p>
-<p class="career-jobs-meta">结合学校就业渠道、导师公开科研合作及校友网络寻找线索，推荐与引荐需实际确认。央国企重点比较用工、综合待遇、技术晋升；博士后重点比较科研平台、聘期待遇与出站去向。先核查本科院校限制、博士毕业届别与广州实际地点，再比较反应方向、核心方法、薪酬和发展。公告未写院校限制不等于一定通过筛选。仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
+<p class="career-jobs-meta">结合学校就业渠道、导师公开科研合作及校友网络寻找线索，推荐与引荐需实际确认。央国企重点比较用工、综合待遇、技术晋升；博士后重点比较科研平台、聘期待遇与出站去向。先核查本科院校限制、博士毕业届别与目标城市实际地点，再比较反应方向、核心方法、薪酬和发展。公告未写院校限制不等于一定通过筛选。仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
 {% assign direct = site.data.career_recruitment_plans.position_evidence | where: "priority", 4 %}
-{% if direct.size == 0 %}<p><strong>A · 烯烃环氧化：</strong>尚未取得具体广州岗位直接需求证据。</p>{% endif %}
+{% if direct.size == 0 %}<p><strong>A · 烯烃环氧化：</strong>尚未取得目标城市具体岗位直接需求证据。</p>{% endif %}
 {% assign tracks = "enterprise,postdoc" | split: "," %}
 {% for track in tracks %}
 {% if track == "enterprise" %}
@@ -118,14 +118,27 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-ai-catalysis">
 
 <h2>AI for Catalysis · 智能催化剂设计专项</h2>
-<p class="career-jobs-meta">重点寻找需要催化专业知识与计算、机器学习交叉能力的岗位；与反应体系匹配并行评价。不限于环氧化，但必须属于热催化或非电催化通用计算；明确排除电催化及电化学反应岗位。混合团队须确认独立热催化课题。广州全职与博士后地点及资格要求不变。下列为招聘需求线索，非已核验在招。</p>
+<p class="career-jobs-meta">重点寻找需要催化专业知识与计算、机器学习交叉能力的岗位；与反应体系匹配并行评价。不限于环氧化，但必须属于热催化或非电催化通用计算；明确排除电催化及电化学反应岗位。混合团队须确认独立热催化课题。全职与博士后覆盖广州、深圳、佛山、东莞、惠州、中山、珠海；实际地点及资格须核实。下列为招聘需求线索，非已核验在招。</p>
 {% assign ai_roles = site.data.career_recruitment_plans.position_evidence | where: "ai_catalysis_focus", true | sort: "priority" | reverse %}
 {% for role in ai_roles %}
 <p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br>{{ role.ai_fit | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}<br>薪酬：{{ role.salary | escape }}</small></p>
 {% else %}
 <p>暂无已明确热催化课题的 AI 催化岗位证据；不以电催化岗位填充。</p>
 {% endfor %}
-<h3>真实岗位能力对标（非广州招聘推荐）</h3>
+<h3>区域内高相关计算催化线索 · 需确认热催化课题</h3>
+{% assign conditional_ai = site.data.career_recruitment_plans.position_evidence | where: "id", "sustech-li-ai-catalysis-2026" %}
+{% for role in conditional_ai %}
+<article class="career-job-card">
+<h4><a href="#position-{{ role.id | escape }}">{{ role.unit | escape }} · {{ role.position | escape }}</a></h4>
+<p>{{ role.fit_summary | escape }}</p>
+<p><strong>实际研究：</strong>{{ role.demand | escape }}</p>
+<p><strong>个人能力：</strong>{{ role.match | escape }}</p>
+<p><strong>待遇：</strong>{{ role.salary | escape }}</p>
+<p>{{ role.gap | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">招聘资料</a> · <a href="{{ role.technical_source | escape }}">教师官方简介</a></p>
+</article>
+{% endfor %}
+<h3>真实岗位能力对标（目标区域外）</h3>
 {% for item in site.data.career_recruitment_plans.role_benchmarks %}
 <article class="career-job-card" id="benchmark-{{ item.id | escape }}">
 <h4>{{ item.title | escape }}</h4>
@@ -133,7 +146,7 @@ nav_order: 4.5
 <p><strong>实际任务：</strong>{{ item.demand | escape }}</p>
 <p><strong>个人技术对应：</strong>{{ item.fit | escape }}</p>
 <p><strong>待遇参考：</strong>{{ item.salary | escape }}</p>
-<p><a href="{{ item.source | escape }}">招聘资料原文（非广州投递入口）</a></p>
+<p><a href="{{ item.source | escape }}">招聘资料原文（非目标区域投递入口）</a></p>
 </article>
 {% endfor %}
 <p class="career-jobs-meta">关注关键词：AI for Science、AI for Catalysis、催化剂高通量筛选、构效关系与性能预测、符号回归、主动学习、机器学习势、DFT 与微观动力学数据融合。岗位所需的新技能须独立核实，不将学习目标当作已掌握能力。</p>
@@ -210,7 +223,7 @@ nav_order: 4.5
 </details>
 </article>
 {% else %}
-<p class="career-jobs-meta">尚未取得能同时说明具体岗位、广州地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
+<p class="career-jobs-meta">尚未取得能同时说明具体岗位、目标城市地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
 {% endfor %}
 
 
@@ -283,7 +296,7 @@ nav_order: 4.5
 
 <section class="career-employer-section" data-career-section>
 <h2 id="career-postdoc">每日博士后招聘</h2>
-<p class="career-jobs-meta">广州 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
+<p class="career-jobs-meta">广州、深圳及周边 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
 <div class="career-active-group" hidden>
 <h3>已核验在招博士后</h3>
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", "postdoc" | sort: "research_priority" | reverse %}
@@ -344,7 +357,7 @@ nav_order: 4.5
 </details>
 </article>
 {% else %}
-<p class="career-jobs-meta">尚未取得能同时说明具体岗位、广州地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
+<p class="career-jobs-meta">尚未取得能同时说明具体岗位、目标城市地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
 {% endfor %}
 
 <h3>博士后招聘计划与关注渠道</h3>
@@ -368,7 +381,7 @@ nav_order: 4.5
 
 <section class="career-employer-section" id="career-parttime">
 <h2>计算模拟与科研技术服务兼职</h2>
-<p class="career-jobs-meta">方法驱动的补充路线：VASP/DFT、CatMAP、MKMCXX、分子动力学及科学计算技术支持。与广州全职、博士后主线分开统计；外地公司仅在兼职可异地交付或明确待核实时列为观察线索。未核实受理状态，不计入在招数量。</p>
+<p class="career-jobs-meta">方法驱动的补充路线：VASP/DFT、CatMAP、MKMCXX、分子动力学及科学计算技术支持。与目标城市全职、博士后主线分开统计；外地公司仅在兼职可异地交付或明确待核实时列为观察线索。未核实受理状态，不计入在招数量。</p>
 <h3>计算技能匹配 · 岗位线索</h3>
 {% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", "parttime" | sort: "priority" | reverse %}
 {% for role in position_rows %}
@@ -417,7 +430,7 @@ nav_order: 4.5
 
 <details class="career-source-fold">
 <summary>全部目标单位、产业依据与关注渠道</summary>
-<p class="career-job-note">观察名单，不代表当前招聘空缺；集团技术与广州岗位地点须分别核实。</p>
+<p class="career-job-note">观察名单，不代表当前招聘空缺；集团技术与实际岗位地点须分别核实。</p>
 {% assign units = site.data.career_target_units.units | sort: "research_priority" | reverse %}
 {% for unit in units %}
 <article class="career-job-card">
@@ -434,7 +447,7 @@ nav_order: 4.5
 </details>
 <details class="career-source-fold">
 <summary>筛选规则、官方招聘入口与背调档案</summary>
-<p>依据本站 <a href="/">个人简介</a>、<a href="/projects/">科研项目</a>及<a href="/publications/">论文成果</a>。广州优先，催化化工、计算催化、AI 辅助化工研发，应届博士校招优先。365天检索窗口不等于招聘有效期。只展示官方公告明确报名期内且24小时内核验的链接；计划另列，不推断未公布的日期或人数。岗位资格与实际地点以原公告为准；跨类别企业仅归入一个主栏目。公众号仅监测公开可访问来源。</p>
+<p>依据本站 <a href="/">个人简介</a>、<a href="/projects/">科研项目</a>及<a href="/publications/">论文成果</a>。广州、深圳优先，佛山、东莞、惠州、中山、珠海补充；催化化工、计算催化、AI 辅助化工研发，应届博士校招优先。365天检索窗口不等于招聘有效期。只展示官方公告明确报名期内且24小时内核验的链接；计划另列，不推断未公布的日期或人数。岗位资格与实际地点以原公告为准；跨类别企业仅归入一个主栏目。公众号仅监测公开可访问来源。</p>
 <p class="career-jobs-meta">检索：{{ feed.queries_succeeded }}/{{ feed.queries_total }} 组 · 计划资料核查：{{ site.data.career_recruitment_plans.reviewed_on | escape }}</p>
 <p>常设招聘入口（非在招链接）：<a href="https://job.sinopec.com/">中国石化</a> · <a href="https://zhaopin.cnpc.com.cn/">中国石油校招</a> · <a href="https://www.sinochem.com/">中国中化</a> · <a href="https://www.cnooc.com.cn/">中国海油</a> · <a href="https://gdgd.sinopec.com/gdgd/index.shtml">中石化广东高端材料研究院</a> · <a href="https://www.gic.cas.cn/zpxx/zpxx/">广州化学</a> · <a href="https://www.sasac.gov.cn/">国资委</a> · <a href="https://www.iguopin.com/">国聘网</a></p>
 <p>企业深度背调：现有央国企档案存放于 <code>career/央企调研/</code>。</p>

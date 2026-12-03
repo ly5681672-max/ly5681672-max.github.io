@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Daily discovery of Guangzhou-relevant SOE/central-SOE research and job notices.
+"""Daily discovery of target-city SOE/central-SOE research and job notices.
 
 Google News RSS is used only as a discovery index. Results are retained only
 when the publisher domain is on the explicit official/aggregator allowlist.
@@ -64,8 +64,8 @@ def research_priority(text: str, config: dict) -> int:
     return 1
 
 
-def has_guangzhou_evidence(text: str, config: dict) -> bool:
-    return any(term.casefold() in text.casefold() for term in config["guangzhou_terms"])
+def has_target_city_evidence(text: str, config: dict) -> bool:
+    return any(term.casefold() in text.casefold() for term in config.get("target_city_terms", config["guangzhou_terms"]))
 
 
 def is_role_notice(text: str, config: dict) -> bool:
@@ -205,7 +205,7 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     categories = classify(text, config)
     if not categories:
         return None
-    explicit_location = has_guangzhou_evidence(text, config)
+    explicit_location = has_target_city_evidence(text, config)
     if not explicit_location:
         return None
 
@@ -229,12 +229,12 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
         "publisher_domain": source_host,
         "publisher_type": "official_domain" if official else "discovery_platform",
         "publication_date": published,
-        "location": "公告文本命中广州相关地点；实际工作地点仍需核实" if explicit_location else "检索词命中广州，但公告摘要未明确工作地点；需核实",
+        "location": "公告文本命中目标城市；实际工作地点仍需核实" if explicit_location else "检索词命中目标城市，但公告摘要未明确工作地点；需核实",
         "industry_tags": categories,
         "research_priority": research_priority(text, config),
         "match_score": relevance_score(text, categories),
         "status": status,
-        "status_note": ("官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if explicit_location else "官方域名检索候选，但摘要未明确广州工作地点，需打开公告核实。") if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
+        "status_note": ("官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if explicit_location else "官方域名检索候选，但摘要未明确目标城市工作地点，需打开公告核实。") if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
         "official_notice_url": official_url,
         "publisher_url": source_home,
         "discovery_url": link,
@@ -352,7 +352,7 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
         return None, "closed_or_cancelled"
     if any(term in norm(body) for term in ("applicationsclosed", "applicationsarenowclosed", "applicationperiodhasended", "positionisnolongeravailable", "jobisnolongeravailable", "recruitmentclosed", "requisitionclosed", "positionfilled", "nolongeracceptingapplications")):
         return None, "closed_or_cancelled"
-    if not (classify(body, config) and has_guangzhou_evidence(body, config) and is_role_notice(body, config)):
+    if not (classify(body, config) and has_target_city_evidence(body, config) and is_role_notice(body, config)):
         return None, "official_scope_unverified"
     periods = set()
     english_period = re.compile(r"(?:application period|application dates|application window)\s*[:：]?\s*" + DATE_PATTERN + r"\s*(?:to|through|–|—|~)\s*" + DATE_PATTERN, re.I)
@@ -429,7 +429,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
                 text = item.get("title", "") + " " + item.get("summary", "")
                 tags = classify(text, config)
                 allowed = config["official_domains"] + config["discovery_domains"]
-                if (item.get("id") and tags and has_guangzhou_evidence(text, config)
+                if (item.get("id") and tags and has_target_city_evidence(text, config)
                         and is_role_notice(text, config)
                         and host_matches(item.get("publisher_domain", ""), allowed)
                         and (not item.get("publication_date") or item["publication_date"] >= cutoff)):
@@ -454,7 +454,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     report["group_counts"] = {group["id"]: sum(item.get("employer_group") == group["id"] for item in records) for group in config.get("employer_groups", [])}
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
-        "location_priority": "广东省广州市",
+        "location_priority": config.get("generated_for", "广东省广州市"),
         "profile_basis": config.get("profile_basis", {}),
         "lookback_days": config["lookback_days"],
         "recent_days": config.get("recent_days", 45),
