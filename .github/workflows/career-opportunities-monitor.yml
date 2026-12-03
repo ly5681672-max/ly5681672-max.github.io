@@ -1,0 +1,60 @@
+name: Daily Guangzhou SOE career opportunities monitor
+
+on:
+  schedule:
+    # Daily 08:40 China Standard Time (00:40 UTC).
+    - cron: "40 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: career-opportunities-monitor
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    if: github.repository == 'ly5681672-max/ly5681672-max.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline regression tests
+        run: python -m unittest discover -s tests -p "test_update_career_jobs.py" -v
+      - name: Discover Guangzhou SOE recruitment candidates
+        run: python scripts/update_career_jobs.py --apply
+      - name: Preserve discovery report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: career-jobs-daily-evidence
+          path: career-job-monitor-report.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Commit updated job feed
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- _data/career_job_updates.json
+          if git diff --cached --quiet; then
+            echo "No change in the daily career feed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "career: update Guangzhou SOE job leads"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
