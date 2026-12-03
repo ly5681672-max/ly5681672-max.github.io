@@ -26,6 +26,13 @@ This site is a customized personal academic site, not the upstream starter. Its 
 - **职业规划与招聘页面共用视觉基准：** 职业规划保留 `clearfix academic-knowledge career-planning` 容器并加载 `assets/css/career-opportunities.css`；手机正文 .88rem、章节标题 1.2rem/600，沿用招聘页面紧凑字号、深蓝链接和轻分隔线。新增内容使用语义化 Markdown 标题、列表和原生折叠，禁止另设字号或内联样式；招聘快捷入口采用可换行网格。修改后检查实际页面，不以提交成功代替视觉验收。
 - 职业规划新增择业或面试知识时，沿用“岗位选择与发展判断 / 面试能力与案例准备”等已有主题；关键原则、面试方法名称与必要要点始终可见。归档后核查新增内容位置、旧内容保留、折叠边界以及页面实际渲染状态。
 
+### 全站视觉与学习笔记排序约定
+
+- 全站普通页面与专用列表优先复用 `_sass/_academic-polish.scss` 中的 `--academic-body-size`、`--academic-heading-size`、`--academic-subheading-size`、`--academic-heading-weight`；不得为不同模块重新定义互相冲突的字号。专用的图谱、论文图片、公式与交互结构保留。
+- 学习笔记 `/blog/` 默认按 Git 最近一次修改该笔记文件的提交时间降序排列（北京时间），提供按发布时间及项目名称自然排序的切换；无 Git 记录时使用并明确标注发布日期。Git 提交时间不等于尚未提交的本地编辑时间，不得使用部署时间或文件系统 mtime 伪造更新时间。
+- 排序必须覆盖完整笔记集合，而不是仅当前分页；保留原笔记地址、分类标签、搜索、置顶入口、发布日期及旧分页入口。新增笔记或编辑已发布笔记时，构建自动获取时间，无需手工维护列表。
+- 新增或调整模块后同时检查普通 Markdown 页面与专用模块的标题、正文、主题色及移动端布局；不可仅检查 CSS 文件存在就宣称所有页面视觉一致。
+
 ## Route your change
 
 Find your change on the left; edit only what is on the right.
