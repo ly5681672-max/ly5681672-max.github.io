@@ -20,9 +20,35 @@
   try {
     history = JSON.parse(document.getElementById("domain-expert-candidates-data").textContent).candidates || [];
   } catch (_) {}
-  // Browser TTS is an accessible pronunciation aid, not a verified recording.
-  // Native voice availability depends on the user's operating system.
-  function speakPerson(p, short = false) {
+  // Browser TTS voices may load asynchronously. Do not treat the first
+  // getVoices() result (often empty during page startup) as final.
+  function findVoice(speech, locale) {
+    const normalized = locale.toLowerCase().replace(/_/g, "-");
+    return speech.getVoices().find((voice) => voice.lang.toLowerCase().replace(/_/g, "-") === normalized);
+  }
+  function waitForVoice(speech, locale, timeoutMs = 4000) {
+    const available = findVoice(speech, locale);
+    if (available) return Promise.resolve(available);
+    return new Promise((resolve) => {
+      let settled = false;
+      const finish = (voice) => {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        speech.removeEventListener("voiceschanged", onChanged);
+        resolve(voice || null);
+      };
+      const onChanged = () => {
+        const voice = findVoice(speech, locale);
+        if (voice) finish(voice);
+      };
+      speech.addEventListener("voiceschanged", onChanged);
+      const timer = window.setTimeout(() => finish(findVoice(speech, locale)), timeoutMs);
+      // Recheck after registering the listener to avoid missing a fast event.
+      onChanged();
+    });
+  }
+  async function speakPerson(p, short = false) {
     const config = short ? p.preferred_address : p.pronunciation;
     if (!config || !(short ? config.spoken_short_name : config.text) || !config.locale) {
       window.alert("该专家尚无可核验的姓名发音配置。");
@@ -33,15 +59,16 @@
       return;
     }
     const speech = window.speechSynthesis;
-    speech.cancel();
-    const locale = config.locale.toLowerCase();
-    // Do not silently fall back to a different regional accent.
-    const voices = speech.getVoices();
-    const voice = voices.find((v) => v.lang.toLowerCase() === locale);
+    const voice = await waitForVoice(speech, config.locale);
     if (!voice) {
-      window.alert("设备尚未提供 " + config.locale + " 语音包，请安装对应地区语音后重试。");
+      const available = speech.getVoices().map((item) => item.lang + (item.name ? "（" + item.name + "）" : ""));
+      window.alert(
+        "浏览器暂未向网页提供 " + config.locale + " 语音。虽然 Windows 显示已安装该语音包，浏览器仍可能尚未加载或未暴露该语音。请完全退出并重启浏览器后重试。\n\n浏览器当前可用语音：" +
+        (available.length ? available.join("、") : "暂无（getVoices() 返回空列表）")
+      );
       return;
     }
+    speech.cancel();
     const utterance = new SpeechSynthesisUtterance(short ? config.spoken_short_name : config.text);
     utterance.lang = config.locale;
     utterance.voice = voice;
