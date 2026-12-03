@@ -265,5 +265,31 @@ class CareerJobDiscoveryTests(unittest.TestCase):
         self.assertEqual(data["postdoc_count"], 0)
 
 
+    def test_reaction_catalysis_priority_over_generic_materials(self):
+        for title in ("广州烯烃环氧化催化剂研发博士", "广州选择性氧化研究员",
+                      "广州加氢脱氧研发博士", "广州电解水析氢研发博士",
+                      "Guangzhou hydrogenation catalyst researcher", "广州CO2电还原博士后"):
+            self.assertTrue(mod.classify(title, self.config), title)
+            self.assertEqual(mod.research_priority(title, self.config), 3, title)
+        for title in ("广州DFT计算催化研发", "广州微观动力学博士后", "广州反应工程研发"):
+            self.assertEqual(mod.research_priority(title, self.config), 2, title)
+        for title in ("广州高分子材料研发博士", "广州电池材料测试", "广州功能材料性能检测"):
+            self.assertEqual(mod.research_priority(title, self.config), 1, title)
+
+    def test_priority_is_recomputed_from_official_notice(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        url = "https://job.sinopec.com/test-only"
+        title = "广州化工研究院博士校园招聘"
+        record = {"title": title, "official_notice_url": url,
+                  "research_priority": 1, "publication_date": "2026-11-01"}
+        body = title + " 加氢催化剂研发 报名时间：2026年11月1日至2026年12月31日"
+        with patch.object(mod, "fetch_official_notice", return_value=(url, title, body)):
+            result, reason = mod.verify_active_notice(record, self.config, now)
+            self.assertEqual(reason, "announced_open")
+            self.assertEqual(result["research_priority"], 3)
+            self.assertTrue(result["campus_priority"])
+            self.assertEqual(result["recruitment_status"], "ANNOUNCED_OPEN")
+
+
 if __name__ == "__main__":
     unittest.main()
