@@ -96,7 +96,11 @@
     "广州 计算化学 科学机器学习 催化 招聘",
     "site:job.sinopec.com 广州 人工智能 催化剂 研发",
     "site:chnenergy.com.cn 广州 AI4S 催化 招聘",
-    "site:mp.weixin.qq.com 广州 AI4S 催化剂 招聘"
+    "site:mp.weixin.qq.com 广州 AI4S 催化剂 招聘",
+    "广州 热催化 催化剂 计算 招聘",
+    "广州 热催化 AI 催化剂筛选 招聘",
+    "广州 thermocatalysis DFT research scientist",
+    "广州 热催化 微观动力学 研发 招聘"
   ],
   "industry_terms": {
     "工业催化与催化剂研发": [
@@ -151,7 +155,11 @@
       "分子筛催化剂",
       "沸石催化剂",
       "zeolite catalyst",
-      "catalyst design"
+      "catalyst design",
+      "热催化",
+      "thermocatalysis",
+      "thermal catalysis",
+      "thermochemical catalysis"
     ],
     "化学工程与炼化工艺": [
       "化学工程",
@@ -219,26 +227,10 @@
       "碳捕集",
       "二氧化碳转化",
       "CO2转化",
-      "电催化",
-      "化学储能",
       "polymer materials",
       "chemical materials",
       "specialty chemicals",
       "carbon capture"
-    ],
-    "氢能与还原催化": [
-      "析氢",
-      "电解水制氢",
-      "催化制氢",
-      "电催化还原",
-      "二氧化碳还原",
-      "CO2还原",
-      "CO₂还原",
-      "电还原",
-      "hydrogen evolution",
-      "water electrolysis",
-      "electroreduction",
-      "CO2 reduction"
     ]
   },
   "role_terms": [
@@ -302,7 +294,7 @@
       "_bibliography/papers.bib"
     ],
     "reviewed_on": "2026-12-03",
-    "summary": "博士主线：烯烃环氧化非均相催化剂设计与机理研究（含钛分子筛、异核活性位）；硕士基础：醇类催化氧化。核心方法：DFT、CatMAP微观动力学、催化描述符与机器学习。求职优先顺序为博士直接方向、硕士及相邻选择性氧化、计算催化与工业催化相关研发、其他化工拓展；实际工作地点广州。 本人补充技术能力：VASP开展DFT计算、CatMAP及MKMCXX微观动力学、具备一定分子动力学基础。独立跟踪计算模拟与科研技术服务兼职线索；全职与博士后广州限制不变。 将AI for Catalysis列为重点方法型就业方向，跟踪机器学习辅助催化剂筛选、构效关系建模、DFT/微观动力学数据融合及高通量计算；不将算法开发、机器学习势或高通量平台经验视为已具备，不因AI关键词放宽广州及资格限制。"
+    "summary": "博士主线：烯烃环氧化非均相催化剂设计与机理研究（含钛分子筛、异核活性位）；硕士基础：醇类催化氧化。核心方法：DFT、CatMAP微观动力学、催化描述符与机器学习。求职优先顺序为博士直接方向、硕士及相邻选择性氧化、计算催化与工业催化相关研发、其他化工拓展；实际工作地点广州。 本人补充技术能力：VASP开展DFT计算、CatMAP及MKMCXX微观动力学、具备一定分子动力学基础。独立跟踪计算模拟与科研技术服务兼职线索；全职与博士后广州限制不变。 将AI for Catalysis列为重点方法型就业方向，跟踪机器学习辅助催化剂筛选、构效关系建模、DFT/微观动力学数据融合及高通量计算；不将算法开发、机器学习势或高通量平台经验视为已具备，不因AI关键词放宽广州及资格限制。 热催化为专业边界，明确排除电催化及电化学反应研发（包括AI电催化）。混合方向须取得独立热催化岗位证据才推荐；不排除热催化加氢、热催化CO₂转化或通用DFT/MD方法岗位。"
   },
   "method_terms": [
     "机器学习",
@@ -329,7 +321,34 @@
     "电力交易",
     "电网调度",
     "配电网",
-    "电力系统"
+    "电力系统",
+    "电催化",
+    "电化学催化",
+    "电化学转化",
+    "电化学氧化",
+    "电化学还原",
+    "电氧化",
+    "电还原",
+    "电解水",
+    "析氢",
+    "析氧",
+    "氧还原反应",
+    "电解槽",
+    "电极催化",
+    "燃料电池催化",
+    "光电催化",
+    "electrocatal",
+    "electrochemical",
+    "electro-catal",
+    "electrooxidation",
+    "electroreduction",
+    "electrolysis",
+    "electrolyzer",
+    "hydrogen evolution",
+    "oxygen evolution",
+    "oxygen reduction reaction",
+    "fuel cell catalyst",
+    "photoelectrocatal"
   ],
   "recent_days": 45,
   "campus_priority": true,
@@ -513,22 +532,6 @@
       "research_priority": 2
     },
     {
-      "id": "postdoc-sysu-fang",
-      "name": "中山大学环境科学与工程学院 · 方晶云课题组",
-      "domains": [
-        "sese.sysu.edu.cn"
-      ],
-      "direction": "高级氧化、量子化学计算、光催化",
-      "location": "广州大学城",
-      "status": "官网注明长期招收博士后；当前名额待核实",
-      "monitor_url": "https://sese.sysu.edu.cn/fangjingyun/admission",
-      "markers": [
-        "博士后",
-        "量子化学"
-      ],
-      "research_priority": 2
-    },
-    {
       "id": "postdoc-scut",
       "name": "华南理工大学化学与化工学院",
       "domains": [
@@ -592,36 +595,20 @@
       "research_priority": 1
     },
     {
-      "id": "postdoc-giec-hydrogen",
-      "name": "中国科学院广州能源研究所 · 制氢与利用研究室",
-      "domains": [
-        "giec.cas.cn"
-      ],
-      "direction": "电解水析氢、催化重整制氢、光催化还原CO₂",
-      "location": "广州，具体岗位地点待核实",
-      "status": "官网确认研究方向；未确认在招博士后名额",
-      "monitor_url": "https://giec.cas.cn/jgdy2016/kybm2016/hsny/zqylyyjs/sysdt13/yjfx21/",
-      "markers": [
-        "制氢",
-        "催化"
-      ],
-      "research_priority": 1
-    },
-    {
       "id": "postdoc-gzhu-catalysis",
       "name": "广州大学能源与催化研究所",
       "domains": [
         "ec.gzhu.edu.cn"
       ],
-      "direction": "选择加氢、选择氧化、光电催化制氢与CO₂转化、理论计算",
+      "direction": "仅关注明确的热催化选择性氧化、加氢及相关理论计算团队；原机构另有非目标方向，不作为推荐。",
       "location": "广州，具体岗位地点待核实",
-      "status": "官网确认研究方向；未确认在招博士后名额",
+      "status": "混合研究机构；须逐岗确认热催化课题及名额",
       "monitor_url": "https://ec.gzhu.edu.cn/info/organ.htm",
       "markers": [
         "选择加氢",
         "选择氧化"
       ],
-      "research_priority": 3
+      "research_priority": 2
     },
     {
       "id": "postdoc-sysu-he",
@@ -670,22 +657,6 @@
         "氧化"
       ],
       "research_priority": 3
-    },
-    {
-      "id": "postdoc-gzhu-liu",
-      "name": "广州大学 · 刘兆清课题组",
-      "domains": [
-        "gzhu.edu.cn"
-      ],
-      "direction": "电催化醇类选择性氧化制羧酸；与硕士醇类氧化方向相关，反应体系有区别",
-      "location": "广州（具体进站地点待核实）",
-      "status": "学校科研报道已核实；博士后名额及报名状态未核实",
-      "monitor_url": "https://iarc.gzhu.edu.cn/info/1006/3421.htm",
-      "markers": [
-        "醇",
-        "氧化"
-      ],
-      "research_priority": 3
     }
   ],
   "postdoc_queries": [
@@ -705,7 +676,6 @@
     "site:ce.sysu.edu.cn 何晓辉 博士后",
     "site:ce.sysu.edu.cn 姜久兴 博士后",
     "site:scut.edu.cn 李雪辉 博士后 催化",
-    "site:gzhu.edu.cn 刘兆清 博士后 醇氧化",
     "广州 分子筛 环氧化 博士后",
     "广州 选择性氧化 博士后",
     "广州 VASP CatMAP MKMCXX 微观动力学 博士后",
@@ -714,7 +684,9 @@
     "广州 机器学习 催化剂筛选 博士后",
     "site:scut.edu.cn AI 催化 博士后",
     "site:sysu.edu.cn 机器学习 催化 博士后",
-    "site:giec.cas.cn 催化 智能筛选 博士后"
+    "site:giec.cas.cn 催化 智能筛选 博士后",
+    "广州 热催化 机器学习 博士后",
+    "广州 热催化 分子筛 博士后"
   ],
   "research_priority_terms": {
     "2": [
@@ -763,7 +735,11 @@
       "AI辅助催化剂",
       "机器学习催化剂",
       "催化剂性质预测",
-      "催化信息学"
+      "催化信息学",
+      "热催化",
+      "thermocatalysis",
+      "thermal catalysis",
+      "thermochemical catalysis"
     ],
     "3": [
       "醇类氧化",
@@ -802,5 +778,61 @@
     "2": "相关 · 催化剂与计算催化",
     "3": "次选 · 醇类及选择性氧化",
     "4": "首选 · 烯烃环氧化"
-  }
+  },
+  "excluded_postdoc_sources": [
+    {
+      "id": "postdoc-sysu-fang",
+      "name": "中山大学环境科学与工程学院 · 方晶云课题组",
+      "domains": [
+        "sese.sysu.edu.cn"
+      ],
+      "direction": "高级氧化、量子化学计算、光催化",
+      "location": "广州大学城",
+      "status": "官网注明长期招收博士后；当前名额待核实",
+      "monitor_url": "https://sese.sysu.edu.cn/fangjingyun/admission",
+      "markers": [
+        "博士后",
+        "量子化学"
+      ],
+      "research_priority": 2,
+      "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
+      "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
+    },
+    {
+      "id": "postdoc-giec-hydrogen",
+      "name": "中国科学院广州能源研究所 · 制氢与利用研究室",
+      "domains": [
+        "giec.cas.cn"
+      ],
+      "direction": "电解水析氢、催化重整制氢、光催化还原CO₂",
+      "location": "广州，具体岗位地点待核实",
+      "status": "官网确认研究方向；未确认在招博士后名额",
+      "monitor_url": "https://giec.cas.cn/jgdy2016/kybm2016/hsny/zqylyyjs/sysdt13/yjfx21/",
+      "markers": [
+        "制氢",
+        "催化"
+      ],
+      "research_priority": 1,
+      "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
+      "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
+    },
+    {
+      "id": "postdoc-gzhu-liu",
+      "name": "广州大学 · 刘兆清课题组",
+      "domains": [
+        "gzhu.edu.cn"
+      ],
+      "direction": "电催化醇类选择性氧化制羧酸；与硕士醇类氧化方向相关，反应体系有区别",
+      "location": "广州（具体进站地点待核实）",
+      "status": "学校科研报道已核实；博士后名额及报名状态未核实",
+      "monitor_url": "https://iarc.gzhu.edu.cn/info/1006/3421.htm",
+      "markers": [
+        "醇",
+        "氧化"
+      ],
+      "research_priority": 3,
+      "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
+      "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
+    }
+  ]
 }
