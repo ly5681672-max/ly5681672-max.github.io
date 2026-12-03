@@ -22,6 +22,7 @@ nav_order: 4.5
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
+  <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
   <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
 
@@ -72,6 +73,8 @@ nav_order: 4.5
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+{% assign position_check = feed.position_evidence_checks[role.id] %}
+<p class="career-job-note">每日原始证据检查：{% case position_check.state %}{% when "SOURCE_VISIBLE" %}原文标记可读取（非在招确认）{% when "MANUAL_REVIEW_REQUIRED" %}原文内容待人工复核{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if position_check.checked_at %} · {{ position_check.checked_at | escape }}{% endif %}{% if position_check.changed %} · 原文发生变化，需重新确认岗位需求{% endif %}</p>
 <p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
 </details>
 </article>
@@ -186,6 +189,8 @@ nav_order: 4.5
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+{% assign position_check = feed.position_evidence_checks[role.id] %}
+<p class="career-job-note">每日原始证据检查：{% case position_check.state %}{% when "SOURCE_VISIBLE" %}原文标记可读取（非在招确认）{% when "MANUAL_REVIEW_REQUIRED" %}原文内容待人工复核{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if position_check.checked_at %} · {{ position_check.checked_at | escape }}{% endif %}{% if position_check.changed %} · 原文发生变化，需重新确认岗位需求{% endif %}</p>
 <p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
 </details>
 </article>
