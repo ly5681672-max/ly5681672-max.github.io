@@ -127,6 +127,13 @@
     const h = document.createElement("h3");
     h.textContent = p.name;
     h.append(document.createTextNode(" "), pronounceButton(p));
+    if (p.pronunciation_ipa) {
+      const ipa = document.createElement("span");
+      ipa.className = "domain-name-ipa";
+      ipa.title = "近似国际音标，尚未经本人或权威来源逐一核验";
+      ipa.textContent = p.pronunciation_ipa;
+      h.append(document.createTextNode(" "), ipa);
+    }
     detail.append(h);
     const address = document.createElement("p");
     address.textContent = "推荐称呼：" + p.preferred_address.label + "（" + p.preferred_address.status + "） ";
