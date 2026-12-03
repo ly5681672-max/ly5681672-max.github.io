@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the rendered career page, not just the Liquid/Markdown source."""
 import json
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -55,6 +56,26 @@ def main():
     text = " ".join(page.text)
     assert text.count("历史岗位与待核实线索（不代表推荐）") == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "career-application-calendar" in page.ids, "missing annual recruitment calendar"
+    calendar = plans["annual_application_calendar"]
+    calendar_ids = set()
+    for company in calendar["companies"]:
+        assert company["name"] and company["monitor_url"]
+        assert "calendar-" + company["id"] in page.ids, "missing calendar company"
+        for batch in company["history"]:
+            assert batch["id"] not in calendar_ids, "duplicate historical recruitment batch"
+            calendar_ids.add(batch["id"])
+            assert "calendar-" + batch["id"] in page.ids, "missing historical batch"
+            assert batch["source_url"] and batch["note"]
+            for field in ("application_start", "application_deadline", "publication_date", "event_date"):
+                value = batch.get(field)
+                if value:
+                    assert date.fromisoformat(value).isoformat() == value, "date precision must be YYYY-MM-DD"
+                    assert value in text, "missing rendered date"
+            if batch.get("application_start") and batch.get("application_deadline"):
+                assert batch["application_start"] <= batch["application_deadline"], "invalid application window"
+    assert len(calendar_ids) > 0
+
     assert "career-consideration" in page.ids, "missing overlapping role consideration list"
     for role in plans.get("position_evidence", []):
         included = role.get("consideration_eligible") is True
