@@ -17,6 +17,8 @@ on:
       - "_data/career_job_sources.json"
       - "_data/career_recruitment_plans.json"
       - "_data/career_target_units.json"
+      - "_data/career_interview.json"
+      - "scripts/check_career_interview.py"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
       - "tests/test_check_domain_expert_affiliations.py"
@@ -68,6 +70,8 @@ on:
       - "_data/career_job_sources.json"
       - "_data/career_recruitment_plans.json"
       - "_data/career_target_units.json"
+      - "_data/career_interview.json"
+      - "scripts/check_career_interview.py"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
       - "tests/test_check_domain_expert_affiliations.py"
@@ -174,6 +178,7 @@ jobs:
       - name: Verify rendered career plans and recruitment sources
         run: |
           python3 scripts/check_career_site.py
+          python3 scripts/check_career_interview.py --site
           python3 -m unittest discover -s tests -p "test_update_career_notifications.py" -v
           node --check assets/js/career-notifications.js
       - name: Verify built talk posters

@@ -187,6 +187,38 @@ nav_order: 3.5
 
 </details>
 
+<section id="career-interview">
+<h2>面试知识库</h2>
+{% assign kb = site.data.career_interview %}
+<p class="career-jobs-meta">最近更新：{{ kb.updated_on | escape }} · {{ kb.items.size }} 条 · 真实面经、岗位职责推演和专业资料推演分开标注。</p>
+<p>{{ kb.review_note | escape }}</p>
+{% assign ordered = kb.items | sort: "updated_on" | reverse %}
+{% assign sections = "真实面经,企业专项准备,专业知识" | split: "," %}
+{% for section in sections %}
+<h3>{{ section | escape }}</h3>
+{% assign rows = ordered | where: "category", section %}
+{% for item in rows %}
+<article class="career-job-card" id="interview-{{ item.id | escape }}">
+<h4>{{ item.question | escape }}</h4>
+<p class="career-job-meta">{{ item.employer | escape }} · {{ item.role | escape }} · {{ item.location | escape }}</p>
+<p class="career-job-meta">{{ item.topic | escape }} · {{ item.kind | escape }} · {{ item.updated_on | escape }}</p>
+<p><strong>考察重点：</strong>{{ item.intent | escape }}</p>
+<p><strong>回答要点</strong></p>
+<ul>{% for point in item.answer %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+<details class="career-more">
+<summary>深入追问、科研结合与证据来源</summary>
+<ul>{% for question in item.followups %}<li>{{ question | escape }}</li>{% endfor %}</ul>
+<p><strong>个人科研结合：</strong>{{ item.personal | escape }}</p>
+<p><strong>证据边界：</strong>{{ item.boundary | escape }}</p>
+<p>{% for source in item.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.title | escape }}</a>（{% if source.published_on %}发布 {{ source.published_on | escape }}；{% endif %}核查 {{ source.checked_on | escape }}）{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</details>
+</article>
+{% else %}
+<p class="career-jobs-meta">暂无符合证据要求的条目。</p>
+{% endfor %}
+{% endfor %}
+</section>
+
 ## 四、企业与岗位调研
 
 **先判断能否入职，再判断是否值得入职。**
