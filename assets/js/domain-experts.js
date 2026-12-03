@@ -63,8 +63,10 @@
     if (!voice) {
       const available = speech.getVoices().map((item) => item.lang + (item.name ? "（" + item.name + "）" : ""));
       window.alert(
-        "浏览器暂未向网页提供 " + config.locale + " 语音。虽然 Windows 显示已安装该语音包，浏览器仍可能尚未加载或未暴露该语音。请完全退出并重启浏览器后重试。\n\n浏览器当前可用语音：" +
-        (available.length ? available.join("、") : "暂无（getVoices() 返回空列表）")
+        "浏览器暂未向网页提供 " +
+          config.locale +
+          " 语音。虽然 Windows 显示已安装该语音包，浏览器仍可能尚未加载或未暴露该语音。请完全退出并重启浏览器后重试。\n\n浏览器当前可用语音：" +
+          (available.length ? available.join("、") : "暂无（getVoices() 返回空列表）")
       );
       return;
     }
