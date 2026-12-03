@@ -84,7 +84,11 @@
     "site:tinci.com 广州 催化剂 反应工程 博士 研发 招聘",
     "site:cnlushan.com 广州 催化剂 计算化学 研发 招聘",
     "site:humanchem.com 广州 催化 聚合反应 工艺研发 招聘",
-    "site:careers.pg.com.cn Guangzhou chemical reaction catalysis research"
+    "site:careers.pg.com.cn Guangzhou chemical reaction catalysis research",
+    "广州 VASP 第一性原理 计算工程师 招聘",
+    "广州 CatMAP MKMCXX 微观动力学 催化 招聘",
+    "广州 分子动力学 理论计算 博士 研发 招聘",
+    "广州 计算化学 软件应用 科学计算 工程师 招聘"
   ],
   "industry_terms": {
     "工业催化与催化剂研发": [
@@ -177,7 +181,13 @@
       "computational chemistry",
       "microkinetic",
       "density functional theory",
-      "molecular simulation"
+      "molecular simulation",
+      "VASP",
+      "MKMCXX",
+      "molecular dynamics",
+      "计算模拟",
+      "理论计算",
+      "computational catalysis"
     ],
     "化工新材料与低碳化学": [
       "化工新材料",
@@ -270,7 +280,7 @@
       "_bibliography/papers.bib"
     ],
     "reviewed_on": "2026-12-03",
-    "summary": "博士主线：烯烃环氧化非均相催化剂设计与机理研究（含钛分子筛、异核活性位）；硕士基础：醇类催化氧化。核心方法：DFT、CatMAP微观动力学、催化描述符与机器学习。求职优先顺序为博士直接方向、硕士及相邻选择性氧化、计算催化与工业催化相关研发、其他化工拓展；实际工作地点广州。"
+    "summary": "博士主线：烯烃环氧化非均相催化剂设计与机理研究（含钛分子筛、异核活性位）；硕士基础：醇类催化氧化。核心方法：DFT、CatMAP微观动力学、催化描述符与机器学习。求职优先顺序为博士直接方向、硕士及相邻选择性氧化、计算催化与工业催化相关研发、其他化工拓展；实际工作地点广州。 本人补充技术能力：VASP开展DFT计算、CatMAP及MKMCXX微观动力学、具备一定分子动力学基础。独立跟踪计算模拟与科研技术服务兼职线索；全职与博士后广州限制不变。"
   },
   "method_terms": [
     "机器学习",
@@ -665,7 +675,9 @@
     "site:scut.edu.cn 李雪辉 博士后 催化",
     "site:gzhu.edu.cn 刘兆清 博士后 醇氧化",
     "广州 分子筛 环氧化 博士后",
-    "广州 选择性氧化 博士后"
+    "广州 选择性氧化 博士后",
+    "广州 VASP CatMAP MKMCXX 微观动力学 博士后",
+    "广州 分子动力学 计算催化 博士后"
   ],
   "research_priority_terms": {
     "2": [
@@ -693,7 +705,14 @@
       "density functional theory",
       "分子模拟",
       "molecular simulation",
-      "催化描述符"
+      "催化描述符",
+      "VASP",
+      "MKMCXX",
+      "分子动力学",
+      "molecular dynamics",
+      "计算模拟",
+      "理论计算",
+      "computational catalysis"
     ],
     "3": [
       "醇类氧化",
