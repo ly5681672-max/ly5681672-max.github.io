@@ -78,5 +78,46 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             self.assertEqual(request.call_count, 2)
 
 
+    def test_campus_and_history_labels(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        recent = {"publication_date": "2026-11-20"}
+        old = {"publication_date": "2026-03-10"}
+        text = "广州化工研究院2027届校园招聘博士"
+        current = mod.annotate_recruitment(dict(recent), text, self.config, now)
+        self.assertEqual(current["display_group"], "campus")
+        self.assertTrue(current["campus_priority"])
+        history = mod.annotate_recruitment(dict(old), text, self.config, now)
+        self.assertEqual(history["display_group"], "archive")
+        self.assertEqual(history["application_deadline"], "")
+        self.assertEqual(mod.annotate_recruitment(dict(recent), text + " 报名截止日期：2026年11月30日", self.config, now)["display_group"], "archive")
+        future = mod.annotate_recruitment(dict(old), text + " 报名截止日期：2026年12月31日", self.config, now)
+        self.assertEqual(future["display_group"], "campus")
+        self.assertEqual(future["application_deadline"], "2026-12-31")
+        self.assertEqual(mod.annotate_recruitment(dict(recent), "广州化工博士后招聘", self.config, now)["recruitment_type"], "博士后招聘")
+
+    def test_one_year_admission_and_campus_search(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        def item(date):
+            node = ET.Element("item")
+            ET.SubElement(node, "title").text = "广州研究院校园招聘：化工博士"
+            ET.SubElement(node, "link").text = "https://job.sinopec.com/example-test-only"
+            ET.SubElement(node, "source", {"url": "https://job.sinopec.com/"}).text = "测试来源"
+            ET.SubElement(node, "pubDate").text = date
+            return node
+        self.assertEqual(self.config["lookback_days"], 365)
+        with patch.object(mod, "resolve_allowed_url", return_value="https://job.sinopec.com/example-test-only"):
+            older = mod.item_to_record(item("Tue, 03 Mar 2026 00:00:00 GMT"), "广州 校招", self.config, now)
+            self.assertIsNotNone(older)
+            self.assertEqual(older["display_group"], "archive")
+            self.assertIsNone(mod.item_to_record(item("Mon, 01 Dec 2025 00:00:00 GMT"), "广州 校招", self.config, now))
+        with patch.object(mod, "fetch_feed", return_value=b"<rss><channel/></rss>") as fetch, patch.object(mod.OUTPUT.__class__, "exists", return_value=False):
+            data, report = mod.gather(self.config, now)
+            queries = [call.args[0] for call in fetch.call_args_list]
+            self.assertTrue(all("when:365d" in q for q in queries))
+            self.assertTrue(any("校园招聘" in q for q in queries))
+            self.assertEqual(report["queries_succeeded"], len(queries))
+            self.assertEqual(data["jobs"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

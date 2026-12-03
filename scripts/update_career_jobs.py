@@ -86,6 +86,51 @@ def parse_date(value: str) -> str:
         return ""
 
 
+def annotate_recruitment(record: dict, text: str, config: dict, now: datetime) -> dict:
+    """Keep recruitment type, recency and verified eligibility separate."""
+    campus = any(term.casefold() in text.casefold() for term in config.get("campus_terms", []))
+    if campus:
+        kind = "校园招聘"
+    elif "博士后" in text:
+        kind = "博士后招聘"
+    elif "实习" in text:
+        kind = "实习招聘"
+    elif "社招" in text or "社会招聘" in text:
+        kind = "社会招聘"
+    else:
+        kind = "招聘类型待核实"
+
+    # Only explicit, unambiguous full application-deadline dates are extracted.
+    # Do not infer a deadline from the publication date or a graduation cohort.
+    matches = re.findall(r"(?:报名截止(?:时间|日期)?|网申截止(?:时间|日期)?|申请截止(?:时间|日期)?|报名截至|报名截止至)\s*[:：为至]?\s*(20\d{2})[年./-](\d{1,2})[月./-](\d{1,2})日?", text)
+    deadlines = set()
+    for year, month, day in matches:
+        try:
+            deadlines.add(datetime(int(year), int(month), int(day)).date().isoformat())
+        except ValueError:
+            continue
+    deadline = next(iter(deadlines)) if len(deadlines) == 1 else ""
+    today = (now + timedelta(hours=8)).date()
+    published = record.get("publication_date", "")
+    recent = bool(published and published >= (today - timedelta(days=config.get("recent_days", 45))).isoformat())
+    if deadline and deadline < today.isoformat():
+        timing = "摘要所示报名截止日期已过，供历史参考"
+        group = "archive"
+    elif deadline:
+        timing = "摘要所示截止日期尚未过去，报名状态须以原公告核实"
+        group = "campus" if campus else "other"
+    elif recent:
+        timing = "近期发布线索，报名截止日期与有效性待核实"
+        group = "campus" if campus else "other"
+    else:
+        timing = "历史或发布日期不明线索，是否仍可报名待核实"
+        group = "archive"
+    record.update(recruitment_type=kind, campus_priority=campus,
+                  application_deadline=deadline, timing_note=timing,
+                  display_group=group)
+    return record
+
+
 def resolve_allowed_url(url: str, allowed_domains: list[str]) -> str:
     """Follow search-engine redirects only when the final host is allowlisted."""
     try:
@@ -158,7 +203,7 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     source_home = source_url if source_url.startswith("https://") else ("https://" + source_host if source_host else "")
     digest = hashlib.sha256((title + "|" + source_host).encode("utf-8")).hexdigest()[:16]
     status = "PROVISIONAL" if official else "UNVERIFIED"
-    return {
+    record = {
         "id": digest,
         "title": title,
         "summary": description[:650],
@@ -177,17 +222,21 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
         "search_query": query,
         "retrieved_at": now.isoformat(timespec="seconds"),
     }
+    return annotate_recruitment(record, text, config, now)
 
 
 def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
     engines = ("google",)
-    report = {"queries_total": len(config["queries"]) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0, "sample_publishers": []}
+    queries = list(dict.fromkeys(config["queries"] + config.get("campus_queries", [])))
+    report = {"queries_total": len(queries) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0, "sample_publishers": []}
     for engine in engines:
-      for query in config["queries"]:
+      for query in queries:
         try:
-            root = ET.fromstring(fetch_feed(query, engine))
+            # Request the actual extended search window, not just a longer local retention period.
+            search_query = f"{query} when:{config['lookback_days']}d"
+            root = ET.fromstring(fetch_feed(search_query, engine))
             report["queries_succeeded"] += 1
             for item in root.findall("./channel/item"):
                 source_node = item.find("source")
@@ -227,18 +276,20 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
                         and host_matches(item.get("publisher_domain", ""), allowed)
                         and (not item.get("publication_date") or item["publication_date"] >= cutoff)):
                     item = dict(item, industry_tags=tags, match_score=relevance_score(text, tags))
-                    jobs.setdefault(item["id"], item)
+                    jobs.setdefault(item["id"], annotate_recruitment(item, text, config, now))
         except Exception:
             report["errors"].append({"query": "previous-data-merge", "error": "PreviousDataUnreadable"})
 
-    records = sorted(jobs.values(), key=lambda x: (x.get("match_score", 0), x.get("publication_date", "")), reverse=True)
+    records = sorted(jobs.values(), key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
     report["accepted"] = len(records)
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
         "location_priority": "广东省广州市",
         "profile_basis": config.get("profile_basis", {}),
         "lookback_days": config["lookback_days"],
-        "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
+        "recent_days": config.get("recent_days", 45),
+        "campus_queries_total": len(config.get("campus_queries", [])),
+        "source_policy": "Google News RSS 按近一年窗口请求，仅作发现索引，不保证历史公告完整；校招优先，历史或截止日期不明线索分组展示；自动结果不等于已确认岗位。",
         "queries_succeeded": report["queries_succeeded"],
         "queries_total": report["queries_total"],
         "jobs": records,
