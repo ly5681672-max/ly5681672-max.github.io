@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:20:59+00:00",
+  "generated_at": "2026-12-03T05:26:41+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -26,87 +26,87 @@
     "sinopec-guangzhou-2027": {
       "state": "SOURCE_UNREADABLE",
       "error": "URLError",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "sinopec-engineering-2027": {
       "state": "SOURCE_UNREADABLE",
       "error": "URLError",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "sinochem-gct-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "e4003de2b5448067a289d1ed64c84077a0dcc03e185fb539546eb72b36c0cff3",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "basf-grow": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "9336fc05d6b682503fee0609afdd3e767e15305e72c7599aed64b0624b40486a",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "evonik-early-career": {
-      "state": "SOURCE_UNREADABLE",
-      "error": "TimeoutError",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "state": "SOURCE_VISIBLE",
+      "content_sha256": "9435644348199a88676a7851b89a8cc073601f749248d49ca7e6b0cc47354354",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "clariant-early-career": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "322615382ce98f434b2c4253137b4083af3d078dc024d1744222a8c9045320a8",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "tinci-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "e4003de2b5448067a289d1ed64c84077a0dcc03e185fb539546eb72b36c0cff3",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "lushan-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "0e953ac251da9dd9a64d52faa94e5fdbaf60e70002d6159bef260160b62146b9",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "cei-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "96c3037fe78fc38c3dd30567d3196e476c0b566e8976feed28686343740fe54d",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "pg-2027": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "a797010ce9af10a5a964496e5a6d17bd868d001bc08c6a32afdb0b54810a4753",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "content_sha256": "77a8be3d5ddb5977e497208acbbdc528ac0b84aae43d2ef7625ee70801c1395d",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": true
     },
     "bluemoon-2027": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     },
     "humanchem-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "cbb16319273c332b39b2d20d7d332d1d8e2376dcd3814dfd325eec71c592e42c",
-      "checked_at": "2026-12-03T05:21:09+00:00",
+      "checked_at": "2026-12-03T05:26:48+00:00",
       "changed": false
     }
   },
   "public_source_checks": {
     "wechat-sinochem": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "cbe77d77b3b6c040edf5354764c4d47f5a5278e69c753d0b43687f9a8e22d13b",
-      "checked_at": "2026-12-03T05:21:54+00:00",
-      "changed": false
+      "content_sha256": "cc016100039b74006ad779aef72f22f0eea764dc4659ea67320f761b043c542f",
+      "checked_at": "2026-12-03T05:27:04+00:00",
+      "changed": true
     },
     "wechat-cei": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "96c3037fe78fc38c3dd30567d3196e476c0b566e8976feed28686343740fe54d",
-      "checked_at": "2026-12-03T05:21:54+00:00",
+      "checked_at": "2026-12-03T05:27:04+00:00",
       "article_count": 2,
       "changed": false,
       "article_hashes": [
@@ -118,25 +118,25 @@
     "wechat-basf": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "2629165f59f2b1019c46ea2a363d375dbfd97b1f60030f182c64366beea663ac",
-      "checked_at": "2026-12-03T05:21:54+00:00",
+      "checked_at": "2026-12-03T05:27:04+00:00",
       "changed": false
     },
     "wechat-pg": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "8644dda08f49f4e54324811034b0d57c0e6535acc04a0844a28ab307039787a3",
-      "checked_at": "2026-12-03T05:21:54+00:00",
+      "checked_at": "2026-12-03T05:27:04+00:00",
       "changed": false
     },
     "wechat-tinci": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "2938799b14d232cea958eb05176cab2a412395858d66b066cf35ba3597b368bf",
-      "checked_at": "2026-12-03T05:21:54+00:00",
-      "changed": false
+      "content_sha256": "80cee22190e46d04ff0704145788816d695489fc29f2be1ead127680c957c57e",
+      "checked_at": "2026-12-03T05:27:04+00:00",
+      "changed": true
     },
     "wechat-bluemoon": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "1a1d64406a94c0c1aeecd10a44abc23575aef7fd5abc38740e8fa634dc8f336b",
-      "checked_at": "2026-12-03T05:21:54+00:00",
+      "checked_at": "2026-12-03T05:27:04+00:00",
       "changed": false
     }
   }
