@@ -35,7 +35,7 @@ def host_matches(host: str, domains: list[str]) -> bool:
 
 
 def strip_html(value: str) -> str:
-    return re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(value or ""))).strip()
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(value or ""))).strip()
 
 
 def classify(text: str, config: dict) -> list[str]:
