@@ -295,6 +295,52 @@
         }
       ],
       "evidence_note": "单位存在及化工背景有公开线索；当前国资股权、研发地点及博士岗位均待复核。"
+    },
+    {
+      "id": "jnu-tianhao-computational-catalysis",
+      "name": "暨南大学纳米智造研究院（赵宇亮院士团队·田浩）",
+      "ownership": "高校科研团队（暨南大学）",
+      "location": "广州；具体办公地点待核实",
+      "focus": ["表界面反应与纳米催化机制", "微观动力学", "第一性原理与恒电势计算", "机器学习势"],
+      "watch_roles": ["博士后：表界面反应与纳米催化机制（微观动力学方向）", "博士后：AI辅助材料设计与描述符构建", "博士后：纳米生物界面多尺度模拟"],
+      "fit": "方法栈与本人高度重合（VASP/过渡态搜索/微观动力学/机器学习势），公告明确表示不要求同时掌握全部方法，欢迎在某一方向有扎实基础者；但团队底色为纳米生物界面与恒电势（电化学、产氢），热催化体系归属未在公告中体现。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "原帖（2026-09-26）",
+          "url": "http://mob.muchong.com/t-16812314-1"
+        },
+        {
+          "label": "研究院博士后招聘公告",
+          "url": "https://mp.weixin.qq.com/s/jPSCCFchOeY9a7_ov1u7Dw"
+        }
+      ],
+      "evidence_note": "公告称博士后年薪约50万元，联系人田浩 tianhao@cuhk.edu.cn；岗位为计算主导且可协商方向，但反应体系（电催化／纳米生物界面 vs 热催化）未明确，不计入已核验匹配。",
+      "research_priority": 2,
+      "group": "research",
+      "institute_type": "高校课题组（计算催化）",
+      "watch_rank": 9
+    },
+    {
+      "id": "sustech-wangyanggang-computational-catalysis",
+      "name": "南方科技大学化学系（王阳刚理论与计算催化课题组）",
+      "ownership": "高校科研团队（南方科技大学）",
+      "location": "深圳南山区学苑大道1088号",
+      "focus": ["动态催化理论与机制", "生物质催化与单原子催化理论模拟", "固液相界面", "数据驱动机器学习"],
+      "watch_roles": ["博士后：理论与计算催化（长期有效）"],
+      "fit": "课题组研究领域包含生物质催化与单原子催化的理论模拟，方法要求 CP2K/VASP/LAMMPS/GROMACS，与本人计算能力匹配；但主页近期成果集中在电催化（氮还原、CO2电还原），热催化课题占比需面谈确认。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "课题组主页（加入团队栏目）",
+          "url": "https://faculty.sustech.edu.cn/wangyg/"
+        }
+      ],
+      "evidence_note": "主页标注『招聘博士后（长期有效）』，薪酬不少于30万元/年（含深圳18万元免税补助），特别优秀可近40万元以上；长期有效不等于当前有名额，需邮件确认。",
+      "research_priority": 2,
+      "group": "research",
+      "institute_type": "高校课题组（理论与计算催化）",
+      "watch_rank": 10
     }
   ]
 }
