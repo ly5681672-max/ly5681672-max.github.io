@@ -21,7 +21,7 @@ nav_order: 3.5
   <h2 id="career-decision-title">工业热催化 · 催化剂计算设计与智能研发</h2>
   <p class="career-decision-subtitle">首选岗位画像：AI for Catalysis / Mechanism-driven Computational Catalysis</p>
   <dl class="career-decision-facts">
-    <div><dt>首选单位</dt><dd><strong>央国企研究院、设计院、技术中心</strong><br>企业博士后、高质量科研博士后</dd></div>
+    <div><dt>首选单位</dt><dd><strong>央国企研究院、设计院、技术中心</strong><br>正式科研与技术开发岗位；博士后仅备选</dd></div>
     <div><dt>工作地点</dt><dd><strong>{{ standard.primary_cities | join: "、" | escape }}</strong><br>{{ standard.additional_cities | join: "、" | escape }}</dd></div>
     <div><dt>个人技术优势</dt><dd>VASP/DFT · CatMAP/MKMCXX · SISSO<br>烯烃环氧化、醇类热催化氧化</dd></div>
     <div><dt>择业价值</dt><dd>核心研发 · 高薪优质福利<br>技术成长 · 长期发展</dd></div>
@@ -37,7 +37,7 @@ nav_order: 3.5
 </section>
 
 <section class="career-decision-section" aria-labelledby="career-decision-leads-title">
-  <div class="career-decision-heading"><h2 id="career-decision-leads-title">当前值得跟进</h2><a href="/career-opportunities/#career-match">完整岗位分析 →</a></div>
+  <div class="career-decision-heading"><h2 id="career-decision-leads-title">当前值得跟进（正式就业优先）</h2><a href="/career-opportunities/#career-match">完整岗位分析 →</a></div>
   <p class="career-decision-note">仅列通过专业硬门槛、具体科研任务及个人优势均有证据的岗位；报名状态、资格及待遇独立核查。</p>
   {% for role in priority_leads %}
   <article class="career-decision-lead">
@@ -63,8 +63,8 @@ nav_order: 3.5
 <section class="career-decision-section" aria-labelledby="career-decision-priority-title">
   <h2 id="career-decision-priority-title">目标岗位优先级</h2>
   <dl class="career-decision-ranks">
-    <div><dt>S · 首选</dt><dd><strong>央国企核心研发 / 企业博士后</strong><br>催化剂计算设计、AI for Catalysis、反应动力学与核心工艺技术开发</dd></div>
-    <div><dt>A · 重点</dt><dd><strong>高质量科研博士后 / 工业催化研发</strong><br>分子筛、环氧化、选择性氧化与热催化研究</dd></div>
+    <div><dt>S · 首选</dt><dd><strong>央国企正式核心研发</strong><br>催化剂计算设计、AI for Catalysis、反应动力学与核心工艺技术开发</dd></div>
+    <div><dt>A · 重点</dt><dd><strong>其他央国企相关技术研发 / 工业催化研发</strong><br>分子筛、环氧化、选择性氧化与热催化研究</dd></div>
     <div><dt>B · 补充</dt><dd>优质外企、上市企业计算化学研发</dd></div>
     <div><dt>兼职</dt><dd><a href="/career-opportunities/#career-parttime">计算模拟与科研技术服务</a>（独立跟踪）</dd></div>
   </dl>
@@ -115,7 +115,7 @@ nav_order: 3.5
 | 路径            | 目标岗位                                         | 选择理由                                                           |
 | --------------- | ------------------------------------------------ | ------------------------------------------------------------------ |
 | 主线一 · 央国企 | 催化剂计算设计与智能建模研究员、计算热催化研究员 | 将反应机理与计算方法用于工业催化研发；优先研究院与技术中心         |
-| 主线二 · 博士后 | 热催化机理、智能催化剂设计及计算—实验协同课题    | 延续科研专长，优先能主导计算课题、获得验证资源且出站路径清晰的团队 |
+| 备选 · 博士后 | 热催化机理、智能催化剂设计及计算—实验协同课题    | 延续科研专长，优先能主导计算课题、获得验证资源且出站路径清晰的团队 |
 | 优质企业补充    | 工业催化剂研发、热催化反应动力学、绿色氧化工艺   | 发挥化工专业与计算能力；以目标城市实际研发职责、待遇及成长性判断   |
 | 在读阶段补充    | 科研计算服务、DFT 技术工程师及合规远程兼职       | 积累计算交付经验；不代替全职主线                                   |
 
@@ -309,7 +309,7 @@ nav_order: 3.5
 <details markdown="1">
 <summary><strong>招聘检索与发布规则</strong></summary>
 
-新增独立栏目：[每日博士后招聘](/career-opportunities/#career-postdoc)。关注广州、深圳及周边目标城市高校、科研院所与企业博士后流动站/工作站的催化化工、计算催化及相关科研方向。与应届博士校招并行监测，不改变校招优先策略；长期招收信息归入关注渠道，未核实当前报名状态不列入在招清单。
+新增独立栏目：[每日博士后招聘](/career-opportunities/#career-postdoc)。关注广州、深圳及周边目标城市高校、科研院所与企业博士后流动站/工作站的催化化工、计算催化及相关科研方向。作为备选独立监测，不占正式企业就业主线；长期招收信息归入关注渠道，未核实当前报名状态不列入在招清单。
 
 ### 招聘时间与在校生优先策略
 
