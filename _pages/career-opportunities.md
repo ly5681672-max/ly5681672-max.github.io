@@ -12,7 +12,7 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
-  <p class="career-focus"><strong>广州 · 烯烃环氧化与计算催化 · 博士校招优先</strong></p>
+  <p class="career-focus"><strong>广州 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
   <p><strong>主攻：央国企核心研发、高质量博士后</strong> · 外企及上市企业优质研发机会作为补充。</p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 在招公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
@@ -26,17 +26,17 @@ nav_order: 4.5
   <p><a href="#career-parttime"><strong>计算模拟与科研技术服务兼职 →</strong></a> · 独立监测</p>
   <p><a href="#career-ai-catalysis"><strong>AI for Catalysis · 智能催化剂设计专项 →</strong></a></p>
   <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
-  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
+  <p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
 
 <section class="career-employer-section" id="career-ai-catalysis">
 <h2>AI for Catalysis · 智能催化剂设计专项</h2>
-<p class="career-jobs-meta">重点寻找需要催化专业知识与计算、机器学习交叉能力的岗位；与反应体系匹配并行评价。不限于环氧化，但广州全职与博士后地点及资格要求不变。下列为招聘需求线索，非已核验在招。</p>
+<p class="career-jobs-meta">重点寻找需要催化专业知识与计算、机器学习交叉能力的岗位；与反应体系匹配并行评价。不限于环氧化，但必须属于热催化或非电催化通用计算；明确排除电催化及电化学反应岗位。混合团队须确认独立热催化课题。广州全职与博士后地点及资格要求不变。下列为招聘需求线索，非已核验在招。</p>
 {% assign ai_roles = site.data.career_recruitment_plans.position_evidence | where: "ai_catalysis_focus", true | sort: "priority" | reverse %}
 {% for role in ai_roles %}
 <p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br>{{ role.ai_fit | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}<br>薪酬：{{ role.salary | escape }}</small></p>
 {% else %}
-<p>暂无有具体招聘证据的 AI 催化岗位。</p>
+<p>暂无已明确热催化课题的 AI 催化岗位证据；不以电催化岗位填充。</p>
 {% endfor %}
 <p class="career-jobs-meta">关注关键词：AI for Science、AI for Catalysis、催化剂高通量筛选、构效关系与性能预测、符号回归、主动学习、机器学习势、DFT 与微观动力学数据融合。岗位所需的新技能须独立核实，不将学习目标当作已掌握能力。</p>
 </section>
