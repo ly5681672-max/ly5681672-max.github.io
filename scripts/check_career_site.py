@@ -55,6 +55,27 @@ def main():
     text = " ".join(page.text)
     assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "催化剂计算设计与智能建模研究员" in text, "missing career positioning"
+    assert "明确排除电催化" in text, "missing thermal scope gate"
+    for role in plans.get("excluded_position_evidence", []):
+        assert "position-" + role["id"] not in page.ids, "excluded role still rendered"
+    for source in config.get("excluded_postdoc_sources", []):
+        assert ("h4", source["name"]) not in page.headings, "excluded source still rendered"
+    for role in plans.get("position_evidence", []):
+        for field in ("personal_advantage", "scope_verdict", "next_question"):
+            if role.get(field):
+                assert " ".join(role[field].split()) in " ".join(text.split()), "missing personalized field: " + field
+    for relative, phrases in {
+        "index.html": ("机理驱动的智能催化剂设计", "MKMCXX", "SISSO"),
+        "projects/index.html": ("机理驱动的智能催化剂设计", "MKMCXX", "SISSO"),
+        "career-planning/index.html": ("首选岗位画像", "个人技术优势与岗位需求", "专业硬边界"),
+    }.items():
+        profile_page = CareerPage()
+        profile_page.feed((ROOT / "_site" / relative).read_text(encoding="utf-8"))
+        profile_text = " ".join(profile_page.text)
+        for phrase in phrases:
+            assert phrase in profile_text, "missing profile content: " + relative + ": " + phrase
+
     assert "career-ai-catalysis" in page.ids, "missing AI catalysis shortlist"
     assert ("h2", "AI for Catalysis · 智能催化剂设计专项") in page.headings
     for role in plans.get("position_evidence", []):
