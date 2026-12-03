@@ -75,6 +75,23 @@ def main():
             if batch.get("application_start") and batch.get("application_deadline"):
                 assert batch["application_start"] <= batch["application_deadline"], "invalid application window"
     assert len(calendar_ids) > 0
+    # Every tracked employer must have a calendar archive, even if dates are unknown.
+    calendar_units = [uid for company in calendar["companies"] for uid in company.get("unit_ids", [])]
+    calendar_plans = [pid for company in calendar["companies"] for pid in company.get("plan_ids", [])]
+    calendar_employers = [name for company in calendar["companies"] for name in company.get("employer_names", [])]
+    target_units = json.loads((ROOT / "_data/career_target_units.json").read_text(encoding="utf-8"))
+    assert len(calendar_units) == len(set(calendar_units)), "duplicate calendar unit"
+    assert len(calendar_plans) == len(set(calendar_plans)), "duplicate calendar plan"
+    assert len(calendar_employers) == len(set(calendar_employers)), "duplicate calendar employer"
+    assert {unit["id"] for unit in target_units["units"]} <= set(calendar_units), "new target unit missing calendar archive"
+    assert {plan["id"] for plan in plans["records"]} <= set(calendar_plans), "new recruitment plan missing calendar archive"
+    assert {employer["name"] for group in config["employer_groups"] for employer in group.get("companies", [])} <= set(calendar_employers), "new tracked employer missing calendar archive"
+    company_ids = [company["id"] for company in calendar["companies"]]
+    assert len(company_ids) == len(set(company_ids)), "duplicate calendar company"
+    for company in calendar["companies"]:
+        if company.get("parent_calendar_id"):
+            assert company["parent_calendar_id"] in company_ids and company["parent_calendar_id"] != company["id"], "invalid calendar group reference"
+
 
     assert "career-consideration" in page.ids, "missing overlapping role consideration list"
     for role in plans.get("position_evidence", []):
