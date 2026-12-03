@@ -299,5 +299,19 @@ class CareerJobDiscoveryTests(unittest.TestCase):
         self.assertEqual(mod.research_priority("广州烯烃环氧化AI催化剂设计", self.config), 4)
 
 
+    def test_electrocatalysis_excluded_even_with_ai_or_dft(self):
+        for title in ("广州电催化醇氧化博士后", "广州AI电催化剂筛选研发", "广州电化学催化 VASP DFT招聘", "Guangzhou electrocatalysis research scientist", "广州电解水析氢研发", "广州电还原催化剂研究"):
+            self.assertEqual(mod.classify(title, self.config), [], title)
+        for title in ("广州热催化烯烃环氧化研发", "广州热催化加氢博士后", "广州热催化CO2转化", "Guangzhou thermocatalysis DFT research", "广州VASP分子动力学计算工程师"):
+            self.assertTrue(mod.classify(title, self.config), title)
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        url = "https://job.sinopec.com/test-only"
+        title = "广州化工研究院博士校园招聘"
+        record = {"title": title, "official_notice_url": url}
+        body = title + " 电催化醇类氧化 DFT AI 报名时间：2026年11月1日至2026年12月31日"
+        with patch.object(mod, "fetch_official_notice", return_value=(url, title, body)):
+            self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
