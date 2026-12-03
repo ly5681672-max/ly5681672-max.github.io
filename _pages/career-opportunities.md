@@ -24,6 +24,23 @@ nav_order: 4.5
 <p class="career-jobs-meta">自动检索数据尚未首次生成；首次定时任务运行后将在此显示结果。</p>
 {% endif %}
 
+## 重点跟踪的广州央企研究院与技术单位
+
+<p class="career-jobs-note">以下单位依据公开官网资料建立观察名单，代表业务方向与个人背景存在值得研究的交集；不代表当前有招聘空缺，也不预设一定符合岗位硬性专业条件。</p>
+
+{% for unit in site.data.career_target_units.units %}
+<article class="career-job-card">
+  <div class="career-job-meta"><span>{{ unit.ownership | escape }}</span><span>{{ unit.status | escape }}</span></div>
+  <h3>{{ unit.name | escape }}</h3>
+  <p><strong>工作地点：</strong>{{ unit.location | escape }}</p>
+  <p><strong>重点研究方向：</strong>{% for tag in unit.focus %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
+  <p><strong>建议关注岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
+  <p><strong>个人方向匹配：</strong>{{ unit.fit | escape }}</p>
+  <p class="career-job-note">{{ unit.evidence_note | escape }}</p>
+  <p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</article>
+{% endfor %}
+
 ## 每日发现的岗位与招聘线索
 
 <p class="career-jobs-note">自动检索结果分为两类：PROVISIONAL 表示发布来源属于白名单官方域名，但岗位细节仍需打开公告核实；UNVERIFIED 表示第三方平台线索，必须回溯用人单位官方公告。自动发现不等于招聘仍在有效期，也不等于已确认适合投递。</p>
