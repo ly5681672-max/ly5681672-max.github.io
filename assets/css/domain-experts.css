@@ -38,8 +38,9 @@
   gap: 1rem;
 }
 .domain-expert-card {
-  padding: 1rem;
-  border: 1px solid #ddd;
+  padding: 0.75rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .domain-expert-card h3 {
   margin: 0.1rem 0;
@@ -50,7 +51,7 @@
 .domain-person-button {
   font: inherit;
   font-weight: 600;
-  color: #225b99;
+  color: var(--global-theme-color);
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -63,11 +64,11 @@
   gap: 0.25rem;
 }
 .domain-tags span {
-  background: #eff3f6;
+  background: var(--academic-accent-soft);
   border-radius: 2px;
   font-size: 0.8rem;
   padding: 0.2rem 0.4rem;
-  color: #333;
+  color: var(--global-text-color);
 }
 .domain-detail {
   margin: 1rem 0;
@@ -80,7 +81,7 @@
 }
 .domain-paper {
   padding: 0.8rem 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--global-divider-color);
 }
 .domain-paper h3 {
   font-size: 1rem;
