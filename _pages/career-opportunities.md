@@ -12,7 +12,7 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
-  <p class="career-focus"><strong>广州 · 反应催化与计算催化 · 博士校招优先</strong></p>
+  <p class="career-focus"><strong>广州 · 烯烃环氧化与计算催化 · 博士校招优先</strong></p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 在招公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
   <nav class="career-quick-nav" aria-label="企业分类">
@@ -22,7 +22,7 @@ nav_order: 4.5
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
-  <p class="career-jobs-meta">重点：环氧化、选择性氧化、加氢与还原催化、析氢、DFT与微观动力学。普通材料岗位仅作拓展。只推荐已核验报名期内的公告。</p>
+  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；相关：DFT、微观动力学与催化剂设计。只推荐已核验报名期内的公告。</p>
 </div>
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
@@ -41,7 +41,7 @@ nav_order: 4.5
 {% for job in jobs %}
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 3 %} · 重点反应方向{% when 2 %} · 相关研发{% else %} · 拓展方向{% endcase %}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
@@ -127,7 +127,7 @@ nav_order: 4.5
 {% for job in jobs %}
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 3 %} · 重点反应方向{% when 2 %} · 相关研发{% else %} · 拓展方向{% endcase %}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
@@ -149,7 +149,7 @@ nav_order: 4.5
 <article class="career-job-card career-postdoc-source">
 <h4><strong class="career-unit-name">{{ source.name | escape }}</strong></h4>
 <p>{{ source.direction | escape }}</p>
-<p class="career-jobs-meta">{% case source.research_priority %}{% when 3 %}重点反应方向{% when 2 %}相关研究方向{% else %}拓展观察{% endcase %}</p>
+<p class="career-jobs-meta">{% case source.research_priority %}{% when 4 %}首选环氧化{% when 3 %}次选氧化催化{% when 2 %}相关研究方向{% else %}拓展观察{% endcase %}</p>
 <p class="career-plan-status">{{ source.status | escape }}</p>
 <details class="career-more">
 <summary>地点与官方关注渠道</summary>
