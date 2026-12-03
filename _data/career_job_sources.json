@@ -14,7 +14,8 @@
     "zhaopin.chng.com.cn",
     "chng.com.cn",
     "sasac.gov.cn",
-    "job.mohrss.gov.cn"
+    "job.mohrss.gov.cn",
+    "gedi.com.cn"
   ],
   "discovery_domains": [
     "iguopin.com",
@@ -32,6 +33,7 @@
     "site:zhaopin.chnenergy.com.cn 广州 博士 研究院 招聘",
     "site:zhaopin.sgcc.com.cn 广州 博士 研究院 招聘",
     "site:zhaopin.chng.com.cn 广州 博士 清洁能源 研究院 招聘",
+    "site:gedi.com.cn 广州 博士 招聘 研究院 人工智能 能源 数字化",
     "广州 央企 国企 研究院 博士 招聘 能源 电力 人工智能 催化 化工",
     "广州 博士 招聘 央企 研究院 电力 能源",
     "广州 博士 招聘 国企 研究院 化工 催化",
