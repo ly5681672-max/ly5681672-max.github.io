@@ -24,10 +24,20 @@
     "clariant.com",
     "clariant.cn",
     "tinci.com",
-    "cnlushan.com"
+    "cnlushan.com",
+    "cei1958.com",
+    "careers.pg.com.cn",
+    "career.bluemoon.com.cn",
+    "humanchem.com"
   ],
   "discovery_domains": [
-    "iguopin.com"
+    "iguopin.com",
+    "mp.weixin.qq.com",
+    "career.nankai.edu.cn",
+    "jdjyw.jlu.edu.cn",
+    "job.tju.edu.cn",
+    "career.gdut.edu.cn",
+    "job.hust.edu.cn"
   ],
   "queries": [
     "site:job.sinopec.com 广州 博士 工业催化 化工 招聘",
@@ -79,7 +89,12 @@
       "chemical engineering",
       "chemical process",
       "petrochemical",
-      "process development"
+      "process development",
+      "表面化学",
+      "胶体化学",
+      "界面化学",
+      "树脂合成",
+      "材料智能算法"
     ],
     "计算催化与AI辅助化工研发": [
       "计算催化",
@@ -206,7 +221,11 @@
     "site:basf.com 广州 化工 校园招聘",
     "site:evonik.com Guangzhou graduate chemistry",
     "site:tinci.com 广州 校园招聘 博士",
-    "site:cnlushan.com 广州 校园招聘 化工"
+    "site:cnlushan.com 广州 校园招聘 化工",
+    "site:cei1958.com 广州 材料 智能算法 博士 校园招聘",
+    "site:careers.pg.com.cn Guangzhou research development graduate",
+    "site:career.bluemoon.com.cn 广州 博士 化工 校招",
+    "site:humanchem.com 广州 化工 研发 校园招聘"
   ],
   "campus_terms": [
     "校园招聘",
@@ -242,7 +261,8 @@
         "gic.ac.cn",
         "gct.gz.cn",
         "stc.ac.cn",
-        "gzlaohuasuo.com"
+        "gzlaohuasuo.com",
+        "cei1958.com"
       ],
       "note": "央国企及其研究单位，保留原有监测来源；具体招聘主体仍须核验。"
     },
@@ -277,6 +297,14 @@
           ],
           "evidence": "https://www.clariant.com/zh-CN/Company",
           "careers": "https://careers.clariant.com/"
+        },
+        {
+          "name": "宝洁 P&G",
+          "domains": [
+            "careers.pg.com.cn"
+          ],
+          "evidence": "https://www.pg.com.cn/contact-us/",
+          "careers": "https://careers.pg.com.cn/cn/zh/"
         }
       ],
       "note": "外资化工集团及其在华用人单位；实际广州工作地点须由岗位原公告确认。"
@@ -304,9 +332,29 @@
           ],
           "evidence": "https://www.sse.com.cn/assortment/stock/areatrade/area/detail.shtml?eqid=e272d792000000ef00000004642e7fd7",
           "careers": "https://www.cnlushan.com/"
+        },
+        {
+          "name": "蓝月亮集团",
+          "domains": [
+            "career.bluemoon.com.cn"
+          ],
+          "stock_code": "06993",
+          "exchange": "香港联合交易所",
+          "evidence": "https://www.bluemoon.com.cn/investorRelations/info",
+          "careers": "https://career.bluemoon.com.cn/"
+        },
+        {
+          "name": "慧谷新材",
+          "domains": [
+            "humanchem.com"
+          ],
+          "stock_code": "301683",
+          "exchange": "深圳证券交易所",
+          "evidence": "https://www.szse.cn/disclosure/notice/company/t20260331_619771.html",
+          "careers": "https://humanchem.com/"
         }
       ],
-      "note": "境内上市化工及新材料企业为首批来源；上市与国有、外资属性并不互斥，本栏目按已核验的上市集团来源归类，不推断实际招聘法人本身上市。"
+      "note": "上市化工及新材料企业（含港股）为监测来源；上市与国有、外资属性并不互斥，按已核验的集团来源归入一个主栏目。"
     }
   ]
 }
