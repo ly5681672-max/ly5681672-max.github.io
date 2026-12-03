@@ -13,7 +13,8 @@ nav_order: 4.5
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
   <p class="career-focus"><strong>广州 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
-  <p><strong>主攻：央国企核心研发、高质量博士后</strong> · 外企及上市企业优质研发机会作为补充。</p>
+  <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
+  <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 在招公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
@@ -29,6 +30,36 @@ nav_order: 4.5
   <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
   <p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
+
+<section class="career-employer-section" id="career-institutes">
+<h2>首选 · 央国企研究院与设计院</h2>
+{% assign institute_units = site.data.career_target_units.units | where: "group", "soe" | sort: "watch_rank" %}
+<p class="career-jobs-meta">{{ institute_units.size }} 家重点跟踪单位 · 单位顺序是调研优先级，不是专业匹配等级或录用概率。先核实广州博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
+{% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
+{% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
+<h3>具体岗位与企业博士后线索</h3>
+{% assign institute_roles = institute_roles | concat: enterprise_postdocs | sort: "priority" | reverse %}
+{% for role in institute_roles %}
+<p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br>{{ role.degree | escape }} · {{ role.fit_summary | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}<br>薪酬：{{ role.salary | escape }}</small></p>
+{% else %}
+<p>暂无具体岗位级证据；继续查找，不以企业业务信息充当招聘。</p>
+{% endfor %}
+<h3>目标单位清单</h3>
+{% for unit in institute_units %}
+<article class="career-job-card" id="institute-{{ unit.id | escape }}">
+<h4><strong class="career-unit-name">{{ unit.name | escape }}</strong></h4>
+<p class="career-job-meta">{{ unit.institute_type | escape }} · {{ unit.ownership | escape }}</p>
+<p><strong>地点：</strong>{{ unit.location | escape }}</p>
+<p><strong>跟踪岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
+<p><strong>个人适配：</strong>{{ unit.fit | escape }}</p>
+<details class="career-more">
+<summary>证据与关注渠道</summary>
+<p>{{ unit.evidence_note | escape }}</p>
+<p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</details>
+</article>
+{% endfor %}
+</section>
 
 <section class="career-employer-section" id="career-match">
 <h2>专业匹配优先看</h2>
@@ -340,7 +371,7 @@ nav_order: 4.5
 <summary>筛选规则、官方招聘入口与背调档案</summary>
 <p>依据本站 <a href="/">个人简介</a>、<a href="/projects/">科研项目</a>及<a href="/publications/">论文成果</a>。广州优先，催化化工、计算催化、AI 辅助化工研发，应届博士校招优先。365天检索窗口不等于招聘有效期。只展示官方公告明确报名期内且24小时内核验的链接；计划另列，不推断未公布的日期或人数。岗位资格与实际地点以原公告为准；跨类别企业仅归入一个主栏目。公众号仅监测公开可访问来源。</p>
 <p class="career-jobs-meta">检索：{{ feed.queries_succeeded }}/{{ feed.queries_total }} 组 · 计划资料核查：{{ site.data.career_recruitment_plans.reviewed_on | escape }}</p>
-<p>常设招聘入口（非在招链接）：<a href="https://job.sinopec.com/">中国石化</a> · <a href="https://www.cnpc.com.cn/">中国石油</a> · <a href="https://www.sinochem.com/">中国中化</a> · <a href="https://www.cnooc.com.cn/">中国海油</a> · <a href="https://gdgd.sinopec.com/gdgd/index.shtml">中石化广东高端材料研究院</a> · <a href="https://www.gic.cas.cn/zpxx/zpxx/">广州化学</a> · <a href="https://www.sasac.gov.cn/">国资委</a> · <a href="https://www.iguopin.com/">国聘网</a></p>
+<p>常设招聘入口（非在招链接）：<a href="https://job.sinopec.com/">中国石化</a> · <a href="https://zhaopin.cnpc.com.cn/">中国石油校招</a> · <a href="https://www.sinochem.com/">中国中化</a> · <a href="https://www.cnooc.com.cn/">中国海油</a> · <a href="https://gdgd.sinopec.com/gdgd/index.shtml">中石化广东高端材料研究院</a> · <a href="https://www.gic.cas.cn/zpxx/zpxx/">广州化学</a> · <a href="https://www.sasac.gov.cn/">国资委</a> · <a href="https://www.iguopin.com/">国聘网</a></p>
 <p>企业深度背调：现有央国企档案存放于 <code>career/央企调研/</code>。</p>
 </details>
 </div>
