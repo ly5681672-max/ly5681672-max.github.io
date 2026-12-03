@@ -76,3 +76,16 @@ bundle exec jekyll build
 - SISSO/符号回归作为 AI 主线的显式主题关键词，匹配 SISSO、symbolic regression、compressed sensing 等书目/摘要用语；仍须满足材料或化学相关性门槛，且不能将主题命中视作真实机理证据。
 - 时间轴手工收录已核对的 2018 SISSO、2019 MT-SISSO、2022 VS-SISSO 和 2024 Science 金属—载体相互作用论文；2024 年工作属于李微雪、欧阳润海等人合作的催化应用，不是 SISSO 新版本。
 - 既有自动更新工作流继续处理两位专家的 ORCID→OpenAlex 作者匹配、相关论文、候选成果及建站。2018—2024 的方法发展与最近 180 天的新论文是两种不同时间尺度，不得混称为“最新算法更新”。
+
+## 专家姓名 IPA 自动化规则（2026-12-03）
+
+新增或补充专家姓名读音时，统一按以下优先级执行：
+
+1. **本人确认/本人录音、所在机构官方音频或官方明确读音说明**：最高优先级。若档案设置 `pronunciation_audio_url`，自动同步脚本停止对该专家执行 Wikidata 回填，留待人工听辨、转写和复核。
+2. **Wikidata 发音记录**：仅当专家 ORCID 与 Wikidata 实体的 ORCID 声明精确一致，且该实体只有一个非弃用、格式有效的 IPA（P898）时，才允许自动补入；记录 Wikidata 实体链接和来源说明。仅凭姓名搜索结果不构成身份确认。
+3. **语言规则推导**：没有直接读音证据时，允许人工依据已由官方资料确认的中文姓名及标准普通话拼音，或明确可判定的外语拼读规则，给出宽式近似 IPA。必须标记 `PROVISIONAL`，并记录 `pronunciation_basis`、`pronunciation_source`；中文姓名同时记录 `pronunciation_pinyin`。不得把规则推导标为本人确认。
+4. **证据不足**：不猜测、不自动生成；字段保持为空，等待补充可靠来源。
+
+保护规则：`scripts/sync_domain_expert_pronunciations.py` 只对 IPA 为空且无本人/官方音频优先来源的记录执行自动回填。任何已有 IPA 均视为受控资料，自动任务不得覆盖；尤其 `CONFIRMED_PERSON`、`CONFIRMED_OFFICIAL_AUDIO` 等人工核验记录必须保持原值。自动任务仅可写入唯一 ORCID 匹配的 Wikidata IPA，并标记 `SOURCE_VERIFIED`，该状态不等于本人确认。
+
+回归测试覆盖：ORCID 不匹配、多个 IPA 歧义、Wikidata 限流、已有本人确认 IPA 不被覆盖、存在官方音频时优先人工复核。
