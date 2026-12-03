@@ -9,6 +9,7 @@ $$
 =
 \text{非零系数的数量}
 $$
+
 ![2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_16-26-36-2b8a0341](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_16-26-36-2b8a0341.png)
 
 ![2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_16-27-53-af647905](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_16-27-53-af647905.png)
@@ -25,4 +26,15 @@ Sparsifying	/ˈspɑːrsɪfaɪɪŋ/
 4.程序之间的关系
 ![2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_17-24-44-8e46ffda](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-02_17-24-44-8e46ffda.png)
 
-5.
+5.标准柯西分布
+https://chatgpt.com/s/t_6b10cef1ef88819184feef4c581b9085
+![2026-12-2-SISSO-02-knowledge-points.md-2026-12-03_10-08-26-66cbd50e](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-03_10-08-26-66cbd50e.png)
+
+6.分组边界按 sum(nsample(:itask-1)) + sum(ngroup(itask,:i-1)) + 1 计算?
+我要找到当前分组的起始位置，就先数一数前面所有任务占了多少位置，再数一数当前任务前面几组占了多少位置，最后加 1
+$$
+\sum_{j=1}^{itask-1}nsample(j)
++
+\sum_{k=1}^{i-1}ngroup(itask,k)+1
+$$
+
