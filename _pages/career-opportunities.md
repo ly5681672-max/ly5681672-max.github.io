@@ -16,7 +16,7 @@ nav_order: 4.5
   <details class="career-more"><summary>公告核验与个人匹配的区别</summary><p>{{ site.data.career_job_sources.selection_standard.daily_scope | escape }}</p></details>
   <p><a data-career-notification-link href="{{ '/career-notifications/' | relative_url }}"><strong>招聘通知中心</strong></a> · 新增、变化与报名截止记录</p>
   <p class="career-focus"><strong>广州、深圳及周边 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
-  <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
+  <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 正式就业优先；博士后仅备选，外企及上市企业相关研发作为补充。</p>
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
   <p><strong>已核验高匹配推荐门槛：</strong>具体博士科研岗位、独立热催化或非电催化计算任务、实际地点及招聘主体均有原文依据；不因国企身份、化工专业可报或公告关键词入选。未达到严格推荐条件、但具有实质专业交集的具体岗位，单独列入下方考虑清单。</p>
@@ -41,12 +41,16 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-consideration">
 <h2>值得考虑 · 专业相关岗位</h2>
 <p class="career-jobs-meta">有实质专业交集即可考虑，不要求完全同一反应或同时使用所有计算工具。以下是岗位线索，不等同当前在招；具体资格、地点和课题以原文及招聘方确认结果为准。</p>
-{% assign candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true | sort: "overlap_level" %}
+{% assign all_candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true %}
+{% assign soe_candidates = all_candidates | where: "group", "soe" | sort: "overlap_level" %}
+{% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | sort: "overlap_level" %}
+{% assign postdoc_candidates = all_candidates | where: "group", "postdoc" | sort: "overlap_level" %}
+{% assign candidates = soe_candidates | concat: other_candidates | concat: postdoc_candidates %}
 {% for role in candidates %}
 <article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
 <h3 class="career-role-unit">{{ role.unit | escape }}</h3>
 <p class="career-role-position">{{ role.position | escape }}</p>
-<p class="career-role-verdict"><strong>{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
+<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
 <p><strong>地点：</strong>{{ role.location | escape }}</p>
 <p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
 <details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
@@ -110,8 +114,8 @@ nav_order: 4.5
 {% endfor %}
 </details>
 <details class="career-source-fold">
-<summary>待核实单位档案（不作为重点推荐）</summary>
-<p>以下为检索渠道；未证实具体博士科研岗位，不因机构属性进入推荐。</p>
+<summary>相关央国企 · 潜在正式就业目标（非在招证明）</summary>
+<p>以下单位有相关技术业务或可迁移方向，供定向关注正式就业机会；不能把企业业务或渠道当作具体在招岗位。</p>
 {% for unit in institute_units %}
 <article class="career-job-card" id="institute-{{ unit.id | escape }}">
 <h4><strong class="career-unit-name">{{ unit.name | escape }}</strong></h4>
