@@ -35,7 +35,10 @@
     "scut.edu.cn",
     "giec.cas.cn",
     "casgiec.zhiye.com",
-    "ec.gzhu.edu.cn"
+    "ec.gzhu.edu.cn",
+    "kingfa.com",
+    "gdcri.com",
+    "gzhu.edu.cn"
   ],
   "discovery_domains": [
     "iguopin.com",
@@ -47,6 +50,18 @@
     "job.hust.edu.cn"
   ],
   "queries": [
+    "广州 环氧化 催化剂 招聘",
+    "广州 HPPO 研发 招聘",
+    "广州 钛硅分子筛 招聘",
+    "广州 选择性氧化 催化剂 招聘",
+    "广州 醇氧化 研发 招聘",
+    "广州 计算催化 招聘 博士",
+    "广州 催化剂 DFT 研发",
+    "广州 催化剂 反应动力学 招聘",
+    "site:kingfa.com 广州 催化 研发 博士",
+    "site:gdcri.com 广州 精细化工 催化 招聘",
+    "site:mp.weixin.qq.com 广州 环氧化 催化剂 校招",
+    "site:mp.weixin.qq.com 广州 选择性氧化 计算催化 博士 招聘",
     "广州 烯烃环氧化 钛硅分子筛 催化剂 博士 研发 招聘",
     "广州 环氧丙烷 HPPO 环氧乙烷 催化剂 工艺研发 招聘",
     "广州 醇类氧化 甘油氧化 选择性氧化 催化剂 博士 招聘",
@@ -116,7 +131,15 @@
       "oxidation catalysis",
       "过氧化氢",
       "双氧水",
-      "hydrogen peroxide"
+      "hydrogen peroxide",
+      "过氧化氢活化",
+      "过氧化氢直接合成",
+      "hydrogen peroxide activation",
+      "direct synthesis of hydrogen peroxide",
+      "分子筛催化剂",
+      "沸石催化剂",
+      "zeolite catalyst",
+      "catalyst design"
     ],
     "化学工程与炼化工艺": [
       "化学工程",
@@ -247,7 +270,7 @@
       "_bibliography/papers.bib"
     ],
     "reviewed_on": "2026-12-03",
-    "summary": "博士主线（本人明确确认及本站科研项目）：烯烃环氧化、异相催化剂设计、活性位电子结构、DFT、CatMAP微观动力学、机器学习辅助催化剂设计。硕士方向（本人明确确认）：醇类氧化，作为第二求职方向。合作论文中的加氢、还原和电催化等仅为可迁移方向，不视为博士主线。"
+    "summary": "博士主线：烯烃环氧化非均相催化剂设计与机理研究（含钛分子筛、异核活性位）；硕士基础：醇类催化氧化。核心方法：DFT、CatMAP微观动力学、催化描述符与机器学习。求职优先顺序为博士直接方向、硕士及相邻选择性氧化、计算催化与工业催化相关研发、其他化工拓展；实际工作地点广州。"
   },
   "method_terms": [
     "机器学习",
@@ -285,7 +308,10 @@
     "广州 计算催化 DFT 化工 博士 校招",
     "广州 烯烃环氧化 钛硅分子筛 催化剂 博士 校园招聘",
     "广州 选择性氧化 醇氧化 化工 博士 校招",
-    "广州 HPPO 环氧丙烷 工艺研发 校园招聘"
+    "广州 HPPO 环氧丙烷 工艺研发 校园招聘",
+    "site:kingfa.com 广州 催化 校园招聘",
+    "广州 分子筛 催化剂 博士 校招",
+    "广州 过氧化氢 氧化催化 校招"
   ],
   "campus_terms": [
     "校园招聘",
@@ -412,6 +438,16 @@
           "exchange": "深圳证券交易所",
           "evidence": "https://www.szse.cn/disclosure/notice/company/t20260331_619771.html",
           "careers": "https://humanchem.com/"
+        },
+        {
+          "name": "金发科技（600143）",
+          "domains": [
+            "kingfa.com"
+          ],
+          "stock_code": "600143",
+          "exchange": "上海证券交易所",
+          "evidence": "https://career.hebut.edu.cn/home/correcruit/content/id/57974.html",
+          "careers": "https://www.kingfa.com/"
         }
       ],
       "note": "上市化工及新材料企业（含港股）为监测来源；上市与国有、外资属性并不互斥，按已核验的集团来源归入一个主栏目。"
@@ -544,6 +580,70 @@
         "选择氧化"
       ],
       "research_priority": 3
+    },
+    {
+      "id": "postdoc-sysu-he",
+      "name": "中山大学化学学院 · 何晓辉课题组",
+      "domains": [
+        "ce.sysu.edu.cn"
+      ],
+      "direction": "多相催化、原子级活性位与过氧化氢直接合成；氧化剂相关研究",
+      "location": "广州番禺东校园（教师主页地址，实际进站地点须确认）",
+      "status": "官网科研方向已核实；博士后名额及报名状态未核实",
+      "monitor_url": "https://ce.sysu.edu.cn/zh-hans/teacher/7672",
+      "markers": [
+        "过氧化氢",
+        "催化"
+      ],
+      "research_priority": 3
+    },
+    {
+      "id": "postdoc-sysu-jiang",
+      "name": "中山大学化学学院 · 姜久兴课题组",
+      "domains": [
+        "ce.sysu.edu.cn"
+      ],
+      "direction": "沸石分子筛结构设计与催化应用；与含钛分子筛研究存在方法交集",
+      "location": "广州大学城（教师主页地址，实际进站地点须确认）",
+      "status": "官网科研方向已核实；博士后名额及报名状态未核实",
+      "monitor_url": "https://ce.sysu.edu.cn/bisclab/zh-hans/teacher/291",
+      "markers": [
+        "分子筛",
+        "催化"
+      ],
+      "research_priority": 2
+    },
+    {
+      "id": "postdoc-scut-li",
+      "name": "华南理工大学 · 李雪辉绿色催化与能源研究中心",
+      "domains": [
+        "scut.edu.cn"
+      ],
+      "direction": "绿色催化、生物质选择性氧化与精细化学品制备",
+      "location": "广州（具体校区及进站地点待核实）",
+      "status": "官网科研方向已核实；博士后名额及报名状态未核实",
+      "monitor_url": "https://www2.scut.edu.cn/cgce/main.htm",
+      "markers": [
+        "催化",
+        "氧化"
+      ],
+      "research_priority": 3
+    },
+    {
+      "id": "postdoc-gzhu-liu",
+      "name": "广州大学 · 刘兆清课题组",
+      "domains": [
+        "gzhu.edu.cn"
+      ],
+      "direction": "电催化醇类选择性氧化制羧酸；与硕士醇类氧化方向相关，反应体系有区别",
+      "location": "广州（具体进站地点待核实）",
+      "status": "学校科研报道已核实；博士后名额及报名状态未核实",
+      "monitor_url": "https://iarc.gzhu.edu.cn/info/1006/3421.htm",
+      "markers": [
+        "醇",
+        "氧化"
+      ],
+      "research_priority": 3
     }
   ],
   "postdoc_queries": [
@@ -559,7 +659,13 @@
     "广州 烯烃环氧化 选择性氧化 博士后",
     "site:ec.gzhu.edu.cn 催化 博士后 招聘",
     "广州 烯烃环氧化 分子筛 催化剂 博士后",
-    "广州 醇类氧化 选择性氧化 计算催化 博士后"
+    "广州 醇类氧化 选择性氧化 计算催化 博士后",
+    "site:ce.sysu.edu.cn 何晓辉 博士后",
+    "site:ce.sysu.edu.cn 姜久兴 博士后",
+    "site:scut.edu.cn 李雪辉 博士后 催化",
+    "site:gzhu.edu.cn 刘兆清 博士后 醇氧化",
+    "广州 分子筛 环氧化 博士后",
+    "广州 选择性氧化 博士后"
   ],
   "research_priority_terms": {
     "2": [
@@ -587,8 +693,7 @@
       "density functional theory",
       "分子模拟",
       "molecular simulation",
-      "催化描述符",
-      "材料模拟"
+      "催化描述符"
     ],
     "3": [
       "醇类氧化",
@@ -602,17 +707,21 @@
       "polyol oxidation",
       "glycerol oxidation",
       "selective oxidation",
-      "oxidation catalysis"
+      "oxidation catalysis",
+      "过氧化氢活化",
+      "过氧化氢直接合成",
+      "环氧乙烷",
+      "ethylene oxide",
+      "hydrogen peroxide activation",
+      "direct synthesis of hydrogen peroxide"
     ],
     "4": [
       "烯烃环氧化",
       "环氧化",
       "环氧丙烷",
-      "环氧乙烷",
       "HPPO",
       "epoxidation",
       "propylene oxide",
-      "ethylene oxide",
       "钛硅分子筛",
       "TS-1",
       "titanium silicalite"
