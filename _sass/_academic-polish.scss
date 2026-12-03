@@ -1,15 +1,18 @@
 /*
- * Academic layout inspired by the restrained al-folio typography and spacing
- * of yingjinghuang.github.io.  Original stylesheet; retains our v1 gem runtime.
+ * Academic visual baseline: yingjinghuang.github.io (al-folio).
+ * Keep the personal-site visual contract in AGENTS.md; retain the v1 gem runtime.
+ * Use theme variables for light/dark mode and avoid decorative UI.
  */
 :root {
   --global-theme-color: #00369f;
   --global-hover-color: #00369f;
+  --academic-accent-soft: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-bg-color));
 }
 
 html[data-theme="dark"] {
   --global-theme-color: #91c7e5;
   --global-hover-color: #a9ddf5;
+  --academic-accent-soft: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-bg-color));
 }
 
 body {
@@ -58,28 +61,28 @@ body {
   max-width: 840px;
   margin-inline: auto;
   font-size: 1rem;
-  line-height: 1.8;
+  line-height: 1.72;
 }
 
 .post > article > .clearfix > p {
-  margin-bottom: 1.05rem;
+  margin-bottom: 0.85rem;
 }
 
 .post > article > .clearfix > h2 {
-  margin: 2.15rem 0 0.95rem;
-  padding-bottom: 0.5rem;
+  margin: 1.75rem 0 0.8rem;
+  padding-bottom: 0.38rem;
   border-bottom: 1px solid var(--global-divider-color);
   color: var(--global-text-color);
-  font-size: 1.42rem;
-  font-weight: 650;
+  font-size: 1.38rem;
+  font-weight: 700;
   line-height: 1.45;
 }
 
 .post > article > .clearfix > h3 {
-  margin: 1.45rem 0 0.55rem;
+  margin: 1.15rem 0 0.45rem;
   color: var(--global-text-color);
   font-size: 1.08rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .post > article > .clearfix ul {
@@ -190,7 +193,7 @@ body {
 .academic-publication-list .publications ol.bibliography li img.preview {
   width: 100%;
   max-height: 158px;
-  border-radius: 7px !important;
+  border-radius: 3px !important;
 }
 
 /* Default fixed footer hides the end of long text on narrow screens. */
@@ -213,7 +216,7 @@ body {
   }
 
   .post > article > .clearfix {
-    line-height: 1.76;
+    line-height: 1.7;
   }
 
   .post > article > .clearfix > h2 {
@@ -253,7 +256,7 @@ body {
 }
 
 .academic-publication-list .publications h2.bibliography {
-  margin: 1.9rem 0 0.3rem;
+  margin: 1.65rem 0 0.3rem;
   padding-top: 0.65rem;
   border-top: 1px solid var(--global-divider-color);
   color: var(--global-theme-color);
@@ -266,7 +269,7 @@ body {
 .academic-publication-list .publications ol.bibliography li,
 .post > article > .clearfix > .publications ol.bibliography li {
   margin: 0;
-  padding: 1.05rem 0 1.15rem;
+  padding: 0.85rem 0 0.95rem;
   border-bottom: 1px solid var(--global-divider-color);
 }
 
@@ -294,7 +297,7 @@ body {
 .publications ol.bibliography li .abbr abbr {
   width: auto;
   padding: 0.26rem 0.48rem;
-  border-radius: 5px;
+  border-radius: 3px;
   font-size: 0.72rem;
   font-weight: 600;
   line-height: 1.4;
@@ -307,7 +310,7 @@ body {
 .publications ol.bibliography li .links a.btn {
   margin: 0 0.35rem 0.35rem 0;
   padding: 0.19rem 0.55rem;
-  border-radius: 5px;
+  border-radius: 3px;
   font-size: 0.78rem;
   line-height: 1.5;
 }
@@ -575,29 +578,9 @@ body {
   letter-spacing: -0.025em;
 }
 
-.post > article > .clearfix {
-  line-height: 1.72;
-}
-
-.post > article > .clearfix > h2 {
-  margin: 1.75rem 0 0.8rem;
-  padding-bottom: 0.38rem;
-  font-size: 1.38rem;
-  font-weight: 700;
-}
-
-.post > article > .clearfix > h3 {
-  margin: 1.15rem 0 0.45rem;
-  font-weight: 700;
-}
-
 .post > article > .clearfix > :is(h2, h3)[id],
 .post > .post-content #markdown-content :is(h2, h3)[id] {
   scroll-margin-top: 5.5rem;
-}
-
-.post > article > .clearfix > p {
-  margin-bottom: 0.85rem;
 }
 
 .post > article > .clearfix > :is(ul, ol) {
@@ -620,7 +603,7 @@ body {
   margin: 0.65rem 0 1.35rem;
   padding: 0.65rem 0.9rem;
   border-left: 3px solid var(--global-theme-color);
-  background: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-bg-color));
+  background: var(--academic-accent-soft);
   color: var(--global-text-color);
   font-style: normal;
   line-height: 1.65;
@@ -689,7 +672,7 @@ body {
 
 .post > article > .clearfix > table th,
 .post > article > .clearfix > details table th {
-  background: color-mix(in srgb, var(--global-theme-color) 4%, var(--global-bg-color));
+  background: var(--academic-accent-soft);
   font-weight: 700;
   color: var(--global-text-color);
 }
