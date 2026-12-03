@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:16:09+00:00",
+  "generated_at": "2026-12-03T04:16:37+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -16,5 +16,10 @@
   "source_policy": "近一年检索仅用于发现候选；公开岗位必须通过官方原公告身份、报名期及关闭信号核验；未核实与过期公告不发布。",
   "queries_succeeded": 30,
   "queries_total": 30,
+  "group_counts": {
+    "soe": 0,
+    "foreign": 0,
+    "listed": 0
+  },
   "jobs": []
 }
