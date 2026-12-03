@@ -55,6 +55,15 @@ def classify(text: str, config: dict) -> list[str]:
     ]
 
 
+def research_priority(text: str, config: dict) -> int:
+    """Rank subject match, not keyword count or verified job eligibility."""
+    folded = text.casefold()
+    for level in (3, 2):
+        if any(term.casefold() in folded for term in config.get("research_priority_terms", {}).get(str(level), [])):
+            return level
+    return 1
+
+
 def has_guangzhou_evidence(text: str, config: dict) -> bool:
     return any(term.casefold() in text.casefold() for term in config["guangzhou_terms"])
 
@@ -222,6 +231,7 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
         "publication_date": published,
         "location": "公告文本命中广州相关地点；实际工作地点仍需核实" if explicit_location else "检索词命中广州，但公告摘要未明确工作地点；需核实",
         "industry_tags": categories,
+        "research_priority": research_priority(text, config),
         "match_score": relevance_score(text, categories),
         "status": status,
         "status_note": ("官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if explicit_location else "官方域名检索候选，但摘要未明确广州工作地点，需打开公告核实。") if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
@@ -361,7 +371,9 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
     # Boundary days are not published without a verified exact cutoff time.
     if not start < today < end:
         return None, "outside_unambiguous_application_period"
-    result = dict(record, **employer)
+    tags = classify(body, config)
+    priority = research_priority(body, config)
+    result = dict(record, **employer, industry_tags=tags, research_priority=priority, match_score=relevance_score(body, tags))
     annotate_recruitment(result, body, config, now)
     result.update(official_notice_url=final_url, application_start=start.isoformat(),
                   application_deadline=end.isoformat(), verified_at=now.isoformat(timespec="seconds"),
@@ -421,7 +433,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
                         and is_role_notice(text, config)
                         and host_matches(item.get("publisher_domain", ""), allowed)
                         and (not item.get("publication_date") or item["publication_date"] >= cutoff)):
-                    item = dict(item, industry_tags=tags, match_score=relevance_score(text, tags))
+                    item = dict(item, industry_tags=tags, research_priority=research_priority(text, config), match_score=relevance_score(text, tags))
                     jobs.setdefault(item["id"], annotate_recruitment(item, text, config, now))
         except Exception:
             report["errors"].append({"query": "previous-data-merge", "error": "PreviousDataUnreadable"})
@@ -435,7 +447,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
         report["notice_checks"].append({"title": item.get("title"), "publication_date": item.get("publication_date"), "discovery_url": item.get("discovery_url"), "reason": reason})
         if verified:
             active.append(verified)
-    records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
+    records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("research_priority", 1), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
     report["discovered_candidates"] = len(jobs)
     report["accepted"] = len(records)
     report["postdoc_count"] = sum(item.get("display_group") == "postdoc" for item in records)
