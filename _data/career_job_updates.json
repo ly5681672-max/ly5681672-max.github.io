@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T05:12:20+00:00",
+  "generated_at": "2026-12-03T05:12:59+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -24,51 +24,51 @@
   "jobs": [],
   "plan_channel_checks": {
     "sinopec-guangzhou-2027": {
-      "state": "SOURCE_UNREADABLE",
-      "error": "URLError",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "state": "SOURCE_VISIBLE",
+      "content_sha256": "2324c74c7e734fccb8804b1a3decc2f9228cc5a2cc23977f79123da340e4ad58",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "sinopec-engineering-2027": {
-      "state": "SOURCE_UNREADABLE",
-      "error": "URLError",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "state": "SOURCE_VISIBLE",
+      "content_sha256": "2324c74c7e734fccb8804b1a3decc2f9228cc5a2cc23977f79123da340e4ad58",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "sinochem-gct-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "e4003de2b5448067a289d1ed64c84077a0dcc03e185fb539546eb72b36c0cff3",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "basf-grow": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "9336fc05d6b682503fee0609afdd3e767e15305e72c7599aed64b0624b40486a",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "evonik-early-career": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "c0a5860cd6ea176ba6e25aa10b72d629b18e6680abca7cf37324966d35a278ef",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "content_sha256": "08a59f66bcf85106cda559a2f20e62a9672d5516ad72388ec3190bbabe95bbbe",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "clariant-early-career": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "322615382ce98f434b2c4253137b4083af3d078dc024d1744222a8c9045320a8",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "tinci-2027": {
       "state": "SOURCE_UNREADABLE",
       "error": "URLError",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     },
     "lushan-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "0e953ac251da9dd9a64d52faa94e5fdbaf60e70002d6159bef260160b62146b9",
-      "checked_at": "2026-12-03T05:12:26+00:00",
+      "checked_at": "2026-12-03T05:13:06+00:00",
       "changed": false
     }
   }
