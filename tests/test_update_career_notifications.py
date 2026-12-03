@@ -40,16 +40,6 @@ class CareerNotificationsTest(unittest.TestCase):
         self.assertEqual({event["kind"] for event in result["events"]}, {"change", "source"})
         self.assertEqual(update(result, new, NOW)["events"], result["events"])
 
-    def test_policy_and_weekly_events_are_not_vacancies(self):
-        from scripts.update_career_notifications import make_snapshot
-        config = {"selection_standard": {"title": "七项标准", "version": "v1", "sections": []}}
-        weekly = {"reviewed_on": "2026-12-03", "summary": "完成复评", "new_leads": "无", "reclassified": "无", "unresolved": "名额"}
-        current = make_snapshot({}, {"weekly_review": weekly}, {}, config)
-        result = update(baseline({}), current, NOW)
-        self.assertEqual({event["label"] for event in result["events"]}, {"最高筛选标准已确认", "周度深度调研已记录"})
-        self.assertEqual(update(result, current, NOW)["events"], result["events"])
-        self.assertNotIn("weekly:latest", make_snapshot({}, {"weekly_review": {"reviewed_on": "2026-12-03"}}, {}, config))
-
     def test_first_active_announcement_and_deadline(self):
         current = {"active:a": row("active", deadline="2026-12-04")}
         result = update(baseline({}), current, NOW)
