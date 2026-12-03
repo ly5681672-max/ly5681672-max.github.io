@@ -52,6 +52,10 @@ nav_order: 4.5
 {% if company.prepare_mmdd.size > 0 %}
 <p class="career-role-verdict"><strong>每年建议关注：{{ company.prepare_mmdd | join: "、" | escape }}</strong></p>
 {% endif %}
+{% if company.history.size == 0 %}
+<p>历年网申开始及截止：待核实</p>
+{% if company.parent_calendar_id %}<p><a href="#calendar-{{ company.parent_calendar_id | escape }}">参考集团历年时间</a>（非本单位报名期）</p>{% endif %}
+{% endif %}
 {% for batch in company.history %}
 <div id="calendar-{{ batch.id | escape }}">
 <p><strong>{{ batch.cohort }}届 · {{ batch.batch | escape }}</strong></p>
@@ -65,7 +69,7 @@ nav_order: 4.5
 <details class="career-more"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
 </div>
 {% endfor %}
-<p><a href="{{ company.monitor_url | escape }}">官方招聘入口</a></p>
+<p><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
 <p class="career-jobs-meta">{{ company.basis | escape }}</p>
 </article>
 {% endfor %}
