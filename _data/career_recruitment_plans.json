@@ -1,0 +1,153 @@
+{
+  "reviewed_on": "2026-12-03",
+  "policy": "仅记录有来源的已公布批次、常设人才项目或待确认信息；不等同在招，不提供旧公告投递链接。下一批时间未公布则不推测。证据URL供仓库复核，公开页面仅链接常设监测入口。",
+  "records": [
+    {
+      "id": "sinopec-guangzhou-2027",
+      "group": "soe",
+      "name": "中国石化广州石化",
+      "kind": "2027届校园招聘（已公布批次）",
+      "status": "本批已截止",
+      "cycle": "2026-09-24 至 2026-10-28（公告网申期）",
+      "scope": "广州；校招计划合计95人（含各学历和岗位，并非博士人数）",
+      "roles": "炼化、石油化工及相关技术方向；博士岗位须逐条核对",
+      "fit": "专业相关，关注下一批补录及下一年度校招；不推定补录一定开展",
+      "source_label": "广东工业大学就业指导中心发布的企业招聘简章",
+      "evidence_url": "https://career.gdut.edu.cn/campus/view/id/1021176",
+      "monitor_url": "https://job.sinopec.com/",
+      "markers": [
+        "中国石化"
+      ],
+      "next_action": "跟踪中国石化招聘平台广州石化新批次，旧公告不可投递"
+    },
+    {
+      "id": "sinopec-engineering-2027",
+      "group": "soe",
+      "name": "中石化广州工程有限公司",
+      "kind": "2027届校园招聘（已公布批次）",
+      "status": "本批当前报名状态待核实",
+      "cycle": "2026年10月有高校宣讲与招聘资料；下一批未公布",
+      "scope": "广州及其他城市、国内外项目现场；并非全部岗位固定广州",
+      "roles": "面向应届硕博，涉及化学工程、炼化工艺及相关专业",
+      "fit": "化工工程方向相关，需区分设计、研发及驻场要求",
+      "source_label": "四川大学就业指导中心企业招聘资料；天津大学就业指导中心2026-10-15宣讲记录",
+      "evidence_url": "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E",
+      "monitor_url": "https://job.sinopec.com/",
+      "markers": [
+        "中国石化"
+      ],
+      "next_action": "关注官方补录及新批次；不将旧招聘简章作为在招入口"
+    },
+    {
+      "id": "sinochem-gct-2027",
+      "group": "soe",
+      "name": "广州合成材料研究院有限公司（中国中化所属）",
+      "kind": "2027秋季校招（已发现招聘项目）",
+      "status": "官方招聘系统索引可见；实时报名状态待核实",
+      "cycle": "2026年9月发布的集团校招批次；具体截止时间待核实",
+      "scope": "广州；博士研究生",
+      "roles": "材料检测方法、数据分析与建模、可靠性研究",
+      "fit": "化工材料相邻方向，偏检测与可靠性；非直接计算催化",
+      "source_label": "中国中化招聘系统岗位索引；详情页需JavaScript",
+      "evidence_url": "https://wecruit.hotjob.cn/SU610b91ee0dcad4106ff11c21/pb/posDetail.html?postId=6aa352e242efacd5904b9b79&postType=campus",
+      "monitor_url": "https://sinochem.hotjob.cn/SU610b91ee0dcad4106ff11c21/pb/school.html?workPlaceCode=0%2F4%2F396",
+      "markers": [
+        "广州合成材料研究院"
+      ],
+      "next_action": "人工打开集团招聘系统核对博士岗位和投递状态"
+    },
+    {
+      "id": "basf-grow",
+      "group": "foreign",
+      "name": "巴斯夫（BASF）",
+      "kind": "成长毕业生计划及年轻人才项目",
+      "status": "常设人才项目；广州博士批次未确认",
+      "cycle": "官网公布项目机制；具体年度、岗位和时间以新公告为准",
+      "scope": "当前成长项目页面明确列出上海、本科或硕士；不满足已确认的广州博士目标",
+      "roles": "企业另设毕业生、实习及研发职业通道",
+      "fit": "化工业务相关，但当前成长计划不作为博士广州岗位推荐",
+      "source_label": "巴斯夫中国官网成长毕业生计划",
+      "evidence_url": "https://www.basf.com/cn/zh/careers/graduates/grow-program",
+      "monitor_url": "https://www.basf.com/cn/zh/careers/graduates/grow-program",
+      "markers": [
+        "成长",
+        "毕业生"
+      ],
+      "next_action": "关注新发布的广州研发岗位及博士适用的校招项目"
+    },
+    {
+      "id": "evonik-early-career",
+      "group": "foreign",
+      "name": "赢创（Evonik）",
+      "kind": "中国区应届生、实习及研发招聘通道",
+      "status": "常设招聘通道；广州年度计划未公布或未核实",
+      "cycle": "按岗位发布，未核实广州下一批时间",
+      "scope": "中国区；广州博士研发具体岗位待核实",
+      "roles": "化学工程、研发、催化剂相关业务",
+      "fit": "研究方向有交集，不能据此推断广州存在空缺",
+      "source_label": "赢创中国区官方职业页面",
+      "evidence_url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
+      "monitor_url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
+      "markers": [
+        "fresh graduates",
+        "research"
+      ],
+      "next_action": "跟踪中国区研发及应届生岗位，要求工作地点明确为广州"
+    },
+    {
+      "id": "clariant-early-career",
+      "group": "foreign",
+      "name": "科莱恩（Clariant）",
+      "kind": "学生与毕业生人才项目",
+      "status": "常设项目；广州年度博士计划未确认",
+      "cycle": "官网介绍实习及毕业生项目，广州批次日期待公布",
+      "scope": "全球项目；不代表广州有招聘名额",
+      "roles": "化学研发、生产技术及实习等人才通道",
+      "fit": "催化和特种化学品业务相关，具体岗位待核验",
+      "source_label": "科莱恩官网学生与毕业生栏目",
+      "evidence_url": "https://www.clariant.com/zh-CN/Careers/Students-and-Graduates/Students-Graduates",
+      "monitor_url": "https://www.clariant.com/zh-CN/Careers/Students-and-Graduates/Students-Graduates",
+      "markers": [
+        "毕业生",
+        "实习"
+      ],
+      "next_action": "关注中国区广州地点的博士研发或毕业生职位"
+    },
+    {
+      "id": "tinci-2027",
+      "group": "listed",
+      "name": "天赐材料（002709）",
+      "kind": "2027届秋季校园招聘（已公布计划）",
+      "status": "已核实招聘计划；剩余名额与报名有效性待核实",
+      "cycle": "2026-09-20 天津大学宣讲；报名截止时间未核实",
+      "scope": "广州；博士研发工程师计划10人（非实时剩余名额）",
+      "roles": "化学、应用化学、化学工程、材料、高分子及电池等专业",
+      "fit": "广州与博士学历、化工专业均有明确计划依据，优先跟踪具体研发方向",
+      "source_label": "天津大学就业指导中心：天赐材料2027届秋季校园招聘",
+      "evidence_url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
+      "monitor_url": "https://tinci.com/",
+      "markers": [
+        "天赐"
+      ],
+      "next_action": "通过企业正式校招系统核对博士研发岗位是否仍开放"
+    },
+    {
+      "id": "lushan-2027",
+      "group": "listed",
+      "name": "鹿山新材（603051）",
+      "kind": "2027届校园招聘（已公布计划）",
+      "status": "已核实招聘计划；实时报名状态待核实",
+      "cycle": "2026年9月高校发布；西安电子科技大学页面过期时间2026-12-28，仅为页面期限",
+      "scope": "广州；博士后与储备研究员各计划2名（非实时剩余名额）",
+      "roles": "半导体功能材料、UV减粘膜、高分子材料及化工相关",
+      "fit": "学历地点匹配，岗位偏高分子材料合成及应用，须核对研究经历要求",
+      "source_label": "新疆大学就业服务网2027届校招简章；西安电子科技大学就业信息网",
+      "evidence_url": "https://job.xju.edu.cn/Web/Employ/NetEmployDetails?5QaYUBfJklYdjL65fzklQQa9a3c135fcThP1PNmyfIw=.shtml",
+      "monitor_url": "https://www.cnlushan.com/",
+      "markers": [
+        "鹿山"
+      ],
+      "next_action": "核对企业人事正式招聘渠道、博士岗位及截止时间"
+    }
+  ]
+}
