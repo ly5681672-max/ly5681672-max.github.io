@@ -55,6 +55,12 @@ def main():
     text = " ".join(page.text)
     assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "career-ai-catalysis" in page.ids, "missing AI catalysis shortlist"
+    assert ("h2", "AI for Catalysis · 智能催化剂设计专项") in page.headings
+    for role in plans.get("position_evidence", []):
+        if role.get("ai_catalysis_focus"):
+            assert role.get("ai_fit"), "missing specific AI fit evidence"
+            assert " ".join(role["ai_fit"].split()) in " ".join(text.split()), "missing rendered AI fit evidence"
     assert "career-parttime" in page.ids, "missing independent computational part-time section"
     assert ("h2", "计算模拟与科研技术服务兼职") in page.headings
     assert ("h3", "计算技能匹配 · 岗位线索") in page.headings
