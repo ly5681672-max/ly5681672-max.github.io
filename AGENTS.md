@@ -23,6 +23,7 @@ This site is a customized personal academic site, not the upstream starter. Its 
 - 普通知识型页面沿用共享学术样式；职业规划等 `layout: page` 的 Markdown 知识页使用 `<div class="clearfix academic-knowledge" markdown="1">` 内容容器，以继承既有 `_sass/_academic-polish.scss` 排版；不要对带专用布局的页面盲目套用容器。
 - 每个知识主题使用清晰的二级或三级标题；默认可见区采用 **一句核心结论 + 少量加粗的关键判断/应用要点**。仅将长篇解释、例子、来源和详细规则放入原生 details；即使不展开也能理解主要知识。
 - 新增条目必须继承现有页面的标题、字重、主题色和间距；禁止新增独立装饰 CSS 来包装单篇笔记。先去重后增量更新，不覆盖旧条目或修改已确认的专业方向和筛选规则。
+- **职业规划与招聘页面共用视觉基准：** 职业规划保留 `clearfix academic-knowledge career-planning` 容器并加载 `assets/css/career-opportunities.css`；手机正文 .88rem、章节标题 1.2rem/600，沿用招聘页面紧凑字号、深蓝链接和轻分隔线。新增内容使用语义化 Markdown 标题、列表和原生折叠，禁止另设字号或内联样式；招聘快捷入口采用可换行网格。修改后检查实际页面，不以提交成功代替视觉验收。
 - 职业规划新增择业或面试知识时，沿用“岗位选择与发展判断 / 面试能力与案例准备”等已有主题；关键原则、面试方法名称与必要要点始终可见。归档后核查新增内容位置、旧内容保留、折叠边界以及页面实际渲染状态。
 
 ## Route your change
