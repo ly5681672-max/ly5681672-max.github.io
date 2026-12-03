@@ -5,6 +5,14 @@ on:
     # Daily 08:40 China Standard Time (00:40 UTC).
     - cron: "40 0 * * *"
   workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_career_jobs.py"
+      - "tests/test_update_career_jobs.py"
+      - "_data/career_job_sources.json"
+      - "_pages/career-opportunities.md"
+      - "assets/css/career-opportunities.css"
+      - ".github/workflows/career-opportunities-monitor.yml"
 
 permissions:
   contents: write
