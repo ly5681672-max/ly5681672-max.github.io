@@ -53,6 +53,13 @@ def main():
     for source in config.get("postdoc_sources", []):
         assert ("h4", source["name"]) in page.headings, "missing postdoc source: " + source["id"]
     text = " ".join(page.text)
+    assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
+    for role in plans.get("position_evidence", []):
+        assert "position-" + role["id"] in page.ids, "missing role evidence: " + role["id"]
+        for field in ("unit", "position", "location", "degree", "demand", "match", "gap", "status", "grade", "source_kind"):
+            assert role[field], "missing required role field: " + field
+            assert " ".join(role[field].split()) in " ".join(text.split()), "missing rendered role field: " + field
+
     for channel in plans["public_source_channels"]:
         assert channel["account"] in text, "missing channel: " + channel["id"]
     assert "<h3>优先关注" not in text, "HTML heading incorrectly rendered as text"
