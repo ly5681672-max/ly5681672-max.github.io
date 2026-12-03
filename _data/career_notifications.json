@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T12:18:44+00:00",
+  "updated_at": "2026-12-03T12:32:41+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -503,7 +503,7 @@
         "仅跟踪新批次博士研发岗位；不能因专业相近将硕士限定岗位推荐给博士。",
         "https://career.gdut.edu.cn/campus/view/id/1021176"
       ],
-      "source_state": "SOURCE_UNREADABLE",
+      "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
     "plan:sinopec-engineering-2027": {
@@ -521,7 +521,7 @@
         "工业催化、化学工程博士专业相关；需确认研发与工程设计职责、广州长期地点及现场出差。",
         "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E"
       ],
-      "source_state": "SOURCE_UNREADABLE",
+      "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
     "plan:sinochem-gct-2027": {
@@ -575,7 +575,7 @@
         "研究方向有交集，不能据此推断广州存在空缺",
         "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"
       ],
-      "source_state": "SOURCE_VISIBLE",
+      "source_state": "SOURCE_UNREADABLE",
       "deadline": ""
     },
     "plan:clariant-early-career": {
@@ -1164,6 +1164,36 @@
     }
   },
   "events": [
+    {
+      "id": "f086e481398cb6e1567ee0ca",
+      "key": "plan:evonik-early-career",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "赢创（Evonik） · 中国区应届生、实习及研发招聘通道",
+      "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:32:41+00:00",
+      "fallback": "career-foreign"
+    },
+    {
+      "id": "cfdbbbca50cf45efdbf936e4",
+      "key": "plan:sinopec-engineering-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中石化广州工程有限公司 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:32:41+00:00",
+      "fallback": "career-soe"
+    },
+    {
+      "id": "671b3fdf95f874c9c8fc0607",
+      "key": "plan:sinopec-guangzhou-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:32:41+00:00",
+      "fallback": "career-soe"
+    },
     {
       "id": "f55a2628a6d71c90fce4e658",
       "key": "plan:sinopec-guangzhou-2027",
