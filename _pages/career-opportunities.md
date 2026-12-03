@@ -2,19 +2,19 @@
 layout: page
 title: 央国企岗位与研究院动态
 permalink: /career-opportunities/
-description: 每日追踪广州及周边央企国企、研究院、博士与技术研发岗位
+description: 每日追踪广州央国企、研究院的催化化工博士与研发岗位
 nav: true
 nav_order: 4.5
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}">
 
-本模块根据你的职业方向，持续发现广东省广州市的央企、国企、研究院及技术中心招聘信息。重点覆盖能源电力、虚拟电厂、综合能源、石油化工、催化材料和人工智能科研应用。
+本模块以本站[个人简介](/)、[科研项目](/projects/)和[论文成果](/publications/)为专业背景依据，持续发现广州央企、国企、研究院及技术中心的催化化工研发机会。重点关注工业催化、计算催化、石油化工、化工新材料和 AI 辅助化工研发。
 
 <div class="career-jobs-summary">
   <p><strong>首选地点：</strong>广东省广州市</p>
   <p><strong>重点对象：</strong>央企总部及下属单位、国有企业、企业研究院、技术中心、博士后工作站</p>
-  <p><strong>岗位优先级：</strong>博士/博士后、科研研发、技术研究、算法与能源数字化岗位</p>
+  <p><strong>岗位优先级：</strong>博士/博士后、催化剂研发、计算化学、化工工艺和 AI 辅助化工研发岗位</p>
 </div>
 
 {% assign feed = site.data.career_job_updates %}
@@ -75,24 +75,27 @@ nav_order: 4.5
 
 ## 重点官方招聘入口
 
-以下入口用于每日发现后的二次核验。岗位详情、报名条件及截止日期以招聘单位原始公告为准。
+以下入口用于二次核验，岗位详情、报名条件及截止日期以用人单位原始公告为准。
 
-- [南方电网招聘平台](https://zhaopin.csg.cn/)
-- [国家电网招聘平台](https://zhaopin.sgcc.com.cn/)
 - [中国石化招聘平台](https://job.sinopec.com/)
-- [国家能源集团招聘平台](https://zhaopin.chnenergy.com.cn/)
-- [中国华能招聘平台](https://zhaopin.chng.com.cn/)
+- [中国石油官网](https://www.cnpc.com.cn/)
+- [中国中化官网](https://www.sinochem.com/)
+- [中国海油官网](https://www.cnooc.com.cn/)
+- [中石化（广东）高端材料研究院](https://gdgd.sinopec.com/gdgd/index.shtml)
+- [中科院广州化学有限公司招聘信息](https://www.gic.cas.cn/zpxx/zpxx/)
 - [国务院国资委](https://www.sasac.gov.cn/)
-- [中国公共招聘网](https://job.mohrss.gov.cn/)
 - [国聘网（招聘线索入口，需回溯官方公告）](https://www.iguopin.com/)
 
 ## 个人方向与岗位匹配标准
 
 | 方向 | 重点匹配岗位 |
 |---|---|
-| 能源电力与虚拟电厂 | 虚拟电厂、需求响应、综合能源、电力数字化、能源数据与平台研发 |
-| AI 与科研数字化 | AI+能源、科学计算、机器学习、算法研发、科研平台 |
-| 石油化工与催化材料 | 催化剂研发、工艺研发、计算催化、材料模拟、企业研究院 |
+| 工业催化与催化剂研发 | 异相催化、催化反应机理、分子筛、选择性氧化 |
+| 化学工程与炼化工艺 | 石油化工、精细化工、反应工程、工艺研发 |
+| 计算催化与 AI 辅助化工研发 | DFT、CatMAP、微观动力学、机器学习辅助催化剂设计 |
+| 化工新材料与低碳化学 | 材料模拟与研发、碳转化、绿色化工 |
+
+仅有通用算法或人工智能关键词、但无化工科研证据的岗位不予推荐。检索分数仅是关键词排序，不代表满足学历、专业、毕业时间和招聘有效期等硬性要求。
 
 ## 信息核验规则
 
