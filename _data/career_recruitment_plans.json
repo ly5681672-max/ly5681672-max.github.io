@@ -329,7 +329,12 @@
       "source_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/posDetail.html?postId=6a9a389aded00b8cb68fb838&postType=campus",
       "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
       "reviewed_on": "2026-12-03",
-      "priority": 2
+      "priority": 2,
+      "source_markers": [
+        "研发/工艺博士",
+        "界面化学",
+        "广州"
+      ]
     },
     {
       "id": "kingfa-process-2027",
@@ -347,7 +352,12 @@
       "source_url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
       "monitor_url": "https://kingfa.zhiye.com/",
       "reviewed_on": "2026-12-03",
-      "priority": 2
+      "priority": 2,
+      "source_markers": [
+        "研发工程师-化工工艺研究方向",
+        "工业催化",
+        "广州"
+      ]
     },
     {
       "id": "kingfa-finechem-2027",
@@ -365,7 +375,12 @@
       "source_url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
       "monitor_url": "https://kingfa.zhiye.com/",
       "reviewed_on": "2026-12-03",
-      "priority": 2
+      "priority": 2,
+      "source_markers": [
+        "研发工程师-精细化工方向",
+        "精细化工",
+        "广州"
+      ]
     },
     {
       "id": "scut-chen-ai",
@@ -383,7 +398,11 @@
       "source_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "reviewed_on": "2026-12-03",
-      "priority": 2
+      "priority": 2,
+      "source_markers": [
+        "博士后",
+        "催化探索"
+      ]
     },
     {
       "id": "scut-chen-electro",
@@ -401,7 +420,11 @@
       "source_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "reviewed_on": "2026-12-03",
-      "priority": 3
+      "priority": 3,
+      "source_markers": [
+        "博士后",
+        "醇醛"
+      ]
     }
   ],
   "position_evidence_policy": "逐岗记录公告明确的研究需求、实际地点范围、学历、匹配分析与缺口；仅作招聘计划/线索，不进入已核验在招清单。集团业务、论文及关键词不是岗位职责。来源URL保存在仓库；公开页面仅列招聘监测渠道，非已核验投递链接。"
