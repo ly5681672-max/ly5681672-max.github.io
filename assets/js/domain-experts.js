@@ -133,6 +133,22 @@
       ipa.title = "近似国际音标，尚未经本人或权威来源逐一核验";
       ipa.textContent = p.pronunciation_ipa;
       h.append(document.createTextNode(" "), ipa);
+      if (p.pronunciation_source) {
+        const source = document.createElement("a");
+        source.className = "domain-pronunciation-source";
+        source.href = p.pronunciation_source;
+        source.target = "_blank";
+        source.rel = "noopener noreferrer";
+        source.textContent = "读音依据";
+        source.title = p.pronunciation_basis || "查看读音依据";
+        h.append(document.createTextNode(" "), source);
+      }
+      if (p.pronunciation_basis) {
+        const basis = document.createElement("p");
+        basis.className = "domain-help";
+        basis.textContent = "音标说明：" + p.pronunciation_basis;
+        detail.append(basis);
+      }
     }
     detail.append(h);
     const address = document.createElement("p");
