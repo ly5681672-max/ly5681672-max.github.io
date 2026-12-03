@@ -2,84 +2,86 @@
   "generated_for": "广东省广州市",
   "lookback_days": 45,
   "official_domains": [
-    "zhaopin.csg.cn",
-    "csg.cn",
-    "csg.com.cn",
-    "job.sinopec.com",
     "sinopec.com",
-    "zhaopin.chnenergy.com.cn",
+    "cnpc.com.cn",
+    "sinochem.com",
+    "chemchina.com",
+    "cnooc.com.cn",
     "chnenergy.com.cn",
-    "zhaopin.sgcc.com.cn",
-    "sgcc.com.cn",
-    "zhaopin.chng.com.cn",
-    "chng.com.cn",
+    "gic.cas.cn",
+    "gic.ac.cn",
+    "gct.gz.cn",
+    "stc.ac.cn",
+    "gzlaohuasuo.com",
     "sasac.gov.cn",
-    "job.mohrss.gov.cn",
-    "gedi.com.cn"
+    "gz.gov.cn",
+    "job.mohrss.gov.cn"
   ],
   "discovery_domains": [
-    "iguopin.com",
-    "fenbi.com",
-    "shanganclaw.com",
-    "i.sjds.net",
-    "f.15386.cn",
-    "netlify.work"
+    "iguopin.com"
   ],
   "queries": [
-    "site:zhaopin.csg.cn 广州 博士 招聘 研究院",
-    "site:csg.cn 广州 博士 招聘 科研 人工智能 电力",
-    "site:job.sinopec.com 广州 研发 博士 招聘",
-    "site:sinopec.com 广州 石化 研究院 博士 招聘",
-    "site:zhaopin.chnenergy.com.cn 广州 博士 研究院 招聘",
-    "site:zhaopin.sgcc.com.cn 广州 博士 研究院 招聘",
-    "site:zhaopin.chng.com.cn 广州 博士 清洁能源 研究院 招聘",
-    "site:gedi.com.cn 广州 博士 招聘 研究院 人工智能 能源 数字化",
-    "广州 央企 国企 研究院 博士 招聘 能源 电力 人工智能 催化 化工",
-    "广州 博士 招聘 央企 研究院 电力 能源",
-    "广州 博士 招聘 国企 研究院 化工 催化",
-    "广州 博士后 招聘 人工智能 能源 国企",
-    "广州 研究院 研发工程师 招聘 央企",
-    "site:iguopin.com 广州 央企 国企 博士 招聘 研究院 能源 化工 人工智能"
+    "site:job.sinopec.com 广州 博士 工业催化 化工 招聘",
+    "site:sinopec.com 广州 高端材料 研究院 博士 招聘",
+    "site:sinopec.com 广州 工艺研发 催化 招聘",
+    "site:gic.cas.cn 招聘 博士 化工 研发",
+    "site:sinochem.com 广州 化工 材料 研发 招聘",
+    "site:stc.ac.cn 招聘 研发",
+    "广州 央企 国企 研究院 催化剂 研发 博士 招聘",
+    "广州 央企 国企 化学工程 工业催化 博士 招聘",
+    "广州 计算化学 DFT 微观动力学 博士 招聘 国企",
+    "广州 石油化工 炼化 工艺开发 博士 招聘",
+    "广州 化工 材料 机器学习 AI for Science 博士 招聘 国企",
+    "广州 化工 研究院 博士后 招聘",
+    "site:iguopin.com 广州 化工 催化 研发 博士"
   ],
   "industry_terms": {
-    "能源电力与虚拟电厂": [
-      "虚拟电厂",
-      "需求响应",
-      "负荷聚合",
-      "电力系统",
-      "电网",
-      "储能",
-      "综合能源",
-      "能源管理",
-      "新能源",
-      "电力交易",
-      "电力电子",
-      "配电网",
-      "能源数字化"
-    ],
-    "石油化工与催化材料": [
-      "石油",
-      "石化",
-      "炼化",
-      "化工",
+    "工业催化与催化剂研发": [
       "催化",
       "催化剂",
+      "工业催化",
+      "异相催化",
       "分子筛",
-      "材料研发",
-      "工艺研发",
-      "精细化工"
+      "环氧化",
+      "选择性氧化",
+      "加氢",
+      "催化裂化"
     ],
-    "人工智能与科研数字化": [
-      "人工智能",
-      "机器学习",
-      "大模型",
-      "算法",
-      "数据科学",
-      "数字化",
-      "智能计算",
-      "科学计算",
-      "计算模拟",
-      "AI"
+    "化学工程与炼化工艺": [
+      "化学工程",
+      "化工",
+      "石化",
+      "炼化",
+      "石油化工",
+      "精细化工",
+      "化学工艺",
+      "反应工程",
+      "工艺开发",
+      "化学品"
+    ],
+    "计算催化与AI辅助化工研发": [
+      "计算催化",
+      "计算化学",
+      "第一性原理",
+      "密度泛函",
+      "DFT",
+      "CatMAP",
+      "微观动力学",
+      "分子模拟",
+      "分子动力学",
+      "材料模拟",
+      "催化描述符"
+    ],
+    "化工新材料与低碳化学": [
+      "化工新材料",
+      "功能材料",
+      "高分子材料",
+      "高端化工材料",
+      "碳捕集",
+      "二氧化碳转化",
+      "CO2转化",
+      "电催化",
+      "化学储能"
     ]
   },
   "role_terms": [
@@ -110,5 +112,33 @@
     "花都区",
     "增城区",
     "从化区"
+  ],
+  "profile_basis": {
+    "source_files": [
+      "_pages/about.md",
+      "_pages/projects.md",
+      "_bibliography/papers.bib"
+    ],
+    "reviewed_on": "2026-12-03",
+    "summary": "化学工程博士；异相催化、DFT、CatMAP微观动力学、机器学习辅助催化剂设计；烯烃环氧化、选择性氧化、炼化与反应过程建模。仅使用本站公开科研资料和用户明确确认的广州就业地点。"
+  },
+  "method_terms": [
+    "机器学习",
+    "人工智能",
+    "AI for Science",
+    "深度学习",
+    "符号回归",
+    "SISSO",
+    "过程优化",
+    "反应器模拟"
+  ],
+  "excluded_terms": [
+    "虚拟电厂",
+    "负荷聚合",
+    "需求响应",
+    "电力交易",
+    "电网调度",
+    "配电网",
+    "电力系统"
   ]
 }
