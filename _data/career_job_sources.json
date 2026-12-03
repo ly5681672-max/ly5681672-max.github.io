@@ -15,7 +15,16 @@
     "gzlaohuasuo.com",
     "sasac.gov.cn",
     "gz.gov.cn",
-    "job.mohrss.gov.cn"
+    "job.mohrss.gov.cn",
+    "basf.com",
+    "basf.jobs",
+    "evonik.com",
+    "evonik.cn",
+    "evonik.wd3.myworkdayjobs.com",
+    "clariant.com",
+    "clariant.cn",
+    "tinci.com",
+    "cnlushan.com"
   ],
   "discovery_domains": [
     "iguopin.com"
@@ -33,7 +42,13 @@
     "广州 石油化工 炼化 工艺开发 博士 招聘",
     "广州 化工 材料 机器学习 AI for Science 博士 招聘 国企",
     "广州 化工 研究院 博士后 招聘",
-    "site:iguopin.com 广州 化工 催化 研发 博士"
+    "site:iguopin.com 广州 化工 催化 研发 博士",
+    "site:basf.jobs Guangzhou chemistry research jobs",
+    "site:evonik.com 广州 化工 研发 招聘",
+    "site:evonik.wd3.myworkdayjobs.com Guangzhou chemistry R&D",
+    "site:careers.clariant.com Guangzhou chemical research",
+    "site:tinci.com 广州 化工 研发 博士 招聘",
+    "site:cnlushan.com 广州 材料 研发 博士 招聘"
   ],
   "industry_terms": {
     "工业催化与催化剂研发": [
@@ -45,7 +60,10 @@
       "环氧化",
       "选择性氧化",
       "加氢",
-      "催化裂化"
+      "催化裂化",
+      "catalyst",
+      "catalysis",
+      "heterogeneous catalysis"
     ],
     "化学工程与炼化工艺": [
       "化学工程",
@@ -57,7 +75,11 @@
       "化学工艺",
       "反应工程",
       "工艺开发",
-      "化学品"
+      "化学品",
+      "chemical engineering",
+      "chemical process",
+      "petrochemical",
+      "process development"
     ],
     "计算催化与AI辅助化工研发": [
       "计算催化",
@@ -70,7 +92,11 @@
       "分子模拟",
       "分子动力学",
       "材料模拟",
-      "催化描述符"
+      "催化描述符",
+      "computational chemistry",
+      "microkinetic",
+      "density functional theory",
+      "molecular simulation"
     ],
     "化工新材料与低碳化学": [
       "化工新材料",
@@ -81,7 +107,11 @@
       "二氧化碳转化",
       "CO2转化",
       "电催化",
-      "化学储能"
+      "化学储能",
+      "polymer materials",
+      "chemical materials",
+      "specialty chemicals",
+      "carbon capture"
     ]
   },
   "role_terms": [
@@ -109,7 +139,14 @@
     "校园宣讲",
     "校园招聘补录",
     "实习招聘",
-    "实习生招聘"
+    "实习生招聘",
+    "graduate",
+    "career",
+    "job",
+    "research scientist",
+    "research engineer",
+    "internship",
+    "recruitment"
   ],
   "guangzhou_terms": [
     "广州",
@@ -124,7 +161,9 @@
     "白云区",
     "花都区",
     "增城区",
-    "从化区"
+    "从化区",
+    "Guangzhou",
+    "guangzhou"
   ],
   "profile_basis": {
     "source_files": [
@@ -163,7 +202,11 @@
     "广州 化工 国企 研究院 秋招 春招 应届",
     "广州 催化 化学工程 博士 校招 提前批 补录",
     "广州 化工 研究院 博士 实习 招聘",
-    "site:iguopin.com 广州 化工 校园招聘 博士"
+    "site:iguopin.com 广州 化工 校园招聘 博士",
+    "site:basf.com 广州 化工 校园招聘",
+    "site:evonik.com Guangzhou graduate chemistry",
+    "site:tinci.com 广州 校园招聘 博士",
+    "site:cnlushan.com 广州 校园招聘 化工"
   ],
   "campus_terms": [
     "校园招聘",
@@ -177,6 +220,93 @@
     "秋季招聘",
     "春季招聘",
     "校园宣讲",
-    "校园招聘补录"
+    "校园招聘补录",
+    "campus recruitment",
+    "graduate program",
+    "graduate programme",
+    "fresh graduate",
+    "new graduates"
+  ],
+  "employer_groups": [
+    {
+      "id": "soe",
+      "title": "每日央国企岗位动态",
+      "domains": [
+        "sinopec.com",
+        "cnpc.com.cn",
+        "sinochem.com",
+        "chemchina.com",
+        "cnooc.com.cn",
+        "chnenergy.com.cn",
+        "gic.cas.cn",
+        "gic.ac.cn",
+        "gct.gz.cn",
+        "stc.ac.cn",
+        "gzlaohuasuo.com"
+      ],
+      "note": "央国企及其研究单位，保留原有监测来源；具体招聘主体仍须核验。"
+    },
+    {
+      "id": "foreign",
+      "title": "每日外企岗位动态",
+      "companies": [
+        {
+          "name": "巴斯夫 BASF",
+          "domains": [
+            "basf.com",
+            "basf.jobs"
+          ],
+          "evidence": "https://www.basf.com/cn/zh/legal/contact",
+          "careers": "https://www.basf.com/cn/zh/careers"
+        },
+        {
+          "name": "赢创 Evonik",
+          "domains": [
+            "evonik.com",
+            "evonik.cn",
+            "evonik.wd3.myworkdayjobs.com"
+          ],
+          "evidence": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
+          "careers": "https://careers.evonik.com/zh"
+        },
+        {
+          "name": "科莱恩 Clariant",
+          "domains": [
+            "clariant.com",
+            "clariant.cn"
+          ],
+          "evidence": "https://www.clariant.com/zh-CN/Company",
+          "careers": "https://careers.clariant.com/"
+        }
+      ],
+      "note": "外资化工集团及其在华用人单位；实际广州工作地点须由岗位原公告确认。"
+    },
+    {
+      "id": "listed",
+      "title": "每日上市企业动态",
+      "companies": [
+        {
+          "name": "广州天赐高新材料股份有限公司",
+          "stock_code": "002709",
+          "exchange": "深圳证券交易所",
+          "domains": [
+            "tinci.com"
+          ],
+          "evidence": "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900022986&stockCode=002709",
+          "careers": "https://tinci.com/pages_229/"
+        },
+        {
+          "name": "广州鹿山新材料股份有限公司",
+          "stock_code": "603051",
+          "exchange": "上海证券交易所",
+          "domains": [
+            "cnlushan.com"
+          ],
+          "evidence": "https://www.sse.com.cn/assortment/stock/areatrade/area/detail.shtml?eqid=e272d792000000ef00000004642e7fd7",
+          "careers": "https://www.cnlushan.com/"
+        }
+      ],
+      "note": "境内上市化工及新材料企业为首批来源；上市与国有、外资属性并不互斥，本栏目按已核验的上市集团来源归类，不推断实际招聘法人本身上市。"
+    }
   ]
 }
