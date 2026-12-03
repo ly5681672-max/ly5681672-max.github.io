@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-03",
   "location_priority": "广东省广州市",
-  "note": "按本人博士、硕士研究方向及实际工作地点广州建立的目标单位观察名单；集团技术匹配与广州真实岗位分开核验。",
+  "note": "按本人博士、硕士研究方向及实际工作地点广州建立的目标单位观察名单；集团技术匹配与广州真实岗位分开核验。 首选央国企研究院、设计院和技术中心；单位跟踪顺序并非岗位匹配等级或录用概率。",
   "units": [
     {
       "id": "sinopec-guangdong-materials",
@@ -14,7 +14,7 @@
         "特种助剂",
         "废旧塑料循环利用"
       ],
-      "fit": "拓展观察：仅在具体岗位涉及催化反应、催化剂设计、计算化学或相关工艺研发时提高优先级。优先关注化工研发、材料设计与机器学习辅助材料研发；计算催化岗位是否存在须核实。",
+      "fit": "重点观察其绿色化工、功能材料合成中的热催化及计算设计需求；官网主要研究方向偏材料，不能认定有环氧化或DFT岗位。",
       "watch_roles": [
         "化工材料研发",
         "计算模拟与材料设计",
@@ -29,7 +29,9 @@
       ],
       "evidence_note": "官网确认研究领域与广州注册地；岗位为建议关注方向，不是现有空缺。",
       "research_priority": 1,
-      "group": "soe"
+      "group": "soe",
+      "institute_type": "央企应用型研究院",
+      "watch_rank": 2
     },
     {
       "id": "sinopec-guangzhou-engineering",
@@ -42,11 +44,11 @@
         "技术开发与工程转化",
         "加氢工艺"
       ],
-      "fit": "相关方向：催化工艺产业化、反应动力学与过程模拟，优先氧化工艺和催化剂应用。现有加氢业务证据仅说明工程能力，不是环氧化岗位依据。",
+      "fit": "首选跟踪：CatMAP/MKMCXX反应动力学可向工艺模型、催化反应工程迁移；并非等同工业反应器设计经验。优先研发与技术开发，核实广州长期地点及现场出差。",
       "watch_roles": [
-        "催化工艺技术开发",
-        "反应动力学与过程模拟",
-        "氧化工艺研发（待核实）"
+        "炼化工艺设计A岗（博士）",
+        "石油炼制反应动力学博士后",
+        "化学反应工程技术研究"
       ],
       "status": "TARGET_WATCH",
       "sources": [
@@ -61,11 +63,25 @@
         {
           "label": "公司参与的加氢工艺路线研究",
           "url": "https://qikan.lpec.sinopec.com/lyjsygc/CN/abstract/abstract863.shtml"
+        },
+        {
+          "label": "官方博士后工作站（反应动力学方向）",
+          "url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"
+        },
+        {
+          "label": "2027届校招（吉林大学就业网）",
+          "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=3061d01e4dc94185a3d23ee20a95ffde"
+        },
+        {
+          "label": "公开岗位表转载",
+          "url": "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568"
         }
       ],
-      "evidence_note": "单位科研与工程方向有公开依据，岗位为研究建议，实际工作地可能涉及项目现场。",
+      "evidence_note": "2027届博士炼化工艺设计岗有公开招聘表线索；官网另有反应动力学博士后招聘说明。均不认定当前在招。",
       "research_priority": 2,
-      "group": "soe"
+      "group": "soe",
+      "institute_type": "央企设计院／技术开发平台",
+      "watch_rank": 1
     },
     {
       "id": "sinopec-guangzhou-petrochemical",
@@ -93,11 +109,17 @@
         {
           "label": "广州石化加氢裂化装置采购公告（业务证据，非招聘）",
           "url": "https://ec.sinopec.com/f/supp/notice/bidNotice.do?id=4BA591F80912107332F0E4356F5D87ED"
+        },
+        {
+          "label": "2027届校招（广东工业大学就业网）",
+          "url": "https://career.gdut.edu.cn/campus/view/id/1021176"
         }
       ],
-      "evidence_note": "仅作为炼化企业观察对象，未确认博士招聘岗位。",
+      "evidence_note": "2027届计划工艺技术岗17人，限硕研、本科；不能作为博士可投岗位。仅跟踪后续博士研发与技术中心招聘。",
       "research_priority": 2,
-      "group": "soe"
+      "group": "soe",
+      "institute_type": "央企炼化技术平台",
+      "watch_rank": 5
     },
     {
       "id": "cas-guangzhou-chemistry",
@@ -110,7 +132,7 @@
         "化学应用研究",
         "成果产业化"
       ],
-      "fit": "拓展观察：仅在具体岗位涉及催化反应、催化剂设计、计算化学或相关工艺研发时提高优先级。适合关注化学研发、化工新材料及博士后科研；是否直接开展计算催化或机器学习辅助研发待核实。",
+      "fit": "关注精细化工技术创新、企业博士后及成果转化；现有公开方向偏精细化学品和新材料，须确认热催化计算课题；具体合同主体及股权层级待核实。",
       "watch_roles": [
         "化工新材料研发",
         "精细化工研发",
@@ -133,7 +155,9 @@
       ],
       "evidence_note": "官方简介与招聘栏目可追溯，未确认当前有效岗位。",
       "research_priority": 1,
-      "group": "soe"
+      "group": "soe",
+      "institute_type": "国有科研转制企业",
+      "watch_rank": 3
     },
     {
       "id": "sinochem-guangzhou-materials",
@@ -159,7 +183,9 @@
       ],
       "evidence_note": "官网确认集团归属及主营业务；不是已确认招聘。",
       "research_priority": 1,
-      "group": "soe"
+      "group": "soe",
+      "institute_type": "央企研究院（检测评价为主）",
+      "watch_rank": 8
     },
     {
       "id": "evonik-hppo",
@@ -252,6 +278,108 @@
         }
       ],
       "evidence_note": "观察名单，不代表现有在招岗位或博士后名额。"
+    },
+    {
+      "id": "cnpc-hqcec-guangdong",
+      "name": "广东寰球广业工程有限公司",
+      "ownership": "中国石油集团所属工程企业（原广东省石油化工设计院）",
+      "location": "广州天河区黄埔大道中199号；具体项目地点待确认",
+      "focus": [
+        "石化工程设计",
+        "化工工艺",
+        "工程总承包"
+      ],
+      "watch_roles": [
+        "化工工艺设计",
+        "工艺计算与流程模拟",
+        "技术开发（待核实）"
+      ],
+      "fit": "设计院重点观察：化工及反应动力学基础可迁移至工艺计算与技术开发；未核实博士专项研发需求，不能推定岗位使用DFT。",
+      "status": "TARGET_WATCH",
+      "research_priority": 2,
+      "group": "soe",
+      "institute_type": "央企化工设计院",
+      "watch_rank": 4,
+      "sources": [
+        {
+          "label": "广东工业大学就业网单位介绍",
+          "url": "https://career.gdut.edu.cn/company/view/id/1188893"
+        },
+        {
+          "label": "广州大学就业网单位资料",
+          "url": "https://jy.gzhu.edu.cn/index.php/web/Index/company-job?id=68205"
+        },
+        {
+          "label": "中国石油官网",
+          "url": "https://www.cnpc.com.cn/"
+        }
+      ],
+      "evidence_note": "核实单位属性和广州办公地址；未核实当前博士工艺研发空缺。"
+    },
+    {
+      "id": "poly-gde-guangzhou",
+      "name": "中国轻工业广州工程有限公司",
+      "ownership": "中国保利—中轻集团—中国海诚全资子公司",
+      "location": "广州；官方化工工艺岗位要求全国项目出差",
+      "focus": [
+        "化工医药工程",
+        "工程设计",
+        "技术方案与工程咨询"
+      ],
+      "watch_roles": [
+        "化工工艺设计",
+        "工程技术开发（待核实）"
+      ],
+      "fit": "化工设计专业相关；公开职责偏工艺制图、计算及项目协调，不属于已确认催化剂计算设计岗位，博士能力利用率需评估。",
+      "status": "TARGET_WATCH",
+      "research_priority": 2,
+      "group": "soe",
+      "institute_type": "央企轻工化工设计院",
+      "watch_rank": 6,
+      "sources": [
+        {
+          "label": "企业官方简介",
+          "url": "https://www.gdecn.com/index.php/About/index"
+        },
+        {
+          "label": "官方招聘栏目",
+          "url": "https://www.gdecn.com/index.php/Recruitment/index"
+        }
+      ],
+      "evidence_note": "官网列应届化工工艺设计岗；报名期及博士待遇未明确。"
+    },
+    {
+      "id": "gz-chemical-rd-design",
+      "name": "广州化工研究设计院有限公司",
+      "ownership": "市属改制科研院所；现行集团股权待核实",
+      "location": "广州；具体工作地址待核实",
+      "focus": [
+        "精细化工",
+        "聚合物与涂料",
+        "中试与技术服务"
+      ],
+      "watch_roles": [
+        "精细化工研发",
+        "化工技术开发",
+        "热催化计算（待核实）"
+      ],
+      "fit": "地方研究设计院观察：化工与成果转化相关，但公开方向偏胶黏剂、涂料及高分子，热催化/AI筛选岗位尚无证据，低于直接催化研发。",
+      "status": "TARGET_WATCH",
+      "research_priority": 1,
+      "group": "soe",
+      "institute_type": "地方化工研究设计院（归属待复核）",
+      "watch_rank": 7,
+      "sources": [
+        {
+          "label": "企业公开招聘平台介绍（辅助线索）",
+          "url": "https://www.izhanchi.com/company-detail/100930590"
+        },
+        {
+          "label": "广州市政府公开单位名录",
+          "url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_8902466.html"
+        }
+      ],
+      "evidence_note": "单位存在及化工背景有公开线索；当前国资股权、研发地点及博士岗位均待复核。"
     }
   ]
 }
