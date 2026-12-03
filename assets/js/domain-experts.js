@@ -143,14 +143,14 @@
         source.title = p.pronunciation_basis || "查看读音依据";
         h.append(document.createTextNode(" "), source);
       }
-      if (p.pronunciation_basis) {
-        const basis = document.createElement("p");
-        basis.className = "domain-help";
-        basis.textContent = "音标说明：" + p.pronunciation_basis;
-        detail.append(basis);
-      }
     }
     detail.append(h);
+    if (p.pronunciation_ipa && p.pronunciation_basis) {
+      const basis = document.createElement("p");
+      basis.className = "domain-help";
+      basis.textContent = "音标说明：" + p.pronunciation_basis;
+      detail.append(basis);
+    }
     const address = document.createElement("p");
     address.textContent = "推荐称呼：" + p.preferred_address.label + "（" + p.preferred_address.status + "） ";
     address.append(pronounceButton(p, true));
