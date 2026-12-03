@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:03:17+00:00",
+  "generated_at": "2026-12-03T04:06:45+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -10,7 +10,7 @@
     "reviewed_on": "2026-12-03",
     "summary": "化学工程博士；异相催化、DFT、CatMAP微观动力学、机器学习辅助催化剂设计；烯烃环氧化、选择性氧化、炼化与反应过程建模。仅使用本站公开科研资料和用户明确确认的广州就业地点。"
   },
-  "lookback_days": 45,
+  "lookback_days": 365,
   "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
   "queries_succeeded": 13,
   "queries_total": 13,
