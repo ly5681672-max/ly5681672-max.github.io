@@ -168,14 +168,22 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
 def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
-    engines = ("google", "bing")
-    report = {"queries_total": len(config["queries"]) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0}
+    engines = ("google",)
+    report = {"queries_total": len(config["queries"]) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0, "sample_publishers": []}
     for engine in engines:
       for query in config["queries"]:
         try:
             root = ET.fromstring(fetch_feed(query, engine))
             report["queries_succeeded"] += 1
             for item in root.findall("./channel/item"):
+                source_node = item.find("source")
+                source_url = source_node.attrib.get("url", "") if source_node is not None else ""
+                if len(report["sample_publishers"]) < 40:
+                    report["sample_publishers"].append({
+                        "title": strip_html(item.findtext("title", ""))[:160],
+                        "publisher": strip_html(source_node.text if source_node is not None else ""),
+                        "publisher_domain": (urlparse(source_url).hostname or "").lower(),
+                    })
                 record = item_to_record(item, query, config, now)
                 if record:
                     record["search_engine"] = engine
