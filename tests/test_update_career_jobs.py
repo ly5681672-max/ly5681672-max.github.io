@@ -291,5 +291,13 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             self.assertEqual(result["recruitment_status"], "ANNOUNCED_OPEN")
 
 
+    def test_ai_catalysis_discovery_not_generic_ai(self):
+        for title in ("广州AI for Catalysis研发博士招聘", "广州催化剂智能建模研发", "广州AI催化研发工程师"):
+            self.assertIn("计算催化与AI辅助化工研发", mod.classify(title, self.config))
+            self.assertEqual(mod.research_priority(title, self.config), 2)
+        self.assertEqual(mod.classify("广州通用人工智能算法工程师招聘", self.config), [])
+        self.assertEqual(mod.research_priority("广州烯烃环氧化AI催化剂设计", self.config), 4)
+
+
 if __name__ == "__main__":
     unittest.main()
