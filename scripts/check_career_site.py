@@ -94,6 +94,8 @@ def main():
 
 
     assert "career-consideration" in page.ids, "missing overlapping role consideration list"
+    role_ids = [role["id"] for role in plans.get("position_evidence", [])]
+    assert len(role_ids) == len(set(role_ids)), "duplicate position evidence ID"
     for role in plans.get("position_evidence", []):
         included = role.get("consideration_eligible") is True
         assert ("consider-" + role["id"] in page.ids) == included, "consideration mismatch: " + role["id"]
