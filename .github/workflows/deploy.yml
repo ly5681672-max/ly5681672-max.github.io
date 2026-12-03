@@ -13,6 +13,8 @@ on:
       - "scripts/update_career_notifications.py"
       - "tests/test_update_career_notifications.py"
       - "scripts/check_career_site.py"
+      - "scripts/sync_career_calendar.py"
+      - "tests/test_sync_career_calendar.py"
       - "_data/career_notifications.json"
       - "_data/career_job_sources.json"
       - "_data/career_recruitment_plans.json"
@@ -66,6 +68,8 @@ on:
       - "scripts/update_career_notifications.py"
       - "tests/test_update_career_notifications.py"
       - "scripts/check_career_site.py"
+      - "scripts/sync_career_calendar.py"
+      - "tests/test_sync_career_calendar.py"
       - "_data/career_notifications.json"
       - "_data/career_job_sources.json"
       - "_data/career_recruitment_plans.json"
@@ -169,6 +173,10 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Synchronize career calendar archives
+        run: |
+          python3 -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
+          python3 scripts/sync_career_calendar.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
