@@ -3,7 +3,7 @@ layout: page
 title: 意向企业动态
 permalink: /career-opportunities/
 description: 广州、深圳及周边央国企研究院、设计院及博士后科研工作站的热催化与计算催化博士研发机会
-nav: true
+nav: false
 nav_order: 4.5
 ---
 
@@ -38,6 +38,29 @@ nav_order: 4.5
   <p class="career-jobs-meta"><strong>{{ confirmed_roles.size }}</strong> 条通过专业匹配核验的岗位线索（报名状态另行核实）。</p>
   <p><strong>专业边界：明确排除电催化。</strong></p><details class="career-more"><summary>完整专业筛选范围</summary><p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p></details>
 </div>
+
+<section class="career-employer-section" id="career-consideration">
+<h2>值得考虑 · 专业相关岗位</h2>
+<p class="career-jobs-meta">有实质专业交集即可考虑，不要求完全同一反应或同时使用所有计算工具。以下是岗位线索，不等同当前在招；具体资格、地点和课题以原文及招聘方确认结果为准。</p>
+{% assign all_candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true %}
+{% assign soe_candidates = all_candidates | where: "group", "soe" | sort: "overlap_level" %}
+{% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | sort: "overlap_level" %}
+{% assign postdoc_candidates = all_candidates | where: "group", "postdoc" | sort: "overlap_level" %}
+{% assign candidates = soe_candidates | concat: other_candidates | concat: postdoc_candidates %}
+{% for role in candidates %}
+<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
+<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
+<p class="career-role-position">{{ role.position | escape }}</p>
+<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
+<p><strong>地点：</strong>{{ role.location | escape }}</p>
+<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
+<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
+<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
+</article>
+{% else %}
+<p>暂无具备专业交集证据的岗位线索。</p>
+{% endfor %}
+</section>
 
 <section class="career-employer-section" id="career-application-calendar">
 <h2>年度招聘投递日历</h2>
@@ -84,31 +107,9 @@ nav_order: 4.5
 <p class="career-jobs-meta">下一年度具体报名日以正式新公告为准；历史日期仅用于提前准备，不代表该企业当前有匹配岗位。</p>
 </section>
 
-<section class="career-employer-section" id="career-consideration">
-<h2>值得考虑 · 专业相关岗位</h2>
-<p class="career-jobs-meta">有实质专业交集即可考虑，不要求完全同一反应或同时使用所有计算工具。以下是岗位线索，不等同当前在招；具体资格、地点和课题以原文及招聘方确认结果为准。</p>
-{% assign all_candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true %}
-{% assign soe_candidates = all_candidates | where: "group", "soe" | sort: "overlap_level" %}
-{% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | sort: "overlap_level" %}
-{% assign postdoc_candidates = all_candidates | where: "group", "postdoc" | sort: "overlap_level" %}
-{% assign candidates = soe_candidates | concat: other_candidates | concat: postdoc_candidates %}
-{% for role in candidates %}
-<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
-<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
-<p class="career-role-position">{{ role.position | escape }}</p>
-<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
-<p><strong>地点：</strong>{{ role.location | escape }}</p>
-<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
-<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
-<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
-</article>
-{% else %}
-<p>暂无具备专业交集证据的岗位线索。</p>
-{% endfor %}
-</section>
-
 <section class="career-employer-section" id="career-weekly-review">
 <h2>每周深度调研 · 网站更新记录</h2>
+<details class="career-source-fold"><summary>展开调研记录</summary>
 {% assign weekly = site.data.career_recruitment_plans.weekly_review %}
 {% if weekly and weekly.reviewed_on %}
 <p class="career-jobs-meta">实际完成日期：{{ weekly.reviewed_on | escape }}</p>
@@ -120,6 +121,7 @@ nav_order: 4.5
 <p>尚未完成按本版最高标准执行的首次周度深度调研；已有岗位与原始资料继续保留，不虚构调研日期或成果。</p>
 {% endif %}
 <p class="career-jobs-meta">每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。</p>
+</details>
 </section>
 
 <section class="career-employer-section" id="career-institutes">

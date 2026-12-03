@@ -3,7 +3,7 @@ layout: page
 title: 近期动态
 permalink: /news/
 description: 已核验的论文发表、学术报告与科研进展
-nav: true
+nav: false
 nav_order: 5
 ---
 

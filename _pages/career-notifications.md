@@ -3,7 +3,7 @@ layout: page
 title: 招聘通知
 permalink: /career-notifications/
 description: 个人网站招聘监测的新增线索、状态变化、报名截止及历史通知
-nav: true
+nav: false
 nav_order: 4.6
 ---
 

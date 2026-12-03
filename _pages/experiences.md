@@ -3,7 +3,7 @@ layout: page
 permalink: /experiences/
 title: 学术经历
 description: Work, education, and research funding.
-nav: true
+nav: false
 nav_order: 3
 ---
 

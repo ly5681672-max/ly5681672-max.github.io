@@ -3,7 +3,7 @@ layout: page
 permalink: /talks/
 title: 学术报告
 description: Invited talks, conference presentations, and seminars.
-nav: true
+nav: false
 nav_order: 4
 ---
 

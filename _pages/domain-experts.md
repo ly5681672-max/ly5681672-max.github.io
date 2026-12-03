@@ -3,7 +3,7 @@ layout: page
 title: 领域专家与知识图谱
 permalink: /domain-experts/
 description: AI 与催化知识学习、烯烃环氧化领域专家的研究图谱与论文追踪
-nav: true
+nav: false
 nav_order: 5
 ---
 

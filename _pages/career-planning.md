@@ -3,7 +3,7 @@ layout: page
 permalink: /career-planning/
 title: 职业规划
 description: 热催化与智能催化剂设计 · 优质岗位筛选与职业发展
-nav: true
+nav: false
 nav_order: 3.5
 ---
 
@@ -28,11 +28,11 @@ nav_order: 3.5
   </dl>
   <p><strong>严格推荐标准：</strong>以具体科研岗位找企业；必须有明确岗位原文、个人科研优势与真实地点依据。上海石化院 AI 多相催化为标杆；企业业务相关但岗位不匹配（如业务经理）不推荐。</p>
   <p class="career-decision-boundary"><strong>专业硬边界：</strong>明确排除电催化；常规制图、检测及长期驻场不优先。核实学历资格与实际地点。</p>
-  <nav class="career-decision-links" aria-label="招聘与调研快捷入口">
-    <a href="/career-opportunities/#career-institutes">央国企研究院与设计院 <span aria-hidden="true">→</span></a>
-    <a href="/career-opportunities/#career-ai-catalysis">AI 热催化专项 <span aria-hidden="true">→</span></a>
-    <a href="/career-opportunities/#career-postdoc">博士后机会 <span aria-hidden="true">→</span></a>
-    <a href="/career-notifications/">招聘通知 <span aria-hidden="true">→</span></a>
+  <nav class="career-decision-links" aria-label="职业规划快捷入口">
+    <a href="/career-opportunities/#career-match">精准招聘岗位 →</a>
+    <a href="/career-opportunities/">意向企业动态 →</a>
+    <a href="/career-opportunities/#career-application-calendar">年度投递日历 →</a>
+    <a href="#career-interview">面试知识库 →</a>
   </nav>
 </section>
 
@@ -276,8 +276,9 @@ nav_order: 3.5
 <p class="career-job-meta">{{ item.employer | escape }} · {{ item.role | escape }} · {{ item.location | escape }}</p>
 <p class="career-job-meta">{{ item.topic | escape }} · {{ item.kind | escape }} · {{ item.updated_on | escape }}</p>
 <p><strong>考察重点：</strong>{{ item.intent | escape }}</p>
-<p><strong>回答要点</strong></p>
+<details class="career-more"><summary>回答要点</summary>
 <ul>{% for point in item.answer %}<li>{{ point | escape }}</li>{% endfor %}</ul>
+</details>
 <details class="career-more">
 <summary>深入追问、科研结合与证据来源</summary>
 <ul>{% for question in item.followups %}<li>{{ question | escape }}</li>{% endfor %}</ul>
