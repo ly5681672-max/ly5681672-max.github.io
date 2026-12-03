@@ -1,0 +1,38 @@
+---
+layout: page
+title: 招聘通知
+permalink: /career-notifications/
+description: 个人网站招聘监测的新增线索、状态变化、报名截止及历史通知
+nav: true
+nav_order: 4.6
+---
+
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}">
+
+<div class="career-dashboard" id="career-notification-center">
+{% assign notifications = site.data.career_notifications %}
+<p><a href="{{ '/career-opportunities/' | relative_url }}">返回意向企业动态</a> · <a href="{{ '/career-opportunities/#career-institutes' | relative_url }}">央国企研究院与设计院</a> · <a href="{{ '/career-opportunities/#career-ai-catalysis' | relative_url }}">AI 热催化专项</a></p>
+<p>仅站内通知。基于既有招聘监测及岗位资料的实际变化，按时间倒序显示；历史事件不代表当前在招。不开启浏览器推送，不需要 ChatGPT 通知或第三方服务。</p>
+<p class="career-jobs-meta">监测更新：{{ notifications.updated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日监测，周度深度更新资料后随监测同步。已读状态仅保存在当前浏览器。</p>
+<div class="career-notification-toolbar" aria-label="通知筛选">
+  <button type="button" id="career-notifications-all" aria-pressed="true">全部</button>
+  <button type="button" id="career-notifications-unread" aria-pressed="false">仅未读</button>
+  <button type="button" id="career-notifications-read-all">全部标为已读</button>
+  <span id="career-notifications-count" role="status" aria-live="polite"></span>
+</div>
+<p id="career-notifications-empty" hidden>暂无未读通知。</p>
+{% for event in notifications.events %}
+{% assign current = notifications.snapshot[event.key] %}
+{% assign target = event.fallback | default: "career-match" %}
+{% if current %}{% assign target = current.anchor %}{% endif %}
+<article class="career-job-card career-notification-item" id="notification-{{ event.id | escape }}" data-notice-id="{{ event.id | escape }}">
+  <p class="career-job-meta"><time datetime="{{ event.at | escape }}">{{ event.at | date: "%Y-%m-%d %H:%M" }}</time> · {{ event.label | escape }} <span class="career-notification-state"></span></p>
+  <h3>{{ event.title | escape }}</h3>
+  <p>{{ event.detail | escape }}</p>
+  <p><a data-notice-open href="{{ '/career-opportunities/' | relative_url }}#{{ target | escape }}">查看当前详情</a> · <button type="button" data-notice-read>标为已读</button></p>
+</article>
+{% else %}
+<p>暂无历史通知，后续监测发现实际变化后自动展示。</p>
+{% endfor %}
+<noscript><p>已读状态与筛选需要启用 JavaScript；通知正文仍可阅读。</p></noscript>
+</div>

@@ -12,6 +12,7 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
+  <p><a data-career-notification-link href="{{ '/career-notifications/' | relative_url }}"><strong>招聘通知中心</strong></a> · 新增、变化与报名截止记录</p>
   <p class="career-focus"><strong>广州 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
   <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
@@ -112,7 +113,7 @@ nav_order: 4.5
 {% endcase %}
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "research_priority" | reverse %}
 {% for job in jobs %}
-<article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
+<article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
@@ -187,7 +188,7 @@ nav_order: 4.5
 {% endif %}
 {% for plan in selected_plans %}
 {% assign check = feed.plan_channel_checks[plan.id] %}
-<article class="career-job-card career-plan">
+<article class="career-job-card career-plan" id="plan-{{ plan.id | escape }}">
   <h4><strong class="career-unit-name">{{ plan.name | escape }}</strong> <small>· {{ plan.kind | escape }}</small></h4>
   <p class="career-plan-status">{{ plan.status | escape }}</p>
   <p>{{ plan.scope | escape }}</p>
@@ -239,7 +240,7 @@ nav_order: 4.5
 <h3>已核验在招博士后</h3>
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", "postdoc" | sort: "research_priority" | reverse %}
 {% for job in jobs %}
-<article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
+<article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
@@ -294,7 +295,7 @@ nav_order: 4.5
 {% assign postdoc_sources = site.data.career_job_sources.postdoc_sources | sort: "research_priority" | reverse %}
 {% for source in postdoc_sources %}
 {% assign check = feed.postdoc_source_checks[source.id] %}
-<article class="career-job-card career-postdoc-source">
+<article class="career-job-card career-postdoc-source" id="source-{{ source.id | escape }}">
 <h4><strong class="career-unit-name">{{ source.name | escape }}</strong></h4>
 <p>{{ source.direction | escape }}</p>
 <p class="career-jobs-meta">{% case source.research_priority %}{% when 4 %}首选环氧化{% when 3 %}次选氧化催化{% when 2 %}相关研究方向{% else %}拓展观察{% endcase %}</p>

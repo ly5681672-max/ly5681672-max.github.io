@@ -112,6 +112,8 @@ nav_order: 3.5
 
 ## 二、每日意向企业动态
 
+[招聘通知中心](/career-notifications/)：查看本站新增岗位线索、状态变化和报名截止提醒；支持浏览器本地已读状态，不依赖 ChatGPT 提醒。
+
 <nav class="career-quick-nav" aria-label="每日意向企业动态">
   <a href="/career-opportunities/#career-soe"><strong>央国企岗位</strong></a>
   <a href="/career-opportunities/#career-postdoc"><strong>博士后招聘</strong></a>

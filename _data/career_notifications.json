@@ -1,0 +1,909 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-03T06:48:49+00:00",
+  "baseline_at": "2026-12-03T06:48:49+00:00",
+  "snapshot": {
+    "role:kingfa-process-2027": {
+      "kind": "role",
+      "title": "金发科技（600143） · 研发工程师-化工工艺研究方向",
+      "anchor": "position-kingfa-process-2027",
+      "fallback": "career-listed",
+      "values": [
+        "研发工程师-化工工艺研究方向",
+        "金发科技（600143）",
+        "2027届已公布校招计划；当前报名状态待核实",
+        "博士/硕士；化学工程与技术、工业催化等",
+        "广州、宁波、盘锦、珠海；需选定广州",
+        "2027届校园招聘表明确列有该岗位及工业催化专业需求。",
+        "45–54万元/年（2027届博士宣讲口径，非本岗位承诺；固定与浮动构成待核实）",
+        "宣讲资料列国家级研发平台及博士住房；需核实具体广州团队能否主导研发、技术晋升与项目资源。",
+        "C · 工业催化专业相关",
+        "热催化/具体反应待核实",
+        "工业催化专业符合公告；反应机理与动力学建模可作为工艺研发的差异化能力，但岗位是否需要计算仍未确认。",
+        "广州团队是否承担催化剂设计、反应动力学或氧化工艺研发？",
+        "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:tinci-doctor-2027": {
+      "kind": "role",
+      "title": "天赐材料（002709） · 研发工程师（博士）",
+      "anchor": "position-tinci-doctor-2027",
+      "fallback": "career-listed",
+      "values": [
+        "研发工程师（博士）",
+        "天赐材料（002709）",
+        "2026年9月公布的校招计划；当前报名有效性待核实",
+        "2027届博士；应用化学、化学、化学工程、材料等；计划10人",
+        "广州（具体研发部门及区县待核实）",
+        "天津大学校招简章列明广州博士研发工程师计划10人；岗位细分职责未公开。",
+        "未公开具体博士岗位年薪；不估算。",
+        "公开简章列导师带教、轮岗及培训；广州具体科研团队、技术路线和晋升路径待核实。",
+        "D · 化工专业适配",
+        "具体研发方向待核实",
+        "博士化工专业资格相关；现有公告未证明广州岗位需要VASP、微观动力学或AI催化。",
+        "广州是否有非电催化的计算化学或反应工艺研究岗位？",
+        "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:kingfa-finechem-2027": {
+      "kind": "role",
+      "title": "金发科技（600143） · 研发工程师-精细化工方向",
+      "anchor": "position-kingfa-finechem-2027",
+      "fallback": "career-listed",
+      "values": [
+        "研发工程师-精细化工方向",
+        "金发科技（600143）",
+        "已公布校招计划；当前报名状态待核实",
+        "博士/硕士；化学工程与技术、应用化学、有机化学、精细化工等",
+        "广州、盘锦；需选定广州",
+        "2027届校招计划列有精细化工研发方向。",
+        "45–54万元/年（2027届博士宣讲口径，非本岗位承诺；固定与浮动构成待核实）",
+        "宣讲资料列国家级研发平台及博士住房；需核实具体广州团队能否主导研发、技术晋升与项目资源。",
+        "D · 相邻化工专业",
+        "具体产品与反应待核实",
+        "醇类氧化及烯烃环氧化与精细化学品合成存在潜在交集；不能仅凭精细化工专业推定实际催化任务。",
+        "主要产品、反应体系及是否有热催化或计算研发任务？",
+        "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:huasuan-dft-middle": {
+      "kind": "role",
+      "title": "深圳华算科技有限公司 · 中级模拟仿真计算（DFT第一性原理计算）",
+      "anchor": "position-huasuan-dft-middle",
+      "fallback": "career-parttime",
+      "values": [
+        "中级模拟仿真计算（DFT第一性原理计算）",
+        "深圳华算科技有限公司",
+        "官网发布兼职招聘信息，未注明截止日期；当前受理及项目量待确认",
+        "岗位正文要求硕士及以上，页面总标题标注博士及以上；以招聘方确认口径为准",
+        "公司在深圳；官网标注可兼职，是否可在广州远程工作待确认",
+        "2026-08-12招聘：制定DFT模拟方案、完成项目、提供技术解释；要求计算软件与论文经历。",
+        "中级全职无责底薪2万元/月起，另有浮动收入；兼职计费未披露，不以全职待遇代替。",
+        "可积累跨体系计算、方案设计和技术沟通经验；须核实任务性质、交付要求、知识产权和保密安排。兼职不等于长期雇佣。",
+        "C · 核心计算方法直接相关",
+        "通用计算服务；排除电催化项目",
+        "VASP/DFT建模与反应机理分析是直接可迁移能力；CatMAP/MKMCXX可作为附加优势，不是公告已确认要求。",
+        "能否接受在读博士远程兼职、热催化DFT项目如何验收与计酬？",
+        "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:huasuan-dft-senior": {
+      "kind": "role",
+      "title": "深圳华算科技有限公司 · 高级模拟仿真计算（DFT第一性原理计算）",
+      "anchor": "position-huasuan-dft-senior",
+      "fallback": "career-parttime",
+      "values": [
+        "高级模拟仿真计算（DFT第一性原理计算）",
+        "深圳华算科技有限公司",
+        "官网发布兼职招聘信息，未注明截止日期；当前受理及项目量待确认",
+        "博士学历；相关高水平研究论文经历",
+        "深圳；可兼职，广州远程方式待核实",
+        "2026-08-12招聘：独立完成复杂DFT建模、计算及物理化学分析。",
+        "高级全职无责底薪2.5万元/月起；名校博士可达60万元/年为宣传上限，非本人或兼职收入承诺。",
+        "可积累跨体系计算、方案设计和技术沟通经验；须核实任务性质、交付要求、知识产权和保密安排。兼职不等于长期雇佣。",
+        "C · 核心计算方法直接相关（毕业后重点）",
+        "通用计算服务；排除电催化项目",
+        "DFT与热催化机理研究方向相符；毕业后比较，当前学历硬条件尚待满足。",
+        "博士毕业后是否可申请热催化计算、薪酬与项目分工如何？",
+        "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:huasuan-md": {
+      "kind": "role",
+      "title": "深圳华算科技有限公司 · 技术工程师（分子动力学）",
+      "anchor": "position-huasuan-md",
+      "fallback": "career-parttime",
+      "values": [
+        "技术工程师（分子动力学）",
+        "深圳华算科技有限公司",
+        "官网发布兼职招聘信息，未注明截止日期；当前受理及项目量待确认",
+        "正文硕士/博士，要求较丰富MD经验；页首学历标签为博士及以上",
+        "全职深圳；2026-03-31公告明确兼职不限工作地点",
+        "分子动力学计算、方案咨询与项目交付，涉及多种体系及LAMMPS、GROMACS等软件。",
+        "官网称兼职按工作量计酬，月均可达1万元以上；属于招聘宣传，非保底或个人收入预测。",
+        "可积累跨体系计算、方案设计和技术沟通经验；须核实任务性质、交付要求、知识产权和保密安排。兼职不等于长期雇佣。",
+        "D · 分子动力学拓展（能力待加强）",
+        "通用计算服务；排除电催化项目",
+        "分子动力学为基础与拓展能力，不能等同于独立交付复杂MD项目的经验。",
+        "实际需要哪些软件、力场与独立项目经验？",
+        "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:gig-xi-mineral-catalysis": {
+      "kind": "role",
+      "title": "中国科学院广州地球化学研究所 · 郗云飞团队 · 博士后（矿物基环境功能材料与催化）",
+      "anchor": "position-gig-xi-mineral-catalysis",
+      "fallback": "career-postdoc",
+      "values": [
+        "博士后（矿物基环境功能材料与催化）",
+        "中国科学院广州地球化学研究所 · 郗云飞团队",
+        "2026-03-15公开招聘，长期有效至招满；剩余名额待核实",
+        "已获或即将获化学工程等相关专业博士学位；三个方向合计计划3–5人",
+        "广州地球化学研究所；具体进站及实际工作地点待确认",
+        "矿物及复合催化材料的结构与性能研究，面向污染物吸附和催化降解；数据分析及机器学习背景为优先条件。",
+        "该公告未公布具体薪酬，待核实",
+        "依托先进环境装备与污染防治技术全国重点实验室，具备公开科研平台与合作基础；具体资助、项目职责和出站发展待核实。",
+        "C · 方法相关，热催化课题待核实",
+        "热催化课题待核实；不列为直接匹配",
+        "构效关系、DFT及可解释数据建模可迁移；是否具有热催化主导研究和计算任务尚未确认。",
+        "催化降解的驱动方式、具体反应与理论计算工作占比是什么？",
+        "https://gig.cas.cn/yjdw/rczp/202603/t20260315_8159479.html",
+        false,
+        "催化与机器学习方法有交集；具体热催化反应及驱动方式尚未确认，仅作为待核实线索，不认定为直接匹配。"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:lpec-process-a-2027": {
+      "kind": "role",
+      "title": "中石化广州工程有限公司 · 炼化工艺设计A岗（2027届）",
+      "anchor": "position-lpec-process-a-2027",
+      "fallback": "career-soe",
+      "values": [
+        "炼化工艺设计A岗（2027届）",
+        "中石化广州工程有限公司",
+        "2027届已公布招聘线索；当前报名状态待官方核实",
+        "博士研究生，计划3人；化学工程与技术、工业催化等专业",
+        "广州及国内外项目现场；固定广州及驻场比例待核实",
+        "公开转载的2027届岗位表列明博士炼化工艺设计A岗，化工及工业催化专业可报；须服从岗位、地点调剂及出差。",
+        "未披露该博士岗位固定年薪及福利，不估算。",
+        "企业设国家企业技术中心、工程设计平台及博士后工作站；需核实博士入职分工、技术晋升、出差与科研时间。",
+        "C · 工业催化专业直接相关",
+        "热催化相关炼化工程；具体项目待核实",
+        "化工博士背景与工业催化专业相符，DFT和微观动力学可帮助分析反应过程；独立工程放大能力仍须证明。",
+        "能否进入广州技术开发或反应动力学团队，而非长期项目驻场？",
+        "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:lpec-postdoc-kinetics": {
+      "kind": "role",
+      "title": "中石化广州工程有限公司 · 博士后科研工作站 · 石油炼制工艺反应动力学／化学反应工程技术",
+      "anchor": "position-lpec-postdoc-kinetics",
+      "fallback": "career-postdoc",
+      "values": [
+        "石油炼制工艺反应动力学／化学反应工程技术",
+        "中石化广州工程有限公司 · 博士后科研工作站",
+        "官网有博士后招收说明；当前受理与名额未核实",
+        "应届博士毕业生，年龄不超过35周岁，研究方向匹配",
+        "官网办公地址广州天河；具体进站及课题实际地点待确认",
+        "官方工作站招聘说明列明炼油反应动力学、清洁燃料技术、环保炼化加工及化学反应工程等课题。",
+        "官网称工资福利按国家及中国石化集团相关规定执行；具体年薪、年金和住房待遇未披露。",
+        "企业工作站强调校企联合、科研攻关与技术成果转化；聘期、导师资源、出站去向及留用条件待核实。",
+        "C · 反应动力学方法直接相关",
+        "热催化反应动力学方向；具体课题待确认",
+        "从DFT能垒到微观动力学的研究链可用于反应机制与速率模型分析；优先寻找能由本人主导计算的课题。",
+        "是否有广州进站名额、热催化动力学课题及出站进入核心研发团队的路径？",
+        "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:gde-chemical-process": {
+      "kind": "role",
+      "title": "中国轻工业广州工程有限公司 · 工艺设计（化工）",
+      "anchor": "position-gde-chemical-process",
+      "fallback": "career-soe",
+      "values": [
+        "工艺设计（化工）",
+        "中国轻工业广州工程有限公司",
+        "官方招聘页仍列该职位；未注明报名期限，当前受理待确认",
+        "应届，本科及以上，计划3人；化学工程与工艺等相关专业",
+        "广东广州；要求适应全国项目出差",
+        "官方招聘页列出化工工艺图纸、设计计算、技术方案及现场协调等职责。",
+        "未公布具体岗位薪酬。",
+        "具有化工医药工程设计与工程咨询业务；具体博士技术晋升和独立研发职责未核实。",
+        "D · 化工工程设计拓展",
+        "一般化工工程；非电催化，具体项目待核实",
+        "化工科学基础可支持工艺计算，DFT和微观动力学不是已明确的主要工作内容。",
+        "是否设博士技术开发岗位？化工工艺设计岗位待遇和研发比例如何？",
+        "https://www.gdecn.com/index.php/Recruitment/index",
+        null,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:sinopec-guangzhou-2027": {
+      "kind": "plan",
+      "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
+      "anchor": "plan-sinopec-guangzhou-2027",
+      "fallback": "career-soe",
+      "values": [
+        "中国石化广州石化",
+        "2027届校园招聘（已公布批次）",
+        "本批已截止",
+        "2026-09-24 至 2026-10-28（公告网申期）",
+        "广州；校招计划合计95人（含各学历和岗位，并非博士人数）",
+        "工艺技术岗17人（硕研、本科）；本批该岗位不是博士专项招聘",
+        "仅跟踪新批次博士研发岗位；不能因专业相近将硕士限定岗位推荐给博士。",
+        "https://career.gdut.edu.cn/campus/view/id/1021176"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:sinopec-engineering-2027": {
+      "kind": "plan",
+      "title": "中石化广州工程有限公司 · 2027届校园招聘（已公布批次）",
+      "anchor": "plan-sinopec-engineering-2027",
+      "fallback": "career-soe",
+      "values": [
+        "中石化广州工程有限公司",
+        "2027届校园招聘（已公布批次）",
+        "本批当前报名状态待核实",
+        "2026年10月有高校宣讲与招聘资料；下一批未公布",
+        "广州及其他城市、国内外项目现场；并非全部岗位固定广州",
+        "博士炼化工艺设计A岗3人（公开转载表）；另有硕士设计岗等，须分学历核实",
+        "工业催化、化学工程博士专业相关；需确认研发与工程设计职责、广州长期地点及现场出差。",
+        "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:sinochem-gct-2027": {
+      "kind": "plan",
+      "title": "广州合成材料研究院有限公司（中国中化所属） · 2027秋季校招（已发现招聘项目）",
+      "anchor": "plan-sinochem-gct-2027",
+      "fallback": "career-soe",
+      "values": [
+        "广州合成材料研究院有限公司（中国中化所属）",
+        "2027秋季校招（已发现招聘项目）",
+        "官方招聘系统索引可见；实时报名状态待核实",
+        "2026年9月发布的集团校招批次；具体截止时间待核实",
+        "广州；博士研究生",
+        "材料检测方法、数据分析与建模、可靠性研究",
+        "化工材料相邻方向，偏检测与可靠性；非直接计算催化",
+        "https://wecruit.hotjob.cn/SU610b91ee0dcad4106ff11c21/pb/posDetail.html?postId=6aa352e242efacd5904b9b79&postType=campus"
+      ],
+      "source_state": "MANUAL_REVIEW_REQUIRED",
+      "deadline": ""
+    },
+    "plan:basf-grow": {
+      "kind": "plan",
+      "title": "巴斯夫（BASF） · 成长毕业生计划及年轻人才项目",
+      "anchor": "plan-basf-grow",
+      "fallback": "career-foreign",
+      "values": [
+        "巴斯夫（BASF）",
+        "成长毕业生计划及年轻人才项目",
+        "常设人才项目；广州博士批次未确认",
+        "官网公布项目机制；具体年度、岗位和时间以新公告为准",
+        "当前成长项目页面明确列出上海、本科或硕士；不满足已确认的广州博士目标",
+        "企业另设毕业生、实习及研发职业通道",
+        "化工业务相关，但当前成长计划不作为博士广州岗位推荐",
+        "https://www.basf.com/cn/zh/careers/graduates/grow-program"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:evonik-early-career": {
+      "kind": "plan",
+      "title": "赢创（Evonik） · 中国区应届生、实习及研发招聘通道",
+      "anchor": "plan-evonik-early-career",
+      "fallback": "career-foreign",
+      "values": [
+        "赢创（Evonik）",
+        "中国区应届生、实习及研发招聘通道",
+        "常设招聘通道；广州年度计划未公布或未核实",
+        "按岗位发布，未核实广州下一批时间",
+        "中国区；广州博士研发具体岗位待核实",
+        "化学工程、研发、催化剂相关业务",
+        "研究方向有交集，不能据此推断广州存在空缺",
+        "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:clariant-early-career": {
+      "kind": "plan",
+      "title": "科莱恩（Clariant） · 学生与毕业生人才项目",
+      "anchor": "plan-clariant-early-career",
+      "fallback": "career-foreign",
+      "values": [
+        "科莱恩（Clariant）",
+        "学生与毕业生人才项目",
+        "常设项目；广州年度博士计划未确认",
+        "官网介绍实习及毕业生项目，广州批次日期待公布",
+        "全球项目；不代表广州有招聘名额",
+        "化学研发、生产技术及实习等人才通道",
+        "催化和特种化学品业务相关，具体岗位待核验",
+        "https://www.clariant.com/zh-CN/Careers/Students-and-Graduates/Students-Graduates"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:tinci-2027": {
+      "kind": "plan",
+      "title": "天赐材料（002709） · 2027届秋季校园招聘（已公布计划）",
+      "anchor": "plan-tinci-2027",
+      "fallback": "career-listed",
+      "values": [
+        "天赐材料（002709）",
+        "2027届秋季校园招聘（已公布计划）",
+        "已核实招聘计划；剩余名额与报名有效性待核实",
+        "2026-09-20 天津大学宣讲；报名截止时间未核实",
+        "广州；博士研发工程师计划10人（非实时剩余名额）",
+        "化学、应用化学、化学工程、材料、高分子及电池等专业",
+        "广州与博士学历、化工专业均有明确计划依据，优先跟踪具体研发方向",
+        "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html"
+      ],
+      "source_state": "MANUAL_REVIEW_REQUIRED",
+      "deadline": ""
+    },
+    "plan:lushan-2027": {
+      "kind": "plan",
+      "title": "鹿山新材（603051） · 2027届校园招聘（已公布计划）",
+      "anchor": "plan-lushan-2027",
+      "fallback": "career-listed",
+      "values": [
+        "鹿山新材（603051）",
+        "2027届校园招聘（已公布计划）",
+        "已核实招聘计划；实时报名状态待核实",
+        "2026年9月高校发布；西安电子科技大学页面过期时间2026-12-28，仅为页面期限",
+        "广州；博士后与储备研究员各计划2名（非实时剩余名额）",
+        "半导体功能材料、UV减粘膜、高分子材料及化工相关",
+        "学历地点匹配，岗位偏高分子材料合成及应用，须核对研究经历要求",
+        "https://job.xju.edu.cn/Web/Employ/NetEmployDetails?5QaYUBfJklYdjL65fzklQQa9a3c135fcThP1PNmyfIw=.shtml"
+      ],
+      "source_state": "MANUAL_REVIEW_REQUIRED",
+      "deadline": ""
+    },
+    "plan:cei-2027": {
+      "kind": "plan",
+      "title": "中国电研（国机集团所属，688128） · 2027届校园招聘",
+      "anchor": "plan-cei-2027",
+      "fallback": "career-soe",
+      "values": [
+        "中国电研（国机集团所属，688128）",
+        "2027届校园招聘",
+        "已公布计划；当前报名状态待核实",
+        "2026-09-09 官网发布；2026-03-17 曾发布上届春招；下一批时间未公布",
+        "广州为主要基地，部分岗位在其他城市；博士研发岗",
+        "材料智能算法、材料技术、数字仿真等；只跟踪与化工材料计算相关岗位",
+        "材料智能算法与计算催化方法有交集，实际材料对象及专业要求需核实",
+        "https://www.cei1958.com/zxzx/zpxx/"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:pg-2027": {
+      "kind": "plan",
+      "title": "宝洁（P&G） · 2027届秋季校园招聘",
+      "anchor": "plan-pg-2027",
+      "fallback": "career-foreign",
+      "values": [
+        "宝洁（P&G）",
+        "2027届秋季校园招聘",
+        "秋招网申已截止；新批次待公布",
+        "2026年9月网申及测评；下一批时间待公布",
+        "全国校招，含本硕博；具体广州研发岗位待核实",
+        "研发、产品开发及相关化学研究",
+        "日化产品研发为相邻方向；不将全国校招视为广州博士空缺",
+        "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=a6b6867e08ea4799ac731d31481cc61d"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "plan:bluemoon-2027": {
+      "kind": "plan",
+      "title": "蓝月亮集团（06993.HK） · 2027届博士校园招聘",
+      "anchor": "plan-bluemoon-2027",
+      "fallback": "career-listed",
+      "values": [
+        "蓝月亮集团（06993.HK）",
+        "2027届博士校园招聘",
+        "已公布博士招聘；当前报名状态待核实",
+        "2026年11月高校发布博士招聘资料；截止时间待核实",
+        "广州；化学、化学工程与技术等相关博士",
+        "研发管培生（产品应用），表面化学、胶体与界面化学、洗涤技术",
+        "化工研发相邻方向，非工业催化核心岗；关注研发职责与实际技术路线",
+        "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=e0d5ece60f544f46958aeba7ee2a2669"
+      ],
+      "source_state": "SOURCE_UNREADABLE",
+      "deadline": ""
+    },
+    "plan:humanchem-2027": {
+      "kind": "plan",
+      "title": "慧谷新材（301683） · 2027届校园招聘",
+      "anchor": "plan-humanchem-2027",
+      "fallback": "career-listed",
+      "values": [
+        "慧谷新材（301683）",
+        "2027届校园招聘",
+        "2026-11-23发布招聘简章；当前报名状态待核实",
+        "2026-11-23 南开大学就业网发布；截止时间未核实",
+        "广州为企业研发基地之一；树脂合成等岗位硕士及以上，博士适配性待核实",
+        "树脂合成、功能涂层与化工新材料研发",
+        "化工材料方向相关，偏聚合物与涂料研发；非直接催化机理岗位",
+        "https://career.nankai.edu.cn/correcruit/content/id/120799.html"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "institute:sinopec-guangdong-materials": {
+      "kind": "institute",
+      "title": "中石化（广东）高端材料研究院有限公司",
+      "anchor": "institute-sinopec-guangdong-materials",
+      "fallback": "career-institutes",
+      "values": [
+        "中石化（广东）高端材料研究院有限公司",
+        "央企应用型研究院",
+        "中国石化股份公司全资研发机构",
+        "广州黄埔区（官网披露注册地；实际岗位地点待核实）",
+        [
+          "化工材料研发",
+          "计算模拟与材料设计",
+          "绿色化工研发"
+        ],
+        "重点观察其绿色化工、功能材料合成中的热催化及计算设计需求；官网主要研究方向偏材料，不能认定有环氧化或DFT岗位。",
+        "官网确认研究领域与广州注册地；岗位为建议关注方向，不是现有空缺。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "研究院官网及简介",
+            "url": "https://gdgd.sinopec.com/gdgd/index.shtml"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:sinopec-guangzhou-engineering": {
+      "kind": "institute",
+      "title": "中石化广州工程有限公司",
+      "anchor": "institute-sinopec-guangzhou-engineering",
+      "fallback": "career-institutes",
+      "values": [
+        "中石化广州工程有限公司",
+        "央企设计院／技术开发平台",
+        "中国石化所属能源化工工程企业",
+        "广州天河区体育西路191号（官网办公地址）",
+        [
+          "炼化工艺设计A岗（博士）",
+          "石油炼制反应动力学博士后",
+          "化学反应工程技术研究"
+        ],
+        "首选跟踪：CatMAP/MKMCXX反应动力学可向工艺模型、催化反应工程迁移；并非等同工业反应器设计经验。优先研发与技术开发，核实广州长期地点及现场出差。",
+        "2027届博士炼化工艺设计岗有公开招聘表线索；官网另有反应动力学博士后招聘说明。均不认定当前在招。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "企业官网",
+            "url": "https://lpec.sinopec.com/lpec/"
+          },
+          {
+            "label": "复旦大学关于催化产业化交流的报道",
+            "url": "https://aife.fudan.edu.cn/88/1d/c52574a755741/page.htm"
+          },
+          {
+            "label": "公司参与的加氢工艺路线研究",
+            "url": "https://qikan.lpec.sinopec.com/lyjsygc/CN/abstract/abstract863.shtml"
+          },
+          {
+            "label": "官方博士后工作站（反应动力学方向）",
+            "url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"
+          },
+          {
+            "label": "2027届校招（吉林大学就业网）",
+            "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=3061d01e4dc94185a3d23ee20a95ffde"
+          },
+          {
+            "label": "公开岗位表转载",
+            "url": "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:sinopec-guangzhou-petrochemical": {
+      "kind": "institute",
+      "title": "中国石化广州石化",
+      "anchor": "institute-sinopec-guangzhou-petrochemical",
+      "fallback": "career-institutes",
+      "values": [
+        "中国石化广州石化",
+        "央企炼化技术平台",
+        "中国石化所属炼化企业",
+        "广州（具体岗位地点待核实）",
+        [
+          "催化工艺技术",
+          "炼化技术研发",
+          "反应过程优化"
+        ],
+        "相关方向：炼化催化工艺、反应工程与过程优化；尚未核实广州石化存在专门的环氧化催化剂研发岗位。",
+        "2027届计划工艺技术岗17人，限硕研、本科；不能作为博士可投岗位。仅跟踪后续博士研发与技术中心招聘。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "企业简介",
+            "url": "https://gzsh.sinopec.com/gzsh/about/companyprofile/A097002001Gone1.shtml"
+          },
+          {
+            "label": "广州石化加氢裂化装置采购公告（业务证据，非招聘）",
+            "url": "https://ec.sinopec.com/f/supp/notice/bidNotice.do?id=4BA591F80912107332F0E4356F5D87ED"
+          },
+          {
+            "label": "2027届校招（广东工业大学就业网）",
+            "url": "https://career.gdut.edu.cn/campus/view/id/1021176"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:cas-guangzhou-chemistry": {
+      "kind": "institute",
+      "title": "中科院广州化学有限公司",
+      "anchor": "institute-cas-guangzhou-chemistry",
+      "fallback": "career-institutes",
+      "values": [
+        "中科院广州化学有限公司",
+        "国有科研转制企业",
+        "中科院转制化学研发企业；现行股权层级另行核验",
+        "广州天河区兴科路368号（官网地址）",
+        [
+          "化工新材料研发",
+          "精细化工研发",
+          "博士后研究"
+        ],
+        "关注精细化工技术创新、企业博士后及成果转化；现有公开方向偏精细化学品和新材料，须确认热催化计算课题；具体合同主体及股权层级待核实。",
+        "官方简介与招聘栏目可追溯，未确认当前有效岗位。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "公司简介",
+            "url": "https://www.gic.cas.cn/zpxx/gsjj/"
+          },
+          {
+            "label": "招聘信息",
+            "url": "https://www.gic.cas.cn/zpxx/zpxx/"
+          },
+          {
+            "label": "联系地址",
+            "url": "https://gic.cas.cn/lxwm/"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:sinochem-guangzhou-materials": {
+      "kind": "institute",
+      "title": "广州合成材料研究院有限公司",
+      "anchor": "institute-sinochem-guangzhou-materials",
+      "fallback": "career-institutes",
+      "values": [
+        "广州合成材料研究院有限公司",
+        "央企研究院（检测评价为主）",
+        "中国中化—沈阳化工研究院所属单位",
+        "广州（具体岗位地点待核实）",
+        [
+          "材料性能研究",
+          "化工材料研发与评价"
+        ],
+        "拓展观察：仅在具体岗位涉及催化反应、催化剂设计、计算化学或相关工艺研发时提高优先级。属于化工材料相邻方向，主营检测评价，与计算催化直接匹配度低于催化研发单位。",
+        "官网确认集团归属及主营业务；不是已确认招聘。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "研究院官网",
+            "url": "https://www.gct.gz.cn/"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:cnpc-hqcec-guangdong": {
+      "kind": "institute",
+      "title": "广东寰球广业工程有限公司",
+      "anchor": "institute-cnpc-hqcec-guangdong",
+      "fallback": "career-institutes",
+      "values": [
+        "广东寰球广业工程有限公司",
+        "央企化工设计院",
+        "中国石油集团所属工程企业（原广东省石油化工设计院）",
+        "广州天河区黄埔大道中199号；具体项目地点待确认",
+        [
+          "化工工艺设计",
+          "工艺计算与流程模拟",
+          "技术开发（待核实）"
+        ],
+        "设计院重点观察：化工及反应动力学基础可迁移至工艺计算与技术开发；未核实博士专项研发需求，不能推定岗位使用DFT。",
+        "核实单位属性和广州办公地址；未核实当前博士工艺研发空缺。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "广东工业大学就业网单位介绍",
+            "url": "https://career.gdut.edu.cn/company/view/id/1188893"
+          },
+          {
+            "label": "广州大学就业网单位资料",
+            "url": "https://jy.gzhu.edu.cn/index.php/web/Index/company-job?id=68205"
+          },
+          {
+            "label": "中国石油官网",
+            "url": "https://www.cnpc.com.cn/"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:poly-gde-guangzhou": {
+      "kind": "institute",
+      "title": "中国轻工业广州工程有限公司",
+      "anchor": "institute-poly-gde-guangzhou",
+      "fallback": "career-institutes",
+      "values": [
+        "中国轻工业广州工程有限公司",
+        "央企轻工化工设计院",
+        "中国保利—中轻集团—中国海诚全资子公司",
+        "广州；官方化工工艺岗位要求全国项目出差",
+        [
+          "化工工艺设计",
+          "工程技术开发（待核实）"
+        ],
+        "化工设计专业相关；公开职责偏工艺制图、计算及项目协调，不属于已确认催化剂计算设计岗位，博士能力利用率需评估。",
+        "官网列应届化工工艺设计岗；报名期及博士待遇未明确。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "企业官方简介",
+            "url": "https://www.gdecn.com/index.php/About/index"
+          },
+          {
+            "label": "官方招聘栏目",
+            "url": "https://www.gdecn.com/index.php/Recruitment/index"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "institute:gz-chemical-rd-design": {
+      "kind": "institute",
+      "title": "广州化工研究设计院有限公司",
+      "anchor": "institute-gz-chemical-rd-design",
+      "fallback": "career-institutes",
+      "values": [
+        "广州化工研究设计院有限公司",
+        "地方化工研究设计院（归属待复核）",
+        "市属改制科研院所；现行集团股权待核实",
+        "广州；具体工作地址待核实",
+        [
+          "精细化工研发",
+          "化工技术开发",
+          "热催化计算（待核实）"
+        ],
+        "地方研究设计院观察：化工与成果转化相关，但公开方向偏胶黏剂、涂料及高分子，热催化/AI筛选岗位尚无证据，低于直接催化研发。",
+        "单位存在及化工背景有公开线索；当前国资股权、研发地点及博士岗位均待复核。",
+        "TARGET_WATCH",
+        [
+          {
+            "label": "企业公开招聘平台介绍（辅助线索）",
+            "url": "https://www.izhanchi.com/company-detail/100930590"
+          },
+          {
+            "label": "广州市政府公开单位名录",
+            "url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_8902466.html"
+          }
+        ]
+      ],
+      "source_state": "",
+      "deadline": ""
+    },
+    "postdoc:postdoc-sysu-shi": {
+      "kind": "postdoc",
+      "title": "中山大学化学学院 · 石文课题组",
+      "anchor": "source-postdoc-sysu-shi",
+      "fallback": "career-postdoc",
+      "values": [
+        "中山大学化学学院 · 石文课题组",
+        "官网注明长期招聘博士后；名额和当前受理状态待核实",
+        "理论与计算化学、催化科学、材料计算",
+        "广州校区具体工作地点须核对",
+        "https://ce.sysu.edu.cn/zh-hans/teacher/7983"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-scut": {
+      "kind": "postdoc",
+      "title": "华南理工大学化学与化工学院",
+      "anchor": "source-postdoc-scut",
+      "fallback": "career-postdoc",
+      "values": [
+        "华南理工大学化学与化工学院",
+        "学院公布博士后申请渠道；具体团队名额待核实",
+        "工业催化、化学工程、材料与计算相关团队",
+        "广州；具体校区、团队待核实",
+        "https://www2.scut.edu.cn/ce/18484/list.htm"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-giec": {
+      "kind": "postdoc",
+      "title": "中国科学院广州能源研究所",
+      "anchor": "source-postdoc-giec",
+      "fallback": "career-postdoc",
+      "values": [
+        "中国科学院广州能源研究所",
+        "官方招聘系统设有相关科研团队；博士后空缺须逐岗核实",
+        "生物质催化转化、能源化工、资源循环利用",
+        "广州；具体岗位地点待核实",
+        "https://casgiec.zhiye.com/job"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-gic": {
+      "kind": "postdoc",
+      "title": "中科院广州化学有限公司",
+      "anchor": "source-postdoc-gic",
+      "fallback": "career-postdoc",
+      "values": [
+        "中科院广州化学有限公司",
+        "官网确认设有博士后科研工作站；广州新批次待核实",
+        "精细化工、化工新材料、企业博士后工作站",
+        "广州；进站单位及地点待核实",
+        "https://www.gic.cas.cn/zpxx/gsjj/"
+      ],
+      "source_state": "SOURCE_UNREADABLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-lushan": {
+      "kind": "postdoc",
+      "title": "鹿山新材（603051）",
+      "anchor": "source-postdoc-lushan",
+      "fallback": "career-postdoc",
+      "values": [
+        "鹿山新材（603051）",
+        "已有2027届博士后招聘计划；当前报名状态待核实",
+        "功能材料、高分子及化工研发",
+        "广州（现有校招计划记录）",
+        "https://www.cnlushan.com/"
+      ],
+      "source_state": "MANUAL_REVIEW_REQUIRED",
+      "deadline": ""
+    },
+    "postdoc:postdoc-gzhu-catalysis": {
+      "kind": "postdoc",
+      "title": "广州大学能源与催化研究所",
+      "anchor": "source-postdoc-gzhu-catalysis",
+      "fallback": "career-postdoc",
+      "values": [
+        "广州大学能源与催化研究所",
+        "混合研究机构；须逐岗确认热催化课题及名额",
+        "仅关注明确的热催化选择性氧化、加氢及相关理论计算团队；原机构另有非目标方向，不作为推荐。",
+        "广州，具体岗位地点待核实",
+        "https://ec.gzhu.edu.cn/info/organ.htm"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-sysu-he": {
+      "kind": "postdoc",
+      "title": "中山大学化学学院 · 何晓辉课题组",
+      "anchor": "source-postdoc-sysu-he",
+      "fallback": "career-postdoc",
+      "values": [
+        "中山大学化学学院 · 何晓辉课题组",
+        "官网科研方向已核实；博士后名额及报名状态未核实",
+        "多相催化、原子级活性位与过氧化氢直接合成；氧化剂相关研究",
+        "广州番禺东校园（教师主页地址，实际进站地点须确认）",
+        "https://ce.sysu.edu.cn/zh-hans/teacher/7672"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-sysu-jiang": {
+      "kind": "postdoc",
+      "title": "中山大学化学学院 · 姜久兴课题组",
+      "anchor": "source-postdoc-sysu-jiang",
+      "fallback": "career-postdoc",
+      "values": [
+        "中山大学化学学院 · 姜久兴课题组",
+        "官网科研方向已核实；博士后名额及报名状态未核实",
+        "沸石分子筛结构设计与催化应用；与含钛分子筛研究存在方法交集",
+        "广州大学城（教师主页地址，实际进站地点须确认）",
+        "https://ce.sysu.edu.cn/bisclab/zh-hans/teacher/291"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-scut-li": {
+      "kind": "postdoc",
+      "title": "华南理工大学 · 李雪辉绿色催化与能源研究中心",
+      "anchor": "source-postdoc-scut-li",
+      "fallback": "career-postdoc",
+      "values": [
+        "华南理工大学 · 李雪辉绿色催化与能源研究中心",
+        "官网科研方向已核实；博士后名额及报名状态未核实",
+        "绿色催化、生物质选择性氧化与精细化学品制备",
+        "广州（具体校区及进站地点待核实）",
+        "https://www2.scut.edu.cn/cgce/main.htm"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-lpec": {
+      "kind": "postdoc",
+      "title": "中石化广州工程有限公司 · 博士后科研工作站",
+      "anchor": "source-postdoc-lpec",
+      "fallback": "career-postdoc",
+      "values": [
+        "中石化广州工程有限公司 · 博士后科研工作站",
+        "官网有博士后招收说明；当前受理与名额待确认",
+        "石油炼制工艺反应动力学、化学反应工程、环保炼化工艺",
+        "广州办公地址；具体进站及课题地点待确认",
+        "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    }
+  },
+  "events": [
+    {
+      "id": "career-notification-enabled-20261203",
+      "kind": "system",
+      "label": "通知中心",
+      "key": "",
+      "title": "招聘通知中心已建立",
+      "detail": "从现有招聘数据建立初始基线。已收录的岗位、单位与招聘计划不重复作为新增招聘提醒；今后记录实际变化。",
+      "at": "2026-12-03",
+      "fallback": "career-match"
+    }
+  ]
+}

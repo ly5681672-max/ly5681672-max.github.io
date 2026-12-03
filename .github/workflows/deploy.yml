@@ -10,6 +10,10 @@ on:
       - "scripts/ensure_post_frontmatter.py"
       - "test/test_post_frontmatter.py"
       - "scripts/check_domain_expert_pronunciation.py"
+      - "scripts/update_career_notifications.py"
+      - "tests/test_update_career_notifications.py"
+      - "scripts/check_career_site.py"
+      - "_data/career_notifications.json"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
       - "tests/test_check_domain_expert_affiliations.py"
@@ -54,6 +58,10 @@ on:
     paths:
       - "assets/**"
       - "scripts/check_domain_expert_pronunciation.py"
+      - "scripts/update_career_notifications.py"
+      - "tests/test_update_career_notifications.py"
+      - "scripts/check_career_site.py"
+      - "_data/career_notifications.json"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
       - "tests/test_check_domain_expert_affiliations.py"
@@ -158,7 +166,10 @@ jobs:
           export JEKYLL_ENV=production
           bundle exec jekyll build
       - name: Verify rendered career plans and recruitment sources
-        run: python3 scripts/check_career_site.py
+        run: |
+          python3 scripts/check_career_site.py
+          python3 -m unittest discover -s tests -p "test_update_career_notifications.py" -v
+          node --check assets/js/career-notifications.js
       - name: Verify built talk posters
         run: python3 scripts/check_talk_posters.py --site _site
       - name: Verify built expert timelines and candidate papers

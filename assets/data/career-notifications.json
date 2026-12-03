@@ -1,0 +1,4 @@
+---
+layout: null
+---
+{"ids":[{% for event in site.data.career_notifications.events %}{{ event.id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
