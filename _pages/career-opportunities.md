@@ -29,6 +29,7 @@ nav_order: 4.5
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}</a>
   {% endfor %}
   <a href="#career-postdoc">博士后</a>
+  <a href="#career-application-calendar">年度投递日历</a>
   <a href="#career-consideration">相关岗位</a>
   </nav>
   <p><a href="#career-parttime"><strong>计算模拟与科研技术服务兼职 →</strong></a> · 独立监测</p>
@@ -37,6 +38,47 @@ nav_order: 4.5
   <p class="career-jobs-meta"><strong>{{ confirmed_roles.size }}</strong> 条通过专业匹配核验的岗位线索（报名状态另行核实）。</p>
   <p><strong>专业边界：明确排除电催化。</strong></p><details class="career-more"><summary>完整专业筛选范围</summary><p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p></details>
 </div>
+
+<section class="career-employer-section" id="career-application-calendar">
+<h2>年度招聘投递日历</h2>
+<p class="career-jobs-meta">央国企正式就业优先 · 按届别保留历年实际日期；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
+{% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
+{% assign calendar_soe = calendar.companies | where: "group", "soe" %}
+{% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
+{% assign calendar_companies = calendar_soe | concat: calendar_other %}
+{% for company in calendar_companies %}
+<article class="career-job-card career-readable-role" id="calendar-{{ company.id | escape }}">
+<h3 class="career-role-unit">{{ company.name | escape }}</h3>
+{% if company.prepare_mmdd.size > 0 %}
+<p class="career-role-verdict"><strong>每年建议关注：{{ company.prepare_mmdd | join: "、" | escape }}</strong></p>
+{% endif %}
+{% for batch in company.history %}
+<div id="calendar-{{ batch.id | escape }}">
+<p><strong>{{ batch.cohort }}届 · {{ batch.batch | escape }}</strong></p>
+{% if batch.application_start or batch.application_deadline %}
+<p><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
+{% else %}
+<p>网申开始及截止：待核实</p>
+{% endif %}
+{% if batch.publication_date %}<p class="career-jobs-meta">公告发布：{{ batch.publication_date | escape }}</p>{% endif %}
+{% if batch.event_date %}<p class="career-jobs-meta">宣讲：{{ batch.event_date | escape }}（非网申日期）</p>{% endif %}
+<details class="career-more"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
+</div>
+{% endfor %}
+<p><a href="{{ company.monitor_url | escape }}">官方招聘入口</a></p>
+<p class="career-jobs-meta">{{ company.basis | escape }}</p>
+</article>
+{% endfor %}
+<details class="career-source-fold"><summary>其余已收录企业的时间待核实</summary>
+{% assign calendar_plan_ids = calendar.companies | map: "plan_ids" | join: "," | split: "," %}
+{% for plan in site.data.career_recruitment_plans.records %}
+{% unless calendar_plan_ids contains plan.id %}
+<p><a href="#plan-{{ plan.id | escape }}">{{ plan.name | escape }}</a> · {{ plan.cycle | escape }}</p>
+{% endunless %}
+{% endfor %}
+</details>
+<p class="career-jobs-meta">下一年度具体报名日以正式新公告为准；历史日期仅用于提前准备，不代表该企业当前有匹配岗位。</p>
+</section>
 
 <section class="career-employer-section" id="career-consideration">
 <h2>值得考虑 · 专业相关岗位</h2>
