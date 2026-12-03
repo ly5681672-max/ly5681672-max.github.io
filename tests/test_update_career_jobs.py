@@ -148,5 +148,39 @@ class CareerJobDiscoveryTests(unittest.TestCase):
         self.assertIsNone(mod.verify_active_notice(dict(record, official_notice_url=""), self.config, now)[0])
 
 
+    def test_employer_classification_uses_official_domain(self):
+        self.assertEqual(mod.identify_employer("https://job.sinopec.com/notice", self.config)["employer_group"], "soe")
+        self.assertEqual(mod.identify_employer("https://careers.evonik.com/job", self.config)["employer_group"], "foreign")
+        self.assertEqual(mod.identify_employer("https://tinci.com/notice", self.config)["employer_group"], "listed")
+        self.assertEqual(mod.identify_employer("https://tinci.com/notice", self.config)["stock_code"], "002709")
+        self.assertIsNone(mod.identify_employer("https://tinci.com.evil.com/notice", self.config))
+        self.assertIsNone(mod.identify_employer("https://www.gz.gov.cn/notice", self.config))
+        self.assertIsNone(mod.identify_employer("https://www.iguopin.com/notice", self.config))
+
+    def test_foreign_and_listed_share_active_notice_gate(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        for url, title, body, group in (
+            ("https://basf.jobs/example-test-only", "Guangzhou catalyst research engineer", "Guangzhou catalyst research engineer graduate programme Application period: 2026-11-01 to 2026-12-31", "foreign"),
+            ("https://tinci.com/example-test-only", "广州化工博士校园招聘", "广州化工博士校园招聘 报名时间：2026年11月1日至2026年12月31日", "listed"),
+        ):
+            record = {"title": title, "official_notice_url": url, "publication_date": "2026-11-01"}
+            with patch.object(mod, "fetch_official_notice", return_value=(url, title, body)):
+                result, reason = mod.verify_active_notice(record, self.config, now)
+                self.assertEqual(reason, "announced_open")
+                self.assertEqual(result["employer_group"], group)
+                self.assertTrue(result["campus_priority"])
+            with patch.object(mod, "fetch_official_notice", return_value=(url, title, body + " Applications closed 报名已截止")):
+                self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+
+    def test_three_groups_are_configured_for_daily_search(self):
+        groups = self.config["employer_groups"]
+        self.assertEqual([group["id"] for group in groups], ["soe", "foreign", "listed"])
+        queries = " ".join(self.config["queries"] + self.config["campus_queries"])
+        for group in groups[1:]:
+            for company in group["companies"]:
+                self.assertTrue(any(domain in queries for domain in company["domains"]))
+                self.assertTrue(company["evidence"].startswith("https://"))
+
+
 if __name__ == "__main__":
     unittest.main()
