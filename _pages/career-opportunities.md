@@ -43,7 +43,7 @@ nav_order: 4.5
 
 ## 当前在招岗位核验标准
 
-近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不展示。校招优先；毕业届别及个人资格以公告为准。三个栏目共用同一套每日核验规则；外资与上市属性可能重叠，按预先核验的企业来源归入一个主栏目，避免重复推荐。
+近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不进入在招岗位清单；有可靠依据的招聘计划另行展示。校招优先；毕业届别及个人资格以公告为准。三个栏目共用同一套每日核验规则；外资与上市属性可能重叠，按预先核验的企业来源归入一个主栏目，避免重复推荐。
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
 <h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
@@ -58,6 +58,37 @@ nav_order: 4.5
   </ul>
 </details>
 {% endif %}
+<h3>招聘计划与校招时间跟踪</h3>
+<p class="career-jobs-note">以下为已公布招聘批次及常设人才项目，供提前准备，不代表现在可以报名。没有公开的下一批日期时不作预测；不提供过期公告的投递链接。计划资料核查日期：{{ site.data.career_recruitment_plans.reviewed_on | escape }}。</p>
+
+{% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
+{% for plan in plans %}
+{% assign check = feed.plan_channel_checks[plan.id] %}
+<article class="career-job-card">
+  <div class="career-job-meta"><span>招聘计划跟踪</span><span>{{ plan.status | escape }}</span></div>
+  <h4>{{ plan.name | escape }} · {{ plan.kind | escape }}</h4>
+  <p><strong>招聘周期：</strong>{{ plan.cycle | escape }}</p>
+  <p><strong>地点与招聘对象：</strong>{{ plan.scope | escape }}</p>
+  <p><strong>岗位/专业方向：</strong>{{ plan.roles | escape }}</p>
+  <p><strong>匹配分析：</strong>{{ plan.fit | escape }}</p>
+  <p><strong>后续关注：</strong>{{ plan.next_action | escape }}</p>
+  <p class="career-job-note"><strong>计划依据：</strong>{{ plan.source_label | escape }}</p>
+  <p class="career-job-note"><strong>每日渠道检查：</strong>
+    {% case check.state %}
+      {% when "SOURCE_VISIBLE" %}来源页面可读取；不代表岗位在招
+      {% when "MANUAL_REVIEW_REQUIRED" %}页面内容需人工核查
+      {% when "SOURCE_UNREADABLE" %}渠道暂未能自动读取
+      {% else %}尚未生成检查记录
+    {% endcase %}
+    {% if check.checked_at %} · {{ check.checked_at | escape }}{% endif %}
+    {% if check.changed %} · 来源内容发生变化，需人工复核招聘计划{% endif %}
+  </p>
+  <p><a href="{{ plan.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非在招岗位链接） ↗</a></p>
+</article>
+{% else %}
+<p>尚未收录有可靠来源的招聘计划。</p>
+{% endfor %}
+
 {% assign groups = "campus,other" | split: "," %}
 {% for group in groups %}
   {% case group %}
@@ -145,7 +176,7 @@ nav_order: 4.5
 - `UNVERIFIED`：第三方招聘线索，未回溯官方公告。
 - `OUTDATED`：招聘已截止或信息过期。
 
-自动检索每日运行。每次重新核验现有岗位；核验失败、超过24小时未核验或不再处于明确报名期内的岗位不展示。历史线索仅用于内部检索分析，不发布历史招聘链接。
+自动检索每日运行。每次重新核验现有岗位；核验失败、超过24小时未核验或不再处于明确报名期内的岗位不展示。招聘计划单独记录已公布批次及常设项目，原始证据保存在仓库；不发布历史公告的投递链接。每日检查计划监测渠道的可读取性与内容变化，新增或变化内容须经核实后才更新正式计划。
 
 ## 企业深度背调
 
