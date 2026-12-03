@@ -20,6 +20,7 @@ nav_order: 4.5
   {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}<small>{{ plans.size }} 条计划</small></a>
   {% endfor %}
+  <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
   <p class="career-jobs-meta">只推荐已核验报名期内的公告；招聘计划不等于在招。</p>
 </div>
@@ -34,7 +35,7 @@ nav_order: 4.5
 {% when "campus" %}
 <h3>优先关注 · 在招校园招聘</h3>
 {% when "other" %}
-<h3>其他在招岗位 · 研发、博士后及实习</h3>
+<h3>其他在招岗位 · 研发及实习</h3>
 {% endcase %}
 {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "publication_date" | reverse %}
 {% for job in jobs %}
@@ -103,6 +104,47 @@ nav_order: 4.5
 </details>
 </section>
 {% endfor %}
+
+<section class="career-employer-section" data-career-section>
+<h2 id="career-postdoc">每日博士后招聘</h2>
+<p class="career-jobs-meta">广州 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
+<div class="career-active-group" hidden>
+<h3>已核验在招博士后</h3>
+{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", "postdoc" | sort: "publication_date" | reverse %}
+{% for job in jobs %}
+<article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
+  <h4>{{ job.title | escape }}</h4>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}</p>
+  <p>{{ job.employer_name | default: job.publisher | escape }} · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
+  <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
+  <details class="career-more">
+  <summary>核验详情</summary>
+  <p>发布来源：{{ job.publisher | escape }}（{{ job.publisher_domain | escape }}）</p>
+  {% if job.stock_code != "" and job.stock_code %}<p>{{ job.exchange | escape }} {{ job.stock_code | escape }}；实际招聘主体以公告为准。</p>{% endif %}
+  <p>发布日期：{{ job.publication_date | default: "待核实" | escape }} · 报名期：{{ job.application_start | escape }} 至 {{ job.application_deadline | escape }}</p>
+  <p>最近核验：{{ job.verified_at | escape }}；{{ job.timing_note | escape }}</p>
+  </details>
+</article>
+{% endfor %}
+</div>
+<p class="career-no-active">当前暂无通过在招核验的博士后公告。</p>
+<h3>博士后招聘计划与关注渠道</h3>
+{% for source in site.data.career_job_sources.postdoc_sources %}
+{% assign check = feed.postdoc_source_checks[source.id] %}
+<article class="career-job-card career-postdoc-source">
+<h4>{{ source.name | escape }}</h4>
+<p>{{ source.direction | escape }}</p>
+<p class="career-plan-status">{{ source.status | escape }}</p>
+<details class="career-more">
+<summary>地点与官方关注渠道</summary>
+<p>{{ source.location | escape }}</p>
+<p>每日渠道检查：{% case check.state %}{% when "SOURCE_VISIBLE" %}可读取（不代表在招）{% when "MANUAL_REVIEW_REQUIRED" %}需人工核查{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待检查{% endcase %}{% if check.checked_at %} · {{ check.checked_at | escape }}{% endif %}</p>
+<p><a href="{{ source.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">官方关注渠道（非已核验投递链接） ↗</a></p>
+</details>
+</article>
+{% endfor %}
+</section>
 
 <details class="career-source-fold">
 <summary>重点跟踪的广州央企研究院与技术单位</summary>
