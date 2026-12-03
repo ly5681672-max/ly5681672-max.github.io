@@ -47,22 +47,24 @@
     "job.hust.edu.cn"
   ],
   "queries": [
+    "广州 烯烃环氧化 钛硅分子筛 催化剂 博士 研发 招聘",
+    "广州 环氧丙烷 HPPO 环氧乙烷 催化剂 工艺研发 招聘",
+    "广州 醇类氧化 甘油氧化 选择性氧化 催化剂 博士 招聘",
+    "广州 过氧化氢 双氧水 催化氧化 研发 博士 招聘",
+    "site:evonik.com Guangzhou epoxidation HPPO catalyst research",
+    "site:sinopec.com 广州 环氧化 氧化催化 分子筛 研发 招聘",
+    "site:job.sinopec.com 广州 催化剂 氧化 工艺研发 博士 招聘",
+    "site:sinochem.com 广州 催化剂 氧化 精细化工 博士 招聘",
     "广州 工业催化 催化剂 博士 研发 招聘",
     "广州 烯烃环氧化 选择性氧化 催化剂 研发 博士 招聘",
-    "广州 加氢 还原催化 加氢脱氧 催化剂 博士 招聘",
-    "广州 析氢 电解水制氢 电催化 二氧化碳还原 博士 研发 招聘",
     "广州 计算催化 DFT 微观动力学 博士 招聘",
     "广州 催化剂 机器学习 AI for Science 化工 研发 招聘",
-    "广州 石油化工 加氢精制 加氢裂化 反应工程 博士 招聘",
-    "site:job.sinopec.com 广州 催化剂 加氢 工艺研发 博士 招聘",
-    "site:sinopec.com 广州 催化 氧化 加氢 研发 招聘",
     "site:sinochem.com 广州 催化剂 化工 反应研发 招聘",
     "site:gic.cas.cn 广州 催化 化工 研发 博士 招聘",
     "site:basf.jobs Guangzhou catalyst catalysis research",
     "site:evonik.com 广州 催化剂 研发 招聘",
     "site:evonik.wd3.myworkdayjobs.com Guangzhou catalysis research",
     "site:careers.clariant.com Guangzhou catalyst research",
-    "广州 上市 化工 催化剂 加氢 电催化 博士 研发 招聘",
     "site:iguopin.com 广州 催化 化工 研发 博士",
     "site:tinci.com 广州 催化剂 反应工程 博士 研发 招聘",
     "site:cnlushan.com 广州 催化剂 计算化学 研发 招聘",
@@ -92,7 +94,29 @@
       "hydrodeoxygenation",
       "hydrotreating",
       "epoxidation",
-      "selective oxidation"
+      "selective oxidation",
+      "烯烃环氧化",
+      "环氧丙烷",
+      "环氧乙烷",
+      "HPPO",
+      "propylene oxide",
+      "ethylene oxide",
+      "钛硅分子筛",
+      "TS-1",
+      "titanium silicalite",
+      "醇类氧化",
+      "醇氧化",
+      "多元醇氧化",
+      "甘油氧化",
+      "醇选择性氧化",
+      "催化氧化",
+      "alcohol oxidation",
+      "polyol oxidation",
+      "glycerol oxidation",
+      "oxidation catalysis",
+      "过氧化氢",
+      "双氧水",
+      "hydrogen peroxide"
     ],
     "化学工程与炼化工艺": [
       "化学工程",
@@ -223,7 +247,7 @@
       "_bibliography/papers.bib"
     ],
     "reviewed_on": "2026-12-03",
-    "summary": "本站明确的研究主线为异相催化、1-己烯环氧化、选择性氧化、活性位电子结构、DFT、CatMAP微观动力学与机器学习辅助催化剂设计；合作论文还涉及加氢脱氧、CO2加氢和电还原、甲烷重整等。依据本次明确的求职偏好，同时重点跟踪析氢与还原催化；不把合作论文或求职意向当作已独立完成的博士课题。"
+    "summary": "博士主线（本人明确确认及本站科研项目）：烯烃环氧化、异相催化剂设计、活性位电子结构、DFT、CatMAP微观动力学、机器学习辅助催化剂设计。硕士方向（本人明确确认）：醇类氧化，作为第二求职方向。合作论文中的加氢、还原和电催化等仅为可迁移方向，不视为博士主线。"
   },
   "method_terms": [
     "机器学习",
@@ -258,9 +282,10 @@
     "site:evonik.com Guangzhou graduate chemistry",
     "site:careers.pg.com.cn Guangzhou research development graduate",
     "site:career.bluemoon.com.cn 广州 博士 化工 校招",
-    "广州 催化剂 加氢 环氧化 博士 校园招聘",
-    "广州 析氢 电催化 CO2还原 博士 校招",
-    "广州 计算催化 DFT 化工 博士 校招"
+    "广州 计算催化 DFT 化工 博士 校招",
+    "广州 烯烃环氧化 钛硅分子筛 催化剂 博士 校园招聘",
+    "广州 选择性氧化 醇氧化 化工 博士 校招",
+    "广州 HPPO 环氧丙烷 工艺研发 校园招聘"
   ],
   "campus_terms": [
     "校园招聘",
@@ -455,7 +480,7 @@
       "markers": [
         "生物质催化转化"
       ],
-      "research_priority": 3
+      "research_priority": 2
     },
     {
       "id": "postdoc-gic",
@@ -502,7 +527,7 @@
         "制氢",
         "催化"
       ],
-      "research_priority": 3
+      "research_priority": 1
     },
     {
       "id": "postdoc-gzhu-catalysis",
@@ -532,9 +557,9 @@
     "site:gic.cas.cn 广州 博士后 化工",
     "site:mp.weixin.qq.com 广州 催化 化工 博士后 招聘",
     "广州 烯烃环氧化 选择性氧化 博士后",
-    "广州 加氢 还原催化 析氢 博士后",
-    "site:giec.cas.cn 析氢 电解水制氢 博士后",
-    "site:ec.gzhu.edu.cn 催化 博士后 招聘"
+    "site:ec.gzhu.edu.cn 催化 博士后 招聘",
+    "广州 烯烃环氧化 分子筛 催化剂 博士后",
+    "广州 醇类氧化 选择性氧化 计算催化 博士后"
   ],
   "research_priority_terms": {
     "2": [
@@ -566,39 +591,37 @@
       "材料模拟"
     ],
     "3": [
-      "环氧化",
-      "环氧丙烷",
-      "HPPO",
-      "epoxidation",
+      "醇类氧化",
+      "醇氧化",
+      "多元醇氧化",
+      "甘油氧化",
+      "醇选择性氧化",
       "选择性氧化",
       "催化氧化",
-      "氧化还原催化",
+      "alcohol oxidation",
+      "polyol oxidation",
+      "glycerol oxidation",
       "selective oxidation",
-      "加氢",
-      "hydrogenation",
-      "hydrotreating",
-      "hydrocracking",
-      "hydrodeoxygenation",
-      "还原催化",
-      "催化还原",
-      "电还原",
-      "电催化还原",
-      "electroreduction",
-      "CO2 reduction",
-      "CO₂还原",
-      "二氧化碳还原",
-      "析氢",
-      "电解水制氢",
-      "hydrogen evolution",
-      "water electrolysis",
-      "催化制氢",
-      "催化重整",
-      "catalytic reforming"
+      "oxidation catalysis"
+    ],
+    "4": [
+      "烯烃环氧化",
+      "环氧化",
+      "环氧丙烷",
+      "环氧乙烷",
+      "HPPO",
+      "epoxidation",
+      "propylene oxide",
+      "ethylene oxide",
+      "钛硅分子筛",
+      "TS-1",
+      "titanium silicalite"
     ]
   },
   "research_priority_labels": {
-    "1": "拓展 · 其他化工材料",
-    "2": "相关 · 催化/化工研发与计算",
-    "3": "重点 · 催化反应方向"
+    "1": "拓展 · 其他化工研发",
+    "2": "相关 · 催化剂与计算催化",
+    "3": "次选 · 醇类及选择性氧化",
+    "4": "首选 · 烯烃环氧化"
   }
 }
