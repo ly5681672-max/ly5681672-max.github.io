@@ -1,40 +1,145 @@
 {
   "generated_at": "2026-12-03",
   "location_priority": "广东省广州市",
-  "note": "以下是依据单位官网公开信息建立的重点跟踪单位，不代表当前存在招聘岗位。",
+  "note": "按本站公开科研方向建立的单位观察名单，不是正在招聘的岗位；实际地点及招聘条件须核实。",
   "units": [
     {
-      "id": "csg-research-institute",
-      "name": "南方电网科学研究院有限责任公司（南网科研院）",
-      "ownership": "中央企业所属科研单位",
-      "location": "广州市黄埔区（官方采购公告列示地址；具体岗位地点仍以招聘公告为准）",
-      "focus": ["新型电力系统", "电力系统仿真", "AI for Science", "电网数字化", "智能科研平台"],
-      "fit": "与虚拟电厂、能源数字化、AI应用及科研平台方向存在业务交集；电气专业硬性要求的岗位需逐条核验，不能仅凭研究主题判断符合。",
-      "watch_roles": ["人工智能/智能科学计算", "电力系统仿真与数据分析", "科研数字化平台", "博士后及高层次人才"],
+      "id": "sinopec-guangdong-materials",
+      "name": "中石化（广东）高端材料研究院有限公司",
+      "ownership": "中国石化股份公司全资研发机构",
+      "location": "广州黄埔区（官网披露注册地；实际岗位地点待核实）",
+      "focus": [
+        "高端化工材料",
+        "绿色前沿材料",
+        "特种助剂",
+        "废旧塑料循环利用"
+      ],
+      "fit": "优先关注化工研发、材料设计与机器学习辅助材料研发；计算催化岗位是否存在须核实。",
+      "watch_roles": [
+        "化工材料研发",
+        "计算模拟与材料设计",
+        "绿色化工研发"
+      ],
       "status": "TARGET_WATCH",
       "sources": [
-        {"label": "南网科研院电力智能科研平台建设项目公告（2026-10-29）", "url": "https://www.bidding.csg.cn/zbgg/1200447672.jhtml"},
-        {"label": "南网科研院近期采购公告及广州地址（2026-12-02）", "url": "https://cxwt.sc.csg.cn/zbhxrgs/1200452647.jhtml"},
-        {"label": "南网科研院新型电力系统大模型项目公告", "url": "https://www.bidding.csg.cn/zbgg/1200438488.jhtml"}
+        {
+          "label": "研究院官网及简介",
+          "url": "https://gdgd.sinopec.com/gdgd/index.shtml"
+        }
       ],
-      "evidence_note": "官方采购公告可确认科研业务方向及广州办公地址，但采购项目不等于招聘岗位。"
+      "evidence_note": "官网确认研究领域与广州注册地；岗位为建议关注方向，不是现有空缺。"
     },
     {
-      "id": "china-energy-guangdong-design-institute",
-      "name": "中国能源建设集团广东省电力设计研究院有限公司（中国能建广东院）",
-      "ownership": "中央企业中国能源建设集团所属单位",
-      "location": "广州市黄埔区科学城天丰路1号（单位官网地址）",
-      "focus": ["新型电力系统", "能源数字化", "人工智能技术中心", "储能", "柔性输电", "CCUS", "氢能"],
-      "fit": "具备能源电力、工程数智化及技术研究平台；可关注AI+能源、综合能源、储能和技术研发岗位。具体岗位是否适合化学工程博士需逐岗核对。",
-      "watch_roles": ["人工智能/能源数字化", "储能与综合能源技术", "技术研发与规划咨询", "博士后科研工作站"],
+      "id": "sinopec-guangzhou-engineering",
+      "name": "中石化广州工程有限公司",
+      "ownership": "中国石化所属能源化工工程企业",
+      "location": "广州天河区体育西路191号（官网办公地址）",
+      "focus": [
+        "炼化工艺",
+        "化工工程技术",
+        "技术开发与工程转化"
+      ],
+      "fit": "可关注催化技术产业化、反应工程、化工过程建模与优化；工程设计及现场岗位需区分。",
+      "watch_roles": [
+        "炼化工艺研发",
+        "反应工程与过程模拟",
+        "催化工艺技术开发"
+      ],
       "status": "TARGET_WATCH",
       "sources": [
-        {"label": "企业简介", "url": "https://www.gedi.com.cn/col/col48842/index.html"},
-        {"label": "企业基本信息及注册地址", "url": "https://www.gedi.com.cn/col/col52944/index.html"},
-        {"label": "科技实力与研究平台", "url": "https://www.gedi.com.cn/col/col48836/index.html"},
-        {"label": "官方人才队伍信息", "url": "https://www.gedi.com.cn/col/col48835/index.html"}
+        {
+          "label": "企业官网",
+          "url": "https://lpec.sinopec.com/lpec/"
+        },
+        {
+          "label": "复旦大学关于催化产业化交流的报道",
+          "url": "https://aife.fudan.edu.cn/88/1d/c52574a755741/page.htm"
+        }
       ],
-      "evidence_note": "单位官网公开了广州地址、博士后科研工作站及多个技术中心；当前是否招聘仍需以官方招聘公告核实。"
+      "evidence_note": "单位科研与工程方向有公开依据，岗位为研究建议，实际工作地可能涉及项目现场。"
+    },
+    {
+      "id": "sinopec-guangzhou-petrochemical",
+      "name": "中国石化广州石化",
+      "ownership": "中国石化所属炼化企业",
+      "location": "广州（具体岗位地点待核实）",
+      "focus": [
+        "石油炼制",
+        "石油化工",
+        "炼化工艺"
+      ],
+      "fit": "工业催化、炼化工艺和反应过程优化与本站研究方向相关；科研岗与生产岗需要分别核实。",
+      "watch_roles": [
+        "催化工艺技术",
+        "炼化技术研发",
+        "反应过程优化"
+      ],
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "企业简介",
+          "url": "https://gzsh.sinopec.com/gzsh/about/companyprofile/A097002001Gone1.shtml"
+        }
+      ],
+      "evidence_note": "仅作为炼化企业观察对象，未确认博士招聘岗位。"
+    },
+    {
+      "id": "cas-guangzhou-chemistry",
+      "name": "中科院广州化学有限公司",
+      "ownership": "中科院转制化学研发企业；现行股权层级另行核验",
+      "location": "广州天河区兴科路368号（官网地址）",
+      "focus": [
+        "化工新材料",
+        "精细化工",
+        "化学应用研究",
+        "成果产业化"
+      ],
+      "fit": "适合关注化学研发、化工新材料及博士后科研；是否直接开展计算催化或机器学习辅助研发待核实。",
+      "watch_roles": [
+        "化工新材料研发",
+        "精细化工研发",
+        "博士后研究"
+      ],
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "公司简介",
+          "url": "https://www.gic.cas.cn/zpxx/gsjj/"
+        },
+        {
+          "label": "招聘信息",
+          "url": "https://www.gic.cas.cn/zpxx/zpxx/"
+        },
+        {
+          "label": "联系地址",
+          "url": "https://gic.cas.cn/lxwm/"
+        }
+      ],
+      "evidence_note": "官方简介与招聘栏目可追溯，未确认当前有效岗位。"
+    },
+    {
+      "id": "sinochem-guangzhou-materials",
+      "name": "广州合成材料研究院有限公司",
+      "ownership": "中国中化—沈阳化工研究院所属单位",
+      "location": "广州（具体岗位地点待核实）",
+      "focus": [
+        "合成材料",
+        "高分子材料",
+        "材料性能与老化检测"
+      ],
+      "fit": "属于化工材料相邻方向，主营检测评价，与计算催化直接匹配度低于催化研发单位。",
+      "watch_roles": [
+        "材料性能研究",
+        "化工材料研发与评价"
+      ],
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "研究院官网",
+          "url": "https://www.gct.gz.cn/"
+        }
+      ],
+      "evidence_note": "官网确认集团归属及主营业务；不是已确认招聘。"
     }
   ]
 }
