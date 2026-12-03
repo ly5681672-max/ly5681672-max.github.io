@@ -1,0 +1,4 @@
+/* Career opportunities page */
+.career-jobs-summary { border-left: 3px solid var(--global-theme-color); padding: .5rem 1rem; margin: 1rem 0 1.25rem; }
+.career-jobs-summary p { margin: .25rem 0; }
+.career-jobs-meta { color: var(--global-text-color-light); font-size: .9rem; }
