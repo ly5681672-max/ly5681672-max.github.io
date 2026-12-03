@@ -13,7 +13,7 @@ nav_order: 3.5
 
 {% assign standard = site.data.career_job_sources.selection_standard %}
 {% assign leads = site.data.career_recruitment_plans.position_evidence %}
-{% assign priority_leads = leads | where: "review_track", "investigate" %}
+{% assign priority_leads = leads | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
 {% assign pending_leads = leads | where: "review_track", "pending_scope" %}
 <section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
   <p class="career-decision-kicker">择业定位</p>
@@ -25,6 +25,7 @@ nav_order: 3.5
     <div><dt>个人技术优势</dt><dd>VASP/DFT · CatMAP/MKMCXX · SISSO<br>烯烃环氧化、醇类热催化氧化</dd></div>
     <div><dt>择业价值</dt><dd>核心研发 · 高薪优质福利<br>技术成长 · 长期发展</dd></div>
   </dl>
+  <p><strong>最高准入：</strong>以具体科研岗位找企业；必须有明确岗位原文、个人科研优势与真实地点依据。上海石化院 AI 多相催化为标杆；企业业务相关但岗位不匹配（如业务经理）不推荐。</p>
   <p class="career-decision-boundary"><strong>专业硬边界：</strong>明确排除电催化；常规制图、检测及长期驻场不优先。核实学历资格与实际地点。</p>
   <nav class="career-decision-links" aria-label="招聘与调研快捷入口">
     <a href="/career-opportunities/#career-institutes">央国企研究院与设计院 <span aria-hidden="true">→</span></a>
@@ -36,7 +37,7 @@ nav_order: 3.5
 
 <section class="career-decision-section" aria-labelledby="career-decision-leads-title">
   <div class="career-decision-heading"><h2 id="career-decision-leads-title">当前值得跟进</h2><a href="/career-opportunities/#career-match">完整岗位分析 →</a></div>
-  <p class="career-decision-note">有科研任务依据的联系线索，非已确认在招；资格、具体课题、待遇与名额仍需核实。</p>
+  <p class="career-decision-note">仅列通过专业硬门槛、具体科研任务及个人优势均有证据的岗位；报名状态、资格及待遇独立核查。</p>
   {% for role in priority_leads %}
   <article class="career-decision-lead">
     <h3><a href="/career-opportunities/#position-{{ role.id | escape }}">{{ role.unit | escape }}</a></h3>
@@ -44,7 +45,7 @@ nav_order: 3.5
     <p>{{ role.fit_summary | escape }}</p>
   </article>
   {% else %}
-  <p>当前无具备科研任务依据的重点联系线索，不以普通岗位填充。</p>
+  <p>当前暂无达到专业匹配硬门槛的岗位，不以普通企业或岗位填充。</p>
   {% endfor %}
   {% if pending_leads.size > 0 %}
   <details class="career-decision-fold">
