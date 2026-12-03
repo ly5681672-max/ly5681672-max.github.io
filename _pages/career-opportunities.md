@@ -2,18 +2,18 @@
 layout: page
 title: 意向企业动态
 permalink: /career-opportunities/
-description: 每日追踪广州央国企、研究院的催化化工博士与研发岗位
+description: 每日追踪广州央国企、外企及上市企业的催化化工博士与研发岗位
 nav: true
 nav_order: 4.5
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}">
 
-本模块以本站[个人简介](/)、[科研项目](/projects/)和[论文成果](/publications/)为专业背景依据，持续发现广州央企、国企、研究院及技术中心的催化化工研发机会。重点关注工业催化、计算催化、石油化工、化工新材料和 AI 辅助化工研发。
+本模块以本站[个人简介](/)、[科研项目](/projects/)和[论文成果](/publications/)为专业背景依据，持续发现广州央企、国企、外企、上市企业及其研究院、技术中心的催化化工研发机会。重点关注工业催化、计算催化、石油化工、化工新材料和 AI 辅助化工研发。
 
 <div class="career-jobs-summary">
   <p><strong>首选地点：</strong>广东省广州市</p>
-  <p><strong>重点对象：</strong>央企总部及下属单位、国有企业、企业研究院、技术中心、博士后工作站</p>
+  <p><strong>重点对象：</strong>央国企、外资化工企业、境内上市化工及新材料企业、企业研究院、技术中心、博士后工作站</p>
   <p><strong>岗位优先级：</strong>在读博士优先关注应届生校园招聘（含春招、秋招、提前批、补录），同时跟踪博士后、研发社招和科研实习</p>
 </div>
 
@@ -41,10 +41,23 @@ nav_order: 4.5
 </article>
 {% endfor %}
 
-## 当前在招岗位（以官方公告报名期为准）
+## 当前在招岗位核验标准
 
-近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不展示。校招优先；毕业届别及个人资格以公告为准。
+近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不展示。校招优先；毕业届别及个人资格以公告为准。三个栏目共用同一套每日核验规则；外资与上市属性可能重叠，按预先核验的企业来源归入一个主栏目，避免重复推荐。
 
+{% for employer_group in site.data.career_job_sources.employer_groups %}
+<h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
+<p class="career-jobs-note">{{ employer_group.note | escape }}</p>
+{% if employer_group.companies %}
+<details>
+  <summary>查看首批监测企业及身份依据（不是在招岗位链接）</summary>
+  <ul>
+  {% for company in employer_group.companies %}
+  <li>{{ company.name | escape }}{% if company.stock_code %}（{{ company.exchange | escape }} {{ company.stock_code | escape }}）{% endif %} · <a href="{{ company.evidence | escape }}" target="_blank" rel="noopener noreferrer">身份依据</a> · <a href="{{ company.careers | escape }}" target="_blank" rel="noopener noreferrer">企业官网入口</a></li>
+  {% endfor %}
+  </ul>
+</details>
+{% endif %}
 {% assign groups = "campus,other" | split: "," %}
 {% for group in groups %}
   {% case group %}
@@ -53,7 +66,7 @@ nav_order: 4.5
   {% when "other" %}
     <h3>其他在招岗位 · 研发、博士后及实习</h3>
   {% endcase %}
-  {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", group | sort: "publication_date" | reverse %}
+  {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "publication_date" | reverse %}
   <div class="career-active-group">
   {% for job in jobs %}
   <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
@@ -63,6 +76,7 @@ nav_order: 4.5
       <span>{{ job.recruitment_type | escape }}</span>
     </div>
     <h3>{{ job.title | escape }}</h3>
+    {% if job.employer_name != "" %}<p><strong>监测企业：</strong>{{ job.employer_name | escape }}{% if job.stock_code != "" %}（{{ job.exchange | escape }} {{ job.stock_code | escape }}）{% endif %}；实际招聘主体以公告为准。</p>{% endif %}
     <p><strong>发布来源：</strong>{{ job.publisher | escape }}（{{ job.publisher_domain | escape }}）</p>
     <p><strong>方向：</strong>{% for tag in job.industry_tags %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
     <p><strong>地点线索：</strong>{{ job.location | escape }}</p>
@@ -74,6 +88,8 @@ nav_order: 4.5
   {% endfor %}
   <p class="career-no-active">本组暂无已核验的在招岗位；不代表相关单位没有招聘计划。</p>
   </div>
+{% endfor %}
+
 {% endfor %}
 
 <script>
@@ -133,4 +149,4 @@ nav_order: 4.5
 
 ## 企业深度背调
 
-发现值得关注的单位后，为该企业单独建立 Markdown 调研档案，统一存放于 `career/央企调研/`。参见[央企与国企调研档案说明](../career/央企调研/README.md)。
+发现值得关注的单位后，可按企业类型单独建立 Markdown 调研档案。现有央国企档案仍存放于 `career/央企调研/`，不迁移历史资料。
