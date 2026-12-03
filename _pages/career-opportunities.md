@@ -26,6 +26,28 @@ nav_order: 4.5
   <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
 
+<section class="career-employer-section" id="career-match">
+<h2>专业匹配优先看</h2>
+<p class="career-jobs-meta">仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
+{% assign direct = site.data.career_recruitment_plans.position_evidence | where: "priority", 4 %}
+{% if direct.size == 0 %}<p><strong>A · 烯烃环氧化：</strong>尚未取得具体广州岗位直接需求证据。</p>{% endif %}
+{% assign tracks = "enterprise,postdoc" | split: "," %}
+{% for track in tracks %}
+{% if track == "enterprise" %}
+<h3>企业研发 · 匹配度排序</h3>
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | sort: "priority" | reverse %}
+{% else %}
+<h3>博士后 · 匹配度排序</h3>
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
+{% endif %}
+{% for role in shortlist %}
+<p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br><strong>{{ role.grade | escape }}</strong> · {{ role.fit_summary | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}</small></p>
+{% else %}
+<p>暂无岗位级证据。</p>
+{% endfor %}
+{% endfor %}
+</section>
+
 {% for employer_group in site.data.career_job_sources.employer_groups %}
 <section class="career-employer-section" data-career-section>
 <h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
@@ -68,6 +90,8 @@ nav_order: 4.5
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
+<p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
+<p><strong>计算与催化方法：</strong>{{ role.method_fit | escape }}</p>
 <p><strong>专业适配：</strong>{{ role.match | escape }}</p>
 <p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
@@ -184,6 +208,8 @@ nav_order: 4.5
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
+<p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
+<p><strong>计算与催化方法：</strong>{{ role.method_fit | escape }}</p>
 <p><strong>专业适配：</strong>{{ role.match | escape }}</p>
 <p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
