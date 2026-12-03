@@ -78,3 +78,43 @@
 .career-dashboard .career-more summary { padding: .35rem 0; }
 .career-dashboard .career-more[open] { padding-left: .8rem; border-left: 2px solid var(--global-divider-color); }
 .career-dashboard .career-fit-overview { line-height: 1.65; margin: .85rem 0; padding-bottom: .65rem; border-bottom: 1px solid var(--global-divider-color); }
+
+/* Career planning decision-first view, scoped to this page only. */
+.career-planning .career-decision,
+.career-planning .career-decision-section { margin: 0 0 1.55rem; scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+.career-planning .career-decision { padding: .25rem 0 1rem; border-bottom: 1px solid var(--global-divider-color); }
+.career-planning .career-decision-kicker { color: var(--global-theme-color); font-weight: 700; font-size: .84rem; letter-spacing: .04em; margin: 0 0 .4rem; }
+.career-planning .career-decision h2 { font-size: 1.4rem; font-weight: 700; line-height: 1.45; margin: 0 0 .3rem; }
+.career-planning .career-decision-subtitle { font-size: .84rem; color: var(--global-text-color-light); margin: 0 0 1rem; }
+.career-planning .career-decision-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem 1.45rem; margin: .95rem 0; }
+.career-planning .career-decision-facts > div { padding: .65rem 0; border-top: 1px solid var(--global-divider-color); min-width: 0; }
+.career-planning .career-decision-facts dt { color: var(--global-theme-color); font-size: .83rem; font-weight: 700; margin-bottom: .25rem; }
+.career-planning .career-decision-facts dd { margin: 0; line-height: 1.7; }
+.career-planning .career-decision-boundary { border-left: 2px solid var(--global-theme-color); padding: .25rem .7rem; margin: .7rem 0 1rem; font-size: .9rem; line-height: 1.65; }
+.career-planning .career-decision-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.4rem; }
+.career-planning .career-decision-links a { display: block; padding: .55rem 0; border-bottom: 1px solid var(--global-divider-color); font-weight: 600; line-height: 1.5; }
+.career-planning .career-decision-section h2 { font-size: 1.12rem; font-weight: 700; line-height: 1.45; margin: 0 0 .65rem; }
+.career-planning .career-decision-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .9rem; }
+.career-planning .career-decision-heading > a { font-size: .84rem; }
+.career-planning .career-decision-note { color: var(--global-text-color-light); font-size: .84rem; line-height: 1.65; }
+.career-planning .career-decision-lead { padding: .8rem 0; border-bottom: 1px solid var(--global-divider-color); }
+.career-planning .career-decision-lead h3 { font-size: 1rem; font-weight: 700; line-height: 1.5; margin: 0 0 .25rem; }
+.career-planning .career-decision-lead p { margin: .25rem 0; line-height: 1.7; }
+.career-planning .career-decision-position { color: var(--global-text-color-light); font-size: .9rem; }
+.career-planning .career-decision-ranks { margin: .2rem 0 .55rem; }
+.career-planning .career-decision-ranks > div { display: grid; grid-template-columns: 6.8rem minmax(0, 1fr); gap: .7rem; padding: .65rem 0; border-top: 1px solid var(--global-divider-color); }
+.career-planning .career-decision-ranks dt { font-weight: 700; color: var(--global-theme-color); }
+.career-planning .career-decision-ranks dd { margin: 0; min-width: 0; line-height: 1.65; }
+.career-planning .career-decision-fold { border-top: 1px solid var(--global-divider-color); padding: .55rem 0; margin: .45rem 0 .8rem; }
+.career-planning .career-decision-fold > summary { color: var(--global-theme-color); cursor: pointer; padding: .35rem 0; line-height: 1.6; }
+.career-planning .career-decision-fold[open] { padding-bottom: .9rem; }
+.career-planning .career-decision-fold h2 { font-size: 1.12rem; font-weight: 700; margin: 1rem 0 .55rem; }
+.career-planning .career-decision-fold h3 { font-size: 1rem; font-weight: 600; margin: .85rem 0 .35rem; }
+.career-planning .career-decision-version { font-size: .78rem; color: var(--global-text-color-light); margin-left: .5rem; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .career-planning .career-decision h2 { font-size: 1.24rem; }
+  .career-planning .career-decision-facts { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .career-planning .career-decision-ranks > div { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .career-planning .career-decision-links { column-gap: .7rem; }
+  .career-planning .career-decision-version { display: block; margin-left: 1rem; }
+}
