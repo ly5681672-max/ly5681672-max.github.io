@@ -208,5 +208,32 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             self.assertNotIn("recruitment_status", checks["plan-a"])
 
 
+    def test_verified_public_wechat_sources_and_link_discovery(self):
+        from unittest.mock import MagicMock
+        plans = json.loads(mod.PLAN_DATA.read_text(encoding="utf-8"))
+        channels = plans["public_source_channels"]
+        self.assertEqual({x["group"] for x in channels}, {"soe", "foreign", "listed"})
+        self.assertTrue(all("site:mp.weixin.qq.com" in x["query"] for x in channels))
+        self.assertNotIn("mp.weixin.qq.com", self.config["official_domains"])
+        channel = next(x for x in channels if x.get("discover_wechat"))
+        response = MagicMock()
+        response.__enter__.return_value = response
+        response.geturl.return_value = channel["url"]
+        response.headers.get_content_type.return_value = "text/html"
+        response.headers.get_content_charset.return_value = "utf-8"
+        response.read.return_value = (
+            '<a href="https://mp.weixin.qq.com/s/test-only">2027届校园招聘</a>'
+            '<a href="https://mp.weixin.qq.com/s/news">企业新闻</a>'
+            '<a href="https://mp.weixin.qq.com.evil.com/s/test">招聘</a>'
+            '<a href="https://mp.weixin.qq.com/s/test-only">2027届校园招聘</a>'
+        ).encode("utf-8")
+        with patch.object(mod, "urlopen", return_value=response):
+            links = mod.discover_wechat_articles(channel)
+        self.assertEqual(len(links), 1)
+        self.assertEqual(links[0]["status"], "UNVERIFIED_ACTIVE")
+        self.assertEqual(links[0]["source_url"], channel["url"])
+        self.assertNotIn("recruitment_status", links[0])
+
+
 if __name__ == "__main__":
     unittest.main()
