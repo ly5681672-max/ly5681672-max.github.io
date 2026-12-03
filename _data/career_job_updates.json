@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T03:59:39+00:00",
+  "generated_at": "2026-12-03T04:02:05+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -12,7 +12,7 @@
   },
   "lookback_days": 45,
   "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
-  "queries_succeeded": 13,
+  "queries_succeeded": 9,
   "queries_total": 13,
   "jobs": []
 }
