@@ -123,3 +123,121 @@
   .career-planning .career-decision-links { column-gap: .7rem; }
   .career-planning .career-decision-version { display: block; margin-left: 1rem; }
 }
+
+/* Readability revision: scoped to career pages. Use real reading size, not the
+   compact metadata scale, and keep the full evidence available on demand. */
+.career-dashboard,
+.post > article > .career-planning {
+  font-size: 17px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.career-dashboard p,
+.post > article > .career-planning p {
+  font-size: inherit;
+  line-height: 1.85;
+  margin: .65rem 0 .9rem;
+}
+.career-dashboard .career-employer-section,
+.career-planning .career-decision-section {
+  margin: 2rem 0 2.5rem;
+}
+.career-dashboard .career-employer-section h2,
+.post > article > .career-planning > h2,
+.career-planning .career-decision-section h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 1rem;
+}
+.career-dashboard .career-employer-section h3,
+.post > article > .career-planning > h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1.25rem 0 .75rem;
+}
+.career-dashboard .career-job-card,
+.career-planning .career-decision-lead {
+  padding: 1.25rem 0 1.45rem;
+  border-bottom: 1px solid var(--global-divider-color);
+  scroll-margin-top: 8rem;
+}
+.career-dashboard .career-job-card h4,
+.career-dashboard .career-fit-overview h4,
+.career-planning .career-decision-lead h3 {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 .6rem;
+}
+.career-dashboard .career-role-position,
+.career-planning .career-decision-position {
+  font-size: 18px;
+  color: var(--global-text-color);
+  font-weight: 500;
+}
+.career-dashboard .career-role-verdict {
+  color: var(--global-theme-color);
+  margin-top: .8rem;
+}
+.career-dashboard .career-role-fit { margin: .7rem 0 1rem; }
+.career-dashboard .career-role-facts { margin: .9rem 0 1.1rem; }
+.career-dashboard .career-role-facts > div {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: .7rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+.career-dashboard .career-role-facts dt { font-weight: 700; color: var(--global-text-color); }
+.career-dashboard .career-role-facts dd { margin: 0; min-width: 0; line-height: 1.8; }
+.career-dashboard .career-role-boundary { padding: .15rem 0 .15rem .75rem; border-left: 2px solid var(--global-theme-color); }
+.career-dashboard .career-more,
+.career-dashboard .career-source-fold,
+.career-planning .career-decision-fold,
+.post > article > .career-planning > details > summary {
+  font-size: 16px;
+  line-height: 1.85;
+}
+.career-dashboard .career-more { margin: .55rem 0; }
+.career-dashboard .career-role-fold { border-top: 1px solid var(--global-divider-color); }
+.career-dashboard .career-more summary,
+.career-dashboard .career-source-fold summary,
+.career-planning .career-decision-fold > summary {
+  padding: .55rem 0;
+  font-weight: 600;
+  min-height: 44px;
+}
+.career-dashboard .career-more[open] p,
+.post > article > .career-planning .career-decision-fold[open] p {
+  font-size: 17px;
+  margin: .75rem 0 1rem;
+  line-height: 1.85;
+}
+.career-dashboard :is(.career-job-note, .career-job-meta, .career-jobs-meta, .career-plan-status),
+.post > article > .career-planning :is(.career-decision-note, .career-decision-subtitle, .career-jobs-meta) {
+  font-size: 15px;
+  line-height: 1.8;
+}
+.career-dashboard small, .career-planning small,
+.career-dashboard .career-quick-nav small,
+.career-planning .career-decision-version { font-size: 15px; }
+.career-dashboard .career-fit-overview { margin: 1rem 0; padding: 1rem 0; line-height: 1.85; }
+.career-planning .career-decision h2 { font-size: 27px; line-height: 1.45; }
+.career-planning .career-decision-kicker,
+.career-planning .career-decision-facts dt { font-size: 16px; }
+.career-planning .career-decision-facts { gap: 1rem 1.5rem; }
+.career-planning .career-decision-facts > div { padding: .9rem 0; }
+.career-planning .career-decision-facts dd,
+.career-planning .career-decision-ranks dd { font-size: 17px; line-height: 1.85; }
+.career-planning .career-decision-boundary { font-size: 17px; line-height: 1.85; padding: .4rem .8rem; }
+.career-planning .career-decision-ranks > div { padding: .85rem 0; }
+.career-planning .career-decision-fold h2 { font-size: 23px; }
+.career-planning .career-decision-fold h3 { font-size: 20px; }
+@media (max-width: 600px) {
+  .career-dashboard, .post > article > .career-planning { font-size: 17px; }
+  .career-planning .career-decision h2 { font-size: 24px; }
+  .career-dashboard .career-role-facts > div { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .career-dashboard .career-quick-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
