@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T12:32:41+00:00",
+  "updated_at": "2026-12-03T12:36:35+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -575,7 +575,7 @@
         "研究方向有交集，不能据此推断广州存在空缺",
         "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"
       ],
-      "source_state": "SOURCE_UNREADABLE",
+      "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
     "plan:clariant-early-career": {
@@ -1024,7 +1024,7 @@
         "广州；具体岗位地点待核实",
         "https://casgiec.zhiye.com/job"
       ],
-      "source_state": "SOURCE_VISIBLE",
+      "source_state": "SOURCE_UNREADABLE",
       "deadline": ""
     },
     "postdoc:postdoc-gic": {
@@ -1164,6 +1164,26 @@
     }
   },
   "events": [
+    {
+      "id": "cbfa3c17b525d461265a52d7",
+      "key": "plan:evonik-early-career",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "赢创（Evonik） · 中国区应届生、实习及研发招聘通道",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:36:35+00:00",
+      "fallback": "career-foreign"
+    },
+    {
+      "id": "6e86503713f2debe1a8350b5",
+      "key": "postdoc:postdoc-giec",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中国科学院广州能源研究所",
+      "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:36:35+00:00",
+      "fallback": "career-postdoc"
+    },
     {
       "id": "f086e481398cb6e1567ee0ca",
       "key": "plan:evonik-early-career",
