@@ -15,7 +15,6 @@
 .career-no-active { font-size: .85rem; color: var(--global-text-color-light); margin: .25rem 0 .75rem; padding: .35rem .55rem; border-left: 2px solid var(--global-divider-color); }
 .career-job-card { border-bottom: 1px solid var(--global-divider-color); padding: .65rem 0; overflow-wrap: anywhere; }
 .career-job-card h3, .career-job-card h4 { font-size: 1rem; font-weight: 600; margin: 0 0 .25rem; line-height: 1.4; }
-.career-dashboard .career-unit-name { font-weight: 800; color: var(--global-text-color); }
 .career-plan h4 small { font-weight: 400; font-size: .78rem; color: var(--global-text-color-light); }
 .career-job-card p { margin: .18rem 0; }
 .career-plan-status { color: var(--global-text-color-light); font-size: .82rem; }
