@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
-"""Enrich expert IPA only from Wikidata entries matched by exact ORCID.
-No speculative transliteration; existing pronunciation fields remain unchanged.
+"""Apply the expert-pronunciation evidence policy.
+
+Priority: person/official audio (manual transcription/review) > exact-ORCID
+Wikidata IPA > carefully documented language-rule approximation (manual curation).
+This automated script only imports a unique Wikidata IPA after exact ORCID
+verification. It never overwrites an existing IPA, especially manually reviewed
+or confirmed records, and never invents a pronunciation when evidence is absent.
 """
 import argparse
 import json
@@ -54,7 +59,19 @@ def main():
     experts=json.loads(DATA.read_text(encoding="utf-8"))
     changed=0
     for p in experts:
-        if p.get("pronunciation_ipa") or not p.get("orcid"):
+        # Existing values are curated data. Never replace them automatically,
+        # regardless of status; this protects manual and person-confirmed IPA.
+        if p.get("pronunciation_ipa"):
+            print(p["id"]+": existing IPA preserved (no automatic overwrite)")
+            continue
+        # A primary-source audio link takes precedence over secondary databases.
+        # Audio must be listened to and transcribed/reviewed by a person; do not
+        # replace it with a lower-priority database transcription.
+        if p.get("pronunciation_audio_url"):
+            print(p["id"]+": official/person audio available; manual transcription required")
+            continue
+        if not p.get("orcid"):
+            print(p["id"]+": no ORCID; no identity-safe database lookup")
             continue
         try:
             result=matched_ipa(p["orcid"])
@@ -71,6 +88,7 @@ def main():
         p["pronunciation_ipa"]=ipa
         p["pronunciation_status"]="SOURCE_VERIFIED"
         p["pronunciation_source"]="https://www.wikidata.org/wiki/"+qid
+        p["pronunciation_basis"]="Wikidata IPA statement imported only after exact ORCID claim verification; not equivalent to person-confirmed pronunciation or verified personal audio."
         changed+=1
     if args.apply and changed:
         DATA.write_text(json.dumps(experts,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
