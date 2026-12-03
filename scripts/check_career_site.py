@@ -60,7 +60,7 @@ def main():
     assert ("h3", "博士后 · 匹配度排序") in page.headings
     for role in plans.get("position_evidence", []):
         assert "position-" + role["id"] in page.ids, "missing role evidence: " + role["id"]
-        for field in ("unit", "position", "location", "degree", "demand", "match", "gap", "status", "grade", "source_kind", "reaction_fit", "method_fit", "fit_summary"):
+        for field in ("unit", "position", "location", "degree", "demand", "match", "gap", "status", "grade", "source_kind", "reaction_fit", "method_fit", "fit_summary", "eligibility", "education_requirement", "salary", "growth"):
             assert role[field], "missing required role field: " + field
             assert " ".join(role[field].split()) in " ".join(text.split()), "missing rendered role field: " + field
 
