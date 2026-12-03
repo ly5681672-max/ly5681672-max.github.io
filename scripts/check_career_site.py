@@ -109,7 +109,7 @@ def main():
         assert "position-" + role["id"] in page.ids, "missing role evidence: " + role["id"]
         for field in ("unit", "position", "location", "degree", "demand", "match", "gap", "status", "grade", "source_kind", "reaction_fit", "method_fit", "fit_summary", "eligibility", "education_requirement", "salary", "growth"):
             assert role[field], "missing required role field: " + field
-            assert " ".join(role[field].split()) in " ".join(text.split()), "missing rendered role field: " + field
+            assert " ".join(role[field].split()) in " ".join(text.split()), "missing rendered role field: " + role["id"] + ": " + field
 
     notification_data = json.loads((ROOT / "_data/career_notifications.json").read_text(encoding="utf-8"))
     notice_page = CareerPage()
