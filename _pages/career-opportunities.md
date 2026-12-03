@@ -12,7 +12,7 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
-  <p class="career-focus"><strong>广州 · 催化化工 · 博士校招优先</strong></p>
+  <p class="career-focus"><strong>广州 · 反应催化与计算催化 · 博士校招优先</strong></p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 在招公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
   <nav class="career-quick-nav" aria-label="企业分类">
@@ -22,7 +22,7 @@ nav_order: 4.5
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
-  <p class="career-jobs-meta">只推荐已核验报名期内的公告；招聘计划不等于在招。</p>
+  <p class="career-jobs-meta">重点：环氧化、选择性氧化、加氢与还原催化、析氢、DFT与微观动力学。普通材料岗位仅作拓展。只推荐已核验报名期内的公告。</p>
 </div>
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
@@ -37,11 +37,11 @@ nav_order: 4.5
 {% when "other" %}
 <h3>其他在招岗位 · 研发及实习</h3>
 {% endcase %}
-{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "publication_date" | reverse %}
+{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "research_priority" | reverse %}
 {% for job in jobs %}
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 3 %} · 重点反应方向{% when 2 %} · 相关研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
@@ -60,7 +60,18 @@ nav_order: 4.5
 
 <h3>招聘计划与校招时间跟踪</h3>
 {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
-{% for plan in plans %}
+{% assign priority_groups = "primary,adjacent" | split: "," %}
+{% for priority_group in priority_groups %}
+{% if priority_group == "primary" %}
+{% assign selected_plans = plans | where_exp: "p", "p.research_priority > 1" | sort: "research_priority" | reverse %}
+{% else %}
+{% assign selected_plans = plans | where: "research_priority", 1 %}
+{% if selected_plans.size > 0 %}
+<details class="career-source-fold">
+<summary>拓展观察：其他化工与材料方向（{{ selected_plans.size }} 条）</summary>
+{% endif %}
+{% endif %}
+{% for plan in selected_plans %}
 {% assign check = feed.plan_channel_checks[plan.id] %}
 <article class="career-job-card career-plan">
   <h4><strong class="career-unit-name">{{ plan.name | escape }}</strong> <small>· {{ plan.kind | escape }}</small></h4>
@@ -78,7 +89,9 @@ nav_order: 4.5
   </details>
 </article>
 {% else %}
-<p>暂无有来源的招聘计划。</p>
+{% if priority_group == "primary" %}<p>暂无已收录的核心方向招聘计划。</p>{% endif %}
+{% endfor %}
+{% if priority_group == "adjacent" and selected_plans.size > 0 %}</details>{% endif %}
 {% endfor %}
 <details class="career-source-fold">
 <summary><h3>官方微信公众号与补充招聘渠道</h3></summary>
@@ -110,11 +123,11 @@ nav_order: 4.5
 <p class="career-jobs-meta">广州 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
 <div class="career-active-group" hidden>
 <h3>已核验在招博士后</h3>
-{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", "postdoc" | sort: "publication_date" | reverse %}
+{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "display_group", "postdoc" | sort: "research_priority" | reverse %}
 {% for job in jobs %}
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 3 %} · 重点反应方向{% when 2 %} · 相关研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
@@ -130,11 +143,13 @@ nav_order: 4.5
 </div>
 <p class="career-no-active">当前暂无通过在招核验的博士后公告。</p>
 <h3>博士后招聘计划与关注渠道</h3>
-{% for source in site.data.career_job_sources.postdoc_sources %}
+{% assign postdoc_sources = site.data.career_job_sources.postdoc_sources | sort: "research_priority" | reverse %}
+{% for source in postdoc_sources %}
 {% assign check = feed.postdoc_source_checks[source.id] %}
 <article class="career-job-card career-postdoc-source">
 <h4><strong class="career-unit-name">{{ source.name | escape }}</strong></h4>
 <p>{{ source.direction | escape }}</p>
+<p class="career-jobs-meta">{% case source.research_priority %}{% when 3 %}重点反应方向{% when 2 %}相关研究方向{% else %}拓展观察{% endcase %}</p>
 <p class="career-plan-status">{{ source.status | escape }}</p>
 <details class="career-more">
 <summary>地点与官方关注渠道</summary>
@@ -149,7 +164,8 @@ nav_order: 4.5
 <details class="career-source-fold">
 <summary>重点跟踪的广州央企研究院与技术单位</summary>
 <p class="career-job-note">观察名单，不代表当前招聘空缺。</p>
-{% for unit in site.data.career_target_units.units %}
+{% assign units = site.data.career_target_units.units | sort: "research_priority" | reverse %}
+{% for unit in units %}
 <article class="career-job-card">
   <div class="career-job-meta"><span>{{ unit.ownership | escape }}</span><span>{{ unit.status | escape }}</span></div>
   <h3><strong class="career-unit-name">{{ unit.name | escape }}</strong></h3>
