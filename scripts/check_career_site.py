@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""Validate the rendered career page, not just the Liquid/Markdown source."""
+import json
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class CareerPage(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.headings = []
+        self.ids = set()
+        self.heading = None
+        self.parts = []
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if attrs.get("id"):
+            self.ids.add(attrs["id"])
+        if tag in ("h2", "h3", "h4"):
+            self.heading = tag
+            self.parts = []
+
+    def handle_data(self, data):
+        self.text.append(data)
+        if self.heading:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == self.heading:
+            self.headings.append((tag, " ".join("".join(self.parts).split())))
+            self.heading = None
+
+
+def main():
+    page = CareerPage()
+    page.feed((ROOT / "_site/career-opportunities/index.html").read_text(encoding="utf-8"))
+    plans = json.loads((ROOT / "_data/career_recruitment_plans.json").read_text(encoding="utf-8"))
+    for group in ("soe", "foreign", "listed"):
+        assert "career-" + group in page.ids, "missing group " + group
+    for title in ("招聘计划与校招时间跟踪", "官方微信公众号与补充招聘渠道", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发、博士后及实习"):
+        assert page.headings.count(("h3", title)) == 3, "not rendered as three real headings: " + title
+    for plan in plans["records"]:
+        title = plan["name"] + " · " + plan["kind"]
+        assert ("h4", title) in page.headings, "missing rendered plan: " + title
+    text = " ".join(page.text)
+    for channel in plans["public_source_channels"]:
+        assert channel["account"] in text, "missing channel: " + channel["id"]
+    assert "<h3>优先关注" not in text, "HTML heading incorrectly rendered as text"
+    print("Career page validated:", len(plans["records"]), "plans,", len(plans["public_source_channels"]), "channels, 3 employer groups.")
+
+
+if __name__ == "__main__":
+    main()
