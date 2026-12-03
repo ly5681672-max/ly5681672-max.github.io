@@ -119,5 +119,34 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             self.assertEqual(data["jobs"], [])
 
 
+    def test_active_notice_requires_original_official_application_period(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        title = "广州化工研究院博士校园招聘"
+        url = "https://job.sinopec.com/example-test-only"
+        record = {"title": title, "official_notice_url": url,
+                  "publication_date": "2026-03-01"}
+        with patch.object(mod, "fetch_official_notice", return_value=(url, title, title + " 报名时间：2026年11月1日至2026年12月31日")):
+            verified, reason = mod.verify_active_notice(record, self.config, now)
+            self.assertEqual(reason, "announced_open")
+            self.assertEqual(verified["recruitment_status"], "ANNOUNCED_OPEN")
+            self.assertEqual(verified["display_group"], "campus")
+            self.assertEqual(verified["application_deadline"], "2026-12-31")
+        for body in (
+            title,
+            title + " 报名截止日期：2026年12月31日",
+            title + " 报名时间：2026年3月1日至2026年4月30日",
+            title + " 报名时间：2026年12月10日至2026年12月31日",
+            title + " 报名时间：2026年11月1日至2026年12月3日",
+            title + " 报名时间：2026年11月1日至2026年12月31日 报名已结束",
+        ):
+            with patch.object(mod, "fetch_official_notice", return_value=(url, title, body)):
+                self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+        with patch.object(mod, "fetch_official_notice", side_effect=OSError("unreachable")):
+            self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+        with patch.object(mod, "fetch_official_notice", return_value=(url, "招聘首页", title + " 报名时间：2026年11月1日至2026年12月31日")):
+            self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+        self.assertIsNone(mod.verify_active_notice(dict(record, official_notice_url=""), self.config, now)[0])
+
+
 if __name__ == "__main__":
     unittest.main()
