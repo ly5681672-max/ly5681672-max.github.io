@@ -55,6 +55,9 @@ def main():
     text = " ".join(page.text)
     assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "career-parttime" in page.ids, "missing independent computational part-time section"
+    assert ("h2", "计算模拟与科研技术服务兼职") in page.headings
+    assert ("h3", "计算技能匹配 · 岗位线索") in page.headings
     assert ("h2", "专业匹配优先看") in page.headings
     assert ("h3", "企业研发 · 匹配度排序") in page.headings
     assert ("h3", "博士后 · 匹配度排序") in page.headings
