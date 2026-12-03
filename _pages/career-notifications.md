@@ -22,7 +22,7 @@ nav_order: 4.6
   <span id="career-notifications-count" role="status" aria-live="polite"></span>
 </div>
 <p id="career-notifications-empty" hidden>暂无未读通知。</p>
-{% assign recommended_events = notifications.events | where: "recommendation", true %}
+{% assign recommended_events = notifications.events | where: "recommendation", true | sort: "at" | reverse %}
 {% for event in recommended_events %}
 {% assign current = notifications.snapshot[event.key] %}
 {% assign target = event.fallback | default: "career-match" %}
@@ -30,7 +30,7 @@ nav_order: 4.6
 <article class="career-job-card career-notification-item" id="notification-{{ event.id | escape }}" data-notice-id="{{ event.id | escape }}">
   <p class="career-job-meta"><time datetime="{{ event.at | escape }}">{{ event.at | date: "%Y-%m-%d %H:%M" }}</time> · {{ event.label | escape }} <span class="career-notification-state"></span></p>
   <h3>{{ event.title | escape }}</h3>
-  <p>{{ event.detail | escape }}</p>
+  <details class="career-more"><summary>通知详情</summary><p>{{ event.detail | escape }}</p></details>
   <p><a data-notice-open href="{{ '/career-opportunities/' | relative_url }}#{{ target | escape }}">查看当前详情</a> · <button type="button" data-notice-read>标为已读</button></p>
 </article>
 {% else %}

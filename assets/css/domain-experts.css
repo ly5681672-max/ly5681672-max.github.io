@@ -18,7 +18,8 @@
   color: #143e73;
 }
 .domain-help {
-  font-size: 0.85rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   color: var(--global-text-color-light, #666);
 }
 .domain-graph-scroll {
@@ -35,10 +36,10 @@
 .domain-experts-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 }
 .domain-expert-card {
-  padding: 0.75rem 0;
+  padding: 1.25rem 0;
   border: 0;
   border-bottom: 1px solid var(--global-divider-color);
 }
@@ -84,14 +85,14 @@
   border-bottom: 1px solid var(--global-divider-color);
 }
 .domain-paper h3 {
-  font-size: 1rem;
+  font-size: var(--academic-subheading-size, 1.2rem);
   margin: 0.3rem 0;
 }
 .domain-paper p {
   margin: 0.3rem 0;
 }
 .domain-paper-meta {
-  font-size: 0.8rem;
+  font-size: 0.9375rem;
   color: var(--global-text-color-light, #666);
 }
 .domain-person-node {
