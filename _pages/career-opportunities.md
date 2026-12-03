@@ -42,7 +42,7 @@ nav_order: 4.5
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}</p>
-  <p>{{ job.employer_name | default: job.publisher | escape }} · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -63,7 +63,7 @@ nav_order: 4.5
 {% for plan in plans %}
 {% assign check = feed.plan_channel_checks[plan.id] %}
 <article class="career-job-card career-plan">
-  <h4><span>{{ plan.name | escape }}</span> <small>· {{ plan.kind | escape }}</small></h4>
+  <h4><strong class="career-unit-name">{{ plan.name | escape }}</strong> <small>· {{ plan.kind | escape }}</small></h4>
   <p class="career-plan-status">{{ plan.status | escape }}</p>
   <p>{{ plan.scope | escape }}</p>
   <p class="career-plan-roles">{{ plan.roles | escape }}</p>
@@ -85,7 +85,7 @@ nav_order: 4.5
 {% assign channels = site.data.career_recruitment_plans.public_source_channels | where: "group", employer_group.id %}
 {% for channel in channels %}
 {% assign channel_check = feed.public_source_checks[channel.id] %}
-<p><strong>{{ channel.account | escape }}</strong> · 微信搜索名称关注。{% if channel.discover_wechat %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网招聘动态（公众号文章索引） ↗</a>{% elsif channel.id == "wechat-basf" %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网微信账号目录 ↗</a>{% endif %}<br>
+<p><strong class="career-unit-name">{{ channel.account | escape }}</strong> · 微信搜索名称关注。{% if channel.discover_wechat %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网招聘动态（公众号文章索引） ↗</a>{% elsif channel.id == "wechat-basf" %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网微信账号目录 ↗</a>{% endif %}<br>
 <small>{{ channel.kind | escape }} · {% case channel_check.state %}{% when "SOURCE_VISIBLE" %}来源可读取{% when "MANUAL_REVIEW_REQUIRED" %}需人工核实{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if channel_check.article_count %} · 官网发现 {{ channel_check.article_count }} 篇招聘公众号文章（不代表在招）{% endif %}{% if channel_check.new_article_count and channel_check.new_article_count > 0 %} · 新发现 {{ channel_check.new_article_count }} 篇，待核验{% endif %}</small></p>
 {% else %}
 <p>暂无已核实身份的公众号渠道。</p>
@@ -96,7 +96,7 @@ nav_order: 4.5
   <summary>查看首批监测企业及身份依据（不是在招岗位链接）</summary>
   <ul>
   {% for company in employer_group.companies %}
-  <li>{{ company.name | escape }}{% if company.stock_code %}（{{ company.exchange | escape }} {{ company.stock_code | escape }}）{% endif %} · <a href="{{ company.evidence | escape }}" target="_blank" rel="noopener noreferrer">身份依据</a> · <a href="{{ company.careers | escape }}" target="_blank" rel="noopener noreferrer">企业官网入口</a></li>
+  <li><strong class="career-unit-name">{{ company.name | escape }}</strong>{% if company.stock_code %}（{{ company.exchange | escape }} {{ company.stock_code | escape }}）{% endif %} · <a href="{{ company.evidence | escape }}" target="_blank" rel="noopener noreferrer">身份依据</a> · <a href="{{ company.careers | escape }}" target="_blank" rel="noopener noreferrer">企业官网入口</a></li>
   {% endfor %}
   </ul>
 </details>
@@ -115,7 +115,7 @@ nav_order: 4.5
 <article class="career-job-card" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}</p>
-  <p>{{ job.employer_name | default: job.publisher | escape }} · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -133,7 +133,7 @@ nav_order: 4.5
 {% for source in site.data.career_job_sources.postdoc_sources %}
 {% assign check = feed.postdoc_source_checks[source.id] %}
 <article class="career-job-card career-postdoc-source">
-<h4>{{ source.name | escape }}</h4>
+<h4><strong class="career-unit-name">{{ source.name | escape }}</strong></h4>
 <p>{{ source.direction | escape }}</p>
 <p class="career-plan-status">{{ source.status | escape }}</p>
 <details class="career-more">
@@ -152,7 +152,7 @@ nav_order: 4.5
 {% for unit in site.data.career_target_units.units %}
 <article class="career-job-card">
   <div class="career-job-meta"><span>{{ unit.ownership | escape }}</span><span>{{ unit.status | escape }}</span></div>
-  <h3>{{ unit.name | escape }}</h3>
+  <h3><strong class="career-unit-name">{{ unit.name | escape }}</strong></h3>
   <p><strong>工作地点：</strong>{{ unit.location | escape }}</p>
   <p><strong>重点研究方向：</strong>{% for tag in unit.focus %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
   <p><strong>建议关注岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
