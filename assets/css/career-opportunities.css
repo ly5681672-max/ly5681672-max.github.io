@@ -1,4 +1,9 @@
 /* Career opportunities page */
 .career-jobs-summary { border-left: 3px solid var(--global-theme-color); padding: .5rem 1rem; margin: 1rem 0 1.25rem; }
 .career-jobs-summary p { margin: .25rem 0; }
-.career-jobs-meta { color: var(--global-text-color-light); font-size: .9rem; }
+.career-jobs-meta, .career-job-note { color: var(--global-text-color-light); font-size: .9rem; }
+.career-job-card { border-bottom: 1px solid var(--global-divider-color); padding: 1rem 0; }
+.career-job-card h3 { font-size: 1.12rem; margin: .35rem 0 .55rem; }
+.career-job-meta { display: flex; flex-wrap: wrap; gap: .8rem; color: var(--global-text-color-light); font-size: .82rem; }
+.career-job-tag { display: inline-block; margin: .15rem .25rem .15rem 0; padding: .1rem .45rem; border: 1px solid var(--global-divider-color); border-radius: 3px; font-size: .82rem; }
+.career-job-card p { margin: .35rem 0; }
