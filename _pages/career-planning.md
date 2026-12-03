@@ -13,6 +13,16 @@ nav_order: 3.5
 
 > **择业核心：选择大于盲目努力。优先选择能发挥博士专业能力、积累长期竞争力的核心研发岗位。**
 
+<section id="career-selection-standard">
+<h2>已确认 · 七项最高招聘筛选标准</h2>
+<p>确认日期：{{ site.data.career_job_sources.selection_standard.approved_on | escape }} · 版本 {{ site.data.career_job_sources.selection_standard.version | escape }}。后续网站与监测共同读取此标准，不以旧规则覆盖。</p>
+{% for item in site.data.career_job_sources.selection_standard.sections %}
+<h3>{{ item.title | escape }}</h3>
+<p>{{ item.body | escape }}</p>
+{% endfor %}
+<p><a href="/career-opportunities/#career-weekly-review">周度深度调研记录</a> · <a href="/career-notifications/">站内招聘通知</a></p>
+</section>
+
 ## 一、求职定位
 
 > **首选岗位画像：工业热催化领域的催化剂计算设计与智能建模研究员（Mechanism-driven Computational Catalysis / AI for Catalysis）。** 不以普通化工研发或通用算法岗位作为主攻方向。
@@ -42,7 +52,7 @@ nav_order: 3.5
 
 ### 首选单位：央国企研究院、设计院与技术中心
 
-[**广州央国企研究院与设计院专项**](/career-opportunities/#career-institutes) 优先展示具体博士研发及工艺设计岗位、企业博士后与目标单位清单。
+[**广州、深圳及周边央国企研究院与设计院专项**](/career-opportunities/#career-institutes) 优先展示具体博士研发及工艺设计岗位、企业博士后与目标单位清单。
 
 研究院优先催化剂计算设计、反应动力学与智能研发；设计院优先技术开发、工艺模拟、反应工程及科研转化，常规制图、长期现场施工或仅要求普通化工学历的岗位不因央国企身份提高专业匹配等级。
 

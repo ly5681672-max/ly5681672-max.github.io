@@ -27,7 +27,8 @@ FIELDS = {
     "next_question",
     "source_url",
     "ai_catalysis_focus",
-    "ai_fit"
+    "ai_fit",
+    "review_track", "review_class", "technical_basis", "deliverable", "compensation_check", "application_route", "eligibility", "education_requirement", "gap", "method_fit", "reaction_fit", "technical_source"
   ],
   "plan": [
     "name",
@@ -57,6 +58,8 @@ FIELDS = {
     "location",
     "monitor_url"
   ],
+  "policy": ["version", "sections"],
+  "weekly": ["reviewed_on", "summary", "new_leads", "reclassified", "unresolved"],
   "active": [
     "title",
     "application_start",
@@ -67,7 +70,7 @@ FIELDS = {
     "research_priority"
   ]
 }
-LABELS = {"active": "报名期内公告", "role": "岗位线索", "plan": "招聘计划", "institute": "央国企目标单位", "postdoc": "博士后渠道"}
+LABELS = {"active": "报名期内公告", "role": "岗位线索", "plan": "招聘计划", "institute": "央国企目标单位", "postdoc": "博士后渠道", "policy": "筛选标准", "weekly": "周度深度调研"}
 
 
 def make_snapshot(feed, plans, units, config):
@@ -80,6 +83,13 @@ def make_snapshot(feed, plans, units, config):
             "source_state": source_state,
             "deadline": row.get("application_deadline", "") if kind == "active" else "",
         }
+
+    policy = config.get("selection_standard")
+    if policy:
+        add("policy", dict(policy, id="approved"), policy["title"], "career-policy", "career-policy")
+    weekly = plans.get("weekly_review")
+    if weekly and all(weekly.get(field) for field in FIELDS["weekly"]):
+        add("weekly", dict(weekly, id="latest"), "周度深度调研 · " + weekly["reviewed_on"], "career-weekly-review", "career-weekly-review")
 
     for row in plans.get("position_evidence", []):
         add("role", row, row["unit"] + " · " + row["position"], "position-" + row["id"], GROUPS.get(row["group"], "career-match"),
@@ -119,12 +129,16 @@ def update(previous, current, now):
         before = old.get(key)
         label = LABELS[row["kind"]]
         if before is None:
-            if row["kind"] == "active":
+            if row["kind"] == "policy":
+                emit(key, row, "new", "最高筛选标准已确认", "网站、每日监测及周度深度调研使用已确认七项标准；不属于招聘新增。")
+            elif row["kind"] == "weekly":
+                emit(key, row, "new", "周度深度调研已记录", "查看实际完成的新增机会、复评结果和未核实事项；不代表所有岗位均在招。")
+            elif row["kind"] == "active":
                 emit(key, row, "new", "新增报名期内公告", "官方公告通过现有报名期核验；实际岗位、资格及系统受理仍须确认。")
             else:
                 emit(key, row, "new", "新增" + label, "新增网站收录记录，非已核验在招岗位。")
         elif before["values"] != row["values"] or before["kind"] != row["kind"]:
-            emit(key, row, "change", label + "更新", "具体内容或状态已更新；请查看当前详情，不代表新增招聘。")
+            emit(key, row, "change", label + "更新", "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。")
         if before and before.get("source_state") and row.get("source_state") and before["source_state"] != row["source_state"]:
             emit(key, row, "source", "来源核查变化", "来源核查状态：" + before["source_state"] + " → " + row["source_state"] + "；不等同岗位状态变化。")
         if row["kind"] == "active" and row.get("deadline"):

@@ -65,7 +65,23 @@ def research_priority(text: str, config: dict) -> int:
 
 
 def has_target_city_evidence(text: str, config: dict) -> bool:
-    return any(term.casefold() in text.casefold() for term in config.get("target_city_terms", config["guangzhou_terms"]))
+    # Candidate discovery only; a city anywhere in an announcement is not proof of work location.
+    terms = config.get("target_city_terms") or config.get("guangzhou_terms", [])
+    return any(term.casefold() in text.casefold() for term in terms)
+
+
+def notice_excerpt(body: str, config: dict) -> str:
+    """Short, verbatim context around a relevant term; never infer a job duty."""
+    terms = [term for level in ("4", "3", "2") for term in config.get("research_priority_terms", {}).get(level, [])]
+    folded = body.casefold()
+    for term in terms:
+        index = folded.find(term.casefold())
+        if index >= 0:
+            start = max(0, index - 65)
+            end = min(len(body), index + len(term) + 100)
+            return "公告全文片段（非逐岗职责证明）：" + body[start:end].strip()
+    return "具体科研职责待逐岗核实。"
+
 
 
 def is_role_notice(text: str, config: dict) -> bool:
@@ -375,7 +391,8 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
     priority = research_priority(body, config)
     result = dict(record, **employer, industry_tags=tags, research_priority=priority, match_score=relevance_score(body, tags))
     annotate_recruitment(result, body, config, now)
-    result.update(official_notice_url=final_url, application_start=start.isoformat(),
+    result.update(requirement_evidence=notice_excerpt(body, config), personal_review_status="UNVERIFIED",
+                  official_notice_url=final_url, application_start=start.isoformat(),
                   application_deadline=end.isoformat(), verified_at=now.isoformat(timespec="seconds"),
                   recruitment_status="ANNOUNCED_OPEN",
                   display_group="postdoc" if postdoc else ("campus" if result["campus_priority"] else "other"),
@@ -455,6 +472,8 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
         "location_priority": config.get("generated_for", "广东省广州市"),
+        "selection_standard_version": config.get("selection_standard", {}).get("version", ""),
+        "review_scope": "公告级核验，非个人适配确认",
         "profile_basis": config.get("profile_basis", {}),
         "lookback_days": config["lookback_days"],
         "recent_days": config.get("recent_days", 45),

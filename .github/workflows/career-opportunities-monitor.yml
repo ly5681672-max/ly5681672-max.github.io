@@ -1,4 +1,4 @@
-name: Daily Guangzhou SOE career opportunities monitor
+name: Daily Greater Bay Area career opportunities monitor
 
 on:
   schedule:
@@ -63,7 +63,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "career: update Guangzhou SOE job leads"
+          git commit -m "career: update regional job leads and notifications"
           git pull --rebase -X theirs origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
