@@ -1,0 +1,40 @@
+{
+  "generated_for": "广东省广州市",
+  "lookback_days": 45,
+  "official_domains": [
+    "zhaopin.csg.cn",
+    "csg.cn",
+    "csg.com.cn",
+    "job.sinopec.com",
+    "sinopec.com",
+    "zhaopin.chnenergy.com.cn",
+    "chnenergy.com.cn",
+    "zhaopin.sgcc.com.cn",
+    "sgcc.com.cn",
+    "zhaopin.chng.com.cn",
+    "chng.com.cn",
+    "sasac.gov.cn",
+    "job.mohrss.gov.cn"
+  ],
+  "discovery_domains": [
+    "iguopin.com"
+  ],
+  "queries": [
+    "site:zhaopin.csg.cn 广州 博士 招聘 研究院",
+    "site:csg.cn 广州 博士 招聘 科研 人工智能 电力",
+    "site:job.sinopec.com 广州 研发 博士 招聘",
+    "site:sinopec.com 广州 石化 研究院 博士 招聘",
+    "site:zhaopin.chnenergy.com.cn 广州 博士 研究院 招聘",
+    "site:zhaopin.sgcc.com.cn 广州 博士 研究院 招聘",
+    "site:zhaopin.chng.com.cn 广州 博士 清洁能源 研究院 招聘",
+    "广州 央企 国企 研究院 博士 招聘 能源 电力 人工智能 催化 化工",
+    "site:iguopin.com 广州 央企 国企 博士 招聘 研究院 能源 化工 人工智能"
+  ],
+  "industry_terms": {
+    "能源电力与虚拟电厂": ["虚拟电厂", "需求响应", "负荷聚合", "电力系统", "电网", "储能", "综合能源", "能源管理", "新能源", "电力交易", "电力电子", "配电网", "能源数字化"],
+    "石油化工与催化材料": ["石油", "石化", "炼化", "化工", "催化", "催化剂", "分子筛", "材料研发", "工艺研发", "精细化工"],
+    "人工智能与科研数字化": ["人工智能", "机器学习", "大模型", "算法", "数据科学", "数字化", "智能计算", "科学计算", "计算模拟", "AI"]
+  },
+  "role_terms": ["招聘", "招录", "校招", "社招", "博士后", "岗位", "人才引进", "公开招聘", "研究员", "研发工程师", "技术研究", "科研人员"],
+  "guangzhou_terms": ["广州", "广州市", "黄埔区", "天河区", "南沙区", "番禺区", "越秀区", "海珠区", "荔湾区", "白云区", "花都区", "增城区", "从化区"]
+}
