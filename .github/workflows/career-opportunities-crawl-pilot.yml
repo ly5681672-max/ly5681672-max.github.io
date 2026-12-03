@@ -7,6 +7,8 @@ on:
     paths:
       - ".github/workflows/career-opportunities-crawl-pilot.yml"
       - "scripts/crawl_career_opportunities.py"
+      - "tests/test_crawl_career_opportunities.py"
+      - "_data/career_job_sources.json"
 
 permissions:
   contents: read
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   pilot:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,13 +29,13 @@ jobs:
       - name: Verify pilot syntax and existing fetcher tests
         run: |
           python -m py_compile scripts/crawl_career_opportunities.py scripts/crawl_career_interview.py
-          python -m unittest discover -s tests -p 'test_crawl_career_interview.py' -v
+          python -m unittest discover -s tests -p 'test_crawl_career*.py' -v
       - name: Install pinned crawler
         run: |
           python -m pip install crawl4ai==0.9.6
           python -m playwright install --with-deps chromium
       - name: Discover recruitment details and collect evidence
-        run: python scripts/crawl_career_opportunities.py
+        run: python -m scripts.crawl_career_opportunities
       - uses: actions/upload-artifact@v4
         if: always()
         with:
