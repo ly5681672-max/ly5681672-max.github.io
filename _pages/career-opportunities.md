@@ -22,7 +22,7 @@ nav_order: 4.5
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
-  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。只推荐已核验报名期内的公告。</p>
+  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
@@ -43,6 +43,7 @@ nav_order: 4.5
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p><strong>需求证据：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -57,6 +58,27 @@ nav_order: 4.5
 </div>
 {% endfor %}
 <p class="career-no-active">当前暂无已核验在招公告。</p>
+
+<h3>具体岗位需求与专业适配（计划线索）</h3>
+{% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", employer_group.id | sort: "priority" | reverse %}
+{% for role in position_rows %}
+<article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
+<h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
+<p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
+<p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
+<p><strong>专业适配：</strong>{{ role.match | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<details class="career-more">
+<summary>信息依据与招聘渠道</summary>
+<p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+<p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
+</details>
+</article>
+{% else %}
+<p class="career-jobs-meta">尚未取得能同时说明具体岗位、广州地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
+{% endfor %}
+
 
 {% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
 {% if targets.size > 0 %}
@@ -136,6 +158,7 @@ nav_order: 4.5
   <h4>{{ job.title | escape }}</h4>
   <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p><strong>需求证据：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -149,6 +172,27 @@ nav_order: 4.5
 {% endfor %}
 </div>
 <p class="career-no-active">当前暂无通过在招核验的博士后公告。</p>
+
+<h3>具体岗位需求与专业适配（计划线索）</h3>
+{% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
+{% for role in position_rows %}
+<article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
+<h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
+<p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
+<p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
+<p><strong>专业适配：</strong>{{ role.match | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<details class="career-more">
+<summary>信息依据与招聘渠道</summary>
+<p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+<p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
+</details>
+</article>
+{% else %}
+<p class="career-jobs-meta">尚未取得能同时说明具体岗位、广州地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
+{% endfor %}
+
 <h3>博士后招聘计划与关注渠道</h3>
 {% assign postdoc_sources = site.data.career_job_sources.postdoc_sources | sort: "research_priority" | reverse %}
 {% for source in postdoc_sources %}
