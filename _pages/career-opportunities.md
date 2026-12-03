@@ -22,8 +22,8 @@ nav_order: 4.5
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}<small>{{ plans.size }} 条计划</small></a>
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
-  <a href="#career-parttime">计算模拟兼职<small>独立监测</small></a>
   </nav>
+  <p><a href="#career-parttime"><strong>计算模拟与科研技术服务兼职 →</strong></a> · 独立监测</p>
   <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
   <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
@@ -39,7 +39,7 @@ nav_order: 4.5
 <h3>企业研发 · 匹配度排序</h3>
 {% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %}
 {% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
-{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc' and r.group != 'parttime'" | sort: "priority" | reverse %}
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | sort: "priority" | reverse %}
 {% else %}
 <h3>博士后 · 匹配度排序</h3>
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
@@ -264,6 +264,7 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<p><strong>适配结论：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
 <p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
