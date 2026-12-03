@@ -41,7 +41,7 @@ def main():
     plans = json.loads((ROOT / "_data/career_recruitment_plans.json").read_text(encoding="utf-8"))
     for group in ("soe", "foreign", "listed", "postdoc"):
         assert "career-" + group in page.ids, "missing group " + group
-    for title in ("招聘计划与校招时间跟踪", "官方微信公众号与补充招聘渠道", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发及实习"):
+    for title in ("招聘计划与校招时间跟踪", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发及实习"):
         assert page.headings.count(("h3", title)) == 3, "not rendered as three real headings: " + title
     for plan in plans["records"]:
         title = plan["name"] + " · " + plan["kind"]
@@ -49,11 +49,11 @@ def main():
     config = json.loads((ROOT / "_data/career_job_sources.json").read_text(encoding="utf-8"))
     assert ("h2", "每日博士后招聘") in page.headings
     assert ("h3", "已核验在招博士后") in page.headings
-    assert ("h3", "博士后招聘计划与关注渠道") in page.headings
+    assert "博士后站及团队观察渠道（未证实具体课题，不推荐）" in " ".join(page.text)
     for source in config.get("postdoc_sources", []):
         assert ("h4", source["name"]) in page.headings, "missing postdoc source: " + source["id"]
     text = " ".join(page.text)
-    assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
+    assert text.count("历史岗位与待核实线索（不代表推荐）") == 4
     assert "career-match" in page.ids, "missing fit shortlist"
     assert "career-policy" in page.ids and "career-weekly-review" in page.ids
     standard = config["selection_standard"]
@@ -69,7 +69,11 @@ def main():
     assert standard["version"] in text
     assert "career-institutes" in page.ids, "missing priority SOE institute section"
     assert ("h2", "首选 · 央国企研究院与设计院") in page.headings
-    assert "priority-lpec-postdoc-kinetics" in page.ids
+    for role in plans.get("position_evidence", []):
+        if role.get("professional_fit_verified") is True:
+            assert role.get("review_track") == "investigate" and role.get("fit_evidence_quote") and role.get("personal_advantage") and role.get("source_url"), "missing professional fit evidence"
+        elif role["group"] in ("soe", "postdoc"):
+            assert "priority-" + role["id"] not in page.ids, "unverified role recommended"
     assert "priority-lpec-process-a-2027" not in page.ids
     assert "priority-gde-chemical-process" not in page.ids
     assert "benchmark-sshy-ai-catalysis-2026" in page.ids
@@ -111,7 +115,8 @@ def main():
     for role in plans.get("position_evidence", []):
         if role.get("ai_catalysis_focus"):
             assert role.get("ai_fit"), "missing specific AI fit evidence"
-            assert " ".join(role["ai_fit"].split()) in " ".join(text.split()), "missing rendered AI fit evidence"
+            if role.get("professional_fit_verified") is True:
+                assert " ".join(role["ai_fit"].split()) in " ".join(text.split()), "missing rendered AI fit evidence"
     assert "career-parttime" in page.ids, "missing independent computational part-time section"
     assert ("h2", "计算模拟与科研技术服务兼职") in page.headings
     assert ("h3", "计算技能匹配 · 岗位线索") in page.headings
@@ -138,9 +143,10 @@ def main():
     assert "/assets/css/career-notification-indicator.css" in home_html, "missing indicator CSS"
     assert (ROOT / "_site/assets/js/career-notifications.js").is_file()
     public = json.loads((ROOT / "_site/assets/data/career-notifications.json").read_text(encoding="utf-8"))
-    expected = [event["id"] for event in notification_data["events"]]
+    recommended_events = [event for event in notification_data["events"] if event.get("recommendation") is True]
+    expected = [event["id"] for event in recommended_events]
     assert public["ids"] == expected and len(set(expected)) == len(expected)
-    for event in notification_data["events"]:
+    for event in recommended_events:
         assert "notification-" + event["id"] in notice_page.ids
         current = notification_data["snapshot"].get(event["key"])
         target = current["anchor"] if current else event["fallback"]
