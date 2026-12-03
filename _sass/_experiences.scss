@@ -13,7 +13,7 @@
 
 .experience-section-title {
   margin: 0 0 0.65rem;
-  font-size: 1.45rem;
+  font-size: var(--academic-heading-size);
   font-weight: 650;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -68,7 +68,7 @@
 
 .experience-header h3 {
   margin: 0;
-  font-size: 1.11rem;
+  font-size: var(--academic-subheading-size);
   font-weight: 650;
   line-height: 1.4;
   letter-spacing: -0.012em;
@@ -134,7 +134,7 @@
 }
 
 .experience-funding-entry .experience-header h3 {
-  font-size: 1.02rem;
+  font-size: var(--academic-subheading-size);
 }
 
 .experience-funding-entry:last-child {
@@ -147,7 +147,7 @@
   }
 
   .experience-section-title {
-    font-size: 1.34rem;
+    font-size: var(--academic-heading-size);
   }
 
   .experience-entry {
