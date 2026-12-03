@@ -50,6 +50,27 @@ class CareerNotificationsTest(unittest.TestCase):
         self.assertEqual(update(result, current, NOW)["events"], result["events"])
         self.assertNotIn("weekly:latest", make_snapshot({}, {"weekly_review": {"reviewed_on": "2026-12-03"}}, {}, config))
 
+    def test_unrelated_channels_never_notify(self):
+        from scripts.update_career_notifications import make_snapshot
+        role = {"id": "evonik-manager", "unit": "赢创", "position": "华南区业务经理", "group": "foreign", "review_track": "backup"}
+        feed = {"jobs": [{"id": "manager", "title": "华南区业务经理", "recruitment_status": "ANNOUNCED_OPEN"}]}
+        self.assertEqual(make_snapshot(feed, {"position_evidence": [role], "records": [{"id": "evonik"}]}, {"units": [{"id": "evonik", "group": "soe"}]}, {"postdoc_sources": [{"id": "generic"}]}), {})
+        role.update(professional_fit_verified=True, review_track="investigate")
+        self.assertEqual(make_snapshot(feed, {"position_evidence": [role]}, {}, {}), {})
+
+    def test_reviewed_quote_and_identity_required_for_active_notice(self):
+        from scripts.update_career_jobs import match_reviewed_role
+        role = {"id": "research", "position": "计算催化研究员", "review_track": "investigate",
+                "professional_fit_verified": True, "fit_evidence_quote": "分子筛催化反应数据库",
+                "personal_advantage": "DFT与SISSO", "source_url": "https://example.org/role",
+                "notice_title": "博士研发招聘"}
+        config = {"reviewed_position_evidence": [role]}
+        record = {"title": "博士研发招聘", "official_notice_url": role["source_url"]}
+        self.assertTrue(match_reviewed_role(record, "建立分子筛催化反应数据库", config)["professional_fit_verified"])
+        self.assertFalse(match_reviewed_role(record, "华南区业务经理", config)["professional_fit_verified"])
+        self.assertFalse(match_reviewed_role(dict(record, title="业务经理"), role["fit_evidence_quote"], config)["professional_fit_verified"])
+        self.assertFalse(match_reviewed_role(dict(record, official_notice_url="https://example.org/home"), role["fit_evidence_quote"], config)["professional_fit_verified"])
+
     def test_first_active_announcement_and_deadline(self):
         current = {"active:a": row("active", deadline="2026-12-04")}
         result = update(baseline({}), current, NOW)
