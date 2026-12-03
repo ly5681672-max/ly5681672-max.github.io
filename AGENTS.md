@@ -4,6 +4,18 @@
 
 `al-folio` v1.x is a **thin Jekyll starter, not a theme**. This repo owns starter wiring, example content, docs, and cross-plugin tests. All runtime — layouts, includes, Sass, Liquid tags, filters, feature JS — lives in versioned gems published under [`al-org-dev`](https://github.com/al-org-dev).
 
+## Personal-site visual contract / 个人网站长期视觉规范
+
+This site is a customized personal academic site, not the upstream starter. Its reference is [Yingjing Huang's academic homepage](https://yingjinghuang.github.io/). Apply the following contract to every page change, video-note import and automated content update. The visual style must not override research facts, recruitment filters or existing functionality.
+
+- **整体风格：极简学术风。** 保留 Jekyll / al-folio 原生框架、930px 页面宽度、浅色模式深蓝主色 `#00369f` 及可读的深色模式。不得擅自更换主题、增加装饰性渐变、重阴影、大卡片或多色标签。
+- **信息层级：结论优先。** 页面核心信息默认可见，标题清楚，关键判断、单位名称及重要术语加粗；详细依据、参考资料和执行规则可用原生 details 折叠，不能把唯一核心结论藏起来。
+- **学术内容：** 论文保持年份分组、标题、作者、期刊、真实 TOC 图及资源链接；研究笔记保持公式、图表、代码和来源完整。图表不得因样式修改而变形。
+- **页面组织：** 使用简洁列表、轻量分隔线和统一标题层级。新知识优先增量归入已有栏目，避免导航膨胀；合并重复信息时保留事实、来源和已有功能。
+- **移动端与可访问性：** 检查 390px 手机和 1440px 桌面，兼顾浅色与深色主题；不得出现非预期整页横向滚动、导航遮挡或不可用的折叠/搜索。宽表格和知识图谱可局部滚动。
+- **样式维护：** 优先复用 `_sass/_academic-polish.scss` 和 `_sass/_research-notes.scss`；专用页面继续使用自己的样式文件，避免复制底层主题或不断堆叠冲突覆盖。保持现有页面、URL、数据和自动化规则。
+- **验收：** 样式修改后核查差异、Jekyll 构建和实际桌面/手机渲染；检查首页、论文、学习笔记、职业规划、意向企业和领域专家。保留前后截图或可复核记录；未实际渲染不得宣称视觉验收通过。新增一级模块、重大导航结构或主题变更须经本人确认。
+
 ## Route your change
 
 Find your change on the left; edit only what is on the right.
