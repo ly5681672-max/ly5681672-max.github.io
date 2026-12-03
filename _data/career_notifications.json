@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T12:13:06+00:00",
+  "updated_at": "2026-12-03T12:15:39+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -503,7 +503,7 @@
         "仅跟踪新批次博士研发岗位；不能因专业相近将硕士限定岗位推荐给博士。",
         "https://career.gdut.edu.cn/campus/view/id/1021176"
       ],
-      "source_state": "SOURCE_VISIBLE",
+      "source_state": "SOURCE_UNREADABLE",
       "deadline": ""
     },
     "plan:sinopec-engineering-2027": {
@@ -521,7 +521,7 @@
         "工业催化、化学工程博士专业相关；需确认研发与工程设计职责、广州长期地点及现场出差。",
         "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E"
       ],
-      "source_state": "SOURCE_VISIBLE",
+      "source_state": "SOURCE_UNREADABLE",
       "deadline": ""
     },
     "plan:sinochem-gct-2027": {
@@ -1165,137 +1165,27 @@
   },
   "events": [
     {
-      "id": "f7099a933ddbe4eee9ba7a97",
-      "key": "role:sustech-gao-thermal-2026",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "南方科技大学 · 高子睿课题组 · 多相热催化博士后（加氢脱氢／碳一化学）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-postdoc"
-    },
-    {
-      "id": "e14c5f2d611e0c89773c5311",
-      "key": "role:kingfa-finechem-2027",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "金发科技（600143） · 研发工程师-精细化工方向",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-listed"
-    },
-    {
-      "id": "bf53f444ca07e53b5616d38a",
-      "key": "role:gde-chemical-process",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "中国轻工业广州工程有限公司 · 工艺设计（化工）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
+      "id": "f55a2628a6d71c90fce4e658",
+      "key": "plan:sinopec-guangzhou-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:15:39+00:00",
       "fallback": "career-soe"
     },
     {
-      "id": "bdd5321a039add29049f2761",
-      "key": "role:tinci-doctor-2027",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "天赐材料（002709） · 研发工程师（博士）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-listed"
-    },
-    {
-      "id": "ade49b1f76583c1bfea191c2",
-      "key": "role:kingfa-process-2027",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "金发科技（600143） · 研发工程师-化工工艺研究方向",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-listed"
-    },
-    {
-      "id": "8e9db9deda3db2712821f782",
-      "key": "role:sustech-li-ai-catalysis-2026",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "南方科技大学 · 李磊课题组 · 理论计算与动态催化机理／智能催化剂设计博士后",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-postdoc"
-    },
-    {
-      "id": "8d4e2f9e9a8113e59e58c2ff",
-      "key": "role:huasuan-md",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "深圳华算科技有限公司 · 技术工程师（分子动力学）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-parttime"
-    },
-    {
-      "id": "76cff7bef1f6d84922248e2a",
-      "key": "role:huasuan-dft-middle",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "深圳华算科技有限公司 · 中级模拟仿真计算（DFT第一性原理计算）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-parttime"
-    },
-    {
-      "id": "475f176ce7a0d9ce312c40e2",
-      "key": "policy:approved",
-      "kind": "new",
-      "label": "最高筛选标准已确认",
-      "title": "已确认 · 七项最高招聘筛选标准",
-      "detail": "网站、每日监测及周度深度调研使用已确认七项标准；不属于招聘新增。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-policy"
-    },
-    {
-      "id": "45faa5a37205d62efb8a45ad",
-      "key": "role:lpec-process-a-2027",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "中石化广州工程有限公司 · 炼化工艺设计A岗（2027届）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
+      "id": "d26d6a9879cd438e6662eecd",
+      "key": "plan:sinopec-engineering-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中石化广州工程有限公司 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:15:39+00:00",
       "fallback": "career-soe"
     },
     {
-      "id": "41848222fb65baeca52b8c37",
-      "key": "role:lpec-postdoc-kinetics",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "中石化广州工程有限公司 · 博士后科研工作站 · 石油炼制工艺反应动力学／化学反应工程技术",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-postdoc"
-    },
-    {
-      "id": "304f58993a3339e60ecc67a0",
-      "key": "role:huasuan-dft-senior",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "深圳华算科技有限公司 · 高级模拟仿真计算（DFT第一性原理计算）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-parttime"
-    },
-    {
-      "id": "06d60e715d45304e362c7ce4",
-      "key": "role:gig-xi-mineral-catalysis",
-      "kind": "change",
-      "label": "岗位线索更新",
-      "title": "中国科学院广州地球化学研究所 · 郗云飞团队 · 博士后（矿物基环境功能材料与催化）",
-      "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T12:13:06+00:00",
-      "fallback": "career-postdoc"
-    },
-    {
-      "id": "e35a03fe75e4f990047ff17e",
+      "id": "e3624fdbac5828b6abfaa570",
       "key": "plan:sinopec-engineering-2027",
       "kind": "source",
       "label": "来源核查变化",
