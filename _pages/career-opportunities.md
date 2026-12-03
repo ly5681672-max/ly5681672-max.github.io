@@ -28,7 +28,7 @@ nav_order: 4.5
 
 <section class="career-employer-section" id="career-match">
 <h2>专业匹配优先看</h2>
-<p class="career-jobs-meta">仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
+<p class="career-jobs-meta">先核查本科院校限制、博士毕业届别与广州实际地点，再比较反应方向、核心方法、薪酬和发展。公告未写院校限制不等于一定通过筛选。仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
 {% assign direct = site.data.career_recruitment_plans.position_evidence | where: "priority", 4 %}
 {% if direct.size == 0 %}<p><strong>A · 烯烃环氧化：</strong>尚未取得具体广州岗位直接需求证据。</p>{% endif %}
 {% assign tracks = "enterprise,postdoc" | split: "," %}
@@ -41,7 +41,7 @@ nav_order: 4.5
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
 {% endif %}
 {% for role in shortlist %}
-<p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br><strong>{{ role.grade | escape }}</strong> · {{ role.fit_summary | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}</small></p>
+<p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br><strong>{{ role.grade | escape }}</strong> · {{ role.fit_summary | escape }}<br><small>{{ role.location | escape }} · {{ role.eligibility | default: "资格待核实" | escape }}<br>薪酬：{{ role.salary | default: "未披露" | escape }}<br>{{ role.status | escape }}</small></p>
 {% else %}
 <p>暂无岗位级证据。</p>
 {% endfor %}
@@ -89,6 +89,9 @@ nav_order: 4.5
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+<p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
 <p><strong>计算与催化方法：</strong>{{ role.method_fit | escape }}</p>
@@ -97,6 +100,7 @@ nav_order: 4.5
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+<p>依据：{% if role.education_source %}<a href="{{ role.education_source | escape }}" target="_blank" rel="noopener noreferrer">资格资料（非投递链接）</a>{% endif %}{% if role.salary_source %} · <a href="{{ role.salary_source | escape }}" target="_blank" rel="noopener noreferrer">薪酬资料</a>{% endif %}{% if role.growth_source %} · <a href="{{ role.growth_source | escape }}" target="_blank" rel="noopener noreferrer">发展资料</a>{% endif %}</p>
 {% assign position_check = feed.position_evidence_checks[role.id] %}
 <p class="career-job-note">每日原始证据检查：{% case position_check.state %}{% when "SOURCE_VISIBLE" %}原文标记可读取（非在招确认）{% when "MANUAL_REVIEW_REQUIRED" %}原文内容待人工复核{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if position_check.checked_at %} · {{ position_check.checked_at | escape }}{% endif %}{% if position_check.changed %} · 原文发生变化，需重新确认岗位需求{% endif %}</p>
 <p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
@@ -207,6 +211,9 @@ nav_order: 4.5
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+<p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
 <p><strong>计算与催化方法：</strong>{{ role.method_fit | escape }}</p>
@@ -215,6 +222,7 @@ nav_order: 4.5
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+<p>依据：{% if role.education_source %}<a href="{{ role.education_source | escape }}" target="_blank" rel="noopener noreferrer">资格资料（非投递链接）</a>{% endif %}{% if role.salary_source %} · <a href="{{ role.salary_source | escape }}" target="_blank" rel="noopener noreferrer">薪酬资料</a>{% endif %}{% if role.growth_source %} · <a href="{{ role.growth_source | escape }}" target="_blank" rel="noopener noreferrer">发展资料</a>{% endif %}</p>
 {% assign position_check = feed.position_evidence_checks[role.id] %}
 <p class="career-job-note">每日原始证据检查：{% case position_check.state %}{% when "SOURCE_VISIBLE" %}原文标记可读取（非在招确认）{% when "MANUAL_REVIEW_REQUIRED" %}原文内容待人工复核{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if position_check.checked_at %} · {{ position_check.checked_at | escape }}{% endif %}{% if position_check.changed %} · 原文发生变化，需重新确认岗位需求{% endif %}</p>
 <p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
