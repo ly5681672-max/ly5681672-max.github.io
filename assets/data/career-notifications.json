@@ -1,4 +1,4 @@
 ---
 layout: null
 ---
-{"ids":[{% for event in site.data.career_notifications.events %}{{ event.id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
+{"ids":[{% assign recommended_events = site.data.career_notifications.events | where: "recommendation", true %}{% for event in recommended_events %}{{ event.id | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]}
