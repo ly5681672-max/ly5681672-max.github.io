@@ -102,6 +102,28 @@ def main():
             assert role[field], "missing required role field: " + field
             assert " ".join(role[field].split()) in " ".join(text.split()), "missing rendered role field: " + field
 
+    notification_data = json.loads((ROOT / "_data/career_notifications.json").read_text(encoding="utf-8"))
+    notice_page = CareerPage()
+    notice_html = (ROOT / "_site/career-notifications/index.html").read_text(encoding="utf-8")
+    notice_page.feed(notice_html)
+    for control in ("career-notification-center", "career-notifications-all", "career-notifications-unread", "career-notifications-read-all", "career-notifications-count"):
+        assert control in notice_page.ids, "missing notification control: " + control
+    assert "招聘通知" in notice_html
+    assert "/assets/js/career-notifications.js" in notice_html
+    home_html = (ROOT / "_site/index.html").read_text(encoding="utf-8")
+    assert "/career-notifications/" in home_html, "missing navbar entry"
+    assert "/assets/js/career-notifications.js" in home_html, "missing navbar notification script"
+    assert "/assets/css/career-notification-indicator.css" in home_html, "missing indicator CSS"
+    assert (ROOT / "_site/assets/js/career-notifications.js").is_file()
+    public = json.loads((ROOT / "_site/assets/data/career-notifications.json").read_text(encoding="utf-8"))
+    expected = [event["id"] for event in notification_data["events"]]
+    assert public["ids"] == expected and len(set(expected)) == len(expected)
+    for event in notification_data["events"]:
+        assert "notification-" + event["id"] in notice_page.ids
+        current = notification_data["snapshot"].get(event["key"])
+        target = current["anchor"] if current else event["fallback"]
+        # A curated change may be deployed before the next monitor snapshot; fallback is always present.
+        assert target in page.ids or event["fallback"] in page.ids, "missing notification target"
     for channel in plans["public_source_channels"]:
         assert channel["account"] in text, "missing channel: " + channel["id"]
     assert "<h3>优先关注" not in text, "HTML heading incorrectly rendered as text"

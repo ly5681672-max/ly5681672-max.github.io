@@ -1,0 +1,2 @@
+.career-notification-badge { display: inline-block; margin-inline-start: .2em; padding: 0 .3em; min-width: 1.1em; background: #b42318; color: #fff; font-size: .68em; font-weight: 700; text-align: center; border-radius: 1em; vertical-align: super; }
+.career-notification-badge[hidden] { display: none !important; }
