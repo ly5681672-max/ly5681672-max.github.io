@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T11:57:58+00:00",
+  "updated_at": "2026-12-03T12:07:18+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "role:kingfa-process-2027": {
@@ -253,6 +253,56 @@
       "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
+    "role:sustech-li-ai-catalysis-2026": {
+      "kind": "role",
+      "title": "南方科技大学 · 李磊课题组 · 理论计算与动态催化机理／智能催化剂设计博士后",
+      "anchor": "position-sustech-li-ai-catalysis-2026",
+      "fallback": "career-postdoc",
+      "values": [
+        "理论计算与动态催化机理／智能催化剂设计博士后",
+        "南方科技大学 · 李磊课题组",
+        "2026-09-30招聘转载欢迎咨询申请；官网教师资料可复核，当前受理与具体热催化课题待确认",
+        "已获或即将获得化学、物理、材料、计算机等相关博士；化工专业适用性待确认",
+        "深圳；具体课题及进站地点以导师确认为准",
+        "2026-09-30转载招聘列跨尺度原子模拟、机器学习势、自适应采样、事件驱动动力学及催化剂动态结构和反应网络研究；5月同团队招聘还明确机器学习与数据库构效建模、催化剂大通量筛选。",
+        "公开招聘税前综合年薪33万元起（含符合条件的省市补助）；卓越博士后50万元以上须获批；符合条件且不使用学校公租房者可有2800元/月住房补贴；不叠加计算科研资助。",
+        "团队有PyAMFF软件、计算模拟研究及公开催化科研项目；可争取计算—实验机制合作与方法开发，出站产业岗位未承诺。",
+        "C · 计算催化与AI方法高度相关，热催化课题待核实",
+        "待核实独立热催化项目；不列为已确认AI热催化在招",
+        "从真实热催化反应网络的DFT能量、速率控制到可解释描述符的研究链，可作为催化性能预测方向的申请基础。",
+        "是否有分子筛/金属热催化的计算主导博士后课题？是否需要训练机器学习势、做动力学蒙特卡洛，能否以现有DFT和微观动力学为主线？化工博士资格及出站路径如何？",
+        "https://www.gaoxiaojob.com/announcement/detail/434825.html",
+        false,
+        "AI与计算催化需求明确，但热催化具体课题未核实，暂不计入已明确热催化专项。"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "role:sustech-gao-thermal-2026": {
+      "kind": "role",
+      "title": "南方科技大学 · 高子睿课题组 · 多相热催化博士后（加氢脱氢／碳一化学）",
+      "anchor": "position-sustech-gao-thermal-2026",
+      "fallback": "career-postdoc",
+      "values": [
+        "多相热催化博士后（加氢脱氢／碳一化学）",
+        "南方科技大学 · 高子睿课题组",
+        "官方教师页注明长期招募；具体招聘转载列热催化方向，剩余名额待核实",
+        "多相催化、物理化学、工业催化等相关博士；符合学校进站要求",
+        "深圳；聘期两年",
+        "招聘列新型反相催化剂用于加氢脱氢，以及CO2、CO、甲醇催化转化；要求实验设计、数据分析与成果产出，反应动力学分析经验优先。",
+        "转载列综合年收入约33.5万元（含省市补助），缴纳社会保险及公积金；卓越博士后约50万元须获批。",
+        "团队有气固反应装置与原位红外、瞬态机理研究条件；计划扩展自动化和高通量制备；可为本征动力学提供实验验证资源，未承诺出站留用。",
+        "C · 热催化机理与动力学相关，计算主导性待核实",
+        "热催化方向明确；计算主导职责待核实",
+        "可将VASP能垒与CatMAP/MKMCXX速率及覆盖度联系实际动力学和原位实验，从实验数据判断模型可靠性。",
+        "是否接受理论计算为主要任务、实验团队提供本征动力学数据的博士后？实际反应、课题成果和实验责任如何分配？",
+        "https://www.cailiaoren.com/m_zp_3196.html",
+        false,
+        null
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
     "plan:sinopec-guangzhou-2027": {
       "kind": "plan",
       "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
@@ -268,7 +318,7 @@
         "仅跟踪新批次博士研发岗位；不能因专业相近将硕士限定岗位推荐给博士。",
         "https://career.gdut.edu.cn/campus/view/id/1021176"
       ],
-      "source_state": "SOURCE_UNREADABLE",
+      "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
     "plan:sinopec-engineering-2027": {
@@ -286,7 +336,7 @@
         "工业催化、化学工程博士专业相关；需确认研发与工程设计职责、广州长期地点及现场出差。",
         "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E"
       ],
-      "source_state": "SOURCE_UNREADABLE",
+      "source_state": "SOURCE_VISIBLE",
       "deadline": ""
     },
     "plan:sinochem-gct-2027": {
@@ -896,9 +946,99 @@
       ],
       "source_state": "SOURCE_VISIBLE",
       "deadline": ""
+    },
+    "postdoc:postdoc-sustech-li": {
+      "kind": "postdoc",
+      "title": "南方科技大学 · 李磊课题组",
+      "anchor": "source-postdoc-sustech-li",
+      "fallback": "career-postdoc",
+      "values": [
+        "南方科技大学 · 李磊课题组",
+        "2026年9月30日转载招聘；具体热催化课题、化工博士专业适用性及剩余名额待核实",
+        "计算催化、跨尺度动力学、机器学习势与催化剂智能设计；须确认独立热催化项目",
+        "深圳",
+        "https://twww.sustech.edu.cn/zh/faculties/lilei.html"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
+    },
+    "postdoc:postdoc-sustech-gao": {
+      "kind": "postdoc",
+      "title": "南方科技大学 · 高子睿课题组",
+      "anchor": "source-postdoc-sustech-gao",
+      "fallback": "career-postdoc",
+      "values": [
+        "南方科技大学 · 高子睿课题组",
+        "官方教师页长期招聘博士后；计算主导课题和名额待核实",
+        "热催化加氢脱氢、碳一分子催化转化及实验机理研究；只关注热催化独立方向",
+        "深圳",
+        "https://twww.sustech.edu.cn/zh/faculties/gaozirui.html"
+      ],
+      "source_state": "SOURCE_VISIBLE",
+      "deadline": ""
     }
   },
   "events": [
+    {
+      "id": "e35a03fe75e4f990047ff17e",
+      "key": "plan:sinopec-engineering-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中石化广州工程有限公司 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-soe"
+    },
+    {
+      "id": "e2563bf22268a4a5aebaae2d",
+      "key": "plan:sinopec-guangzhou-2027",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-soe"
+    },
+    {
+      "id": "afdd50772880b221471a89ee",
+      "key": "postdoc:postdoc-sustech-li",
+      "kind": "new",
+      "label": "新增博士后渠道",
+      "title": "南方科技大学 · 李磊课题组",
+      "detail": "新增网站收录记录，非已核验在招岗位。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-postdoc"
+    },
+    {
+      "id": "a7aae352c34c20770635b438",
+      "key": "role:sustech-li-ai-catalysis-2026",
+      "kind": "new",
+      "label": "新增岗位线索",
+      "title": "南方科技大学 · 李磊课题组 · 理论计算与动态催化机理／智能催化剂设计博士后",
+      "detail": "新增网站收录记录，非已核验在招岗位。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-postdoc"
+    },
+    {
+      "id": "9e74ac9c0b8897947686ec18",
+      "key": "role:sustech-gao-thermal-2026",
+      "kind": "new",
+      "label": "新增岗位线索",
+      "title": "南方科技大学 · 高子睿课题组 · 多相热催化博士后（加氢脱氢／碳一化学）",
+      "detail": "新增网站收录记录，非已核验在招岗位。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-postdoc"
+    },
+    {
+      "id": "15fd9205a04854a217f1fe47",
+      "key": "postdoc:postdoc-sustech-gao",
+      "kind": "new",
+      "label": "新增博士后渠道",
+      "title": "南方科技大学 · 高子睿课题组",
+      "detail": "新增网站收录记录，非已核验在招岗位。",
+      "at": "2026-12-03T12:07:18+00:00",
+      "fallback": "career-postdoc"
+    },
     {
       "id": "fcd6891cbe55d8c49cb0a1e8",
       "key": "role:lpec-process-a-2027",
