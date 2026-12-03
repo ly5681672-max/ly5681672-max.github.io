@@ -1037,7 +1037,7 @@
       "low": "常规工程或低匹配；不优先",
       "parttime": "合规计算服务兼职，单独比较"
     },
-    "daily_scope": "自动化仅核验官方公告身份、公开报名时间及页面筛选信号；全文关键词不等于岗位实际职责、城市或个人资格，不能自动认定高匹配。每日保留候选原文证据、来源变化及核验限制，交由周度逐岗复评。",
+    "daily_scope": "自动化仅核验官方公告身份、公开报名时间及页面筛选信号；全文关键词不等于岗位实际职责、城市或个人资格，不能自动认定高匹配。每日保留候选原文证据、来源变化及核验限制，交由周度逐岗复评。 专业推荐采用 professional_fit_gate；自动抓取不赋值 true，逐岗核验未完成时仅留作观察。",
     "weekly_required": [
       "reviewed_on",
       "summary",
@@ -1062,7 +1062,26 @@
       "source_url",
       "review_class",
       "review_track",
-      "next_question"
-    ]
+      "next_question",
+      "professional_fit_verified"
+    ],
+    "professional_fit_gate": {
+      "field": "professional_fit_verified",
+      "default": false,
+      "required": [
+        "具体博士研发岗或博士后课题及真实招聘部门",
+        "官方岗位/课题原文直接说明独立热催化反应、催化剂研发或非电催化计算科研任务",
+        "明确目标城市实际工作地点",
+        "博士学历可报且未发现已知硬性资格冲突",
+        "说明个人研究方向或核心方法的直接匹配并给出原文证据链接"
+      ],
+      "excluded": [
+        "仅集团主营业务或机构名称相关",
+        "仅专业可报、关键词命中、泛化AI或普通材料研发",
+        "常规工艺制图、检测、生产运行、设备管理",
+        "电催化或未证实独立热催化的混合课题"
+      ],
+      "publication": "只有逐岗核验达到全部条件才设 professional_fit_verified=true；未知或缺失默认为false。对 position_evidence 还须 review_track=investigate；对 feed.jobs 须保持独立的官方报名期核验。历史证据保留并折叠。无合格岗位时明确暂无，不以数量填充。公告身份及关键词匹配不得赋值true。"
+    }
   }
 }
