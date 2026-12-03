@@ -211,10 +211,10 @@ def main() -> int:
         parser.error("choose exactly one of --dry-run or --apply")
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     data, report = gather(config)
-    REPORT.write_text(json.dumps({"report": report, "data": data}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    REPORT.write_text(json.dumps({"report": report, "data": data}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.apply:
-        OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Updated {OUTPUT.relative_to(ROOT)} with {len(data['jobs'])} candidate(s).")
     return 0
 
