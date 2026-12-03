@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T15:08:35+00:00",
+  "updated_at": "2026-12-03T15:11:32+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -85,13 +85,13 @@
   },
   "events": [
     {
-      "id": "a051c4efcd96f6e679b33a33",
+      "id": "db3059b1d6bf819bbe7a280e",
       "key": "policy:approved",
       "kind": "change",
       "label": "筛选标准更新",
       "title": "已确认 · 七项招聘筛选标准（央国企正式就业优先）",
       "detail": "具体内容、评估依据或状态已更新；请查看当前详情，不代表新增招聘。",
-      "at": "2026-12-03T15:08:35+00:00",
+      "at": "2026-12-03T15:11:32+00:00",
       "fallback": "career-policy",
       "recommendation": true
     },
