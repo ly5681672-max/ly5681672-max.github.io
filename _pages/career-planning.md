@@ -2,7 +2,7 @@
 layout: page
 permalink: /career-planning/
 title: 职业规划
-description: 未来行业与工作地点定位、央国企及外企、上市企业岗位调研、个人岗位匹配分析
+description: 热催化与智能催化剂设计 · 优质岗位筛选与职业发展
 nav: true
 nav_order: 3.5
 ---
@@ -11,17 +11,85 @@ nav_order: 3.5
 
 <div class="clearfix academic-knowledge career-planning" markdown="1">
 
-> **择业核心：选择大于盲目努力。优先选择能发挥博士专业能力、积累长期竞争力的核心研发岗位。**
-
-<section id="career-selection-standard">
-<h2>已确认 · 七项最高招聘筛选标准</h2>
-<p>确认日期：{{ site.data.career_job_sources.selection_standard.approved_on | escape }} · 版本 {{ site.data.career_job_sources.selection_standard.version | escape }}。后续网站与监测共同读取此标准，不以旧规则覆盖。</p>
-{% for item in site.data.career_job_sources.selection_standard.sections %}
-<h3>{{ item.title | escape }}</h3>
-<p>{{ item.body | escape }}</p>
-{% endfor %}
-<p><a href="/career-opportunities/#career-weekly-review">周度深度调研记录</a> · <a href="/career-notifications/">站内招聘通知</a></p>
+{% assign standard = site.data.career_job_sources.selection_standard %}
+{% assign leads = site.data.career_recruitment_plans.position_evidence %}
+{% assign priority_leads = leads | where: "review_track", "investigate" %}
+{% assign pending_leads = leads | where: "review_track", "pending_scope" %}
+<section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
+  <p class="career-decision-kicker">择业定位</p>
+  <h2 id="career-decision-title">工业热催化 · 催化剂计算设计与智能研发</h2>
+  <p class="career-decision-subtitle">首选岗位画像：AI for Catalysis / Mechanism-driven Computational Catalysis</p>
+  <dl class="career-decision-facts">
+    <div><dt>首选单位</dt><dd><strong>央国企研究院、设计院、技术中心</strong><br>企业博士后、高质量科研博士后</dd></div>
+    <div><dt>工作地点</dt><dd><strong>{{ standard.primary_cities | join: "、" | escape }}</strong><br>{{ standard.additional_cities | join: "、" | escape }}</dd></div>
+    <div><dt>个人技术优势</dt><dd>VASP/DFT · CatMAP/MKMCXX · SISSO<br>烯烃环氧化、醇类热催化氧化</dd></div>
+    <div><dt>择业价值</dt><dd>核心研发 · 高薪优质福利<br>技术成长 · 长期发展</dd></div>
+  </dl>
+  <p class="career-decision-boundary"><strong>专业硬边界：</strong>明确排除电催化；常规制图、检测及长期驻场不优先。核实学历资格与实际地点。</p>
+  <nav class="career-decision-links" aria-label="招聘与调研快捷入口">
+    <a href="/career-opportunities/#career-institutes">央国企研究院与设计院 <span aria-hidden="true">→</span></a>
+    <a href="/career-opportunities/#career-ai-catalysis">AI 热催化专项 <span aria-hidden="true">→</span></a>
+    <a href="/career-opportunities/#career-postdoc">博士后机会 <span aria-hidden="true">→</span></a>
+    <a href="/career-notifications/">招聘通知 <span aria-hidden="true">→</span></a>
+  </nav>
 </section>
+
+<section class="career-decision-section" aria-labelledby="career-decision-leads-title">
+  <div class="career-decision-heading"><h2 id="career-decision-leads-title">当前值得跟进</h2><a href="/career-opportunities/#career-match">完整岗位分析 →</a></div>
+  <p class="career-decision-note">有科研任务依据的联系线索，非已确认在招；资格、具体课题、待遇与名额仍需核实。</p>
+  {% for role in priority_leads %}
+  <article class="career-decision-lead">
+    <h3><a href="/career-opportunities/#position-{{ role.id | escape }}">{{ role.unit | escape }}</a></h3>
+    <p class="career-decision-position">{{ role.position | escape }}</p>
+    <p>{{ role.fit_summary | escape }}</p>
+  </article>
+  {% else %}
+  <p>当前无具备科研任务依据的重点联系线索，不以普通岗位填充。</p>
+  {% endfor %}
+  {% if pending_leads.size > 0 %}
+  <details class="career-decision-fold">
+    <summary>另外 {{ pending_leads.size }} 条方向待核实线索（不列入首选）</summary>
+    {% for role in pending_leads %}
+    <p><a href="/career-opportunities/#position-{{ role.id | escape }}">{{ role.unit | escape }} · {{ role.position | escape }}</a><br>{{ role.fit_summary | escape }}</p>
+    {% endfor %}
+  </details>
+  {% endif %}
+  <p class="career-decision-note"><strong>真实岗位对标：</strong><a href="/career-opportunities/#benchmark-sshy-ai-catalysis-2026">中石化上海院 AI for Catalysis</a> · 分子筛反应数据库、AI4S、多相催化模拟；仅作能力对标，非目标区域招聘推荐。</p>
+</section>
+
+<section class="career-decision-section" aria-labelledby="career-decision-priority-title">
+  <h2 id="career-decision-priority-title">目标岗位优先级</h2>
+  <dl class="career-decision-ranks">
+    <div><dt>S · 首选</dt><dd><strong>央国企核心研发 / 企业博士后</strong><br>催化剂计算设计、AI for Catalysis、反应动力学与核心工艺技术开发</dd></div>
+    <div><dt>A · 重点</dt><dd><strong>高质量科研博士后 / 工业催化研发</strong><br>分子筛、环氧化、选择性氧化与热催化研究</dd></div>
+    <div><dt>B · 补充</dt><dd>优质外企、上市企业计算化学研发</dd></div>
+    <div><dt>兼职</dt><dd><a href="/career-opportunities/#career-parttime">计算模拟与科研技术服务</a>（独立跟踪）</dd></div>
+  </dl>
+  <p class="career-decision-note">路径优先级不等于岗位专业匹配等级或录用概率。</p>
+</section>
+
+<section class="career-decision-section" aria-labelledby="career-decision-strengths-title">
+  <h2 id="career-decision-strengths-title">个人技术优势与岗位需求</h2>
+  <dl class="career-decision-ranks">
+    <div><dt>反应体系</dt><dd>烯烃环氧化、醇类氧化 → 活性位设计、反应路径与选择性研究</dd></div>
+    <div><dt>物理建模</dt><dd>VASP/DFT + CatMAP/MKMCXX → 电子结构、反应能垒、覆盖度、TOF 与速率控制</dd></div>
+    <div><dt>智能设计</dt><dd>SISSO / 可解释描述符 → 构效关系与候选催化剂筛选；分子动力学为基础能力</dd></div>
+    <div><dt>资源利用</dt><dd>学校就业渠道、导师公开科研合作、师门与校友资源；推荐机会需实际确认</dd></div>
+  </dl>
+  <p class="career-decision-note"><a href="/projects/">科研项目</a> · <a href="/publications/">论文成果</a> · <a href="/career-opportunities/#career-weekly-review">每周深度调研记录</a></p>
+</section>
+
+<details class="career-decision-fold" id="career-standard-full">
+  <summary><strong>{{ standard.title | escape }}</strong><span class="career-decision-version">{{ standard.version | escape }}</span></summary>
+  <p class="career-decision-note">确认日期：{{ standard.approved_on | escape }} · 以下为完整执行标准，内容与自动化数据一致。</p>
+  {% for item in standard.sections %}
+  <h3>{{ item.title | escape }}</h3>
+  <p>{{ item.body | escape }}</p>
+  {% endfor %}
+</details>
+
+<details class="career-decision-fold" id="career-strategy-full" markdown="1">
+<summary><strong>详细职业定位、能力证明与资源策略</strong></summary>
 
 ## 一、求职定位
 
@@ -134,6 +202,8 @@ nav_order: 3.5
 近一年公告检索 · **仅推荐当前在招** · 24小时内核验 · 不重复推荐。
 
 [**专业匹配优先看**](/career-opportunities/#career-match)：企业研发与博士后分别比较；以具体岗位的烯烃环氧化需求为首选，醇类氧化及相邻反应为次选，DFT、微观动力学、AI辅助催化与工业催化专业为可迁移能力。未披露具体反应或计算职责时明确标注，不以专业资格代替研究方向匹配。
+
+</details>
 
 ## 三、择业知识库
 
