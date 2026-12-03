@@ -581,6 +581,16 @@ def main() -> int:
     data["postdoc_source_checks"] = postdoc_checks
     report["postdoc_source_checks"] = postdoc_checks
     previous_data = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    position_checks = check_plan_channels({"records": [
+        {"id": row["id"], "monitor_url": row["source_url"], "markers": row.get("source_markers", [row["position"]])}
+        for row in plans.get("position_evidence", [])
+    ]}, datetime.now(timezone.utc))
+    for role_id, check in position_checks.items():
+        old_hash = previous_data.get("position_evidence_checks", {}).get(role_id, {}).get("content_sha256")
+        new_hash = check.get("content_sha256")
+        check["changed"] = bool(old_hash and new_hash and old_hash != new_hash)
+    data["position_evidence_checks"] = position_checks
+    report["position_evidence_checks"] = position_checks
     previous = previous_data.get("plan_channel_checks", {})
     for plan_id, check in checks.items():
         old_hash = previous.get(plan_id, {}).get("content_sha256")
