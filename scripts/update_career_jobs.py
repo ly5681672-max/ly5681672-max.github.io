@@ -41,6 +41,10 @@ def strip_html(value: str) -> str:
 
 def classify(text: str, config: dict) -> list[str]:
     folded = text.casefold()
+    # Standalone AI/algorithm/energy keywords are not chemical-engineering evidence.
+    # Research scope comes from the published academic website.
+    if any(term.casefold() in folded for term in config.get("excluded_terms", [])):
+        return []
     return [
         category for category, terms in config["industry_terms"].items()
         if any(term.casefold() in folded for term in terms)
@@ -128,8 +132,7 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     if not categories:
         return None
     explicit_location = has_guangzhou_evidence(text, config)
-    query_location_signal = "广州" in query
-    if not explicit_location and not query_location_signal:
+    if not explicit_location:
         return None
 
     published = parse_date(item.findtext("pubDate", ""))
@@ -205,7 +208,14 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
             old = json.loads(OUTPUT.read_text(encoding="utf-8"))
             cutoff = (now.date() - timedelta(days=config["lookback_days"])).isoformat()
             for item in old.get("jobs", []):
-                if item.get("id") and (not item.get("publication_date") or item["publication_date"] >= cutoff):
+                text = item.get("title", "") + " " + item.get("summary", "")
+                tags = classify(text, config)
+                allowed = config["official_domains"] + config["discovery_domains"]
+                if (item.get("id") and tags and has_guangzhou_evidence(text, config)
+                        and is_role_notice(text, config)
+                        and host_matches(item.get("publisher_domain", ""), allowed)
+                        and (not item.get("publication_date") or item["publication_date"] >= cutoff)):
+                    item = dict(item, industry_tags=tags, match_score=relevance_score(text, tags))
                     jobs.setdefault(item["id"], item)
         except Exception:
             report["errors"].append({"query": "previous-data-merge", "error": "PreviousDataUnreadable"})
@@ -215,6 +225,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
         "location_priority": "广东省广州市",
+        "profile_basis": config.get("profile_basis", {}),
         "lookback_days": config["lookback_days"],
         "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
         "queries_succeeded": report["queries_succeeded"],
