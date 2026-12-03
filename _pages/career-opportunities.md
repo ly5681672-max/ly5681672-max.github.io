@@ -22,9 +22,10 @@ nav_order: 4.5
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}<small>{{ plans.size }} 条计划</small></a>
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
+  <a href="#career-parttime">计算模拟兼职<small>独立监测</small></a>
   </nav>
   <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
-  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
+  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
 
 <section class="career-employer-section" id="career-match">
@@ -38,7 +39,7 @@ nav_order: 4.5
 <h3>企业研发 · 匹配度排序</h3>
 {% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %}
 {% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
-{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | sort: "priority" | reverse %}
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc' and r.group != 'parttime'" | sort: "priority" | reverse %}
 {% else %}
 <h3>博士后 · 匹配度排序</h3>
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
@@ -253,6 +254,42 @@ nav_order: 4.5
 </article>
 {% endfor %}
 </section>
+
+<section class="career-employer-section" id="career-parttime">
+<h2>计算模拟与科研技术服务兼职</h2>
+<p class="career-jobs-meta">方法驱动的补充路线：VASP/DFT、CatMAP、MKMCXX、分子动力学及科学计算技术支持。与广州全职、博士后主线分开统计；外地公司仅在兼职可异地交付或明确待核实时列为观察线索。未核实受理状态，不计入在招数量。</p>
+<h3>计算技能匹配 · 岗位线索</h3>
+{% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", "parttime" | sort: "priority" | reverse %}
+{% for role in position_rows %}
+<article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
+<h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
+<p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+<p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
+<p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
+<p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
+<p><strong>计算与催化方法：</strong>{{ role.method_fit | escape }}</p>
+<p><strong>专业适配：</strong>{{ role.match | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<details class="career-more">
+<summary>信息依据与招聘渠道</summary>
+<p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
+<p>依据：{% if role.education_source %}<a href="{{ role.education_source | escape }}" target="_blank" rel="noopener noreferrer">资格资料（非投递链接）</a>{% endif %}{% if role.salary_source %} · <a href="{{ role.salary_source | escape }}" target="_blank" rel="noopener noreferrer">薪酬资料</a>{% endif %}{% if role.growth_source %} · <a href="{{ role.growth_source | escape }}" target="_blank" rel="noopener noreferrer">发展资料</a>{% endif %}</p>
+{% assign position_check = feed.position_evidence_checks[role.id] %}
+<p class="career-job-note">每日原始证据检查：{% case position_check.state %}{% when "SOURCE_VISIBLE" %}原文标记可读取（非在招确认）{% when "MANUAL_REVIEW_REQUIRED" %}原文内容待人工复核{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if position_check.checked_at %} · {{ position_check.checked_at | escape }}{% endif %}{% if position_check.changed %} · 原文发生变化，需重新确认岗位需求{% endif %}</p>
+<p><a href="{{ role.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非已核验投递链接） ↗</a></p>
+</details>
+</article>
+{% else %}
+<p class="career-jobs-meta">暂无可追溯的计算模拟兼职岗位线索。</p>
+{% endfor %}
+
+
+<p class="career-jobs-note">兼职前核实学校及课题组规定、软件商业授权、数据保密、项目验收和报酬结算。遵守科研诚信，不承接代写、伪造数据或未经授权使用课题组资源的任务。</p>
+</section>
+
 
 <details class="career-source-fold">
 <summary>全部目标单位、产业依据与关注渠道</summary>
