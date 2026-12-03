@@ -209,6 +209,7 @@ nav_order: 4.5
 {% if role.ai_catalysis_focus %}<p><strong>AI催化适配：</strong>{{ role.ai_fit | escape }}</p>{% endif %}
 <p><strong>专业适配：</strong>{{ role.match | escape }}</p>
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
+<p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
 {% if role.review_class %}
@@ -350,6 +351,7 @@ nav_order: 4.5
 {% if role.ai_catalysis_focus %}<p><strong>AI催化适配：</strong>{{ role.ai_fit | escape }}</p>{% endif %}
 <p><strong>专业适配：</strong>{{ role.match | escape }}</p>
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
+<p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
 {% if role.review_class %}
@@ -419,6 +421,7 @@ nav_order: 4.5
 {% if role.ai_catalysis_focus %}<p><strong>AI催化适配：</strong>{{ role.ai_fit | escape }}</p>{% endif %}
 <p><strong>专业适配：</strong>{{ role.match | escape }}</p>
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
+<p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
 {% if role.review_class %}
