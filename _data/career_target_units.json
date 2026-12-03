@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03",
+  "generated_at": "2026-12-04",
   "location_priority": "广东省广州市",
   "note": "按本人博士、硕士研究方向及实际工作地点广州建立的目标单位观察名单；集团技术匹配与广州真实岗位分开核验。 首选央国企研究院、设计院和技术中心；单位跟踪顺序并非岗位匹配等级或录用概率。",
   "units": [
@@ -341,6 +341,56 @@
       "group": "research",
       "institute_type": "高校课题组（理论与计算催化）",
       "watch_rank": 10
+    },
+    {
+      "id": "ceec-gedi-guangdong",
+      "name": "中国能源建设集团广东省电力设计研究院有限公司（广东院）",
+      "ownership": "央企（中国能源建设集团）所属设计院",
+      "location": "广州黄埔；按项目所在地出差",
+      "focus": ["绿色低碳技术", "碳氢合成与转化", "新能源与储能", "氢能与合成燃料"],
+      "watch_roles": ["公司本部博士后：碳氢合成与转化关键技术研究（化学工程与技术／动力工程及工程热物理）", "化工工程师（电厂化学、应用化学、化工工艺，本科及硕士为主）"],
+      "fit": "目前广州市内央国企设计院里与本专业交集最大的一条：博士后课题直接写『碳氢合成与转化』，属热催化相邻方向，且报名窗口长；但研究内容偏工艺与技术开发，是否包含DFT/微观动力学未公开，必须先确认。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "2027届校园招聘简章（2026-09-16）",
+          "url": "https://job.hitwh.edu.cn/zhxy-whxszyfzpt/zpxx/zpxxxq?id=NTM5MWVlNDAzYTk2NDY3Njk4YTYzOGY4YTZjMTQ3Y2Q="
+        },
+        {
+          "label": "企业官网",
+          "url": "https://www.gedi.ceec.net.cn/"
+        }
+      ],
+      "evidence_note": "简章载明：网申 gedi.zhaopin.com、简历截止 2027-06-30、六险二金、博士房票补贴25万元、广州落户；博士后额外享受广东省在站生活补贴合计15万元/年。博士后名额与在招状态需邮件确认。",
+      "research_priority": 3,
+      "group": "soe",
+      "institute_type": "央企设计院（能源电力）",
+      "watch_rank": 11
+    },
+    {
+      "id": "gd-energy-sci-tech-institute",
+      "name": "广东能源集团科学技术研究院有限公司",
+      "ownership": "广东省能源集团全资（省属国企研究院）",
+      "location": "广州天河区／黄埔区",
+      "focus": ["绿色燃料", "氢能与储能", "微藻固碳", "新能源消纳"],
+      "watch_roles": ["绿色燃料工程师（博士）", "氢能与储能工程师（博士）", "新能源研发工程师（博士）"],
+      "fit": "省属国企研究院，绿色燃料方向与CO2加氢制甲醇／合成燃料相邻，是热催化可落地的产业端；但2026-09那批社招已结束，且未公开是否设计算岗。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "省国资委国企招聘公告（2026-09-11）",
+          "url": "http://gzw.gd.gov.cn/gkmlpt/content/4/4954/mpost_4954384.html"
+        },
+        {
+          "label": "岗位报名状态（2026-09批已结束）",
+          "url": "http://gz.bendibao.com/job/gongkao/position179635.html"
+        }
+      ],
+      "evidence_note": "公告列4个博士岗（氢能与储能、绿色燃料、微藻人工光源、新能源消纳），报名已于2026-09结束；仅作为下一批次观察对象。",
+      "research_priority": 2,
+      "group": "soe",
+      "institute_type": "省属国企研究院",
+      "watch_rank": 12
     }
   ]
 }
