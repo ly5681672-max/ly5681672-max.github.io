@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T12:42:33+00:00",
+  "updated_at": "2026-12-03T12:45:09+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -1165,33 +1165,33 @@
   },
   "events": [
     {
-      "id": "84384c52a46fe59e442370cb",
-      "key": "postdoc:postdoc-giec",
-      "kind": "source",
-      "label": "来源核查变化",
-      "title": "中国科学院广州能源研究所",
-      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
-      "at": "2026-12-03T12:42:33+00:00",
-      "fallback": "career-postdoc"
-    },
-    {
-      "id": "1f95ef1111113fa1f1de4a10",
+      "id": "824387952b2b5c2e2fb36d21",
       "key": "plan:sinopec-engineering-2027",
       "kind": "source",
       "label": "来源核查变化",
       "title": "中石化广州工程有限公司 · 2027届校园招聘（已公布批次）",
       "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
-      "at": "2026-12-03T12:42:33+00:00",
+      "at": "2026-12-03T12:45:09+00:00",
       "fallback": "career-soe"
     },
     {
-      "id": "069c9e2a231c3c4cbf4610de",
+      "id": "66105437692d9c2b77dc9108",
+      "key": "postdoc:postdoc-giec",
+      "kind": "source",
+      "label": "来源核查变化",
+      "title": "中国科学院广州能源研究所",
+      "detail": "来源核查状态：SOURCE_UNREADABLE → SOURCE_VISIBLE；不等同岗位状态变化。",
+      "at": "2026-12-03T12:45:09+00:00",
+      "fallback": "career-postdoc"
+    },
+    {
+      "id": "084ec2579223336ed6073806",
       "key": "plan:sinopec-guangzhou-2027",
       "kind": "source",
       "label": "来源核查变化",
       "title": "中国石化广州石化 · 2027届校园招聘（已公布批次）",
       "detail": "来源核查状态：SOURCE_VISIBLE → SOURCE_UNREADABLE；不等同岗位状态变化。",
-      "at": "2026-12-03T12:42:33+00:00",
+      "at": "2026-12-03T12:45:09+00:00",
       "fallback": "career-soe"
     },
     {
