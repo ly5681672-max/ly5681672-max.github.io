@@ -19,7 +19,7 @@ nav_order: 4.5
   <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
-  <p><strong>推荐门槛：</strong>具体博士科研岗位、独立热催化或非电催化计算任务、实际地点及招聘主体均有原文依据；不因国企身份、化工专业可报或公告关键词入选。无合格机会时明确显示暂无。</p>
+  <p><strong>已核验高匹配推荐门槛：</strong>具体博士科研岗位、独立热催化或非电催化计算任务、实际地点及招聘主体均有原文依据；不因国企身份、化工专业可报或公告关键词入选。未达到严格推荐条件、但具有实质专业交集的具体岗位，单独列入下方考虑清单。</p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 已核实专业匹配且报名期内的公告</p>
   <p><strong>匹配标杆：</strong>上海石化院 AI 多相催化博士后——明确分子筛反应数据库、AI4S、催化模拟。无具体任务或实际招聘为业务经理，不推荐；通用企业渠道仅在折叠档案留存。</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
@@ -29,6 +29,7 @@ nav_order: 4.5
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}</a>
   {% endfor %}
   <a href="#career-postdoc">博士后</a>
+  <a href="#career-consideration">相关岗位</a>
   </nav>
   <p><a href="#career-parttime"><strong>计算模拟与科研技术服务兼职 →</strong></a> · 独立监测</p>
   <p><a href="#career-ai-catalysis"><strong>AI for Catalysis · 智能催化剂设计专项 →</strong></a></p>
@@ -36,6 +37,25 @@ nav_order: 4.5
   <p class="career-jobs-meta"><strong>{{ confirmed_roles.size }}</strong> 条通过专业匹配核验的岗位线索（报名状态另行核实）。</p>
   <p><strong>专业边界：明确排除电催化。</strong></p><details class="career-more"><summary>完整专业筛选范围</summary><p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p></details>
 </div>
+
+<section class="career-employer-section" id="career-consideration">
+<h2>值得考虑 · 专业相关岗位</h2>
+<p class="career-jobs-meta">有实质专业交集即可考虑，不要求完全同一反应或同时使用所有计算工具。以下是岗位线索，不等同当前在招；具体资格、地点和课题以原文及招聘方确认结果为准。</p>
+{% assign candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true | sort: "overlap_level" %}
+{% for role in candidates %}
+<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
+<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
+<p class="career-role-position">{{ role.position | escape }}</p>
+<p class="career-role-verdict"><strong>{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
+<p><strong>地点：</strong>{{ role.location | escape }}</p>
+<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
+<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
+<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
+</article>
+{% else %}
+<p>暂无具备专业交集证据的岗位线索。</p>
+{% endfor %}
+</section>
 
 <section class="career-employer-section" id="career-weekly-review">
 <h2>每周深度调研 · 网站更新记录</h2>
