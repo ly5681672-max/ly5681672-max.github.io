@@ -209,7 +209,7 @@
         { "label": "企业公开招聘平台介绍（辅助线索）", "url": "https://www.izhanchi.com/company-detail/100930590" },
         { "label": "广州市政府公开单位名录", "url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_8902466.html" }
       ],
-      "evidence_note": "单位存在及化工背景有公开线索；当前国资股权、研发地点及博士岗位均待复核。"
+      "evidence_note": "单位存在及化工背景有公开线索；当前国资研发地点及博士岗位均待复核。"
     },
     {
       "id": "jnu-tianhao-computational-catalysis",
@@ -330,6 +330,33 @@
       "group": "research",
       "institute_type": "省级实验室（催化信息学）",
       "watch_rank": 14
+    },
+    {
+      "id": "cas-giec-guangzhou",
+      "name": "中国科学院广州能源研究所",
+      "ownership": "中国科学院直属国立科研机构（事业单位）",
+      "location": "广州市天河区能源路2号",
+      "focus": ["生物质能", "可再生能源", "废弃物能源化", "节能与环保", "能源战略"],
+      "watch_roles": [
+        "特别研究助理／博士后：烯烃加氢催化剂调控制备（邢世友，实验路线）",
+        "特别研究助理／博士后：生物质催化转化（王晨光）",
+        "特别研究助理／博士后：有机固废及C1分子热催化（赵坤，含电催化部分）"
+      ],
+      "fit": "广州本地少有的中科院所，有事业编通道（聘期考核合格可留所入编，优秀者可申请特任副研究员），作为『未来能进』的单位价值高；但全所主线是生物质与可再生能源，催化岗位以催化剂制备＋原位表征的实验路线为主，未见计算主导岗，与本人的DFT／微观动力学主线不重合。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "2026年博士人才招聘简章（特别研究助理/博士后50人）",
+          "url": "https://www.gaoxiaojob.com/announcement/detail/392044.html"
+        },
+        { "label": "研究所招聘网（岗位表以此为准）", "url": "https://casgiec.zhiye.com/" },
+        { "label": "研究所官网", "url": "http://www.giec.cas.cn/" }
+      ],
+      "evidence_note": "简章：税前基础年薪29–50万，年终绩效另发；租房补贴、落户广州、中小客车指标竞价补贴、协助子女入托入学；聘期考核合格可留所纳入事业编制。可叠加资助（博新计划两年64万、广东省博士后人才引进两年60万、出站留粤40万房补、中科院特别研究助理资助60万），按就高不累计原则核发。博士后岗联系人洪老师 020-87057626。",
+      "research_priority": 2,
+      "group": "research",
+      "institute_type": "中科院国立科研机构（事业单位）",
+      "watch_rank": 15
     }
   ]
 }
