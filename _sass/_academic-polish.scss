@@ -861,7 +861,9 @@ body {
   border-bottom: 1px solid var(--global-divider-color);
   font-size: var(--academic-body-size);
 }
-.academic-note-toolbar label { margin: 0; }
+.academic-note-toolbar label {
+  margin: 0;
+}
 .academic-note-toolbar select {
   max-width: 100%;
   padding: 0.35rem;
@@ -883,7 +885,9 @@ body {
   font-size: var(--academic-body-size);
   overflow-wrap: anywhere;
 }
-.academic-note-pinned strong { margin-inline-end: 0.5rem; }
+.academic-note-pinned strong {
+  margin-inline-end: 0.5rem;
+}
 .post .academic-note-list > li {
   padding-block: 0.75rem;
   border-bottom: 1px solid var(--global-divider-color);
@@ -893,9 +897,13 @@ body {
   font-size: var(--academic-subheading-size);
   font-weight: 600;
 }
-.post .academic-note-list > li p { font-size: var(--academic-body-size); }
+.post .academic-note-list > li p {
+  font-size: var(--academic-body-size);
+}
 .post .academic-note-list > li .post-meta,
-.post .academic-note-list > li .post-tags { font-size: 0.8rem; }
+.post .academic-note-list > li .post-tags {
+  font-size: 0.8rem;
+}
 
 @media (max-width: 640px) {
   :root {

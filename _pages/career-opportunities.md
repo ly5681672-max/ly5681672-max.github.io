@@ -218,7 +218,6 @@ nav_order: 4.5
 <p class="career-jobs-meta">尚未取得能同时说明具体岗位、目标城市地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
 {% endfor %}
 
-
 </details>
 <details class="career-source-fold"><summary>企业观察名单与招聘计划（不代表专业匹配）</summary>
 {% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
@@ -356,10 +355,8 @@ nav_order: 4.5
 <p class="career-jobs-meta">暂无可追溯的计算模拟兼职岗位线索。</p>
 {% endfor %}
 
-
 <p class="career-jobs-note">兼职前核实学校及课题组规定、软件商业授权、数据保密、项目验收和报酬结算。遵守科研诚信，不承接代写、伪造数据或未经授权使用课题组资源的任务。</p>
 </section>
-
 
 <details class="career-source-fold">
 <summary>全部目标单位、产业依据与关注渠道</summary>

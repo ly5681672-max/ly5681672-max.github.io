@@ -11,18 +11,24 @@
   try {
     const saved = JSON.parse(localStorage.getItem(key) || "[]");
     if (Array.isArray(saved)) read = new Set(saved.filter((id) => typeof id === "string"));
-  } catch (_) { /* Storage disabled; session-only state. */ }
+  } catch (_) {
+    /* Storage disabled; session-only state. */
+  }
   const center = document.getElementById("career-notification-center");
   const cards = center ? Array.from(center.querySelectorAll("[data-notice-id]")) : [];
   let ids = cards.map((card) => card.dataset.noticeId);
   let onlyUnread = false;
   let loaded = Boolean(center);
-  const links = Array.from(document.querySelectorAll("a[href]")).filter((link) => {
-    try {
-      const url = new URL(link.href, location.href);
-      return url.origin === location.origin && url.pathname.replace(/index\.html$/, "") === centerPath;
-    } catch (_) { return false; }
-  }).filter((link) => link.closest("#navbar") || link.hasAttribute("data-career-notification-link"));
+  const links = Array.from(document.querySelectorAll("a[href]"))
+    .filter((link) => {
+      try {
+        const url = new URL(link.href, location.href);
+        return url.origin === location.origin && url.pathname.replace(/index\.html$/, "") === centerPath;
+      } catch (_) {
+        return false;
+      }
+    })
+    .filter((link) => link.closest("#navbar") || link.hasAttribute("data-career-notification-link"));
   const counts = links.map((link) => {
     const bell = document.createElement("span");
     bell.setAttribute("aria-hidden", "true");
@@ -38,7 +44,11 @@
   });
 
   function save() {
-    try { localStorage.setItem(key, JSON.stringify(Array.from(read))); } catch (_) { /* Session only. */ }
+    try {
+      localStorage.setItem(key, JSON.stringify(Array.from(read)));
+    } catch (_) {
+      /* Session only. */
+    }
   }
 
   function render() {
@@ -65,19 +75,31 @@
     }
   }
   if (center) {
-    center.querySelector("#career-notifications-all").addEventListener("click", () => { onlyUnread = false; render(); });
-    center.querySelector("#career-notifications-unread").addEventListener("click", () => { onlyUnread = true; render(); });
+    center.querySelector("#career-notifications-all").addEventListener("click", () => {
+      onlyUnread = false;
+      render();
+    });
+    center.querySelector("#career-notifications-unread").addEventListener("click", () => {
+      onlyUnread = true;
+      render();
+    });
     center.querySelector("#career-notifications-read-all").addEventListener("click", () => {
-      cards.forEach((card) => read.add(card.dataset.noticeId)); save(); render();
+      cards.forEach((card) => read.add(card.dataset.noticeId));
+      save();
+      render();
     });
     cards.forEach((card) => {
       card.querySelector("[data-notice-read]").addEventListener("click", () => {
         const id = card.dataset.noticeId;
-        if (read.has(id)) read.delete(id); else read.add(id);
-        save(); render();
+        if (read.has(id)) read.delete(id);
+        else read.add(id);
+        save();
+        render();
       });
       card.querySelector("[data-notice-open]").addEventListener("click", () => {
-        read.add(card.dataset.noticeId); save(); render();
+        read.add(card.dataset.noticeId);
+        save();
+        render();
       });
     });
   }
@@ -87,16 +109,25 @@
       const saved = JSON.parse(localStorage.getItem(key) || "[]");
       read = new Set(Array.isArray(saved) ? saved : []);
       render();
-    } catch (_) { /* Keep current state. */ }
+    } catch (_) {
+      /* Keep current state. */
+    }
   });
   render();
   if (!center && counts.length) {
     fetch(dataUrl, { cache: "no-cache", credentials: "same-origin" })
-      .then((response) => { if (!response.ok) throw new Error("feed unavailable"); return response.json(); })
+      .then((response) => {
+        if (!response.ok) throw new Error("feed unavailable");
+        return response.json();
+      })
       .then((data) => {
         if (!Array.isArray(data.ids)) throw new Error("invalid feed");
         ids = data.ids.filter((id) => typeof id === "string");
-        loaded = true; render();
-      }).catch(() => { /* Link remains usable; do not display a false zero. */ });
+        loaded = true;
+        render();
+      })
+      .catch(() => {
+        /* Link remains usable; do not display a false zero. */
+      });
   }
 })();
