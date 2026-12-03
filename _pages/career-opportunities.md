@@ -1,6 +1,6 @@
 ---
 layout: page
-title: 央国企岗位与研究院动态
+title: 意向企业动态
 permalink: /career-opportunities/
 description: 每日追踪广州央国企、研究院的催化化工博士与研发岗位
 nav: true
