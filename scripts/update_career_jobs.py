@@ -55,7 +55,7 @@ def classify(text: str, config: dict) -> list[str]:
 
 
 def has_guangzhou_evidence(text: str, config: dict) -> bool:
-    return any(term in text for term in config["guangzhou_terms"])
+    return any(term.casefold() in text.casefold() for term in config["guangzhou_terms"])
 
 
 def is_role_notice(text: str, config: dict) -> bool:
@@ -281,6 +281,32 @@ DATE_PATTERN = r"(20\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})日?"
 PERIOD_PATTERN = re.compile(r"(?:报名时间|网申时间|申请时间|报名起止时间|报名起止日期)\s*[:：为]?\s*" + DATE_PATTERN + r"\s*(?:\d{1,2}[:：]\d{2})?\s*(?:至|到|—|–|~|～|-)\s*" + DATE_PATTERN)
 
 
+def identify_employer(url: str, config: dict) -> dict | None:
+    """Use curated employer-specific official domains, never query keywords."""
+    host = urlparse(url).hostname or ""
+    for group in config.get("employer_groups", []):
+        for company in group.get("companies", []):
+            if host_matches(host, company["domains"]):
+                return {
+                    "employer_group": group["id"],
+                    "employer_group_title": group["title"],
+                    "employer_name": company["name"],
+                    "employer_evidence": company["evidence"],
+                    "stock_code": company.get("stock_code", ""),
+                    "exchange": company.get("exchange", ""),
+                }
+        if host_matches(host, group.get("domains", [])):
+            return {
+                "employer_group": group["id"],
+                "employer_group_title": group["title"],
+                "employer_name": "",
+                "employer_evidence": "",
+                "stock_code": "",
+                "exchange": "",
+            }
+    return None
+
+
 def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dict | None, str]:
     """Fail closed: an index date or snippet is never evidence of active recruitment."""
     url = record.get("official_notice_url", "")
@@ -290,16 +316,22 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
         final_url, heading, body = fetch_official_notice(url, config)
     except Exception:
         return None, "official_notice_unreadable"
-    norm = lambda value: re.sub(r"\s+", "", value)
+    employer = identify_employer(final_url, config)
+    if employer is None:
+        return None, "employer_group_unverified"
+    norm = lambda value: re.sub(r"\s+", "", value).casefold()
     title = record.get("title", "").rsplit(" - ", 1)[0]
     if not title or norm(title) not in norm(heading):
         return None, "notice_identity_unverified"
     if any(term in norm(body) for term in ("报名已截止", "报名已结束", "招聘已结束", "招聘已截止", "停止报名", "取消招聘", "报名通道已关闭", "招聘公告作废", "拟录用公示", "录用结果公示")):
         return None, "closed_or_cancelled"
+    if any(term in norm(body) for term in ("applicationsclosed", "applicationsarenowclosed", "applicationperiodhasended", "positionisnolongeravailable", "jobisnolongeravailable", "recruitmentclosed", "requisitionclosed", "positionfilled", "nolongeracceptingapplications")):
+        return None, "closed_or_cancelled"
     if not (classify(body, config) and has_guangzhou_evidence(body, config) and is_role_notice(body, config)):
         return None, "official_scope_unverified"
     periods = set()
-    for match in PERIOD_PATTERN.findall(body):
+    english_period = re.compile(r"(?:application period|application dates|application window)\s*[:：]?\s*" + DATE_PATTERN + r"\s*(?:to|through|–|—|~)\s*" + DATE_PATTERN, re.I)
+    for match in PERIOD_PATTERN.findall(body) + english_period.findall(body):
         try:
             start = datetime(*map(int, match[:3])).date()
             end = datetime(*map(int, match[3:])).date()
@@ -314,7 +346,7 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
     # Boundary days are not published without a verified exact cutoff time.
     if not start < today < end:
         return None, "outside_unambiguous_application_period"
-    result = dict(record)
+    result = dict(record, **employer)
     annotate_recruitment(result, body, config, now)
     result.update(official_notice_url=final_url, application_start=start.isoformat(),
                   application_deadline=end.isoformat(), verified_at=now.isoformat(timespec="seconds"),
@@ -391,6 +423,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
     report["discovered_candidates"] = len(jobs)
     report["accepted"] = len(records)
+    report["group_counts"] = {group["id"]: sum(item.get("employer_group") == group["id"] for item in records) for group in config.get("employer_groups", [])}
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
         "location_priority": "广东省广州市",
@@ -401,6 +434,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
         "source_policy": "近一年检索仅用于发现候选；公开岗位必须通过官方原公告身份、报名期及关闭信号核验；未核实与过期公告不发布。",
         "queries_succeeded": report["queries_succeeded"],
         "queries_total": report["queries_total"],
+        "group_counts": report["group_counts"],
         "jobs": records,
     }
     return data, report
