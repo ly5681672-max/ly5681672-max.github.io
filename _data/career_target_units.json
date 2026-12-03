@@ -1,0 +1,40 @@
+{
+  "generated_at": "2026-12-03",
+  "location_priority": "广东省广州市",
+  "note": "以下是依据单位官网公开信息建立的重点跟踪单位，不代表当前存在招聘岗位。",
+  "units": [
+    {
+      "id": "csg-research-institute",
+      "name": "南方电网科学研究院有限责任公司（南网科研院）",
+      "ownership": "中央企业所属科研单位",
+      "location": "广州市黄埔区（官方采购公告列示地址；具体岗位地点仍以招聘公告为准）",
+      "focus": ["新型电力系统", "电力系统仿真", "AI for Science", "电网数字化", "智能科研平台"],
+      "fit": "与虚拟电厂、能源数字化、AI应用及科研平台方向存在业务交集；电气专业硬性要求的岗位需逐条核验，不能仅凭研究主题判断符合。",
+      "watch_roles": ["人工智能/智能科学计算", "电力系统仿真与数据分析", "科研数字化平台", "博士后及高层次人才"],
+      "status": "TARGET_WATCH",
+      "sources": [
+        {"label": "南网科研院电力智能科研平台建设项目公告（2026-10-29）", "url": "https://www.bidding.csg.cn/zbgg/1200447672.jhtml"},
+        {"label": "南网科研院近期采购公告及广州地址（2026-12-02）", "url": "https://cxwt.sc.csg.cn/zbhxrgs/1200452647.jhtml"},
+        {"label": "南网科研院新型电力系统大模型项目公告", "url": "https://www.bidding.csg.cn/zbgg/1200438488.jhtml"}
+      ],
+      "evidence_note": "官方采购公告可确认科研业务方向及广州办公地址，但采购项目不等于招聘岗位。"
+    },
+    {
+      "id": "china-energy-guangdong-design-institute",
+      "name": "中国能源建设集团广东省电力设计研究院有限公司（中国能建广东院）",
+      "ownership": "中央企业中国能源建设集团所属单位",
+      "location": "广州市黄埔区科学城天丰路1号（单位官网地址）",
+      "focus": ["新型电力系统", "能源数字化", "人工智能技术中心", "储能", "柔性输电", "CCUS", "氢能"],
+      "fit": "具备能源电力、工程数智化及技术研究平台；可关注AI+能源、综合能源、储能和技术研发岗位。具体岗位是否适合化学工程博士需逐岗核对。",
+      "watch_roles": ["人工智能/能源数字化", "储能与综合能源技术", "技术研发与规划咨询", "博士后科研工作站"],
+      "status": "TARGET_WATCH",
+      "sources": [
+        {"label": "企业简介", "url": "https://www.gedi.com.cn/col/col48842/index.html"},
+        {"label": "企业基本信息及注册地址", "url": "https://www.gedi.com.cn/col/col52944/index.html"},
+        {"label": "科技实力与研究平台", "url": "https://www.gedi.com.cn/col/col48836/index.html"},
+        {"label": "官方人才队伍信息", "url": "https://www.gedi.com.cn/col/col48835/index.html"}
+      ],
+      "evidence_note": "单位官网公开了广州地址、博士后科研工作站及多个技术中心；当前是否招聘仍需以官方招聘公告核实。"
+    }
+  ]
+}
