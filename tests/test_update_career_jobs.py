@@ -235,5 +235,35 @@ class CareerJobDiscoveryTests(unittest.TestCase):
         self.assertNotIn("recruitment_status", links[0])
 
 
+    def test_postdoc_dedicated_routing_and_safety(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        title = "广州计算催化博士后招聘"
+        body = title + " 应届毕业生可申请 报名时间：2026年11月1日至2026年12月31日"
+        for url in ("https://ce.sysu.edu.cn/test-only", "https://job.sinopec.com/test-only"):
+            record = {"title": title, "official_notice_url": url, "publication_date": "2026-11-01"}
+            with patch.object(mod, "fetch_official_notice", return_value=(url, title, body)):
+                result, reason = mod.verify_active_notice(record, self.config, now)
+                self.assertEqual(reason, "announced_open")
+                self.assertEqual(result["display_group"], "postdoc")
+                self.assertFalse(result["campus_priority"])
+            with patch.object(mod, "fetch_official_notice", return_value=(url, title, body + " 报名已截止")):
+                self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+        url = "https://ce.sysu.edu.cn/test-only"
+        title = "广州计算催化博士后招聘"
+        record = {"title": title, "official_notice_url": url}
+        with patch.object(mod, "fetch_official_notice", return_value=(url, title, title + " 长期招聘")):
+            self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
+
+    def test_postdoc_source_queries(self):
+        self.assertTrue(self.config["postdoc_sources"])
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        with patch.object(mod, "fetch_feed", return_value=b"<rss><channel/></rss>") as fetch, patch.object(mod.OUTPUT.__class__, "exists", return_value=False):
+            data, report = mod.gather(self.config, now)
+        queries = [call.args[0] for call in fetch.call_args_list]
+        for query in self.config["postdoc_queries"]:
+            self.assertIn(query + " when:365d", queries)
+        self.assertEqual(data["postdoc_count"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

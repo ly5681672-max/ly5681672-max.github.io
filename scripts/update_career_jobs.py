@@ -88,12 +88,19 @@ def parse_date(value: str) -> str:
         return ""
 
 
+def is_postdoc_title(title: str) -> bool:
+    return any(term in title.casefold() for term in ("博士后", "博后", "postdoc", "post-doctoral"))
+
+
 def annotate_recruitment(record: dict, text: str, config: dict, now: datetime) -> dict:
     """Keep recruitment type, recency and verified eligibility separate."""
     campus = any(term.casefold() in text.casefold() for term in config.get("campus_terms", []))
-    if campus:
+    if is_postdoc_title(record.get("title", "")):
+        kind = "博士后招聘"
+        campus = False
+    elif campus:
         kind = "校园招聘"
-    elif "博士后" in text:
+    elif is_postdoc_title(text):
         kind = "博士后招聘"
     elif "实习" in text:
         kind = "实习招聘"
@@ -318,6 +325,13 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
     except Exception:
         return None, "official_notice_unreadable"
     employer = identify_employer(final_url, config)
+    postdoc = is_postdoc_title(record.get("title", ""))
+    if employer is None and postdoc:
+        host = urlparse(final_url).hostname or ""
+        for source in config.get("postdoc_sources", []):
+            if host_matches(host, source["domains"]):
+                employer = {"employer_group": "postdoc", "employer_group_title": "每日博士后招聘", "employer_name": "", "employer_evidence": source["monitor_url"], "stock_code": "", "exchange": ""}
+                break
     if employer is None:
         return None, "employer_group_unverified"
     norm = lambda value: re.sub(r"\s+", "", value).casefold()
@@ -352,7 +366,7 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
     result.update(official_notice_url=final_url, application_start=start.isoformat(),
                   application_deadline=end.isoformat(), verified_at=now.isoformat(timespec="seconds"),
                   recruitment_status="ANNOUNCED_OPEN",
-                  display_group="campus" if result["campus_priority"] else "other",
+                  display_group="postdoc" if postdoc else ("campus" if result["campus_priority"] else "other"),
                   timing_note="已核验官方公告，当前处于明确报名期内；网申系统实时可用性仍以招聘方为准。")
     return result, "announced_open"
 
@@ -361,7 +375,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
     engines = ("google",)
-    queries = list(dict.fromkeys(config["queries"] + config.get("campus_queries", []) + config.get("public_source_queries", [])))
+    queries = list(dict.fromkeys(config["queries"] + config.get("campus_queries", []) + config.get("public_source_queries", []) + config.get("postdoc_queries", [])))
     report = {"queries_total": len(queries) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0, "sample_publishers": []}
     for engine in engines:
       for query in queries:
@@ -424,6 +438,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
     report["discovered_candidates"] = len(jobs)
     report["accepted"] = len(records)
+    report["postdoc_count"] = sum(item.get("display_group") == "postdoc" for item in records)
     report["group_counts"] = {group["id"]: sum(item.get("employer_group") == group["id"] for item in records) for group in config.get("employer_groups", [])}
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
@@ -436,6 +451,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
         "queries_succeeded": report["queries_succeeded"],
         "queries_total": report["queries_total"],
         "group_counts": report["group_counts"],
+        "postdoc_count": report["postdoc_count"],
         "jobs": records,
     }
     return data, report
@@ -549,6 +565,9 @@ def main() -> int:
     config["public_source_queries"] = [x["query"] for x in plans.get("public_source_channels", []) if x.get("query")]
     data, report = gather(config)
     checks = check_plan_channels(plans, datetime.now(timezone.utc))
+    postdoc_checks = check_plan_channels({"records": config.get("postdoc_sources", [])}, datetime.now(timezone.utc))
+    data["postdoc_source_checks"] = postdoc_checks
+    report["postdoc_source_checks"] = postdoc_checks
     previous_data = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
     previous = previous_data.get("plan_channel_checks", {})
     for plan_id, check in checks.items():

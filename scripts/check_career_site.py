@@ -39,13 +39,19 @@ def main():
     page = CareerPage()
     page.feed((ROOT / "_site/career-opportunities/index.html").read_text(encoding="utf-8"))
     plans = json.loads((ROOT / "_data/career_recruitment_plans.json").read_text(encoding="utf-8"))
-    for group in ("soe", "foreign", "listed"):
+    for group in ("soe", "foreign", "listed", "postdoc"):
         assert "career-" + group in page.ids, "missing group " + group
-    for title in ("招聘计划与校招时间跟踪", "官方微信公众号与补充招聘渠道", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发、博士后及实习"):
+    for title in ("招聘计划与校招时间跟踪", "官方微信公众号与补充招聘渠道", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发及实习"):
         assert page.headings.count(("h3", title)) == 3, "not rendered as three real headings: " + title
     for plan in plans["records"]:
         title = plan["name"] + " · " + plan["kind"]
         assert ("h4", title) in page.headings, "missing rendered plan: " + title
+    config = json.loads((ROOT / "_data/career_job_sources.json").read_text(encoding="utf-8"))
+    assert ("h2", "每日博士后招聘") in page.headings
+    assert ("h3", "已核验在招博士后") in page.headings
+    assert ("h3", "博士后招聘计划与关注渠道") in page.headings
+    for source in config.get("postdoc_sources", []):
+        assert ("h4", source["name"]) in page.headings, "missing postdoc source: " + source["id"]
     text = " ".join(page.text)
     for channel in plans["public_source_channels"]:
         assert channel["account"] in text, "missing channel: " + channel["id"]

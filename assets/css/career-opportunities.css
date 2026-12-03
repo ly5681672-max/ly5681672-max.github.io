@@ -6,7 +6,7 @@
 .career-focus { font-size: 1rem; }
 .career-overview strong { color: var(--global-theme-color); font-size: 1.1em; }
 .career-jobs-meta, .career-job-note, .career-job-meta { color: var(--global-text-color-light); font-size: .82rem; }
-.career-quick-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; margin: .75rem 0; }
+.career-quick-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: .75rem 0; }
 .career-quick-nav a { text-align: center; border: 1px solid var(--global-divider-color); padding: .45rem .15rem; font-weight: 600; line-height: 1.35; }
 .career-quick-nav small { display: block; font-weight: 400; color: var(--global-text-color-light); font-size: .75rem; }
 .career-employer-section { margin: 1.25rem 0 1.65rem; }
@@ -28,6 +28,7 @@
 .career-source-fold summary h3 { display: inline; margin: 0; font-size: .9rem; }
 .career-source-fold p { margin: .4rem 0; }
 @media (max-width: 480px) {
+  .career-quick-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .career-dashboard { font-size: .88rem; }
   .career-employer-section h2 { font-size: 1.2rem; }
   .career-job-card h4 { font-size: .96rem; }
