@@ -13,6 +13,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import hashlib
 import html
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -225,6 +226,104 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     return annotate_recruitment(record, text, config, now)
 
 
+class NoticeText(HTMLParser):
+    """Extract visible text, not scripts or hidden metadata."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+        self.headings = []
+        self.skip = 0
+        self.heading = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript"):
+            self.skip += 1
+        if tag in ("title", "h1", "h2"):
+            self.heading += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript") and self.skip:
+            self.skip -= 1
+        if tag in ("title", "h1", "h2") and self.heading:
+            self.heading -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.parts.append(data)
+            if self.heading:
+                self.headings.append(data)
+
+
+def fetch_official_notice(url: str, config: dict) -> tuple[str, str, str]:
+    if urlparse(url).scheme != "https" or not host_matches(urlparse(url).hostname or "", config["official_domains"]):
+        raise ValueError("Not an HTTPS official notice URL")
+    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=15) as response:
+        final_url = response.geturl()
+        if urlparse(final_url).scheme != "https" or not host_matches(urlparse(final_url).hostname or "", config["official_domains"]):
+            raise ValueError("Notice redirected outside official domains")
+        raw = response.read(2_000_001)
+        if len(raw) > 2_000_000 or response.headers.get_content_type() != "text/html":
+            raise ValueError("Unsupported notice format")
+        charset = response.headers.get_content_charset()
+    parser = NoticeText()
+    if charset:
+        content = raw.decode(charset, errors="strict")
+    else:
+        try:
+            content = raw.decode("utf-8", errors="strict")
+        except UnicodeDecodeError:
+            content = raw.decode("gb18030", errors="strict")
+    parser.feed(content)
+    return final_url, " ".join(parser.headings), " ".join(parser.parts)
+
+
+DATE_PATTERN = r"(20\d{2})[年./-]\s*(\d{1,2})[月./-]\s*(\d{1,2})日?"
+PERIOD_PATTERN = re.compile(r"(?:报名时间|网申时间|申请时间|报名起止时间|报名起止日期)\s*[:：为]?\s*" + DATE_PATTERN + r"\s*(?:\d{1,2}[:：]\d{2})?\s*(?:至|到|—|–|~|～|-)\s*" + DATE_PATTERN)
+
+
+def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dict | None, str]:
+    """Fail closed: an index date or snippet is never evidence of active recruitment."""
+    url = record.get("official_notice_url", "")
+    if not url:
+        return None, "no_official_notice"
+    try:
+        final_url, heading, body = fetch_official_notice(url, config)
+    except Exception:
+        return None, "official_notice_unreadable"
+    norm = lambda value: re.sub(r"\s+", "", value)
+    title = record.get("title", "").rsplit(" - ", 1)[0]
+    if not title or norm(title) not in norm(heading):
+        return None, "notice_identity_unverified"
+    if any(term in norm(body) for term in ("报名已截止", "报名已结束", "招聘已结束", "招聘已截止", "停止报名", "取消招聘", "报名通道已关闭", "招聘公告作废", "拟录用公示", "录用结果公示")):
+        return None, "closed_or_cancelled"
+    if not (classify(body, config) and has_guangzhou_evidence(body, config) and is_role_notice(body, config)):
+        return None, "official_scope_unverified"
+    periods = set()
+    for match in PERIOD_PATTERN.findall(body):
+        try:
+            start = datetime(*map(int, match[:3])).date()
+            end = datetime(*map(int, match[3:])).date()
+            if start < end:
+                periods.add((start, end))
+        except ValueError:
+            pass
+    if len(periods) != 1:
+        return None, "application_period_unverified"
+    start, end = next(iter(periods))
+    today = now.astimezone(timezone(timedelta(hours=8))).date()
+    # Boundary days are not published without a verified exact cutoff time.
+    if not start < today < end:
+        return None, "outside_unambiguous_application_period"
+    result = dict(record)
+    annotate_recruitment(result, body, config, now)
+    result.update(official_notice_url=final_url, application_start=start.isoformat(),
+                  application_deadline=end.isoformat(), verified_at=now.isoformat(timespec="seconds"),
+                  recruitment_status="ANNOUNCED_OPEN",
+                  display_group="campus" if result["campus_priority"] else "other",
+                  timing_note="已核验官方公告，当前处于明确报名期内；网申系统实时可用性仍以招聘方为准。")
+    return result, "announced_open"
+
+
 def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
@@ -280,7 +379,17 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
         except Exception:
             report["errors"].append({"query": "previous-data-merge", "error": "PreviousDataUnreadable"})
 
-    records = sorted(jobs.values(), key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
+    # Recheck every discovered and previously published notice on every run.
+    # Non-active or unverifiable records stay in the private run evidence, not the public feed.
+    active = []
+    report["notice_checks"] = []
+    for item in jobs.values():
+        verified, reason = verify_active_notice(item, config, now)
+        report["notice_checks"].append({"title": item.get("title"), "publication_date": item.get("publication_date"), "reason": reason})
+        if verified:
+            active.append(verified)
+    records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
+    report["discovered_candidates"] = len(jobs)
     report["accepted"] = len(records)
     data = {
         "generated_at": now.isoformat(timespec="seconds"),
@@ -289,7 +398,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
         "lookback_days": config["lookback_days"],
         "recent_days": config.get("recent_days", 45),
         "campus_queries_total": len(config.get("campus_queries", [])),
-        "source_policy": "Google News RSS 按近一年窗口请求，仅作发现索引，不保证历史公告完整；校招优先，历史或截止日期不明线索分组展示；自动结果不等于已确认岗位。",
+        "source_policy": "近一年检索仅用于发现候选；公开岗位必须通过官方原公告身份、报名期及关闭信号核验；未核实与过期公告不发布。",
         "queries_succeeded": report["queries_succeeded"],
         "queries_total": report["queries_total"],
         "jobs": records,
