@@ -273,24 +273,10 @@ class NoticeText(HTMLParser):
 
 
 def fetch_official_notice(url: str, config: dict) -> tuple[str, str, str]:
-    if urlparse(url).scheme != "https" or not host_matches(urlparse(url).hostname or "", config["official_domains"]):
-        raise ValueError("Not an HTTPS official notice URL")
-    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=15) as response:
-        final_url = response.geturl()
-        if urlparse(final_url).scheme != "https" or not host_matches(urlparse(final_url).hostname or "", config["official_domains"]):
-            raise ValueError("Notice redirected outside official domains")
-        raw = response.read(2_000_001)
-        if len(raw) > 2_000_000 or response.headers.get_content_type() != "text/html":
-            raise ValueError("Unsupported notice format")
-        charset = response.headers.get_content_charset()
+    """Read live rendered official HTML with Crawl4AI; never fall back silently."""
+    from career_crawl4ai import crawl_official_html
+    final_url, content = crawl_official_html(url, config["official_domains"])
     parser = NoticeText()
-    if charset:
-        content = raw.decode(charset, errors="strict")
-    else:
-        try:
-            content = raw.decode("utf-8", errors="strict")
-        except UnicodeDecodeError:
-            content = raw.decode("gb18030", errors="strict")
     parser.feed(content)
     return final_url, " ".join(parser.headings), " ".join(parser.parts)
 
