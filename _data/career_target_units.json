@@ -13,10 +13,7 @@
       "watch_roles": ["化工材料研发", "计算模拟与材料设计", "绿色化工研发"],
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "研究院官网及简介",
-          "url": "https://gdgd.sinopec.com/gdgd/index.shtml"
-        }
+        {"label": "研究院官网及简介", "url": "https://gdgd.sinopec.com/gdgd/index.shtml"}
       ],
       "evidence_note": "官网确认研究领域与广州注册地；岗位为建议关注方向，不是现有空缺。",
       "research_priority": 1,
@@ -34,34 +31,13 @@
       "watch_roles": ["企业博士后：炼油反应动力学", "企业博士后：化学反应工程", "备选：炼化工艺设计A岗（博士）"],
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "企业官网",
-          "url": "https://lpec.sinopec.com/lpec/"
-        },
-        {
-          "label": "复旦大学关于催化产业化交流的报道",
-          "url": "https://aife.fudan.edu.cn/88/1d/c52574a755741/page.htm"
-        },
-        {
-          "label": "公司参与的加氢工艺路线研究",
-          "url": "https://qikan.lpec.sinopec.com/lyjsygc/CN/abstract/abstract863.shtml"
-        },
-        {
-          "label": "官方博士后工作站（反应动力学方向）",
-          "url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"
-        },
-        {
-          "label": "2027届校招（吉林大学就业网）",
-          "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=3061d01e4dc94185a3d23ee20a95ffde"
-        },
-        {
-          "label": "公开岗位表转载",
-          "url": "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568"
-        },
-        {
-          "label": "企业官方技术开发背景",
-          "url": "https://lpec.sinopec.com/lpec/about/companyprofile/A098002001Gone1.shtml"
-        }
+        {"label": "企业官网", "url": "https://lpec.sinopec.com/lpec/"},
+        {"label": "复旦大学关于催化产业化交流的报道", "url": "https://aife.fudan.edu.cn/88/1d/c52574a755741/page.htm"},
+        {"label": "公司参与的加氢工艺路线研究", "url": "https://qikan.lpec.sinopec.com/lyjsygc/CN/abstract/abstract863.shtml"},
+        {"label": "官方博士后工作站（反应动力学方向）", "url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml"},
+        {"label": "2027届校招（吉林大学就业网）", "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=3061d01e4dc94185a3d23ee20a95ffde"},
+        {"label": "公开岗位表转载", "url": "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568"},
+        {"label": "企业官方技术开发背景", "url": "https://lpec.sinopec.com/lpec/about/companyprofile/A098002001Gone1.shtml"}
       ],
       "evidence_note": "2027届博士炼化工艺设计岗有公开招聘表线索；官网另有反应动力学博士后招聘说明。均不认定当前在招。",
       "research_priority": 2,
@@ -79,18 +55,9 @@
       "watch_roles": ["催化工艺技术", "炼化技术研发", "反应过程优化"],
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "企业简介",
-          "url": "https://gzsh.sinopec.com/gzsh/about/companyprofile/A097002001Gone1.shtml"
-        },
-        {
-          "label": "广州石化加氢裂化装置采购公告（业务证据，非招聘）",
-          "url": "https://ec.sinopec.com/f/supp/notice/bidNotice.do?id=4BA591F80912107332F0E4356F5D87ED"
-        },
-        {
-          "label": "2027届校招（广东工业大学就业网）",
-          "url": "https://career.gdut.edu.cn/campus/view/id/1021176"
-        }
+        {"label": "企业简介", "url": "https://gzsh.sinopec.com/gzsh/about/companyprofile/A097002001Gone1.shtml"},
+        {"label": "广州石化加氢裂化装置采购公告（业务证据，非招聘）", "url": "https://ec.sinopec.com/f/supp/notice/bidNotice.do?id=4BA591F80912107332F0E4356F5D87ED"},
+        {"label": "2027届校招（广东工业大学就业网）", "url": "https://career.gdut.edu.cn/campus/view/id/1021176"}
       ],
       "evidence_note": "2027届计划工艺技术岗17人，限硕研、本科；不能作为博士可投岗位。仅跟踪后续博士研发与技术中心招聘。",
       "research_priority": 2,
@@ -108,18 +75,9 @@
       "watch_roles": ["化工新材料研发", "精细化工研发", "博士后研究"],
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "公司简介",
-          "url": "https://www.gic.cas.cn/zpxx/gsjj/"
-        },
-        {
-          "label": "招聘信息",
-          "url": "https://www.gic.cas.cn/zpxx/zpxx/"
-        },
-        {
-          "label": "联系地址",
-          "url": "https://gic.cas.cn/lxwm/"
-        }
+        {"label": "公司简介", "url": "https://www.gic.cas.cn/zpxx/gsjj/"},
+        {"label": "招聘信息", "url": "https://www.gic.cas.cn/zpxx/zpxx/"},
+        {"label": "联系地址", "url": "https://gic.cas.cn/lxwm/"}
       ],
       "evidence_note": "官方简介与招聘栏目可追溯，未确认当前有效岗位。",
       "research_priority": 1,
@@ -137,10 +95,7 @@
       "watch_roles": ["材料性能研究", "化工材料研发与评价"],
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "研究院官网",
-          "url": "https://www.gct.gz.cn/"
-        }
+        {"label": "研究院官网", "url": "https://www.gct.gz.cn/"}
       ],
       "evidence_note": "官网确认集团归属及主营业务；不是已确认招聘。",
       "research_priority": 1,
@@ -160,14 +115,8 @@
       "status": "TARGET_WATCH",
       "research_priority": 4,
       "sources": [
-        {
-          "label": "HPPO技术说明",
-          "url": "https://www.evonik.com/en/company/businesslines/ao/highlights/hp-plus-technologies/hppo-technology.html"
-        },
-        {
-          "label": "中国区职业及地点",
-          "url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"
-        }
+        {"label": "HPPO技术说明", "url": "https://www.evonik.com/en/company/businesslines/ao/highlights/hp-plus-technologies/hppo-technology.html"},
+        {"label": "中国区职业及地点", "url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"}
       ],
       "evidence_note": "仅为技术与地区线索，非在招岗位。"
     },
@@ -183,14 +132,8 @@
       "status": "TARGET_WATCH",
       "research_priority": 2,
       "sources": [
-        {
-          "label": "企业招聘官网",
-          "url": "https://career.kingfa.com/"
-        },
-        {
-          "label": "上海证券交易所公司公告",
-          "url": "https://www.sse.com.cn/disclosure/listedinfo/summaries/indexDetail.shtml?SEQ=334679249"
-        }
+        {"label": "企业招聘官网", "url": "https://career.kingfa.com/"},
+        {"label": "上海证券交易所公司公告", "url": "https://www.sse.com.cn/disclosure/listedinfo/summaries/indexDetail.shtml?SEQ=334679249"}
       ],
       "evidence_note": "历史岗位仅用于识别业务方向，不提供过期投递链接。"
     },
@@ -206,14 +149,8 @@
       "status": "TARGET_WATCH",
       "research_priority": 2,
       "sources": [
-        {
-          "label": "省科学院研究机构目录",
-          "url": "https://www.gdas.gd.cn/ysdw/yjjg/"
-        },
-        {
-          "label": "省科学院招聘公告栏目",
-          "url": "https://www.gdas.gd.cn/xxgk/zpgg_117602/"
-        }
+        {"label": "省科学院研究机构目录", "url": "https://www.gdas.gd.cn/ysdw/yjjg/"},
+        {"label": "省科学院招聘公告栏目", "url": "https://www.gdas.gd.cn/xxgk/zpgg_117602/"}
       ],
       "evidence_note": "观察名单，不代表现有在招岗位或博士后名额。"
     },
@@ -231,18 +168,9 @@
       "institute_type": "央企化工设计院",
       "watch_rank": 4,
       "sources": [
-        {
-          "label": "广东工业大学就业网单位介绍",
-          "url": "https://career.gdut.edu.cn/company/view/id/1188893"
-        },
-        {
-          "label": "广州大学就业网单位资料",
-          "url": "https://jy.gzhu.edu.cn/index.php/web/Index/company-job?id=68205"
-        },
-        {
-          "label": "中国石油官网",
-          "url": "https://www.cnpc.com.cn/"
-        }
+        {"label": "广东工业大学就业网单位介绍", "url": "https://career.gdut.edu.cn/company/view/id/1188893"},
+        {"label": "广州大学就业网单位资料", "url": "https://jy.gzhu.edu.cn/index.php/web/Index/company-job?id=68205"},
+        {"label": "中国石油官网", "url": "https://www.cnpc.com.cn/"}
       ],
       "evidence_note": "核实单位属性和广州办公地址；未核实当前博士工艺研发空缺。"
     },
@@ -260,14 +188,8 @@
       "institute_type": "央企轻工化工设计院",
       "watch_rank": 6,
       "sources": [
-        {
-          "label": "企业官方简介",
-          "url": "https://www.gdecn.com/index.php/About/index"
-        },
-        {
-          "label": "官方招聘栏目",
-          "url": "https://www.gdecn.com/index.php/Recruitment/index"
-        }
+        {"label": "企业官方简介", "url": "https://www.gdecn.com/index.php/About/index"},
+        {"label": "官方招聘栏目", "url": "https://www.gdecn.com/index.php/Recruitment/index"}
       ],
       "evidence_note": "官网列应届化工工艺设计岗；报名期及博士待遇未明确。"
     },
@@ -285,14 +207,8 @@
       "institute_type": "地方化工研究设计院（归属待复核）",
       "watch_rank": 7,
       "sources": [
-        {
-          "label": "企业公开招聘平台介绍（辅助线索）",
-          "url": "https://www.izhanchi.com/company-detail/100930590"
-        },
-        {
-          "label": "广州市政府公开单位名录",
-          "url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_8902466.html"
-        }
+        {"label": "企业公开招聘平台介绍（辅助线索）", "url": "https://www.izhanchi.com/company-detail/100930590"},
+        {"label": "广州市政府公开单位名录", "url": "https://rsj.gz.gov.cn/zwdt/tzgg/content/post_8902466.html"}
       ],
       "evidence_note": "单位存在及化工背景有公开线索；当前国资股权、研发地点及博士岗位均待复核。"
     },
@@ -306,14 +222,8 @@
       "fit": "方法栈与本人高度重合（VASP/过渡态搜索/微观动力学/机器学习势），公告明确表示不要求同时掌握全部方法，欢迎在某一方向有扎实基础者；但团队底色为纳米生物界面与恒电势（电化学、产氢），热催化体系归属未在公告中体现。",
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "原帖（2026-09-26）",
-          "url": "http://mob.muchong.com/t-16812314-1"
-        },
-        {
-          "label": "研究院博士后招聘公告",
-          "url": "https://mp.weixin.qq.com/s/jPSCCFchOeY9a7_ov1u7Dw"
-        }
+        {"label": "原帖（2026-09-26）", "url": "http://mob.muchong.com/t-16812314-1"},
+        {"label": "研究院博士后招聘公告", "url": "https://mp.weixin.qq.com/s/jPSCCFchOeY9a7_ov1u7Dw"}
       ],
       "evidence_note": "公告称博士后年薪约50万元，联系人田浩 tianhao@cuhk.edu.cn；岗位为计算主导且可协商方向，但反应体系（电催化／纳米生物界面 vs 热催化）未明确，不计入已核验匹配。",
       "research_priority": 2,
@@ -331,10 +241,7 @@
       "fit": "课题组研究领域包含生物质催化与单原子催化的理论模拟，方法要求 CP2K/VASP/LAMMPS/GROMACS，与本人计算能力匹配；但主页近期成果集中在电催化（氮还原、CO2电还原），热催化课题占比需面谈确认。",
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "课题组主页（加入团队栏目）",
-          "url": "https://faculty.sustech.edu.cn/wangyg/"
-        }
+        {"label": "课题组主页（加入团队栏目）", "url": "https://faculty.sustech.edu.cn/wangyg/"}
       ],
       "evidence_note": "主页标注『招聘博士后（长期有效）』，薪酬不少于30万元/年（含深圳18万元免税补助），特别优秀可近40万元以上；长期有效不等于当前有名额，需邮件确认。",
       "research_priority": 2,
@@ -348,21 +255,12 @@
       "ownership": "央企（中国能源建设集团）所属设计院",
       "location": "广州黄埔；按项目所在地出差",
       "focus": ["绿色低碳技术", "碳氢合成与转化", "新能源与储能", "氢能与合成燃料"],
-      "watch_roles": [
-        "公司本部博士后：碳氢合成与转化关键技术研究（化学工程与技术／动力工程及工程热物理）",
-        "化工工程师（电厂化学、应用化学、化工工艺，本科及硕士为主）"
-      ],
-      "fit": "目前广州市内央国企设计院里与本专业交集最大的一条：博士后课题直接写『碳氢合成与转化』，属热催化相邻方向，且报名窗口长；但研究内容偏工艺与技术开发，是否包含DFT/微观动力学未公开，必须先确认。",
+      "watch_roles": ["公司本部博士后：碳氢合成与转化关键技术研究（化学工程与技术／动力工程及工程热物理）", "化工工程师（电厂化学、应用化学、化工工艺，本科及硕士为主）"],
+      "fit": "目前广州市内央国企设计院里与本专业交集最大的一条：博士后课题直接写『碳氢合成与转化』，属热催化相邻方向；但研究内容偏工艺与技术开发，是否包含DFT/微观动力学未公开，必须先确认。",
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "2027届校园招聘简章（2026-09-16）",
-          "url": "https://job.hitwh.edu.cn/zhxy-whxszyfzpt/zpxx/zpxxxq?id=NTM5MWVlNDAzYTk2NDY3Njk4YTYzOGY4YTZjMTQ3Y2Q="
-        },
-        {
-          "label": "企业官网",
-          "url": "https://www.gedi.ceec.net.cn/"
-        }
+        {"label": "2027届校园招聘简章（2026-09-16）", "url": "https://job.hitwh.edu.cn/zhxy-whxszyfzpt/zpxx/zpxxxq?id=NTM5MWVlNDAzYTk2NDY3Njk4QTYzOGY4YTZjMTQ3Y2Q="},
+        {"label": "企业官网", "url": "https://www.gedi.ceec.net.cn/"}
       ],
       "evidence_note": "简章载明：网申 gedi.zhaopin.com、简历截止 2027-06-30、六险二金、博士房票补贴25万元、广州落户；博士后额外享受广东省在站生活补贴合计15万元/年。博士后名额与在招状态需邮件确认。",
       "research_priority": 3,
@@ -380,20 +278,52 @@
       "fit": "省属国企研究院，绿色燃料方向与CO2加氢制甲醇／合成燃料相邻，是热催化可落地的产业端；但2026-09那批社招已结束，且未公开是否设计算岗。",
       "status": "TARGET_WATCH",
       "sources": [
-        {
-          "label": "省国资委国企招聘公告（2026-09-11）",
-          "url": "http://gzw.gd.gov.cn/gkmlpt/content/4/4954/mpost_4954384.html"
-        },
-        {
-          "label": "岗位报名状态（2026-09批已结束）",
-          "url": "http://gz.bendibao.com/job/gongkao/position179635.html"
-        }
+        {"label": "省国资委国企招聘公告（2026-09-11）", "url": "http://gzw.gd.gov.cn/gkmlpt/content/4/4954/mpost_4954384.html"},
+        {"label": "岗位报名状态（2026-09批已结束）", "url": "http://gz.bendibao.com/job/gongkao/position179635.html"}
       ],
       "evidence_note": "公告列4个博士岗（氢能与储能、绿色燃料、微藻人工光源、新能源消纳），报名已于2026-09结束；仅作为下一批次观察对象。",
       "research_priority": 2,
       "group": "soe",
       "institute_type": "省属国企研究院",
       "watch_rank": 12
+    },
+    {
+      "id": "cnooc-huizhou-petrochemical",
+      "name": "中海石油惠州石化有限公司（中海油惠州石化）",
+      "ownership": "中国海洋石油集团所属炼化企业",
+      "location": "惠州大亚湾石化区",
+      "focus": ["炼油化工", "氢甲酰化高碳醇", "催化技术应用", "生产运行优化"],
+      "watch_roles": ["生产技术储备岗（工艺类，博士可报）", "炼化工艺工程师", "催化技术岗（待核实）"],
+      "fit": "广东省内有真实催化技术积累的炼化基地：2026-09 投产10万吨级高碳醇装置，采用自主氢甲酰化技术与专用催化剂；但校招进人序列为生产技术储备岗，属生产运行而非研发，计算岗暂无证据。属『进得去但不在计算线』的观察对象。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {"label": "2027届校招（大连理工就业网）", "url": "https://job.dlut.edu.cn/frontpage/dlut/html/recruitmentinfoForm.html?positionDetailId=ed648f42d04a407f9f53a11476078b0a"},
+        {"label": "集团官网", "url": "https://www.cnooc.com.cn/"}
+      ],
+      "evidence_note": "2027届惠州石化生产技术储备岗（工艺类）招硕博8人，专业含工业催化、物理化学、催化化学与工程；统一笔试2026-11-07已结束。该岗为生产储备，非研发岗。",
+      "research_priority": 3,
+      "group": "soe",
+      "institute_type": "央企炼化企业",
+      "watch_rank": 13
+    },
+    {
+      "id": "sslab-catalysis-informatics",
+      "name": "松山湖材料实验室（东莞）·催化材料信息学方向",
+      "ownership": "广东省实验室（省级科研事业单位）",
+      "location": "东莞松山湖",
+      "focus": ["催化材料信息学", "计算催化与机器学习", "材料基因与高通量筛选", "电催化理论计算"],
+      "watch_roles": ["博士后：催化材料信息学（理论计算／机器学习）", "助理研究员／工程师：催化材料计算与数据驱动筛选"],
+      "fit": "广东目前唯一成建制的『催化＋信息学』平台，方法栈（DFT＋机器学习＋描述符构建）与本人完全一致，且东莞在目标城市内；短板是当期课题组以电催化理论计算为主，热催化课题占比需面谈确认。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {"label": "实验室官网", "url": "https://www.sslab.org.cn/"},
+        {"label": "实验室人才招聘栏目", "url": "https://www.sslab.org.cn/joinus"}
+      ],
+      "evidence_note": "此前检索到的该方向博士后岗位以电催化理论计算为主，并以一作论文数量为主要门槛；未见到明确的 TS-1／烯烃环氧化热催化计算岗，需直接联系课题组确认。",
+      "research_priority": 3,
+      "group": "research",
+      "institute_type": "省级实验室（催化信息学）",
+      "watch_rank": 14
     }
   ]
 }
