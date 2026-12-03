@@ -192,9 +192,16 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<div class="career-key-facts">
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+</div>
+<p class="career-fit-key"><strong>适配结论：</strong>{{ role.fit_summary | default: role.match | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
+<details class="career-more career-analysis-fold">
+<summary>展开岗位职责、专业分析与详细核查</summary>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -212,7 +219,7 @@ nav_order: 4.5
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+</details>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
@@ -326,9 +333,16 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
+<div class="career-key-facts">
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+</div>
+<p class="career-fit-key"><strong>适配结论：</strong>{{ role.fit_summary | default: role.match | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
+<details class="career-more career-analysis-fold">
+<summary>展开岗位职责、专业分析与详细核查</summary>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -346,7 +360,7 @@ nav_order: 4.5
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+</details>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
@@ -388,10 +402,16 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
-<p><strong>适配结论：</strong>{{ role.fit_summary | escape }}</p>
+<div class="career-key-facts">
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+</div>
+<p><strong>适配结论：</strong>{{ role.fit_summary | escape }}</p>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
+<details class="career-more career-analysis-fold">
+<summary>展开岗位职责、专业分析与详细核查</summary>
+<p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -409,7 +429,7 @@ nav_order: 4.5
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
+</details>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
