@@ -58,7 +58,7 @@ def classify(text: str, config: dict) -> list[str]:
 def research_priority(text: str, config: dict) -> int:
     """Rank subject match, not keyword count or verified job eligibility."""
     folded = text.casefold()
-    for level in (3, 2):
+    for level in (4, 3, 2):
         if any(term.casefold() in folded for term in config.get("research_priority_terms", {}).get(str(level), [])):
             return level
     return 1
