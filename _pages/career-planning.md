@@ -7,7 +7,9 @@ nav: true
 nav_order: 3.5
 ---
 
-<div class="clearfix academic-knowledge" markdown="1">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}">
+
+<div class="clearfix academic-knowledge career-planning" markdown="1">
 
 > **择业核心：选择大于盲目努力。优先选择能发挥博士专业能力、积累长期竞争力的核心研发岗位。**
 
@@ -31,7 +33,12 @@ nav_order: 3.5
 
 ## 二、每日意向企业动态
 
-[**央国企岗位**](/career-opportunities/#career-soe)　｜　[**外企岗位**](/career-opportunities/#career-foreign)　｜　[**上市企业岗位**](/career-opportunities/#career-listed)　｜　[**博士后招聘**](/career-opportunities/#career-postdoc)
+<nav class="career-quick-nav" aria-label="每日意向企业动态">
+  <a href="/career-opportunities/#career-soe"><strong>央国企岗位</strong></a>
+  <a href="/career-opportunities/#career-foreign"><strong>外企岗位</strong></a>
+  <a href="/career-opportunities/#career-listed"><strong>上市企业岗位</strong></a>
+  <a href="/career-opportunities/#career-postdoc"><strong>博士后招聘</strong></a>
+</nav>
 
 近一年公告检索 · **仅推荐当前在招** · 24小时内核验 · 不重复推荐。
 
