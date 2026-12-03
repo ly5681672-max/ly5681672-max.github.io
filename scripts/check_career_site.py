@@ -55,6 +55,13 @@ def main():
     text = " ".join(page.text)
     assert text.count("历史岗位与待核实线索（不代表推荐）") == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "career-consideration" in page.ids, "missing overlapping role consideration list"
+    for role in plans.get("position_evidence", []):
+        included = role.get("consideration_eligible") is True
+        assert ("consider-" + role["id"] in page.ids) == included, "consideration mismatch: " + role["id"]
+        if included:
+            assert role.get("source_url") and role.get("overlap_basis") and role.get("overlap_level") in ("A", "B", "C"), "missing overlap evidence"
+
     assert "career-policy" in page.ids and "career-weekly-review" in page.ids
     standard = config["selection_standard"]
     assert len(standard["sections"]) == 7
