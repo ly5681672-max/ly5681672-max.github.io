@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T13:31:47+00:00",
+  "updated_at": "2026-12-03T13:39:27+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -65,9 +65,36 @@
       ],
       "source_state": "",
       "deadline": ""
+    },
+    "weekly:latest": {
+      "kind": "weekly",
+      "title": "周度深度调研 · 2026-12-03",
+      "anchor": "career-weekly-review",
+      "fallback": "career-weekly-review",
+      "recommendation": true,
+      "values": [
+        "2026-12-03",
+        "完成本轮主动多轮岗位检索与证据复核。以上海石化院任务为标杆，并独立发现大连化物所相似科研岗位（区域外，仅对标）。",
+        "新增广州能源所烯烃加氢、华南理工独立热催化博士后两条具体任务线索；均未通过精准推荐全部门槛。",
+        "深圳先进院理论催化岗位须核实独立热催化（旧官方公告偏膜电极）；中国中化相关催化研究员地点为扬州，均不推荐。",
+        "广州能源所与华南理工具体计算职责、资格、剩余名额未确认；南科大李磊独立热催化课题待确认。本轮无新增全部门槛通过的本地央国企在招岗位。"
+      ],
+      "source_state": "",
+      "deadline": ""
     }
   },
   "events": [
+    {
+      "id": "2eea8873c8bd1662bf5cf156",
+      "key": "weekly:latest",
+      "kind": "new",
+      "label": "周度深度调研已记录",
+      "title": "周度深度调研 · 2026-12-03",
+      "detail": "查看实际完成的新增机会、复评结果和未核实事项；不代表所有岗位均在招。",
+      "at": "2026-12-03T13:39:27+00:00",
+      "fallback": "career-weekly-review",
+      "recommendation": true
+    },
     {
       "id": "152dd894607b5d9d42282c1b",
       "key": "policy:approved",
