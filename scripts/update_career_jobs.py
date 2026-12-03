@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Daily discovery of Guangzhou-relevant SOE/central-SOE research and job notices.
+
+Google News RSS is used only as a discovery index. Results are retained only
+when the publisher domain is on the explicit official/aggregator allowlist.
+Every automated result remains PROVISIONAL (official-domain candidate) or
+UNVERIFIED (aggregator lead); it is never presented as a confirmed vacancy.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+import hashlib
+import html
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import quote, urlparse
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "_data/career_job_sources.json"
+OUTPUT = ROOT / "_data/career_job_updates.json"
+REPORT = ROOT / "career-job-monitor-report.json"
+RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+USER_AGENT = "Mozilla/5.0 (compatible; CareerResearchMonitor/1.0; +https://ly5681672-max.github.io/career-planning/)"
+
+
+def host_matches(host: str, domains: list[str]) -> bool:
+    host = (host or "").lower().split(":")[0].rstrip(".")
+    return any(host == d or host.endswith("." + d) for d in domains)
+
+
+def strip_html(value: str) -> str:
+    return re.sub(r"\\s+", " ", re.sub(r"<[^>]+>", " ", html.unescape(value or ""))).strip()
+
+
+def classify(text: str, config: dict) -> list[str]:
+    folded = text.casefold()
+    return [
+        category for category, terms in config["industry_terms"].items()
+        if any(term.casefold() in folded for term in terms)
+    ]
+
+
+def has_guangzhou_evidence(text: str, config: dict) -> bool:
+    return any(term in text for term in config["guangzhou_terms"])
+
+
+def is_role_notice(text: str, config: dict) -> bool:
+    folded = text.casefold()
+    return any(term.casefold() in folded for term in config["role_terms"])
+
+
+def relevance_score(text: str, categories: list[str]) -> int:
+    score = 0
+    if "博士" in text or "博士后" in text:
+        score += 5
+    if "研究院" in text or "研究所" in text or "技术中心" in text:
+        score += 3
+    if "广州" in text or "黄埔" in text:
+        score += 4
+    if "招聘" in text or "岗位" in text or "人才引进" in text:
+        score += 2
+    score += 2 * len(categories)
+    return score
+
+
+def parse_date(value: str) -> str:
+    try:
+        dt = parsedate_to_datetime(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).date().isoformat()
+    except Exception:
+        return ""
+
+
+def resolve_official_url(url: str, official_domains: list[str]) -> str:
+    """Follow aggregator redirects only if the final host is an allowlisted official domain."""
+    try:
+        req = Request(url, headers={"User-Agent": USER_AGENT})
+        with urlopen(req, timeout=12) as response:
+            final_url = response.geturl()
+        if host_matches(urlparse(final_url).hostname or "", official_domains):
+            return final_url
+    except Exception:
+        pass
+    return ""
+
+
+def fetch_feed(query: str) -> bytes:
+    url = RSS.format(query=quote(query, safe=""))
+    req = Request(url, headers={"User-Agent": USER_AGENT})
+    with urlopen(req, timeout=25) as response:
+        return response.read()
+
+
+def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) -> dict | None:
+    title = strip_html(item.findtext("title", ""))
+    description = strip_html(item.findtext("description", ""))
+    link = (item.findtext("link", "") or "").strip()
+    source_node = item.find("source")
+    source_name = strip_html(source_node.text if source_node is not None else "")
+    source_url = source_node.attrib.get("url", "") if source_node is not None else ""
+    source_host = (urlparse(source_url).hostname or "").lower()
+    official = host_matches(source_host, config["official_domains"])
+    discovery = host_matches(source_host, config["discovery_domains"])
+    if not (official or discovery) or not title or not link:
+        return None
+
+    text = title + " " + description
+    if not is_role_notice(text, config):
+        return None
+    categories = classify(text, config)
+    if not categories:
+        return None
+    if not has_guangzhou_evidence(text, config):
+        return None
+
+    published = parse_date(item.findtext("pubDate", ""))
+    if published:
+        try:
+            if datetime.fromisoformat(published).date() < (now.date() - timedelta(days=config["lookback_days"])):
+                return None
+        except ValueError:
+            pass
+
+    official_url = resolve_official_url(link, config["official_domains"]) if official else ""
+    source_home = source_url if source_url.startswith("https://") else ""
+    digest = hashlib.sha256((title + "|" + source_host).encode("utf-8")).hexdigest()[:16]
+    status = "PROVISIONAL" if official else "UNVERIFIED"
+    return {
+        "id": digest,
+        "title": title,
+        "summary": description[:650],
+        "publisher": source_name or source_host,
+        "publisher_domain": source_host,
+        "publisher_type": "official_domain" if official else "discovery_platform",
+        "publication_date": published,
+        "location": "广州（公告文本命中广州相关地点；实际工作地点仍需核实）",
+        "industry_tags": categories,
+        "match_score": relevance_score(text, categories),
+        "status": status,
+        "status_note": "官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
+        "official_notice_url": official_url,
+        "publisher_url": source_home,
+        "discovery_url": link,
+        "search_query": query,
+        "retrieved_at": now.isoformat(timespec="seconds"),
+    }
+
+
+def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
+    now = now or datetime.now(timezone.utc)
+    jobs: dict[str, dict] = {}
+    report = {"queries_total": len(config["queries"]), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0}
+    for query in config["queries"]:
+        try:
+            root = ET.fromstring(fetch_feed(query))
+            report["queries_succeeded"] += 1
+            for item in root.findall("./channel/item"):
+                record = item_to_record(item, query, config, now)
+                if record:
+                    previous = jobs.get(record["id"])
+                    if previous and previous["status"] == "PROVISIONAL" and record["status"] == "UNVERIFIED":
+                        continue
+                    jobs[record["id"]] = record
+                else:
+                    report["discarded_or_irrelevant"] += 1
+        except Exception as exc:
+            report["errors"].append({"query": query, "error": type(exc).__name__})
+
+    if report["queries_succeeded"] == 0:
+        raise RuntimeError("All discovery feeds failed; existing published job data was not changed.")
+
+    # Retain recent records from earlier successful runs if a feed temporarily omits them.
+    if OUTPUT.exists():
+        try:
+            old = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            cutoff = (now.date() - timedelta(days=config["lookback_days"])).isoformat()
+            for item in old.get("jobs", []):
+                if item.get("id") and (not item.get("publication_date") or item["publication_date"] >= cutoff):
+                    jobs.setdefault(item["id"], item)
+        except Exception:
+            report["errors"].append({"query": "previous-data-merge", "error": "PreviousDataUnreadable"})
+
+    records = sorted(jobs.values(), key=lambda x: (x.get("match_score", 0), x.get("publication_date", "")), reverse=True)
+    report["accepted"] = len(records)
+    data = {
+        "generated_at": now.isoformat(timespec="seconds"),
+        "location_priority": "广东省广州市",
+        "lookback_days": config["lookback_days"],
+        "source_policy": "Google News RSS 仅作发现索引；仅收录白名单官方域名或明确标记的第三方线索；自动结果不等于已确认岗位。",
+        "queries_succeeded": report["queries_succeeded"],
+        "queries_total": report["queries_total"],
+        "jobs": records,
+    }
+    return data, report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--apply", action="store_true")
+    args = parser.parse_args()
+    if args.dry_run == args.apply:
+        parser.error("choose exactly one of --dry-run or --apply")
+    config = json.loads(CONFIG.read_text(encoding="utf-8"))
+    data, report = gather(config)
+    REPORT.write_text(json.dumps({"report": report, "data": data}, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.apply:
+        OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        print(f"Updated {OUTPUT.relative_to(ROOT)} with {len(data['jobs'])} candidate(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
