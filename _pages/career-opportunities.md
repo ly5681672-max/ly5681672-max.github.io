@@ -13,6 +13,7 @@ nav_order: 4.5
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
   <p class="career-focus"><strong>广州 · 烯烃环氧化与计算催化 · 博士校招优先</strong></p>
+  <p><strong>主攻：央国企核心研发、高质量博士后</strong> · 外企及上市企业优质研发机会作为补充。</p>
   <p class="career-overview"><strong id="career-total-active">—</strong> 在招公告 · <strong>{{ site.data.career_recruitment_plans.records.size }}</strong> 招聘计划/项目 · <strong>{{ site.data.career_recruitment_plans.public_source_channels.size }}</strong> 公众号渠道</p>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
   <nav class="career-quick-nav" aria-label="企业分类">
@@ -28,13 +29,15 @@ nav_order: 4.5
 
 <section class="career-employer-section" id="career-match">
 <h2>专业匹配优先看</h2>
-<p class="career-jobs-meta">先核查本科院校限制、博士毕业届别与广州实际地点，再比较反应方向、核心方法、薪酬和发展。公告未写院校限制不等于一定通过筛选。仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
+<p class="career-jobs-meta">结合学校就业渠道、导师公开科研合作及校友网络寻找线索，推荐与引荐需实际确认。央国企重点比较用工、综合待遇、技术晋升；博士后重点比较科研平台、聘期待遇与出站去向。先核查本科院校限制、博士毕业届别与广州实际地点，再比较反应方向、核心方法、薪酬和发展。公告未写院校限制不等于一定通过筛选。仅评价具体岗位证据，不以企业名气、集团业务或专业名称代替反应需求。A=博士直接匹配；B=硕士及相邻反应；C=核心方法或工业催化专业相关；D=一般化工拓展。分级不是录用概率。</p>
 {% assign direct = site.data.career_recruitment_plans.position_evidence | where: "priority", 4 %}
 {% if direct.size == 0 %}<p><strong>A · 烯烃环氧化：</strong>尚未取得具体广州岗位直接需求证据。</p>{% endif %}
 {% assign tracks = "enterprise,postdoc" | split: "," %}
 {% for track in tracks %}
 {% if track == "enterprise" %}
 <h3>企业研发 · 匹配度排序</h3>
+{% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %}
+{% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | sort: "priority" | reverse %}
 {% else %}
 <h3>博士后 · 匹配度排序</h3>
