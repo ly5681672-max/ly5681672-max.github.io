@@ -10,6 +10,7 @@ on:
       - "scripts/update_career_jobs.py"
       - "tests/test_update_career_jobs.py"
       - "_data/career_job_sources.json"
+      - "_data/career_recruitment_plans.json"
       - "_pages/career-opportunities.md"
       - "assets/css/career-opportunities.css"
       - ".github/workflows/career-opportunities-monitor.yml"
@@ -35,7 +36,7 @@ jobs:
           python-version: "3.12"
       - name: Run offline regression tests
         run: python -m unittest discover -s tests -p "test_update_career_jobs.py" -v
-      - name: Discover Guangzhou SOE recruitment candidates
+      - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
       - name: Preserve discovery report
         if: always()
