@@ -32,5 +32,7 @@ for item in data["items"]:
 if "--site" in sys.argv:
     html = (root / "_site/career-planning/index.html").read_text(encoding="utf-8")
     assert 'id="career-interview"' in html
+    notifications = json.loads((root / "_site/assets/data/career-notifications.json").read_text(encoding="utf-8"))
+    assert isinstance(notifications["ids"], list)
     assert all(f'id="interview-{i}"' in html for i in ids)
 print(f"Validated {len(ids)} interview entries")
