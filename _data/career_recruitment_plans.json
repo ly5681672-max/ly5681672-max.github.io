@@ -314,27 +314,29 @@
   ],
   "position_evidence": [
     {
-      "id": "tinci-doctor-2027",
-      "group": "listed",
-      "unit": "天赐材料（002709）",
-      "position": "研发/工艺博士（27届校招）",
-      "location": "广州黄埔区可选；另有台州、宜春等岗位",
-      "degree": "2027届博士；化学工程与技术、物理化学等相关专业",
-      "demand": "广州明确列出的方向为界面化学、有机合成小试工艺、固态电解质、NFPP正极、电解液。公司总体研究方向另列计算化学及化工反应工艺优化。",
-      "match": "优先询问广州界面化学、有机合成工艺及计算化学团队；可迁移 DFT、反应机理与动力学。",
-      "gap": "广州专项计算催化/环氧化名额未列出；不可把集团计算化学方向直接当成广州岗位。",
-      "status": "官方索引2026-09-04更新，当前报名有效性待核实",
-      "grade": "方法匹配 · 具体团队待确认",
-      "source_kind": "官方职位索引（网页需JavaScript）＋天津大学校招计划",
-      "source_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/posDetail.html?postId=6a9a389aded00b8cb68fb838&postType=campus",
-      "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
+      "id": "scut-chen-electro",
+      "group": "postdoc",
+      "unit": "华南理工大学 · 陈光需课题组",
+      "position": "博士后（电催化方向）",
+      "location": "广州；具体进站校区待确认",
+      "degree": "博士；该方向合计计划2–3名",
+      "demand": "醇醛的电化学精准转化、CO₂固定与应用及电催化反应分离。",
+      "match": "硕士醇类氧化与醇醛转化存在底物和催化机理交集；是否涉及氧化及能否开展计算研究需确认。",
+      "gap": "热催化与电催化反应条件不同，需核实电化学经验要求及具体课题。",
+      "status": "教师官网列明招聘计划；未注明截止日期，剩余名额待确认",
+      "grade": "B · 反应相邻（硕士方向）",
+      "source_kind": "华南理工大学教师官方主页",
+      "source_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
+      "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "reviewed_on": "2026-12-03",
-      "priority": 2,
+      "priority": 3,
       "source_markers": [
-        "研发/工艺博士",
-        "界面化学",
-        "广州"
-      ]
+        "博士后",
+        "醇醛"
+      ],
+      "reaction_fit": "醇醛电化学转化；与醇类氧化相邻，未明确为醇氧化，更非烯烃环氧化。",
+      "method_fit": "催化机理研究可迁移；未明确要求 DFT、CatMAP。",
+      "fit_summary": "醇醛电化学转化；需确认具体是否为氧化反应。"
     },
     {
       "id": "kingfa-process-2027",
@@ -347,7 +349,7 @@
       "match": "化工、工业催化、反应动力学可迁移至工艺研发。",
       "gap": "未披露具体反应体系、催化剂及DFT职责；不能认定环氧化岗位。",
       "status": "2027届已公布校招计划；当前报名状态待核实",
-      "grade": "专业匹配 · 职责待核实",
+      "grade": "C · 工业催化专业相关",
       "source_kind": "大连理工大学盘锦校区就业网发布的企业招聘计划",
       "source_url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
       "monitor_url": "https://kingfa.zhiye.com/",
@@ -357,30 +359,10 @@
         "研发工程师-化工工艺研究方向",
         "工业催化",
         "广州"
-      ]
-    },
-    {
-      "id": "kingfa-finechem-2027",
-      "group": "listed",
-      "unit": "金发科技（600143）",
-      "position": "研发工程师-精细化工方向",
-      "location": "广州、盘锦；需选定广州",
-      "degree": "博士/硕士；化学工程与技术、应用化学、有机化学、精细化工等",
-      "demand": "2027届校招计划列有精细化工研发方向。",
-      "match": "醇类选择性氧化、烯烃环氧化与精细化学品制备具有方向交集。",
-      "gap": "未明确要求氧化催化或计算催化经验；需核实产品、反应及岗位职责。",
-      "status": "已公布校招计划；当前报名状态待核实",
-      "grade": "相邻专业 · 职责待核实",
-      "source_kind": "大连理工大学盘锦校区就业网发布的企业招聘计划",
-      "source_url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
-      "monitor_url": "https://kingfa.zhiye.com/",
-      "reviewed_on": "2026-12-03",
-      "priority": 2,
-      "source_markers": [
-        "研发工程师-精细化工方向",
-        "精细化工",
-        "广州"
-      ]
+      ],
+      "reaction_fit": "未披露具体反应及催化剂体系。",
+      "method_fit": "明确接受工业催化专业；未明确要求 DFT 或动力学计算。",
+      "fit_summary": "工业催化专业明确，核实广州具体研发团队。"
     },
     {
       "id": "scut-chen-ai",
@@ -393,7 +375,7 @@
       "match": "机器学习辅助催化剂设计、DFT描述符与微观动力学可作为拟开展研究的切入点。",
       "gap": "原文未明确要求DFT或CatMAP；需核实是否提供计算主导课题。",
       "status": "教师官网列明招聘计划；未注明截止日期，剩余名额待确认",
-      "grade": "核心方法相关",
+      "grade": "C · 核心方法相关",
       "source_kind": "华南理工大学教师官方主页",
       "source_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
@@ -402,30 +384,63 @@
       "source_markers": [
         "博士后",
         "催化探索"
-      ]
+      ],
+      "reaction_fit": "未指定环氧化或醇类氧化反应。",
+      "method_fit": "明确招收 AI 与催化交叉研究人员；DFT、微观动力学任务待确认。",
+      "fit_summary": "AI＋催化需求明确，优先询问计算催化课题。"
     },
     {
-      "id": "scut-chen-electro",
-      "group": "postdoc",
-      "unit": "华南理工大学 · 陈光需课题组",
-      "position": "博士后（电催化方向）",
-      "location": "广州；具体进站校区待确认",
-      "degree": "博士；该方向合计计划2–3名",
-      "demand": "醇醛的电化学精准转化、CO₂固定与应用及电催化反应分离。",
-      "match": "硕士醇类氧化及催化构效关系分析可迁移；不是博士环氧化直接岗位。",
-      "gap": "热催化与电催化反应条件不同，需核实电化学经验要求及具体课题。",
-      "status": "教师官网列明招聘计划；未注明截止日期，剩余名额待确认",
-      "grade": "硕士方向相关",
-      "source_kind": "华南理工大学教师官方主页",
-      "source_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
-      "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
+      "id": "tinci-doctor-2027",
+      "group": "listed",
+      "unit": "天赐材料（002709）",
+      "position": "研发工程师（博士）",
+      "location": "广州（具体研发部门及区县待核实）",
+      "degree": "2027届博士；应用化学、化学、化学工程、材料等；计划10人",
+      "demand": "天津大学校招简章列明广州博士研发工程师计划10人；岗位细分职责未公开。",
+      "match": "化工专业和博士学历相关；DFT、催化机理与动力学能否用于实际工作待核实。",
+      "gap": "原官方职位详情需JavaScript，不能复核具体研发方向；不得把集团方向当作广州岗位。",
+      "status": "2026年9月公布的校招计划；当前报名有效性待核实",
+      "grade": "D · 化工专业适配",
+      "source_kind": "天津大学就业网企业校招简章；原官方职位详情自动读取受限",
+      "source_url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
+      "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
       "reviewed_on": "2026-12-03",
-      "priority": 3,
+      "priority": 1,
       "source_markers": [
-        "博士后",
-        "醇醛"
-      ]
+        "研发工程师（博士）",
+        "广州",
+        "化学工程"
+      ],
+      "reaction_fit": "广州环氧化、醇类氧化需求未确认。",
+      "method_fit": "化工博士资格相关；广州计算化学及催化任务未核实。",
+      "fit_summary": "广州博士研发计划明确，计算催化团队未确认。"
+    },
+    {
+      "id": "kingfa-finechem-2027",
+      "group": "listed",
+      "unit": "金发科技（600143）",
+      "position": "研发工程师-精细化工方向",
+      "location": "广州、盘锦；需选定广州",
+      "degree": "博士/硕士；化学工程与技术、应用化学、有机化学、精细化工等",
+      "demand": "2027届校招计划列有精细化工研发方向。",
+      "match": "醇类选择性氧化、烯烃环氧化与精细化学品制备具有方向交集。",
+      "gap": "未明确要求氧化催化或计算催化经验；需核实产品、反应及岗位职责。",
+      "status": "已公布校招计划；当前报名状态待核实",
+      "grade": "D · 相邻化工专业",
+      "source_kind": "大连理工大学盘锦校区就业网发布的企业招聘计划",
+      "source_url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
+      "monitor_url": "https://kingfa.zhiye.com/",
+      "reviewed_on": "2026-12-03",
+      "priority": 1,
+      "source_markers": [
+        "研发工程师-精细化工方向",
+        "精细化工",
+        "广州"
+      ],
+      "reaction_fit": "仅明确精细化工方向，氧化反应需求未公布。",
+      "method_fit": "化工专业相符；计算催化职责未公布。",
+      "fit_summary": "精细化工专业相邻，需确认产品和反应体系。"
     }
   ],
-  "position_evidence_policy": "逐岗记录公告明确的研究需求、实际地点范围、学历、匹配分析与缺口；仅作招聘计划/线索，不进入已核验在招清单。集团业务、论文及关键词不是岗位职责。来源URL保存在仓库；公开页面仅列招聘监测渠道，非已核验投递链接。"
+  "position_evidence_policy": "逐岗记录公告明确的研究需求、实际地点范围、学历、匹配分析与缺口；仅作招聘计划/线索，不进入已核验在招清单。集团业务、论文及关键词不是岗位职责。来源URL保存在仓库；公开页面仅列招聘监测渠道，非已核验投递链接。 匹配分级：A=岗位明确需要烯烃环氧化/对应催化剂；B=明确相关氧化或相邻反应（须说明差异）；C=催化计算方法或工业催化专业需求有明确依据；D=仅化工相邻专业。不同求职路径分别比较；分级非录用概率，不根据企业集团业务给岗位评级。"
 }
