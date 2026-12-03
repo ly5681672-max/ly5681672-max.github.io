@@ -13,7 +13,9 @@ nav_order: 4.5
 
 <div class="career-jobs-summary">
   <p><strong>首选地点：</strong>广东省广州市</p>
-  <p><strong>重点对象：</strong>央国企、外资化工企业、境内上市化工及新材料企业、企业研究院、技术中心、博士后工作站</p>
+  <p><strong>快速入口：</strong><a href="#career-soe">央国企</a> · <a href="#career-foreign">外企</a> · <a href="#career-listed">上市企业</a></p>
+  <p><strong>招聘计划：</strong>{{ site.data.career_recruitment_plans.records.size }} 家单位/项目 · <strong>公众号渠道：</strong>{{ site.data.career_recruitment_plans.public_source_channels.size }} 个</p>
+  <p><strong>重点对象：</strong>央国企、外资化工企业、上市化工及新材料企业、企业研究院、技术中心、博士后工作站</p>
   <p><strong>岗位优先级：</strong>在读博士优先关注应届生校园招聘（含春招、秋招、提前批、补录），同时跟踪博士后、研发社招和科研实习</p>
 </div>
 
@@ -41,11 +43,12 @@ nav_order: 4.5
 </article>
 {% endfor %}
 
-## 当前在招岗位核验标准
+## 每日招聘动态与招聘计划
 
 近一年（365 天）是检索窗口，不是岗位有效期。仅发布已打开官方原公告、核对报名起止日期且当前明确处于报名期内的招聘链接。历史公告、报名状态不明、无法访问及已截止的公告均不进入在招岗位清单；有可靠依据的招聘计划另行展示。校招优先；毕业届别及个人资格以公告为准。三个栏目共用同一套每日核验规则；外资与上市属性可能重叠，按预先核验的企业来源归入一个主栏目，避免重复推荐。
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
+<section class="career-employer-section">
 <h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
 <p class="career-jobs-note">{{ employer_group.note | escape }}</p>
 {% if employer_group.companies %}
@@ -58,6 +61,17 @@ nav_order: 4.5
   </ul>
 </details>
 {% endif %}
+<h3>官方微信公众号与补充招聘渠道</h3>
+{% assign channels = site.data.career_recruitment_plans.public_source_channels | where: "group", employer_group.id %}
+{% for channel in channels %}
+{% assign channel_check = feed.public_source_checks[channel.id] %}
+<p><strong>{{ channel.account | escape }}</strong> · 微信搜索名称关注。{% if channel.discover_wechat %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网招聘动态（公众号文章索引） ↗</a>{% elsif channel.id == "wechat-basf" %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网微信账号目录 ↗</a>{% endif %}<br>
+<small>{{ channel.kind | escape }} · {% case channel_check.state %}{% when "SOURCE_VISIBLE" %}来源可读取{% when "MANUAL_REVIEW_REQUIRED" %}需人工核实{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if channel_check.article_count %} · 官网发现 {{ channel_check.article_count }} 篇招聘公众号文章（不代表在招）{% endif %}{% if channel_check.new_article_count and channel_check.new_article_count > 0 %} · 新发现 {{ channel_check.new_article_count }} 篇，待核验{% endif %}</small></p>
+{% else %}
+<p>暂无已核实身份的公众号渠道。</p>
+{% endfor %}
+<p class="career-jobs-note">每日检索公开可索引的公众号招聘信息，并检查对应官网或高校来源。公众号历史文章不作为在招投递链接；未公开索引或仅微信内可读的内容仍需人工核验。</p>
+
 <h3>招聘计划与校招时间跟踪</h3>
 <p class="career-jobs-note">以下为已公布招聘批次及常设人才项目，供提前准备，不代表现在可以报名。没有公开的下一批日期时不作预测；不提供过期公告的投递链接。计划资料核查日期：{{ site.data.career_recruitment_plans.reviewed_on | escape }}。</p>
 
@@ -93,9 +107,9 @@ nav_order: 4.5
 {% for group in groups %}
   {% case group %}
   {% when "campus" %}
-    <h3>优先关注 · 在招校园招聘</h3>
+<h3>优先关注 · 在招校园招聘</h3>
   {% when "other" %}
-    <h3>其他在招岗位 · 研发、博士后及实习</h3>
+<h3>其他在招岗位 · 研发、博士后及实习</h3>
   {% endcase %}
   {% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "employer_group", employer_group.id | where: "display_group", group | sort: "publication_date" | reverse %}
   <div class="career-active-group">
@@ -117,10 +131,11 @@ nav_order: 4.5
     <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">打开在招官方公告 ↗</a></p>
   </article>
   {% endfor %}
-  <p class="career-no-active">本组暂无已核验的在招岗位；不代表相关单位没有招聘计划。</p>
+  <p class="career-no-active">暂无通过在招核验的岗位。请查看上方招聘计划与公众号渠道。</p>
   </div>
 {% endfor %}
 
+</section>
 {% endfor %}
 
 <script>
