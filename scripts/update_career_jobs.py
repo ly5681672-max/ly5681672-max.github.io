@@ -26,6 +26,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "_data/career_job_sources.json"
+PLAN_DATA = ROOT / "_data/career_recruitment_plans.json"
 OUTPUT = ROOT / "_data/career_job_updates.json"
 REPORT = ROOT / "career-job-monitor-report.json"
 GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
@@ -440,6 +441,31 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     return data, report
 
 
+def check_plan_channels(plans: dict, now: datetime) -> dict:
+    """Check known plan channels daily. A reachable page is not an active vacancy."""
+    checks = {}
+    cache = {}
+    for plan in plans["records"]:
+        url = plan["monitor_url"]
+        host = urlparse(url).hostname
+        key = (url, tuple(plan["markers"]))
+        if key not in cache:
+            try:
+                if not host or urlparse(url).scheme != "https":
+                    raise ValueError("invalid plan source")
+                _, heading, body = fetch_official_notice(url, {"official_domains": [host.removeprefix("www.")]})
+                norm = lambda text: re.sub(r"\s+", "", text).casefold()
+                combined = norm(heading + " " + body)
+                state = "SOURCE_VISIBLE" if all(norm(marker) in combined for marker in plan["markers"]) else "MANUAL_REVIEW_REQUIRED"
+                # Content fingerprint is an alert for review, not a new plan or vacancy.
+                digest = hashlib.sha256(combined.encode("utf-8")).hexdigest()
+                cache[key] = {"state": state, "content_sha256": digest}
+            except Exception as exc:
+                cache[key] = {"state": "SOURCE_UNREADABLE", "error": type(exc).__name__}
+        checks[plan["id"]] = dict(cache[key], checked_at=now.isoformat(timespec="seconds"))
+    return checks
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -449,6 +475,17 @@ def main() -> int:
         parser.error("choose exactly one of --dry-run or --apply")
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     data, report = gather(config)
+    plans = json.loads(PLAN_DATA.read_text(encoding="utf-8"))
+    checks = check_plan_channels(plans, datetime.now(timezone.utc))
+    previous = {}
+    if OUTPUT.exists():
+        previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("plan_channel_checks", {})
+    for plan_id, check in checks.items():
+        old_hash = previous.get(plan_id, {}).get("content_sha256")
+        new_hash = check.get("content_sha256")
+        check["changed"] = bool(old_hash and new_hash and old_hash != new_hash)
+    data["plan_channel_checks"] = checks
+    report["plan_channel_checks"] = checks
     REPORT.write_text(json.dumps({"report": report, "data": data}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.apply:
