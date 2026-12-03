@@ -357,6 +357,69 @@
       "group": "research",
       "institute_type": "中科院国立科研机构（事业单位）",
       "watch_rank": 15
+    },
+    {
+      "id": "cnooc-shell-huizhou-epoxidation",
+      "name": "中海壳牌石油化工有限公司（CNOOC Shell）",
+      "ownership": "中外合资炼化企业（中海油与壳牌合资）",
+      "location": "惠州大亚湾石化区石化大道中308号（二期化工二区内）",
+      "focus": ["环氧丙烷（PO）催化剂", "高效环氧化", "钛硅分子筛", "PO/SM装置运行"],
+      "watch_roles": [
+        "高效环氧化催化剂装置：工艺／研发工程师（装置建成前后招聘，待发布）",
+        "催化剂生产与质量管理工程师",
+        "环氧化中试与技术开发"
+      ],
+      "fit": "广东目前唯一在建的环氧丙烷催化剂产业化基地，与本人 TS-1／丙烯环氧化主线几乎完全重合：官方批复的年产640吨高效环氧化催化剂装置，专供其环氧丙烷路线。装置2028年3月投产，2027–2028年必然需要催化剂合成、表征、中试放大与工业放大的人，是未来最值得盯的产业端口；但为中外合资企业，目前未见公开岗位。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "环评批复（惠州市生态环境局，2026-01-26）",
+          "url": "https://shj.huizhou.gov.cn/attachment/0/333/333754/5701311.pdf"
+        },
+        {
+          "label": "节能报告审查意见（大亚湾石化能源产业局，2026-04-09）",
+          "url": "http://www.dayawan.gov.cn/bmpd/qshnycyj/tzgg/content/mpost_5747108.html"
+        },
+        {
+          "label": "总平面方案及工规批前公示（2026-05-20）",
+          "url": "http://www.dayawan.gov.cn/bmpd/gtfj/ghgs/content/mpost_5773571.html"
+        },
+        {
+          "label": "区石化能源产业局2026年重点工作（推动该项目2026年开工）",
+          "url": "http://www.dayawan.gov.cn/bmpd/qshnycyj/tzgg/content/post_5757040.html"
+        }
+      ],
+      "evidence_note": "官方文件：占地约1万平方米，新建一套高效环氧化催化剂工艺生产装置，年产PO催化剂640吨，总投资6.2亿元，计划2026年开工、2028年3月投产。注意：第三方项目解读网页所写『500吨、8.6万平方米、粤发改核准〔2024〕XX号』等细节与官方批复不一致，以官方文件为准。",
+      "research_priority": 4,
+      "group": "soe",
+      "institute_type": "中外合资炼化企业（催化剂制造）",
+      "watch_rank": 16
+    },
+    {
+      "id": "cas-dimst-dongguan",
+      "name": "中国科学院东莞材料科学与技术研究所",
+      "ownership": "中央事业法人单位（中科院、广东省、东莞市共建）",
+      "location": "东莞松山湖科学城",
+      "focus": ["材料计算与数据库", "AI＋材料全流程工具", "材料智能计算与性能预测", "功能材料逆向设计"],
+      "watch_roles": [
+        "材料数据中心 副研究员（应届博士及博后可报）",
+        "材料数据中心 博士后",
+        "AI应用研发工程师（硕士及以上）"
+      ],
+      "fit": "计算与AI建制完整（设材料数据中心、新材料智能化研究部），DFT＋机器学习＋数据驱动这套方法与本人重合；但单位定位是材料而非催化，反应机理类课题不是主线，属『计算能力可迁移』的中科院体系备选。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "2026年招聘公告（23职位／55人，2026-11-16）",
+          "url": "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=587803003"
+        },
+        { "label": "研究所官网", "url": "https://dimst.cas.cn/" }
+      ],
+      "evidence_note": "2026年11月公告：11个用人部门、23个职位、计划55人，工作地点东莞松山湖科学城；材料数据中心设副研究员与博士后岗，职责含计算材料学与AI+材料工具研发，未列具体催化课题。",
+      "research_priority": 3,
+      "group": "research",
+      "institute_type": "中科院国立科研机构（事业单位）",
+      "watch_rank": 17
     }
   ]
 }
