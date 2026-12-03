@@ -2,6 +2,10 @@ import importlib.util
 import pathlib
 import json
 import unittest
+from datetime import datetime, timezone
+from unittest.mock import patch
+from urllib.error import HTTPError
+import xml.etree.ElementTree as ET
 
 SCRIPT = pathlib.Path(__file__).resolve().parents[1] / "scripts/update_career_jobs.py"
 SPEC = importlib.util.spec_from_file_location("career_jobs", SCRIPT)
@@ -45,6 +49,33 @@ class CareerJobDiscoveryTests(unittest.TestCase):
 
     def test_html_cleanup(self):
         self.assertEqual(mod.strip_html("<b>广州</b> 博士招聘"), "广州 博士招聘")
+
+
+    def test_candidate_admission_and_rejection(self):
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        def item(title):
+            node = ET.Element("item")
+            ET.SubElement(node, "title").text = title
+            ET.SubElement(node, "link").text = "https://job.sinopec.com/example-test-only"
+            ET.SubElement(node, "source", {"url": "https://job.sinopec.com/"}).text = "测试来源"
+            ET.SubElement(node, "pubDate").text = "Wed, 02 Dec 2026 00:00:00 GMT"
+            return node
+        with patch.object(mod, "resolve_allowed_url", return_value="https://job.sinopec.com/example-test-only"):
+            result = mod.item_to_record(item("广州研究院招聘博士：催化剂研发与DFT"), "广州", self.config, now)
+            self.assertIsNotNone(result)
+            self.assertEqual(result["status"], "PROVISIONAL")
+            self.assertIsNone(mod.item_to_record(item("深圳催化剂研发博士招聘"), "广州", self.config, now))
+            self.assertIsNone(mod.item_to_record(item("广州虚拟电厂人工智能岗位招聘"), "广州", self.config, now))
+            self.assertIsNone(mod.item_to_record(item("广州通用大模型算法招聘"), "广州", self.config, now))
+
+    def test_retry_transient_http_error(self):
+        from unittest.mock import MagicMock
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"<rss/>"
+        error = HTTPError("https://news.google.com/", 503, "temporary", {}, None)
+        with patch.object(mod, "urlopen", side_effect=[error, response]) as request, patch.object(mod.time, "sleep"):
+            self.assertEqual(mod.fetch_feed("广州 化工", "google"), b"<rss/>")
+            self.assertEqual(request.call_count, 2)
 
 
 if __name__ == "__main__":
