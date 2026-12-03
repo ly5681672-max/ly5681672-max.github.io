@@ -74,11 +74,7 @@
 .career-dashboard .career-job-card h4 { margin: 0 0 .5rem; line-height: 1.5; }
 .career-dashboard .career-job-card p { margin: .4rem 0; }
 .career-dashboard .career-plan-status { margin-bottom: .7rem; }
-.career-key-facts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: .5rem 1.25rem; padding: .55rem 0; border-top: 1px solid var(--global-divider-color); border-bottom: 1px solid var(--global-divider-color); }
-.career-dashboard .career-key-facts p { margin: 0; }
-.career-fit-key, .career-primary-link { margin-top: .7rem !important; }
 .career-dashboard .career-more { margin-top: .65rem; font-size: .9em; }
 .career-dashboard .career-more summary { padding: .35rem 0; }
 .career-dashboard .career-more[open] { padding-left: .8rem; border-left: 2px solid var(--global-divider-color); }
 .career-dashboard .career-fit-overview { line-height: 1.65; margin: .85rem 0; padding-bottom: .65rem; border-bottom: 1px solid var(--global-divider-color); }
-@media (max-width: 600px) { .career-key-facts { grid-template-columns: minmax(0, 1fr); } }
