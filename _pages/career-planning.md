@@ -15,6 +15,7 @@ nav_order: 3.5
 {% assign leads = site.data.career_recruitment_plans.position_evidence %}
 {% assign priority_leads = leads | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
 {% assign pending_leads = leads | where: "review_track", "pending_scope" %}
+{% assign consideration_leads = leads | where: "consideration_eligible", true %}
 <section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
   <p class="career-decision-kicker">择业定位</p>
   <h2 id="career-decision-title">工业热催化 · 催化剂计算设计与智能研发</h2>
@@ -25,7 +26,7 @@ nav_order: 3.5
     <div><dt>个人技术优势</dt><dd>VASP/DFT · CatMAP/MKMCXX · SISSO<br>烯烃环氧化、醇类热催化氧化</dd></div>
     <div><dt>择业价值</dt><dd>核心研发 · 高薪优质福利<br>技术成长 · 长期发展</dd></div>
   </dl>
-  <p><strong>最高准入：</strong>以具体科研岗位找企业；必须有明确岗位原文、个人科研优势与真实地点依据。上海石化院 AI 多相催化为标杆；企业业务相关但岗位不匹配（如业务经理）不推荐。</p>
+  <p><strong>严格推荐标准：</strong>以具体科研岗位找企业；必须有明确岗位原文、个人科研优势与真实地点依据。上海石化院 AI 多相催化为标杆；企业业务相关但岗位不匹配（如业务经理）不推荐。</p>
   <p class="career-decision-boundary"><strong>专业硬边界：</strong>明确排除电催化；常规制图、检测及长期驻场不优先。核实学历资格与实际地点。</p>
   <nav class="career-decision-links" aria-label="招聘与调研快捷入口">
     <a href="/career-opportunities/#career-institutes">央国企研究院与设计院 <span aria-hidden="true">→</span></a>
@@ -45,8 +46,9 @@ nav_order: 3.5
     <p>{{ role.fit_summary | escape }}</p>
   </article>
   {% else %}
-  <p>当前暂无达到专业匹配硬门槛的岗位，不以普通企业或岗位填充。</p>
+  <p>当前暂无通过全部严格推荐条件的岗位。</p>
   {% endfor %}
+  <p><strong>{{ consideration_leads.size }} 条专业相关岗位可考虑</strong>：具有明确研究方向或方法交集，不要求完全匹配；招聘状态及资格独立核实。<a href="/career-opportunities/#career-consideration">查看相关岗位 →</a></p>
   {% if pending_leads.size > 0 %}
   <details class="career-decision-fold">
     <summary>另外 {{ pending_leads.size }} 条方向待核实线索（不列入首选）</summary>
