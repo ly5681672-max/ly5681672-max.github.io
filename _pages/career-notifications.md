@@ -13,6 +13,7 @@ nav_order: 4.6
 {% assign notifications = site.data.career_notifications %}
 <p><a href="{{ '/career-opportunities/' | relative_url }}">返回意向企业动态</a> · <a href="{{ '/career-opportunities/#career-institutes' | relative_url }}">央国企研究院与设计院</a> · <a href="{{ '/career-opportunities/#career-ai-catalysis' | relative_url }}">AI 热催化专项</a></p>
 <p>仅站内通知。基于既有招聘监测及岗位资料的实际变化，按时间倒序显示；历史事件不代表当前在招。不开启浏览器推送，不需要 ChatGPT 通知或第三方服务。</p>
+<p><a href="/career-planning/#career-selection-standard">最高筛选标准 {{ site.data.career_job_sources.selection_standard.version | escape }}</a> · <a href="/career-opportunities/#career-weekly-review">周度深度调研记录</a>。新增招聘线索与已核验报名期公告分别标识；复评不等于新增招聘。</p>
 <p class="career-jobs-meta">监测更新：{{ notifications.updated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日监测，周度深度更新资料后随监测同步。已读状态仅保存在当前浏览器。</p>
 <div class="career-notification-toolbar" aria-label="通知筛选">
   <button type="button" id="career-notifications-all" aria-pressed="true">全部</button>

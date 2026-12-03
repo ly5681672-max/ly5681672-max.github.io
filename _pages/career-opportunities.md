@@ -12,6 +12,8 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <div class="career-jobs-summary">
+  <p id="career-policy"><strong>最高招聘筛选标准 {{ site.data.career_job_sources.selection_standard.version | escape }}</strong> · <a href="/career-planning/#career-selection-standard">已确认七项核心诉求</a> · <a href="#career-weekly-review">周度调研结果</a></p>
+  <p class="career-jobs-meta">{{ site.data.career_job_sources.selection_standard.daily_scope | escape }}</p>
   <p><a data-career-notification-link href="{{ '/career-notifications/' | relative_url }}"><strong>招聘通知中心</strong></a> · 新增、变化与报名截止记录</p>
   <p class="career-focus"><strong>广州、深圳及周边 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
   <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 高质量博士后并行；外企及上市企业优质研发机会作为补充。</p>
@@ -31,6 +33,21 @@ nav_order: 4.5
   <p class="career-jobs-meta"><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong> 条具体岗位需求线索（非已核验在招）。</p>
   <p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p>
 </div>
+
+<section class="career-employer-section" id="career-weekly-review">
+<h2>每周深度调研 · 网站更新记录</h2>
+{% assign weekly = site.data.career_recruitment_plans.weekly_review %}
+{% if weekly and weekly.reviewed_on %}
+<p class="career-jobs-meta">实际完成日期：{{ weekly.reviewed_on | escape }}</p>
+<p>{{ weekly.summary | escape }}</p>
+<p><strong>新增机会：</strong>{{ weekly.new_leads | escape }}</p>
+<p><strong>复评与调整：</strong>{{ weekly.reclassified | escape }}</p>
+<p><strong>仍待核实：</strong>{{ weekly.unresolved | escape }}</p>
+{% else %}
+<p>尚未完成按本版最高标准执行的首次周度深度调研；已有岗位与原始资料继续保留，不虚构调研日期或成果。</p>
+{% endif %}
+<p class="career-jobs-meta">每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。</p>
+</section>
 
 <section class="career-employer-section" id="career-institutes">
 <h2>首选 · 央国企研究院与设计院</h2>
@@ -100,12 +117,14 @@ nav_order: 4.5
 {% for track in tracks %}
 {% if track == "enterprise" %}
 <h3>企业研发 · 匹配度排序</h3>
+<p class="career-jobs-meta">仅列有明确相关科研任务依据的重点联系线索；专业可报、课题不明及低匹配岗位在各分组详情保留，不在此推荐。</p>
 {% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %}
 {% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
-{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | where_exp: "r", "r.review_track != 'backup'" | where_exp: "r", "r.review_track != 'low'" | sort: "priority" | reverse %}
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | where_exp: "r", "r.review_track != 'backup'" | where_exp: "r", "r.review_track != 'low'" | where: "review_track", "investigate" | sort: "priority" | reverse %}
 {% else %}
 <h3>博士后 · 匹配度排序</h3>
-{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
+<p class="career-jobs-meta">独立热催化尚未确认的混合团队，仅列条件性观察，不进入本排序。</p>
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "review_track", "investigate" | sort: "priority" | reverse %}
 {% endif %}
 {% for role in shortlist %}
 <p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br><strong>{{ role.grade | escape }}</strong> · {{ role.fit_summary | escape }}<br><small>专业边界：{{ role.scope_verdict | default: "待核实" | escape }}</small><br><small>{{ role.location | escape }} · {{ role.eligibility | default: "资格待核实" | escape }}<br>薪酬：{{ role.salary | default: "未披露" | escape }}<br>{{ role.status | escape }}</small></p>
@@ -168,9 +187,10 @@ nav_order: 4.5
 {% for job in jobs %}
 <article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内 · 个人适配未核验</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
-  <p><strong>需求证据：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p><strong>公告原文线索：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p class="career-jobs-meta">公告级发现，非个人投递建议；实际科研任务、地点、学历、待遇须逐岗复核。</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -192,16 +212,9 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
-<div class="career-key-facts">
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
-</div>
-<p class="career-fit-key"><strong>适配结论：</strong>{{ role.fit_summary | default: role.match | escape }}</p>
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
-<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
-<details class="career-more career-analysis-fold">
-<summary>展开岗位职责、专业分析与详细核查</summary>
 <p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -212,15 +225,15 @@ nav_order: 4.5
 <p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
-{% if role.review_class %}
-<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+{% if role.review_class %}<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>{% endif %}
+{% if role.technical_basis %}
 <p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
 <p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
 <p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-</details>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
@@ -311,9 +324,10 @@ nav_order: 4.5
 {% for job in jobs %}
 <article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
   <h4>{{ job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 首选环氧化{% when 3 %} · 次选氧化催化{% when 2 %} · 相关催化研发{% else %} · 拓展方向{% endcase %}</p>
+  <p class="career-job-meta"><strong class="career-live-label">公告报名期内 · 个人适配未核验</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
   <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
-  <p><strong>需求证据：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p><strong>公告原文线索：</strong>{{ job.requirement_evidence | default: "具体职责与专业要求尚待逐岗核实；标签仅为公告关键词。" | escape }}</p>
+  <p class="career-jobs-meta">公告级发现，非个人投递建议；实际科研任务、地点、学历、待遇须逐岗复核。</p>
   <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
   <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
   <details class="career-more">
@@ -334,16 +348,9 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
-<div class="career-key-facts">
 <p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
-</div>
-<p class="career-fit-key"><strong>适配结论：</strong>{{ role.fit_summary | default: role.match | escape }}</p>
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
-<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
-<details class="career-more career-analysis-fold">
-<summary>展开岗位职责、专业分析与详细核查</summary>
 <p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -354,15 +361,15 @@ nav_order: 4.5
 <p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
-{% if role.review_class %}
-<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+{% if role.review_class %}<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>{% endif %}
+{% if role.technical_basis %}
 <p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
 <p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
 <p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-</details>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
@@ -404,16 +411,10 @@ nav_order: 4.5
 <article class="career-job-card career-position-evidence" id="position-{{ role.id | escape }}">
 <h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · {{ role.position | escape }}</h4>
 <p class="career-plan-status">{{ role.grade | escape }} · {{ role.status | escape }}</p>
-<div class="career-key-facts">
-<p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
-<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
-</div>
 <p><strong>适配结论：</strong>{{ role.fit_summary | escape }}</p>
-<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
-<p class="career-primary-link"><a href="{{ role.source_url | escape }}">招聘资料原文（非已核验在招）</a></p>
-<details class="career-more career-analysis-fold">
-<summary>展开岗位职责、专业分析与详细核查</summary>
+<p><strong>地点与资格：</strong>{{ role.location | escape }}；{{ role.degree | escape }}</p>
 <p><strong>资格核查：</strong>{{ role.eligibility | default: "待核实" | escape }}。{{ role.education_requirement | default: "院校条件未核实" | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
 <p><strong>发展：</strong>{{ role.growth | default: "待核实" | escape }}</p>
 <p><strong>招聘需求：</strong>{{ role.demand | escape }}</p>
 <p><strong>反应方向：</strong>{{ role.reaction_fit | escape }}</p>
@@ -424,15 +425,15 @@ nav_order: 4.5
 <p><strong>综合匹配判断：</strong>{{ role.fit_summary | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
-{% if role.review_class %}
-<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+{% if role.review_class %}<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>{% endif %}
+{% if role.technical_basis %}
 <p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
 <p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
 <p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
 <p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
 <p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
 {% endif %}
-</details>
+<p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
 <p>{{ role.source_kind | escape }} · 核查 {{ role.reviewed_on | escape }}</p>
