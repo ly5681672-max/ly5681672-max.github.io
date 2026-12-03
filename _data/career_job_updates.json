@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T04:08:00+00:00",
+  "generated_at": "2026-12-03T04:10:23+00:00",
   "location_priority": "广东省广州市",
   "profile_basis": {
     "source_files": [
@@ -13,7 +13,7 @@
   "lookback_days": 365,
   "recent_days": 45,
   "campus_queries_total": 7,
-  "source_policy": "Google News RSS 按近一年窗口请求，仅作发现索引，不保证历史公告完整；校招优先，历史或截止日期不明线索分组展示；自动结果不等于已确认岗位。",
+  "source_policy": "近一年检索仅用于发现候选；公开岗位必须通过官方原公告身份、报名期及关闭信号核验；未核实与过期公告不发布。",
   "queries_succeeded": 20,
   "queries_total": 20,
   "jobs": []
