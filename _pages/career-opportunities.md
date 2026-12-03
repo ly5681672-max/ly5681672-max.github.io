@@ -38,13 +38,41 @@ nav_order: 4.5
 <p class="career-jobs-meta">{{ institute_units.size }} 家重点跟踪单位 · 单位顺序是调研优先级，不是专业匹配等级或录用概率。先核实广州博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
 {% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
 {% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
-<h3>具体岗位与企业博士后线索</h3>
+<h3>重点联系 · 有具体研究任务依据</h3>
+<p class="career-jobs-meta">仅列有明确科研课题或技术任务依据的首选单位线索；目前尚无广州已核实直接需要烯烃环氧化、DFT或AI热催化设计的央国企岗位。下列课题仍须确认实际任务和资格。</p>
 {% assign institute_roles = institute_roles | concat: enterprise_postdocs | sort: "priority" | reverse %}
-{% for role in institute_roles %}
-<p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br>{{ role.degree | escape }} · {{ role.fit_summary | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}<br>薪酬：{{ role.salary | escape }}</small></p>
+{% assign priority_institutes = institute_roles | where: "review_track", "investigate" %}
+{% for role in priority_institutes %}
+<article class="career-job-card" id="priority-{{ role.id | escape }}">
+<h4><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a></h4>
+<p class="career-plan-status">{{ role.review_class | escape }} · {{ role.status | escape }}</p>
+<p><strong>招聘明确要求：</strong>{{ role.demand | escape }}</p>
+<p><strong>单位技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
+<p><strong>你的差异化优势：</strong>{{ role.personal_advantage | escape }}</p>
+<p><strong>可争取的成果（条件性）：</strong>{{ role.deliverable | escape }}</p>
+<p><strong>资格与地点：</strong>{{ role.education_requirement | escape }}；{{ role.location | escape }}</p>
+<p><strong>待遇核查：</strong>{{ role.compensation_check | escape }}</p>
+<p><strong>联系与关键问题：</strong>{{ role.application_route | escape }} {{ role.next_question | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">招聘原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
+</article>
 {% else %}
-<p>暂无具体岗位级证据；继续查找，不以企业业务信息充当招聘。</p>
+<p>暂无具备科研任务依据的具体岗位；不以普通工艺设计岗填充。</p>
 {% endfor %}
+<details class="career-source-fold">
+<summary>备选及低匹配岗位（不作为首选科研岗位）</summary>
+{% for role in institute_roles %}
+{% unless role.review_track == "investigate" %}
+<article class="career-job-card">
+<h4><a href="#position-{{ role.id | escape }}">{{ role.unit | escape }} · {{ role.position | escape }}</a></h4>
+<p><strong>{{ role.review_class | default: "待逐岗深度核实" | escape }}</strong> · {{ role.fit_summary | escape }}</p>
+<p>{{ role.demand | escape }}</p>
+<p>资格：{{ role.degree | escape }}；{{ role.location | escape }}</p>
+<p>薪资：{{ role.salary | escape }} · {{ role.status | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">原始招聘资料（非已核验在招）</a></p>
+</article>
+{% endunless %}
+{% endfor %}
+</details>
 <h3>目标单位清单</h3>
 {% for unit in institute_units %}
 <article class="career-job-card" id="institute-{{ unit.id | escape }}">
@@ -74,7 +102,7 @@ nav_order: 4.5
 <h3>企业研发 · 匹配度排序</h3>
 {% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %}
 {% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
-{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | sort: "priority" | reverse %}
+{% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | where_exp: "r", "r.review_track != 'backup'" | where_exp: "r", "r.review_track != 'low'" | sort: "priority" | reverse %}
 {% else %}
 <h3>博士后 · 匹配度排序</h3>
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | sort: "priority" | reverse %}
@@ -88,6 +116,7 @@ nav_order: 4.5
 </section>
 
 <section class="career-employer-section" id="career-ai-catalysis">
+
 <h2>AI for Catalysis · 智能催化剂设计专项</h2>
 <p class="career-jobs-meta">重点寻找需要催化专业知识与计算、机器学习交叉能力的岗位；与反应体系匹配并行评价。不限于环氧化，但必须属于热催化或非电催化通用计算；明确排除电催化及电化学反应岗位。混合团队须确认独立热催化课题。广州全职与博士后地点及资格要求不变。下列为招聘需求线索，非已核验在招。</p>
 {% assign ai_roles = site.data.career_recruitment_plans.position_evidence | where: "ai_catalysis_focus", true | sort: "priority" | reverse %}
@@ -95,6 +124,17 @@ nav_order: 4.5
 <p class="career-fit-overview"><strong class="career-unit-name">{{ role.unit | escape }}</strong> · <a href="#position-{{ role.id | escape }}">{{ role.position | escape }}</a><br>{{ role.ai_fit | escape }}<br><small>{{ role.location | escape }} · {{ role.status | escape }}<br>薪酬：{{ role.salary | escape }}</small></p>
 {% else %}
 <p>暂无已明确热催化课题的 AI 催化岗位证据；不以电催化岗位填充。</p>
+{% endfor %}
+<h3>真实岗位能力对标（非广州招聘推荐）</h3>
+{% for item in site.data.career_recruitment_plans.role_benchmarks %}
+<article class="career-job-card" id="benchmark-{{ item.id | escape }}">
+<h4>{{ item.title | escape }}</h4>
+<p class="career-job-meta">{{ item.date | escape }} · {{ item.location | escape }}</p>
+<p><strong>实际任务：</strong>{{ item.demand | escape }}</p>
+<p><strong>个人技术对应：</strong>{{ item.fit | escape }}</p>
+<p><strong>待遇参考：</strong>{{ item.salary | escape }}</p>
+<p><a href="{{ item.source | escape }}">招聘资料原文（非广州投递入口）</a></p>
+</article>
 {% endfor %}
 <p class="career-jobs-meta">关注关键词：AI for Science、AI for Catalysis、催化剂高通量筛选、构效关系与性能预测、符号回归、主动学习、机器学习势、DFT 与微观动力学数据融合。岗位所需的新技能须独立核实，不将学习目标当作已掌握能力。</p>
 </section>
@@ -151,6 +191,14 @@ nav_order: 4.5
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
+{% if role.review_class %}
+<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+<p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
+<p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
+<p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
+<p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
+{% endif %}
 <p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
@@ -277,6 +325,14 @@ nav_order: 4.5
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
+{% if role.review_class %}
+<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+<p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
+<p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
+<p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
+<p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
+{% endif %}
 <p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>
@@ -332,6 +388,14 @@ nav_order: 4.5
 <p><strong>个人优势：</strong>{{ role.personal_advantage | default: "待结合实际职责复核" | escape }}</p>
 <p><strong>热催化边界：</strong>{{ role.scope_verdict | default: "待核实" | escape }}</p>
 <p><strong>关键追问：</strong>{{ role.next_question | default: "核实具体反应、计算任务及团队" | escape }}</p>
+{% if role.review_class %}
+<p><strong>深度复评：</strong>{{ role.review_class | escape }}</p>
+<p><strong>技术背景（非岗位证据）：</strong>{{ role.technical_basis | escape }}</p>
+<p><strong>可能的工作产出：</strong>{{ role.deliverable | escape }}</p>
+<p><strong>待遇与成长核查：</strong>{{ role.compensation_check | escape }}</p>
+<p><strong>申请路径：</strong>{{ role.application_route | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">招聘资料原文</a> · <a href="{{ role.technical_source | escape }}">技术背景来源</a></p>
+{% endif %}
 <p><strong>待核实：</strong>{{ role.gap | escape }}</p>
 <details class="career-more">
 <summary>信息依据与招聘渠道</summary>

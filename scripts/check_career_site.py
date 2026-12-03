@@ -57,6 +57,15 @@ def main():
     assert "career-match" in page.ids, "missing fit shortlist"
     assert "career-institutes" in page.ids, "missing priority SOE institute section"
     assert ("h2", "首选 · 央国企研究院与设计院") in page.headings
+    assert "priority-lpec-postdoc-kinetics" in page.ids
+    assert "priority-lpec-process-a-2027" not in page.ids
+    assert "priority-gde-chemical-process" not in page.ids
+    assert "benchmark-sshy-ai-catalysis-2026" in page.ids
+    for role in plans.get("position_evidence", []):
+        if role.get("review_class"):
+            for field in ("review_class", "technical_basis", "deliverable", "compensation_check", "application_route"):
+                assert role.get(field) and " ".join(role[field].split()) in " ".join(text.split()), "missing deep role evidence: " + field
+
     targets = json.loads((ROOT / "_data/career_target_units.json").read_text(encoding="utf-8"))
     for unit in targets["units"]:
         if unit["group"] == "soe":
