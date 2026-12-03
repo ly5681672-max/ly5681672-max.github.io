@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated_at": "2026-12-03T13:39:27+00:00",
+  "updated_at": "2026-12-03T13:42:15+00:00",
   "baseline_at": "2026-12-03T06:48:49+00:00",
   "snapshot": {
     "policy:approved": {
@@ -85,13 +85,13 @@
   },
   "events": [
     {
-      "id": "2eea8873c8bd1662bf5cf156",
+      "id": "d74559c815f374f2378791c6",
       "key": "weekly:latest",
       "kind": "new",
       "label": "周度深度调研已记录",
       "title": "周度深度调研 · 2026-12-03",
       "detail": "查看实际完成的新增机会、复评结果和未核实事项；不代表所有岗位均在招。",
-      "at": "2026-12-03T13:39:27+00:00",
+      "at": "2026-12-03T13:42:15+00:00",
       "fallback": "career-weekly-review",
       "recommendation": true
     },
