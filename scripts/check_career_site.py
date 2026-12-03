@@ -55,6 +55,14 @@ def main():
     text = " ".join(page.text)
     assert page.headings.count(("h3", "具体岗位需求与专业适配（计划线索）")) == 4
     assert "career-match" in page.ids, "missing fit shortlist"
+    assert "career-institutes" in page.ids, "missing priority SOE institute section"
+    assert ("h2", "首选 · 央国企研究院与设计院") in page.headings
+    targets = json.loads((ROOT / "_data/career_target_units.json").read_text(encoding="utf-8"))
+    for unit in targets["units"]:
+        if unit["group"] == "soe":
+            assert "institute-" + unit["id"] in page.ids, "missing institute " + unit["id"]
+            assert unit["name"] in text, "missing institute name"
+
     assert "催化剂计算设计与智能建模研究员" in text, "missing career positioning"
     assert "明确排除电催化" in text, "missing thermal scope gate"
     for role in plans.get("excluded_position_evidence", []):
