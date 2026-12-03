@@ -9,7 +9,7 @@ pagination:
   collection: posts
   permalink: /page/:num/
   per_page: 5
-  sort_field: note_order
+  sort_field: note_updated_epoch
   sort_reverse: true
   trail:
     before: 1 # The number of links before the current page
@@ -58,57 +58,28 @@ pagination:
 
 {% assign featured_posts = site.posts | where: "featured", "true" %}
 {% if featured_posts.size > 0 %}
-<br>
-
-<div class="container featured-posts">
-{% assign is_even = featured_posts.size | modulo: 2 %}
-<div class="row row-cols-{% if featured_posts.size <= 2 or is_even == 0 %}2{% else %}3{% endif %}">
-{% for post in featured_posts %}
-<div class="col mb-4">
-<a href="{{ post.url | relative_url }}">
-<div class="card hoverable">
-<div class="row g-0">
-<div class="col-md-12">
-<div class="card-body">
-<div class="float-right">
-<i class="fa-solid fa-thumbtack fa-xs"></i>
-</div>
-<h3 class="card-title text-lowercase">{{ post.title }}</h3>
-<p class="card-text">{{ post.description }}</p>
-
-                    {% if post.external_source == blank %}
-                      {% assign read_time = post.content | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% else %}
-                      {% assign read_time = post.feed_content | strip_html | number_of_words | divided_by: 180 | plus: 1 %}
-                    {% endif %}
-                    {% assign year = post.date | date: "%Y" %}
-
-                    <p class="post-meta">
-                      {{ read_time }} min read &nbsp; &middot; &nbsp;
-                      <a href="{{ year | prepend: '/blog/' | relative_url }}">
-                        <i class="fa-solid fa-calendar fa-sm"></i> {{ year }} </a>
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
-        </div>
-      {% endfor %}
-      </div>
-    </div>
-    <hr>
-
+  <div class="academic-note-pinned">
+    <strong>置顶笔记</strong>
+    {% for post in featured_posts %}
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>{% unless forloop.last %} · {% endunless %}
+    {% endfor %}
+  </div>
 {% endif %}
 
-  <ul class="post-list">
+<div class="academic-note-toolbar">
+  <span>{{ site.posts.size }} 篇学习笔记</span>
+  <label for="note-sort">排序
+    <select id="note-sort">
+      <option value="updated">最近更新（默认）</option>
+      <option value="published">发布时间</option>
+      <option value="name">项目名称</option>
+    </select>
+  </label>
+</div>
+<p class="academic-note-help">更新日期来自笔记文件的最近 Git 提交（北京时间）；无提交记录时显示发布日期。名称按中文及自然数字顺序排列。</p>
 
-    {% if page.pagination.enabled %}
-      {% assign postlist = paginator.posts %}
-    {% else %}
-      {% assign postlist = site.posts %}
-    {% endif %}
-
+<ul class="post-list academic-note-list" id="academic-note-list">
+    {% assign postlist = site.posts | sort: "note_updated_epoch" | reverse %}
     {% for post in postlist %}
 
     {% if post.external_source == blank %}
@@ -120,7 +91,8 @@ pagination:
     {% assign tags = post.tags | join: "" %}
     {% assign categories = post.categories | join: "" %}
 
-    <li>
+    <li data-note-title="{{ post.title | escape }}" data-note-updated="{{ post.note_updated_epoch }}" data-note-published="{{ post.date | date: '%s' }}">
+      <div class="academic-note-date"><time datetime="{{ post.note_updated_epoch | date: '%Y-%m-%dT%H:%M:%S%z' }}">{{ post.note_updated_label }}</time> · {% if post.note_updated_basis == 'git' %}最近更新{% else %}首次发布{% endif %}</div>
 
 {% if post.thumbnail %}
 
@@ -189,8 +161,6 @@ pagination:
 
   </ul>
 
-{% if page.pagination.enabled %}
-{% include pagination.liquid %}
-{% endif %}
+<script defer src="{{ '/assets/js/note-sort.js' | relative_url }}"></script>
 
 </div>
