@@ -182,5 +182,31 @@ class CareerJobDiscoveryTests(unittest.TestCase):
                 self.assertTrue(company["evidence"].startswith("https://"))
 
 
+    def test_recruitment_plan_registry_and_daily_channel_check(self):
+        plans = json.loads(mod.PLAN_DATA.read_text(encoding="utf-8"))
+        self.assertEqual({p["group"] for p in plans["records"]}, {"soe", "foreign", "listed"})
+        self.assertEqual(len({p["id"] for p in plans["records"]}), len(plans["records"]))
+        self.assertTrue(all(p["evidence_url"].startswith("https://") for p in plans["records"]))
+        now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+        sample = {"records": [
+            {"id": "plan-a", "monitor_url": "https://example.org/careers", "markers": ["campus"]},
+            {"id": "plan-b", "monitor_url": "https://example.org/careers", "markers": ["campus"]},
+            {"id": "plan-c", "monitor_url": "https://example.org/other", "markers": ["unknown"]},
+            {"id": "plan-d", "monitor_url": "https://example.org/error", "markers": ["campus"]},
+        ]}
+        with patch.object(mod, "fetch_official_notice", side_effect=[
+            ("https://example.org/careers", "Campus", "Recruitment program"),
+            ("https://example.org/other", "Careers", "No marker"),
+            OSError("network failure"),
+        ]) as fetch:
+            checks = mod.check_plan_channels(sample, now)
+            self.assertEqual(fetch.call_count, 3)
+            self.assertEqual(checks["plan-a"]["state"], "SOURCE_VISIBLE")
+            self.assertEqual(checks["plan-b"]["state"], "SOURCE_VISIBLE")
+            self.assertEqual(checks["plan-c"]["state"], "MANUAL_REVIEW_REQUIRED")
+            self.assertEqual(checks["plan-d"]["state"], "SOURCE_UNREADABLE")
+            self.assertNotIn("recruitment_status", checks["plan-a"])
+
+
 if __name__ == "__main__":
     unittest.main()
