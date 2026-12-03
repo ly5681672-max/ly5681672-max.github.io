@@ -13,7 +13,7 @@ nav_order: 3.5
 
 {% assign standard = site.data.career_job_sources.selection_standard %}
 {% assign leads = site.data.career_recruitment_plans.position_evidence %}
-{% assign priority_leads = leads | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
+{% assign priority_leads = leads | where: "review_track", "investigate" | where: "professional_fit_verified", true | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" %}
 {% assign pending_leads = leads | where: "review_track", "pending_scope" %}
 {% assign consideration_leads = leads | where: "consideration_eligible", true %}
 <section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
@@ -39,6 +39,8 @@ nav_order: 3.5
 <section class="career-decision-section" aria-labelledby="career-decision-leads-title">
   <div class="career-decision-heading"><h2 id="career-decision-leads-title">当前值得跟进（正式就业优先）</h2><a href="/career-opportunities/#career-match">完整岗位分析 →</a></div>
   <p class="career-decision-note">仅列通过专业硬门槛、具体科研任务及个人优势均有证据的岗位；报名状态、资格及待遇独立核查。</p>
+  <p><strong>{{ priority_leads.size }} 条正式就业重点线索</strong> · <a href="/career-opportunities/#career-match">查看完整岗位清单</a></p>
+  <details class="career-decision-fold"><summary>展开重点岗位摘要</summary>
   {% for role in priority_leads %}
   <article class="career-decision-lead">
     <h3><a href="/career-opportunities/#position-{{ role.id | escape }}">{{ role.unit | escape }}</a></h3>
@@ -48,6 +50,7 @@ nav_order: 3.5
   {% else %}
   <p>当前暂无通过全部严格推荐条件的岗位。</p>
   {% endfor %}
+  </details>
   <p><strong>{{ consideration_leads.size }} 条专业相关岗位可考虑</strong>：具有明确研究方向或方法交集，不要求完全匹配；招聘状态及资格独立核实。<a href="/career-opportunities/#career-consideration">查看相关岗位 →</a></p>
   {% if pending_leads.size > 0 %}
   <details class="career-decision-fold">

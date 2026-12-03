@@ -41,6 +41,8 @@ jobs:
           python-version: "3.12"
       - name: Run offline regression tests
         run: python -m unittest discover -s tests -p "test_update_career*.py" -v
+      - name: Run calendar regression tests
+        run: python -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
       - name: Generate site-only recruitment notifications

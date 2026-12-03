@@ -18,17 +18,20 @@ nav_order: 4.5
   <p class="career-focus"><strong>广州、深圳及周边 · 热催化与智能催化剂设计 · 博士校招优先</strong></p>
   <p><strong>首选：央国企研究院、设计院、技术中心</strong> · 正式就业优先；博士后仅备选，外企及上市企业相关研发作为补充。</p>
   <p><a href="#career-institutes"><strong>央国企研究院与设计院专项 →</strong></a></p>
+  <details class="career-more"><summary>完整岗位定位与推荐依据</summary>
   <p><strong>首选岗位画像：</strong>催化剂计算设计与智能建模研究员（热催化） · 以机理、DFT、微观动力学和可解释描述符为技术组合。</p>
   <p><strong>已核验高匹配推荐门槛：</strong>具体博士科研岗位、独立热催化或非电催化计算任务、实际地点及招聘主体均有原文依据；不因国企身份、化工专业可报或公告关键词入选。未达到严格推荐条件、但具有实质专业交集的具体岗位，单独列入下方考虑清单。</p>
+  </details>
   <p class="career-overview"><strong id="career-total-active">—</strong> 已核实专业匹配且报名期内的公告</p>
-  <p><strong>匹配标杆：</strong>上海石化院 AI 多相催化博士后——明确分子筛反应数据库、AI4S、催化模拟。无具体任务或实际招聘为业务经理，不推荐；通用企业渠道仅在折叠档案留存。</p>
+  <details class="career-more"><summary>匹配标杆与排除规则</summary><p><strong>匹配标杆：</strong>上海石化院 AI 多相催化博士后——明确分子筛反应数据库、AI4S、催化模拟。无具体任务或实际招聘为业务经理，不推荐；通用企业渠道仅在折叠档案留存。</p></details>
   <p class="career-jobs-meta">{% if feed.generated_at %}最近检索：{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日更新{% else %}等待首次检索{% endif %}</p>
   <nav class="career-quick-nav" aria-label="企业分类">
   {% for employer_group in site.data.career_job_sources.employer_groups %}
   {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
   <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}</a>
   {% endfor %}
-  <a href="#career-postdoc">博士后</a>
+  <a href="#career-match">重点岗位</a>
+  <a href="#career-postdoc">博士后备选</a>
   <a href="#career-application-calendar">年度投递日历</a>
   <a href="#career-consideration">相关岗位</a>
   </nav>
@@ -46,7 +49,7 @@ nav_order: 4.5
 {% assign soe_candidates = all_candidates | where: "group", "soe" | sort: "overlap_level" %}
 {% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | sort: "overlap_level" %}
 {% assign postdoc_candidates = all_candidates | where: "group", "postdoc" | sort: "overlap_level" %}
-{% assign candidates = soe_candidates | concat: other_candidates | concat: postdoc_candidates %}
+{% assign candidates = soe_candidates | concat: other_candidates %}
 {% for role in candidates %}
 <article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
 <h3 class="career-role-unit">{{ role.unit | escape }}</h3>
@@ -60,6 +63,21 @@ nav_order: 4.5
 {% else %}
 <p>暂无具备专业交集证据的岗位线索。</p>
 {% endfor %}
+<details class="career-source-fold"><summary>博士后备选线索（{{ postdoc_candidates.size }} 条）</summary>
+{% for role in postdoc_candidates %}
+<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
+<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
+<p class="career-role-position">{{ role.position | escape }}</p>
+<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
+<p><strong>地点：</strong>{{ role.location | escape }}</p>
+<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
+<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
+<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
+</article>
+{% else %}
+<p>暂无具备专业交集证据的岗位线索。</p>
+{% endfor %}
+</details>
 </section>
 
 <section class="career-employer-section" id="career-application-calendar">
@@ -196,6 +214,7 @@ nav_order: 4.5
 {% if soe_roles.size == 0 %}<p class="career-jobs-meta"><strong>央国企主线：</strong>尚无已收录的具体岗位匹配证据；优先补充研究院与技术中心需求，不以一般企业介绍代替。</p>{% endif %}
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | where_exp: "r", "r.review_track != 'backup'" | where_exp: "r", "r.review_track != 'low'" | where: "review_track", "investigate" | where: "professional_fit_verified", true | sort: "priority" | reverse %}
 {% else %}
+<details class="career-source-fold"><summary>博士后备选 · 匹配度排序</summary>
 <h3>博士后 · 匹配度排序</h3>
 <p class="career-jobs-meta">独立热催化尚未确认的混合团队，仅列条件性观察，不进入本排序。</p>
 {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "review_track", "investigate" | where: "professional_fit_verified", true | sort: "priority" | reverse %}
@@ -210,6 +229,7 @@ nav_order: 4.5
 {% else %}
 <p>暂无岗位级证据。</p>
 {% endfor %}
+{% if track == "postdoc" %}</details>{% endif %}
 {% endfor %}
 </section>
 
