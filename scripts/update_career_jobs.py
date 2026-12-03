@@ -341,6 +341,28 @@ def identify_employer(url: str, config: dict) -> dict | None:
     return None
 
 
+def match_reviewed_role(record: dict, body: str, config: dict) -> dict:
+    """Only a curated, specific role with a still-present verbatim evidence quote can qualify."""
+    norm = lambda value: re.sub(r"\s+", "", value).casefold()
+    matches = []
+    for role in config.get("reviewed_position_evidence", []):
+        quote = role.get("fit_evidence_quote", "")
+        if (role.get("professional_fit_verified") is True
+                and role.get("review_track") == "investigate"
+                and role.get("position") and role.get("personal_advantage")
+                and quote.strip()
+                and role.get("source_url") == record.get("official_notice_url")
+                and role.get("notice_title") == record.get("title")
+                and norm(quote) in norm(body)):
+            matches.append(role)
+    if len(matches) != 1:
+        return {"professional_fit_verified": False}
+    role = matches[0]
+    return {"professional_fit_verified": True, "matched_position": role["position"],
+            "fit_evidence_quote": role["fit_evidence_quote"],
+            "personal_advantage": role["personal_advantage"], "matched_role_id": role["id"]}
+
+
 def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dict | None, str]:
     """Fail closed: an index date or snippet is never evidence of active recruitment."""
     url = record.get("official_notice_url", "")
@@ -397,6 +419,8 @@ def verify_active_notice(record: dict, config: dict, now: datetime) -> tuple[dic
                   recruitment_status="ANNOUNCED_OPEN",
                   display_group="postdoc" if postdoc else ("campus" if result["campus_priority"] else "other"),
                   timing_note="已核验官方公告，当前处于明确报名期内；网申系统实时可用性仍以招聘方为准。")
+    # Recheck the curated role on every fetch; never inherit an old positive flag.
+    result.update(match_reviewed_role(result, body, config))
     return result, "announced_open"
 
 
@@ -594,6 +618,7 @@ def main() -> int:
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     plans = json.loads(PLAN_DATA.read_text(encoding="utf-8"))
     config["public_source_queries"] = [x["query"] for x in plans.get("public_source_channels", []) if x.get("query")]
+    config["reviewed_position_evidence"] = plans.get("position_evidence", [])
     data, report = gather(config)
     checks = check_plan_channels(plans, datetime.now(timezone.utc))
     postdoc_checks = check_plan_channels({"records": config.get("postdoc_sources", [])}, datetime.now(timezone.utc))
