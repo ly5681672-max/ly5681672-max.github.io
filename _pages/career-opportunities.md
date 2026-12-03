@@ -22,7 +22,7 @@ nav_order: 4.5
   {% endfor %}
   <a href="#career-postdoc">博士后<small>{{ site.data.career_job_sources.postdoc_sources.size }} 个关注渠道</small></a>
   </nav>
-  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；相关：DFT、微观动力学与催化剂设计。只推荐已核验报名期内的公告。</p>
+  <p class="career-jobs-meta">首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：DFT、微观动力学与智能催化剂设计。只推荐已核验报名期内的公告。</p>
 </div>
 
 {% for employer_group in site.data.career_job_sources.employer_groups %}
@@ -58,6 +58,13 @@ nav_order: 4.5
 {% endfor %}
 <p class="career-no-active">当前暂无已核验在招公告。</p>
 
+{% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
+{% if targets.size > 0 %}
+<h3>优先关注单位（非在招）</h3>
+{% for target in targets %}
+<p><strong class="career-unit-name">{{ target.name | escape }}</strong> · {{ target.watch_roles | join: "、" | escape }}<br><small>{{ target.location | escape }}</small></p>
+{% endfor %}
+{% endif %}
 <h3>招聘计划与校招时间跟踪</h3>
 {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
 {% assign priority_groups = "primary,adjacent" | split: "," %}
@@ -162,8 +169,8 @@ nav_order: 4.5
 </section>
 
 <details class="career-source-fold">
-<summary>重点跟踪的广州央企研究院与技术单位</summary>
-<p class="career-job-note">观察名单，不代表当前招聘空缺。</p>
+<summary>全部目标单位、产业依据与关注渠道</summary>
+<p class="career-job-note">观察名单，不代表当前招聘空缺；集团技术与广州岗位地点须分别核实。</p>
 {% assign units = site.data.career_target_units.units | sort: "research_priority" | reverse %}
 {% for unit in units %}
 <article class="career-job-card">
