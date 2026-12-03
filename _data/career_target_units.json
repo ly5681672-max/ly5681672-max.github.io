@@ -1,7 +1,7 @@
 {
   "generated_at": "2026-12-03",
   "location_priority": "广东省广州市",
-  "note": "按本站公开科研方向建立的单位观察名单，不是正在招聘的岗位；实际地点及招聘条件须核实。",
+  "note": "按本人博士、硕士研究方向及实际工作地点广州建立的目标单位观察名单；集团技术匹配与广州真实岗位分开核验。",
   "units": [
     {
       "id": "sinopec-guangdong-materials",
@@ -28,7 +28,8 @@
         }
       ],
       "evidence_note": "官网确认研究领域与广州注册地；岗位为建议关注方向，不是现有空缺。",
-      "research_priority": 1
+      "research_priority": 1,
+      "group": "soe"
     },
     {
       "id": "sinopec-guangzhou-engineering",
@@ -41,11 +42,11 @@
         "技术开发与工程转化",
         "加氢工艺"
       ],
-      "fit": "重点跟踪催化工艺产业化、加氢反应工程、反应动力学与过程模拟；不将工程设计等同催化剂研发。",
+      "fit": "相关方向：催化工艺产业化、反应动力学与过程模拟，优先氧化工艺和催化剂应用。现有加氢业务证据仅说明工程能力，不是环氧化岗位依据。",
       "watch_roles": [
-        "炼化工艺研发",
-        "反应工程与过程模拟",
-        "催化工艺技术开发"
+        "催化工艺技术开发",
+        "反应动力学与过程模拟",
+        "氧化工艺研发（待核实）"
       ],
       "status": "TARGET_WATCH",
       "sources": [
@@ -63,7 +64,8 @@
         }
       ],
       "evidence_note": "单位科研与工程方向有公开依据，岗位为研究建议，实际工作地可能涉及项目现场。",
-      "research_priority": 2
+      "research_priority": 2,
+      "group": "soe"
     },
     {
       "id": "sinopec-guangzhou-petrochemical",
@@ -76,7 +78,7 @@
         "炼化工艺",
         "加氢裂化"
       ],
-      "fit": "工业催化、炼化工艺和反应过程优化与本站研究方向相关；科研岗与生产岗需要分别核实。",
+      "fit": "相关方向：炼化催化工艺、反应工程与过程优化；尚未核实广州石化存在专门的环氧化催化剂研发岗位。",
       "watch_roles": [
         "催化工艺技术",
         "炼化技术研发",
@@ -94,7 +96,8 @@
         }
       ],
       "evidence_note": "仅作为炼化企业观察对象，未确认博士招聘岗位。",
-      "research_priority": 2
+      "research_priority": 2,
+      "group": "soe"
     },
     {
       "id": "cas-guangzhou-chemistry",
@@ -129,7 +132,8 @@
         }
       ],
       "evidence_note": "官方简介与招聘栏目可追溯，未确认当前有效岗位。",
-      "research_priority": 1
+      "research_priority": 1,
+      "group": "soe"
     },
     {
       "id": "sinochem-guangzhou-materials",
@@ -154,7 +158,100 @@
         }
       ],
       "evidence_note": "官网确认集团归属及主营业务；不是已确认招聘。",
-      "research_priority": 1
+      "research_priority": 1,
+      "group": "soe"
+    },
+    {
+      "id": "evonik-hppo",
+      "group": "foreign",
+      "name": "赢创（Evonik）",
+      "ownership": "外资化工集团",
+      "location": "官网列有广州业务据点；HPPO技术研发地点尚未核实为广州",
+      "focus": [
+        "HPPO",
+        "TS-1钛硅分子筛",
+        "过氧化氢"
+      ],
+      "watch_roles": [
+        "环氧化催化剂研发",
+        "氧化工艺开发",
+        "催化技术应用"
+      ],
+      "fit": "博士主线直接相关；技术属于集团层面，不能据此认定广州研发岗位存在。",
+      "status": "TARGET_WATCH",
+      "research_priority": 4,
+      "sources": [
+        {
+          "label": "HPPO技术说明",
+          "url": "https://www.evonik.com/en/company/businesslines/ao/highlights/hp-plus-technologies/hppo-technology.html"
+        },
+        {
+          "label": "中国区职业及地点",
+          "url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html"
+        }
+      ],
+      "evidence_note": "仅为技术与地区线索，非在招岗位。"
+    },
+    {
+      "id": "kingfa-catalyst",
+      "group": "listed",
+      "name": "金发科技（600143）",
+      "ownership": "上市企业",
+      "location": "广州黄埔；具体岗位地点须核实",
+      "focus": [
+        "催化研发",
+        "高分子化工"
+      ],
+      "watch_roles": [
+        "催化剂研发",
+        "多相催化与反应工程",
+        "计算催化（待核实）"
+      ],
+      "fit": "历史校招资料曾列广州催化研发岗位，具体催化体系与环氧化是否相关须核实。普通塑料改性岗位不优先。",
+      "status": "TARGET_WATCH",
+      "research_priority": 2,
+      "sources": [
+        {
+          "label": "企业招聘官网",
+          "url": "https://career.kingfa.com/"
+        },
+        {
+          "label": "上海证券交易所公司公告",
+          "url": "https://www.sse.com.cn/disclosure/listedinfo/summaries/indexDetail.shtml?SEQ=334679249"
+        }
+      ],
+      "evidence_note": "历史岗位仅用于识别业务方向，不提供过期投递链接。"
+    },
+    {
+      "id": "gdcri-finechem",
+      "group": "research",
+      "name": "广东省科学院化工研究所",
+      "ownership": "省属科研事业单位（非央国企）",
+      "location": "广州；具体岗位地点须核实",
+      "focus": [
+        "精细化工",
+        "化工技术开发",
+        "有机合成与过程研发"
+      ],
+      "watch_roles": [
+        "选择性氧化研发（待核实）",
+        "精细化工研发",
+        "化工工艺开发"
+      ],
+      "fit": "相邻研究机构，须核实是否有氧化催化、计算化学相关项目或岗位，不以机构名称判断高度匹配。",
+      "status": "TARGET_WATCH",
+      "research_priority": 2,
+      "sources": [
+        {
+          "label": "省科学院研究机构目录",
+          "url": "https://www.gdas.gd.cn/ysdw/yjjg/"
+        },
+        {
+          "label": "省科学院招聘公告栏目",
+          "url": "https://www.gdas.gd.cn/xxgk/zpgg_117602/"
+        }
+      ],
+      "evidence_note": "观察名单，不代表现有在招岗位或博士后名额。"
     }
   ]
 }
