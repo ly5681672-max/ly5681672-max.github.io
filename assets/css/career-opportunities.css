@@ -226,7 +226,8 @@
   gap: 0.6rem;
   margin: 0.8rem 0;
 }
-.career-notification-toolbar button {
+.career-notification-toolbar button,
+.career-notification-item button {
   font: inherit;
   color: var(--global-theme-color);
   border: 0;
@@ -238,6 +239,13 @@
 .career-notification-toolbar button[aria-pressed="true"] {
   font-weight: 700;
   border-bottom-color: var(--global-theme-color);
+}
+.career-notification-item {
+  scroll-margin-top: 6rem;
+}
+.career-notification-item .career-notification-state {
+  font-weight: 700;
+  color: var(--global-theme-color);
 }
 .career-notification-read .career-notification-state {
   font-weight: 400;
