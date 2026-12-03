@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "_data/career_interview.json"
 
 
-async def fetch_source(crawler, url, config, sleep=asyncio.sleep):
+async def fetch_source(crawler, url, config, sleep=asyncio.sleep, include_evidence=False):
     row = {"url": url, "success": False, "attempts": []}
     for attempt in range(2):
         status = None
@@ -26,6 +26,10 @@ async def fetch_source(crawler, url, config, sleep=asyncio.sleep):
             if success:
                 row.update(success=True, state="FETCHED", status_code=status,
                            content_sha256=hashlib.sha256(body.encode()).hexdigest(), text_length=len(body), error=None)
+                if include_evidence:
+                    row["markdown"] = body
+                    row["internal_links"] = (getattr(result, "links", None) or {}).get("internal", [])
+                    row["final_url"] = getattr(result, "redirected_url", None) or getattr(result, "url", url)
                 return row
             row.update(status_code=status, error=error)
             if status in (401, 403, 404, 410, 429) or any(x in str(error).lower() for x in ("robots", "forbidden", "captcha", "access denied")):
