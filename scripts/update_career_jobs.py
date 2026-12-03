@@ -20,7 +20,7 @@ import re
 import sys
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import quote, urlparse
+from urllib.parse import quote, urlparse, urljoin
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -361,7 +361,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
     engines = ("google",)
-    queries = list(dict.fromkeys(config["queries"] + config.get("campus_queries", [])))
+    queries = list(dict.fromkeys(config["queries"] + config.get("campus_queries", []) + config.get("public_source_queries", [])))
     report = {"queries_total": len(queries) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0, "sample_publishers": []}
     for engine in engines:
       for query in queries:
@@ -418,7 +418,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     report["notice_checks"] = []
     for item in jobs.values():
         verified, reason = verify_active_notice(item, config, now)
-        report["notice_checks"].append({"title": item.get("title"), "publication_date": item.get("publication_date"), "reason": reason})
+        report["notice_checks"].append({"title": item.get("title"), "publication_date": item.get("publication_date"), "discovery_url": item.get("discovery_url"), "reason": reason})
         if verified:
             active.append(verified)
     records = sorted(active, key=lambda x: (x.get("campus_priority", False), x.get("publication_date", ""), x.get("match_score", 0)), reverse=True)
@@ -466,6 +466,77 @@ def check_plan_channels(plans: dict, now: datetime) -> dict:
     return checks
 
 
+class RecruitmentLinks(HTMLParser):
+    """Collect public article links from an employer's own recruitment directory."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.links = []
+        self.href = None
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href")
+            self.parts = []
+
+    def handle_data(self, data):
+        if self.href:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.href:
+            self.links.append((self.href, " ".join(self.parts).strip()))
+            self.href = None
+
+
+def discover_wechat_articles(channel: dict) -> list[dict]:
+    """Only trust links actually published by the registered employer directory.
+    This establishes provenance, not current application status.
+    """
+    url = channel["url"]
+    host = urlparse(url).hostname or ""
+    if urlparse(url).scheme != "https" or not host:
+        raise ValueError("invalid source")
+    with urlopen(Request(url, headers={"User-Agent": USER_AGENT}), timeout=15) as response:
+        final = response.geturl()
+        if urlparse(final).scheme != "https" or not host_matches(urlparse(final).hostname or "", [host.removeprefix("www.")]):
+            raise ValueError("directory redirected outside registered source")
+        raw = response.read(2_000_001)
+        if len(raw) > 2_000_000 or response.headers.get_content_type() != "text/html":
+            raise ValueError("unsupported directory")
+        charset = response.headers.get_content_charset()
+    parser = RecruitmentLinks()
+    try:
+        decoded = raw.decode(charset or "utf-8", errors="strict")
+    except UnicodeDecodeError:
+        decoded = raw.decode("gb18030", errors="strict")
+    parser.feed(decoded)
+    results = {}
+    for href, title in parser.links:
+        article = urljoin(final, href)
+        parsed = urlparse(article)
+        if parsed.scheme == "https" and parsed.hostname == "mp.weixin.qq.com" and parsed.path.startswith("/s") and any(word in title for word in ("招聘", "校招", "人才", "招募")):
+            results[article] = {"title": title, "article_url": article, "source_url": final, "status": "UNVERIFIED_ACTIVE"}
+    return list(results.values())
+
+
+def check_public_sources(plans: dict, now: datetime) -> tuple[dict, dict]:
+    channels = plans.get("public_source_channels", [])
+    checks = check_plan_channels({"records": [
+        {"id": x["id"], "monitor_url": x["url"], "markers": x["markers"]} for x in channels
+    ]}, now)
+    evidence = {}
+    for channel in channels:
+        if channel.get("discover_wechat"):
+            try:
+                links = discover_wechat_articles(channel)
+                checks[channel["id"]]["article_count"] = len(links)
+                evidence[channel["id"]] = links
+            except Exception as exc:
+                checks[channel["id"]]["article_discovery_error"] = type(exc).__name__
+    return checks, evidence
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -474,18 +545,34 @@ def main() -> int:
     if args.dry_run == args.apply:
         parser.error("choose exactly one of --dry-run or --apply")
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
-    data, report = gather(config)
     plans = json.loads(PLAN_DATA.read_text(encoding="utf-8"))
+    config["public_source_queries"] = [x["query"] for x in plans.get("public_source_channels", []) if x.get("query")]
+    data, report = gather(config)
     checks = check_plan_channels(plans, datetime.now(timezone.utc))
-    previous = {}
-    if OUTPUT.exists():
-        previous = json.loads(OUTPUT.read_text(encoding="utf-8")).get("plan_channel_checks", {})
+    previous_data = json.loads(OUTPUT.read_text(encoding="utf-8")) if OUTPUT.exists() else {}
+    previous = previous_data.get("plan_channel_checks", {})
     for plan_id, check in checks.items():
         old_hash = previous.get(plan_id, {}).get("content_sha256")
         new_hash = check.get("content_sha256")
         check["changed"] = bool(old_hash and new_hash and old_hash != new_hash)
     data["plan_channel_checks"] = checks
     report["plan_channel_checks"] = checks
+    public_checks, article_evidence = check_public_sources(plans, datetime.now(timezone.utc))
+    # Preserve link hashes (not historical article URLs) in public feed for change detection.
+    for channel_id, check in public_checks.items():
+        old = previous_data.get("public_source_checks", {}).get(channel_id, {})
+        old_hash = old.get("content_sha256")
+        new_hash = check.get("content_sha256")
+        check["changed"] = bool(old_hash and new_hash and old_hash != new_hash)
+        if channel_id in article_evidence:
+            hashes = sorted(hashlib.sha256(item["article_url"].encode("utf-8")).hexdigest() for item in article_evidence[channel_id])
+            check["article_hashes"] = hashes
+            check["new_article_count"] = len(set(hashes) - set(old.get("article_hashes", []))) if "article_hashes" in old else 0
+        elif "article_hashes" in old:
+            check["article_hashes"] = old["article_hashes"]
+    data["public_source_checks"] = public_checks
+    report["public_source_checks"] = public_checks
+    report["public_wechat_article_evidence"] = article_evidence
     REPORT.write_text(json.dumps({"report": report, "data": data}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.apply:
