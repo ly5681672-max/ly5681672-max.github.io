@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/crawl_career_interview.py"
+      - "tests/test_crawl_career_interview.py"
       - "_data/career_interview.json"
       - ".github/workflows/career-interview-crawl.yml"
   schedule:
@@ -38,6 +39,7 @@ jobs:
       - name: Validate data and crawl public sources
         if: steps.gate.outputs.run == 'true'
         run: |
+          python -m unittest discover -s tests -p 'test_crawl_career_interview.py' -v
           python scripts/check_career_interview.py
           python scripts/crawl_career_interview.py
       - uses: actions/upload-artifact@v4

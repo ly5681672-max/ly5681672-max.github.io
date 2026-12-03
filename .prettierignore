@@ -9,3 +9,6 @@ _data/citations.yml
 # Scientific learning notes have sensitive MathJax and evidence text;
 # validate them via Jekyll/math tests, not automatic Prettier formatting.
 _posts/*.md
+
+# Jekyll Liquid source: validate JSON after rendering.
+assets/data/career-notifications.json
