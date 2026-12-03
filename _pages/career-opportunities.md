@@ -7,6 +7,8 @@ nav: true
 nav_order: 4.5
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}">
+
 本模块根据你的职业方向，持续发现广东省广州市的央企、国企、研究院及技术中心招聘信息。重点覆盖能源电力、虚拟电厂、综合能源、石油化工、催化材料和人工智能科研应用。
 
 <div class="career-jobs-summary">
