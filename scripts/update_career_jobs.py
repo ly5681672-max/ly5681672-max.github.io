@@ -25,7 +25,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "_data/career_job_sources.json"
 OUTPUT = ROOT / "_data/career_job_updates.json"
 REPORT = ROOT / "career-job-monitor-report.json"
-GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"\nBING_RSS = "https://www.bing.com/news/search?q={query}&format=rss&setlang=zh-hans&cc=cn"
+GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+BING_RSS = "https://www.bing.com/news/search?q={query}&format=rss&setlang=zh-hans&cc=cn"
 USER_AGENT = "Mozilla/5.0 (compatible; CareerResearchMonitor/1.0; +https://ly5681672-max.github.io/career-planning/)"
 
 
