@@ -17,6 +17,8 @@ import json
 from pathlib import Path
 import re
 import sys
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlparse
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
@@ -101,8 +103,17 @@ def fetch_feed(query: str, engine: str) -> bytes:
     template = GOOGLE_RSS if engine == "google" else BING_RSS
     url = template.format(query=quote(query, safe=""))
     req = Request(url, headers={"User-Agent": USER_AGENT})
-    with urlopen(req, timeout=25) as response:
-        return response.read()
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=25) as response:
+                return response.read()
+        except HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (URLError, TimeoutError):
+            if attempt == 2:
+                raise
+        time.sleep(2 ** attempt)
 
 
 def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) -> dict | None:
@@ -197,7 +208,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
                 else:
                     report["discarded_or_irrelevant"] += 1
         except Exception as exc:
-            report["errors"].append({"query": query, "engine": engine, "error": type(exc).__name__})
+            report["errors"].append({"query": query, "engine": engine, "error": type(exc).__name__, "http_status": getattr(exc, "code", None)})
 
     if report["queries_succeeded"] == 0:
         raise RuntimeError("All discovery feeds failed; existing published job data was not changed.")
