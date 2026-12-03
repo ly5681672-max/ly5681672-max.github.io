@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "_data/career_job_sources.json"
 OUTPUT = ROOT / "_data/career_job_updates.json"
 REPORT = ROOT / "career-job-monitor-report.json"
-RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
+GOOGLE_RSS = "https://news.google.com/rss/search?q={query}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"\nBING_RSS = "https://www.bing.com/news/search?q={query}&format=rss&setlang=zh-hans&cc=cn"
 USER_AGENT = "Mozilla/5.0 (compatible; CareerResearchMonitor/1.0; +https://ly5681672-max.github.io/career-planning/)"
 
 
@@ -79,21 +79,22 @@ def parse_date(value: str) -> str:
         return ""
 
 
-def resolve_official_url(url: str, official_domains: list[str]) -> str:
-    """Follow aggregator redirects only if the final host is an allowlisted official domain."""
+def resolve_allowed_url(url: str, allowed_domains: list[str]) -> str:
+    """Follow search-engine redirects only when the final host is allowlisted."""
     try:
         req = Request(url, headers={"User-Agent": USER_AGENT})
         with urlopen(req, timeout=12) as response:
             final_url = response.geturl()
-        if host_matches(urlparse(final_url).hostname or "", official_domains):
+        if host_matches(urlparse(final_url).hostname or "", allowed_domains):
             return final_url
     except Exception:
         pass
     return ""
 
 
-def fetch_feed(query: str) -> bytes:
-    url = RSS.format(query=quote(query, safe=""))
+def fetch_feed(query: str, engine: str) -> bytes:
+    template = GOOGLE_RSS if engine == "google" else BING_RSS
+    url = template.format(query=quote(query, safe=""))
     req = Request(url, headers={"User-Agent": USER_AGENT})
     with urlopen(req, timeout=25) as response:
         return response.read()
@@ -106,9 +107,16 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     source_node = item.find("source")
     source_name = strip_html(source_node.text if source_node is not None else "")
     source_url = source_node.attrib.get("url", "") if source_node is not None else ""
-    source_host = (urlparse(source_url).hostname or "").lower()
+    source_host = (urlparse(source_url).hostname or urlparse(link).hostname or "").lower()
+    allowed_domains = config["official_domains"] + config["discovery_domains"]
     official = host_matches(source_host, config["official_domains"])
     discovery = host_matches(source_host, config["discovery_domains"])
+    resolved_url = ""
+    if not (official or discovery) and link:
+        resolved_url = resolve_allowed_url(link, allowed_domains)
+        source_host = (urlparse(resolved_url).hostname or "").lower()
+        official = host_matches(source_host, config["official_domains"])
+        discovery = host_matches(source_host, config["discovery_domains"])
     if not (official or discovery) or not title or not link:
         return None
 
@@ -118,7 +126,9 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
     categories = classify(text, config)
     if not categories:
         return None
-    if not has_guangzhou_evidence(text, config):
+    explicit_location = has_guangzhou_evidence(text, config)
+    query_location_signal = "广州" in query
+    if not explicit_location and not query_location_signal:
         return None
 
     published = parse_date(item.findtext("pubDate", ""))
@@ -129,8 +139,8 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
         except ValueError:
             pass
 
-    official_url = resolve_official_url(link, config["official_domains"]) if official else ""
-    source_home = source_url if source_url.startswith("https://") else ""
+    official_url = (resolved_url or resolve_allowed_url(link, config["official_domains"])) if official else ""
+    source_home = source_url if source_url.startswith("https://") else ("https://" + source_host if source_host else "")
     digest = hashlib.sha256((title + "|" + source_host).encode("utf-8")).hexdigest()[:16]
     status = "PROVISIONAL" if official else "UNVERIFIED"
     return {
@@ -141,11 +151,11 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
         "publisher_domain": source_host,
         "publisher_type": "official_domain" if official else "discovery_platform",
         "publication_date": published,
-        "location": "广州（公告文本命中广州相关地点；实际工作地点仍需核实）",
+        "location": "公告文本命中广州相关地点；实际工作地点仍需核实" if explicit_location else "检索词命中广州，但公告摘要未明确工作地点；需核实",
         "industry_tags": categories,
         "match_score": relevance_score(text, categories),
         "status": status,
-        "status_note": "官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
+        "status_note": ("官方域名检索候选，需打开公告核对岗位、招聘对象、截止日期及实际工作地点。" if explicit_location else "官方域名检索候选，但摘要未明确广州工作地点，需打开公告核实。") if official else "第三方平台发现线索，尚未回溯到用人单位官方公告，不作为正式招聘依据。",
         "official_notice_url": official_url,
         "publisher_url": source_home,
         "discovery_url": link,
@@ -157,14 +167,17 @@ def item_to_record(item: ET.Element, query: str, config: dict, now: datetime) ->
 def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
     now = now or datetime.now(timezone.utc)
     jobs: dict[str, dict] = {}
-    report = {"queries_total": len(config["queries"]), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0}
-    for query in config["queries"]:
+    engines = ("google", "bing")
+    report = {"queries_total": len(config["queries"]) * len(engines), "queries_succeeded": 0, "errors": [], "accepted": 0, "discarded_or_irrelevant": 0}
+    for engine in engines:
+      for query in config["queries"]:
         try:
-            root = ET.fromstring(fetch_feed(query))
+            root = ET.fromstring(fetch_feed(query, engine))
             report["queries_succeeded"] += 1
             for item in root.findall("./channel/item"):
                 record = item_to_record(item, query, config, now)
                 if record:
+                    record["search_engine"] = engine
                     previous = jobs.get(record["id"])
                     if previous and previous["status"] == "PROVISIONAL" and record["status"] == "UNVERIFIED":
                         continue
@@ -172,7 +185,7 @@ def gather(config: dict, now: datetime | None = None) -> tuple[dict, dict]:
                 else:
                     report["discarded_or_irrelevant"] += 1
         except Exception as exc:
-            report["errors"].append({"query": query, "error": type(exc).__name__})
+            report["errors"].append({"query": query, "engine": engine, "error": type(exc).__name__})
 
     if report["queries_succeeded"] == 0:
         raise RuntimeError("All discovery feeds failed; existing published job data was not changed.")
