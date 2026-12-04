@@ -32,8 +32,58 @@ nav_order: 3.5
     <a href="/career-opportunities/#career-match">精准招聘岗位 →</a>
     <a href="/career-opportunities/">意向企业动态 →</a>
     <a href="/career-opportunities/#career-application-calendar">年度投递日历 →</a>
+    <a href="#career-counselor">高校辅导员岗位 →</a>
     <a href="#career-interview">面试知识库 →</a>
   </nav>
+</section>
+
+
+<section class="career-decision-section" id="career-counselor" aria-labelledby="career-counselor-title">
+  {% assign counselor = site.data.career_counselor_jobs %}
+  <h2 id="career-counselor-title">高校辅导员与学生工作岗位</h2>
+  <p class="career-decision-note">独立于热催化科研岗位的第二就业方向。面向2029届博士毕业，广州、深圳优先，佛山、东莞、惠州、中山、珠海补充；按党员身份、学历取得时间、年龄、学生干部经历、实际地点和聘用性质逐岗核验。</p>
+  <dl class="career-decision-facts">
+    <div><dt>个人条件</dt><dd>中共党员 · 化学工程与技术博士在读（预计2029年毕业）· 已取得硕士学历学位</dd></div>
+    <div><dt>学生工作经历</dt><dd>本科生活部部长 · 硕士连续三年团支书 · 多次优秀学生及优秀学生干部</dd></div>
+    <div><dt>证明材料</dt><dd>学生干部任职证明 · 获奖证明</dd></div>
+    <div><dt>目标岗位</dt><dd>专职辅导员 · 研究生辅导员 · 书院辅导师 · 学生事务管理</dd></div>
+  </dl>
+  <h3>当前值得跟进</h3>
+  {% assign counselor_current = counselor.jobs | where_exp: "j", "j.status == 'OPEN_UNTIL_FILLED' or j.status == 'DEADLINE_UNCONFIRMED'" %}
+  {% for job in counselor_current %}
+  <article class="career-decision-lead">
+    <h4>{{ job.employer | escape }} · {{ job.position | escape }}</h4>
+    <p><strong>地点：</strong>{{ job.location_detail | escape }} · <strong>状态：</strong>{% if job.status == "OPEN_UNTIL_FILLED" %}公告标注招满为止{% else %}截止日期未注明，须联系学校确认{% endif %}</p>
+    <p><strong>学历/专业：</strong>{{ job.education | escape }}；{{ job.major | escape }}</p>
+    <p><strong>关键资格：</strong>{{ job.political_requirement | escape }}；{{ job.age_requirement | escape }}</p>
+    <p><strong>个人匹配与待核实：</strong>{{ job.profile_fit | escape }}</p>
+    <p><strong>聘用性质：</strong>{{ job.employment_type | escape }}</p>
+    <details class="career-decision-fold"><summary>投递方式与下一步</summary>
+      <p>{{ job.application_method | escape }}</p>
+      <p>{{ job.next_action | escape }}</p>
+    </details>
+    <p><a href="{{ job.source_url | escape }}" target="_blank" rel="noopener">学校官方招聘公告 →</a> · 核查日期 {{ job.reviewed_at | escape }}</p>
+  </article>
+  {% endfor %}
+  <details class="career-decision-fold">
+    <summary>历年招聘参考（已截止，不作为当前可投岗位）</summary>
+    {% assign counselor_history = counselor.jobs | where: "status", "CLOSED_HISTORICAL_REFERENCE" %}
+    {% for job in counselor_history %}
+    <article class="career-decision-lead">
+      <h4>{{ job.employer | escape }} · {{ job.position | escape }}</h4>
+      <p>{{ job.city | escape }} · 发布 {{ job.published_date | escape }} · 截止 {{ job.application_deadline | escape }}</p>
+      <p>{{ job.profile_fit | escape }}</p>
+      <p><a href="{{ job.source_url | escape }}" target="_blank" rel="noopener">官方历史公告 →</a></p>
+    </article>
+    {% endfor %}
+  </details>
+  <details class="career-decision-fold">
+    <summary>重点跟踪高校及官方招聘渠道（{{ counselor.target_institutions.size }} 所）</summary>
+    {% for school in counselor.target_institutions %}
+    <p><strong>{{ school.name | escape }}</strong> · {{ school.city | escape }} · {{ school.priority | escape }}<br>{{ school.reason | escape }}<br><a href="{{ school.official_source | escape }}" target="_blank" rel="noopener">官方招聘入口 →</a></p>
+    {% endfor %}
+  </details>
+  <p class="career-decision-note"><strong>2029届时间安排：</strong>2026—2027年积累招聘条件与材料；2028年重点跟踪2029届提前批和校招；2029年按公告核验年龄、应届身份、学位取得时间及干部任职年限。当前岗位的博士在读资格、到岗时间和聘用性质均须单独确认。</p>
 </section>
 
 <section class="career-decision-section" aria-labelledby="career-decision-leads-title">
