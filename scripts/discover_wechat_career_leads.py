@@ -43,6 +43,12 @@ DOMAIN_TERMS = (
     "催化", "化工", "材料", "计算化学", "计算材料", "第一性原理", "DFT",
     "微观动力学", "AI4S", "人工智能", "高通量", "反应工程", "分子筛",
 )
+# Broad terms such as "材料" or "人工智能" alone create too many false positives.
+CORE_DOMAIN_TERMS = (
+    "催化", "化学工程", "化工工艺", "计算化学", "计算材料", "第一性原理",
+    "密度泛函", "DFT", "微观动力学", "CatMAP", "VASP", "SISSO",
+    "反应工程", "分子筛", "热催化", "催化剂设计", "高通量计算",
+)
 POSTDOC_TERMS = ("博士后", "博后", "postdoc", "post-doctoral")
 SOE_TERMS = (
     "央企", "国企", "国资委", "中国石油", "中国石化", "中国海油", "中国中化",
@@ -132,9 +138,10 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
         city_hits = [city for city in TARGET_CITIES if city in content]
         role_hits = [term for term in ROLE_TERMS if term.casefold() in content.casefold()]
         domain_hits = [term for term in DOMAIN_TERMS if term.casefold() in content.casefold()]
+        core_domain_hits = [term for term in CORE_DOMAIN_TERMS if term.casefold() in content.casefold()]
         postdoc = any(term.casefold() in content.casefold() for term in POSTDOC_TERMS)
         soe_signals = [term for term in SOE_TERMS if term in content]
-        relevant = bool(city_hits and role_hits and domain_hits)
+        relevant = bool(city_hits and role_hits and core_domain_hits)
         result.update({
             "http_status": 200,
             "title": title,
@@ -148,6 +155,7 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
             "target_city_mentions": city_hits,
             "role_keyword_evidence": role_hits,
             "domain_keyword_evidence": domain_hits,
+            "core_domain_keyword_evidence": core_domain_hits,
             "ownership_signals_not_verified": soe_signals,
             "postdoc_signal": postdoc,
             "target_relevance_candidate": relevant,
