@@ -10,12 +10,6 @@ nav_order: 4.5
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=readable-20261203">
 
 <div class="career-dashboard">
-<section class="career-employer-section" id="career-counselor-track">
-<h2>新增就业方向 · 高校辅导员</h2>
-<p>新增2029届博士高校辅导员及书院辅导师独立监测，覆盖广州、深圳及周边城市；与原央国企科研研发岗位分开筛选。</p>
-<p><a href="{{ '/career-counselor/' | relative_url }}"><strong>进入高校辅导员岗位专项 →</strong></a></p>
-</section>
-
 {% assign feed = site.data.career_job_updates %}
 <section class="career-employer-section" id="career-featured-watch">
 <h2>重点关注 · 高价值岗位</h2>
