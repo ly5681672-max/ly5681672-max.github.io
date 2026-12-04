@@ -150,18 +150,21 @@ def main():
     returned_url = fetch.get("returned_url") or ""
     fetch_identity_verified = "VokmCM2LC5ceUNuQPEgklQ" in returned_url
     crawl_identity_verified = "VokmCM2LC5ceUNuQPEgklQ" in (crawl_result.get("final_url") or "")
-    identity_verified = search_found or fetch_identity_verified or crawl_identity_verified
+    fetch_pass = bool(fetch.get("body_extracted")) and fetch_identity_verified
+    crawl_pass = bool(crawl_result.get("body_extracted")) and crawl_identity_verified
     report["acceptance"] = {
         "deepseek_search_found_exact_article": search_found,
         "deepseek_fetch_extracted_body": bool(fetch.get("body_extracted")),
         "deepseek_fetch_identity_verified": fetch_identity_verified,
+        "deepseek_fetch_pass": fetch_pass,
         "crawl4ai_extracted_body": bool(crawl_result.get("body_extracted")),
         "crawl4ai_identity_verified": crawl_identity_verified,
+        "crawl4ai_pass": crawl_pass,
         "at_least_one_method_extracted_body": bool(fetch.get("body_extracted") or crawl_result.get("body_extracted")),
-        "article_identity_verified": identity_verified,
+        "article_identity_verified": bool(fetch_pass or crawl_pass or search_found),
         "title_extracted": bool(fetch.get("title") or crawl_result.get("body_extracted")),
         "publish_date_extracted": bool(fetch.get("publish_date_detected") or crawl_result.get("publish_date_detected")),
-        "final_acceptance": "PASS" if identity_verified and (fetch.get("body_extracted") or crawl_result.get("body_extracted")) else "UNVERIFIED",
+        "final_acceptance": "PASS" if (fetch_pass or crawl_pass) else "UNVERIFIED",
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
