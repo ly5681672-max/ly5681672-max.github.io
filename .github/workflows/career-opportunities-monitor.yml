@@ -15,6 +15,7 @@ on:
       - "tests/test_update_career_notifications.py"
       - "_data/career_target_units.json"
       - "tests/test_update_career_jobs.py"
+      - "tests/test_discover_wechat_career_leads.py"
       - "_data/career_job_sources.json"
       - "_data/career_recruitment_plans.json"
       - "_pages/career-opportunities.md"
