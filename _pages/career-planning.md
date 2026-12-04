@@ -37,7 +37,6 @@ nav_order: 3.5
   </nav>
 </section>
 
-
 <section class="career-decision-section" id="career-counselor" aria-labelledby="career-counselor-title">
   {% assign counselor = site.data.career_counselor_jobs %}
   <h2 id="career-counselor-title">高校辅导员与学生工作岗位</h2>
