@@ -266,6 +266,34 @@ def host_matches(host: str, domains: list[str]) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in domains)
 
 
+def article_expected_employers(article: dict, config: dict) -> list[dict]:
+    """Resolve article-mentioned employers against the existing curated employer map."""
+    article_text = normalized((article.get("title") or "") + "\\n" + (article.get("content") or ""))
+    matches = []
+    for group in config.get("employer_groups", []):
+        for company in group.get("companies", []):
+            name = company.get("name", "")
+            # Remove trailing ownership annotations, retaining the legal entity name.
+            legal_name = re.sub(r"[（(](?:中国|央企|国资|.*所属).*?[）)]$", "", name).strip()
+            aliases = [name, legal_name]
+            if any(alias and normalized(alias) in article_text for alias in aliases):
+                domains = [d for d in company.get("domains", [])
+                           if host_matches(d, config.get("official_domains", []))]
+                matches.append({"name": legal_name or name, "domains": domains,
+                                "group_id": group.get("id", "")})
+        group_name = group.get("title", "")
+        if group_name and normalized(group_name) in article_text:
+            domains = [d for d in group.get("domains", [])
+                       if host_matches(d, config.get("official_domains", []))]
+            matches.append({"name": group_name, "domains": domains,
+                            "group_id": group.get("id", "")})
+    unique = {}
+    for item in matches:
+        key = (item["name"], tuple(item["domains"]))
+        unique[key] = item
+    return list(unique.values())
+
+
 def search_official_sources(session: requests.Session, article: dict, config: dict,
                             verifier, report: dict) -> list[dict]:
     """Find official source candidates, but accept only allowlisted employer domains."""
@@ -275,19 +303,27 @@ def search_official_sources(session: requests.Session, article: dict, config: di
         f'"{title}" 官方 招聘 官网',
         f'"{title}" 招聘公告 用人单位 官方网站',
     ]
-    # Use employer contact-email domains only when already present in the
-    # official-domain allowlist; this narrows the reverse lookup to the source owner.
+
+    # Match only employers already curated in the official-source configuration.
+    # The article itself must mention the employer; DeepSeek cannot nominate a
+    # new trusted domain or change the employer allowlist.
+    expected_employers = article_expected_employers(article, config)
+    for employer in expected_employers:
+        for domain in employer["domains"]:
+            queries.append(f'site:{domain} "{employer["name"]}" 招聘公告')
+            queries.append(f'site:{domain} "{title}"')
+    report.setdefault("article_employer_matches", []).append({
+        "article_url": article.get("url"),
+        "expected_employers": expected_employers,
+    })
+
+    # Email domains are hints only and may narrow search only if allowlisted.
     full_email_domains = sorted(set(
-        match.lower() for match in re.findall(r"@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", content)
+        match.lower() for match in re.findall(r"@([A-Za-z0-9.-]+\\.[A-Za-z]{2,})", content)
     ))
     for email_domain in full_email_domains:
-        domain = email_domain.lstrip("@").rstrip(".")
-        if host_matches(domain, config.get("official_domains", [])):
-            queries.append(f'site:{domain} "{title}" 招聘')
-            if "陆扬懿" in content:
-                queries.append(f'site:{domain} 陆扬懿 助理研究员 招聘')
-            if "中稀" in content or "稀土" in content:
-                queries.append(f'site:{domain} 中稀深圳研究院 研发人才招聘')
+        if host_matches(email_domain, config.get("official_domains", [])):
+            queries.append(f'site:{email_domain} "{title}" 招聘')
     candidates: dict[str, dict] = {}
     for url in direct_official_urls(article, config.get("official_domains", [])):
         candidates[url] = {"url": url, "title": "", "source": "wechat_article_link"}
@@ -306,8 +342,8 @@ def search_official_sources(session: requests.Session, article: dict, config: di
                     domain for source in config.get("postdoc_sources", [])
                     for domain in source.get("domains", [])
                 ]
-                allowlisted = host_matches(host, official_domains)
-                known_postdoc = host_matches(host, postdoc_domains)
+                allowlisted = parsed.scheme == "https" and host_matches(host, official_domains)
+                known_postdoc = parsed.scheme == "https" and host_matches(host, postdoc_domains)
                 if not allowlisted and not known_postdoc:
                     report.setdefault("unallowlisted_official_domain_candidates", []).append({
                         "article_url": article.get("url"),
@@ -320,7 +356,22 @@ def search_official_sources(session: requests.Session, article: dict, config: di
                     continue
                 # Reuse the curated employer map; known postdoc sources remain a
                 # separate fallback channel and never become formal employment.
-                if verifier.identify_employer(url, config) is None and not known_postdoc:
+                matched_employer = verifier.identify_employer(url, config)
+                if matched_employer is None and not known_postdoc:
+                    continue
+                expected_domains = [
+                    domain for employer in expected_employers
+                    for domain in employer.get("domains", [])
+                ]
+                if expected_domains and not host_matches(host, expected_domains):
+                    report.setdefault("employer_mismatch_candidates", []).append({
+                        "article_url": article.get("url"),
+                        "url": url,
+                        "host": host,
+                        "expected_employers": expected_employers,
+                        "matched_employer": matched_employer,
+                        "status": "EMPLOYER_DOMAIN_MISMATCH",
+                    })
                     continue
                 candidates.setdefault(url, {
                     "url": url,
@@ -356,9 +407,17 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
             # DeepSeek Search supplies only the candidate title/URL, never the proof.
             official_title = (candidate.get("title") or "").strip()
             if not official_title:
-                trace["status"] = "OFFICIAL_CANDIDATE_TITLE_MISSING"
-                traces.append(trace)
-                continue
+                # Direct links from the WeChat article may be genuine official
+                # recruitment pages without a title in the article's URL text.
+                # Fetch the allowlisted page title first, then let the original
+                # verifier independently fetch and validate the page body.
+                fetched = api_post(session, "fetch", {"url": url}, 90)
+                official_title = (fetched.get("title") or "").strip()
+                trace["deepseek_fetched_title"] = official_title
+                if not official_title:
+                    trace["status"] = "OFFICIAL_CANDIDATE_TITLE_MISSING"
+                    traces.append(trace)
+                    continue
             record = {
                 "id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
                 "title": official_title,
