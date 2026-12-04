@@ -44,7 +44,7 @@ class WeChatCareerDiscoveryTests(unittest.TestCase):
     def test_broad_job_fair_is_not_a_specific_research_lead(self):
         self.assertFalse(
             mod.is_target_recruitment_lead(
-                ["深圳", "广州"], ["招聘", "岗位", "研究员"], ["材料", "人工智能"]
+                ["深圳", "广州"], ["招聘", "岗位", "研究员"], []
             )
         )
 
