@@ -7,7 +7,7 @@ nav: false
 nav_order: 3.5
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=readable-20261203">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=hierarchy-20261204">
 
 <div class="clearfix academic-knowledge career-planning" markdown="1">
 
