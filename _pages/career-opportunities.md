@@ -7,7 +7,7 @@ nav: false
 nav_order: 4.5
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=readable-20261203">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-hierarchy-20261204-v1">
 
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
