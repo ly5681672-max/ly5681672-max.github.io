@@ -1,4 +1,4 @@
-"""Isolated WeChat article access benchmark: DeepSeek Search, DeepSeek Fetch, and Crawl4AI."""
+"""Multi-article WeChat access benchmark using DeepSeek Search/Fetch and Crawl4AI."""
 import asyncio
 import hashlib
 import json
@@ -10,8 +10,15 @@ from urllib.parse import urlparse
 
 import requests
 
-URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
-EXPECTED_TITLE = "新央企成立 - 中国特种化工集团有限公司"
+CONTROL_URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
+CONTROL_TITLE = "新央企成立 - 中国特种化工集团有限公司"
+SEARCH_QUERIES = [
+    "site:mp.weixin.qq.com/s 2026 央企 国企 研究院 博士 招聘 研发",
+    "site:mp.weixin.qq.com/s 催化剂 化工 新材料 博士 招聘 研发岗",
+    "site:mp.weixin.qq.com/s AI 计算材料 计算化学 博士 招聘",
+]
+MAX_DISCOVERED_ARTICLES = 5
+MAX_CRAWL4AI_ARTICLES = 3
 OUT = Path("wechat-access-test-report.json")
 
 
@@ -20,19 +27,102 @@ def digest(text):
 
 
 def normalize_title(text):
-    return re.sub(r"[^\w\u4e00-\u9fff]", "", text or "").casefold()
+    return re.sub(r"[^\\w\\u4e00-\\u9fff]", "", text or "").casefold()
 
 
 def publish_date(text):
     patterns = [
-        r"20\d{2}[-年/.]\d{1,2}[-月/.]\d{1,2}",
-        r"20\d{2}年\d{1,2}月\d{1,2}日",
+        r"20\\d{2}[-年/.]\\d{1,2}[-月/.]\\d{1,2}",
+        r"20\\d{2}年\\d{1,2}月\\d{1,2}日",
     ]
     for pattern in patterns:
         match = re.search(pattern, text or "")
         if match:
             return match.group(0)
     return None
+
+
+def is_wechat_article(url):
+    try:
+        parsed = urlparse(url or "")
+        return parsed.scheme in ("http", "https") and parsed.netloc.lower() in {
+            "mp.weixin.qq.com", "weixin.qq.com"
+        } and (parsed.path.startswith("/s/") or parsed.path.startswith("/s"))
+    except ValueError:
+        return False
+
+
+def post_json(url, headers, payload, timeout):
+    return requests.post(url, headers=headers, json=payload, timeout=timeout)
+
+
+def fetch_article(url, headers, expected_title=None):
+    try:
+        resp = post_json(
+            "https://api.deepseek.com/v1/tools/fetch",
+            headers,
+            {"url": url},
+            90,
+        )
+        item = {"requested_url": url, "http_status": resp.status_code}
+        if not resp.ok:
+            item["error"] = resp.text[:1200]
+            return item
+        payload = resp.json()
+        content = payload.get("content") or ""
+        title = payload.get("title") or ""
+        title_match = bool(expected_title) and normalize_title(title) == normalize_title(expected_title)
+        item.update({
+            "response_keys": sorted(payload.keys()),
+            "returned_url": payload.get("url") or payload.get("source_url") or payload.get("final_url") or payload.get("canonical_url"),
+            "title": title,
+            "expected_search_title": expected_title,
+            "title_matches_search_result": title_match,
+            "content_length": len(content),
+            "content_sha256": digest(content),
+            "publish_date_detected": publish_date(content),
+            "content_excerpt": content[:3000],
+            "body_extracted": len(content.strip()) >= 300,
+            "identity_verified": title_match or (url == CONTROL_URL and normalize_title(title) == normalize_title(CONTROL_TITLE)),
+        })
+        return item
+    except requests.RequestException as exc:
+        return {"requested_url": url, "error": f"{type(exc).__name__}: {str(exc)[:500]}"}
+    except (ValueError, TypeError) as exc:
+        return {"requested_url": url, "error": f"Invalid API response: {type(exc).__name__}: {str(exc)[:500]}"}
+
+
+async def crawl_articles(urls):
+    from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
+
+    results = []
+    config = CrawlerRunConfig(
+        cache_mode=CacheMode.BYPASS,
+        check_robots_txt=True,
+        page_timeout=20000,
+    )
+    async with AsyncWebCrawler(config=BrowserConfig(headless=True)) as crawler:
+        for url in urls:
+            try:
+                result = await asyncio.wait_for(crawler.arun(url=url, config=config), timeout=30)
+                markdown = result.markdown
+                body = markdown if isinstance(markdown, str) else getattr(markdown, "raw_markdown", "")
+                body = body or ""
+                results.append({
+                    "requested_url": url,
+                    "success": bool(result.success),
+                    "http_status": result.status_code,
+                    "final_url": getattr(result, "redirected_url", None) or getattr(result, "url", url),
+                    "error": result.error_message,
+                    "content_length": len(body),
+                    "content_sha256": digest(body),
+                    "publish_date_detected": publish_date(body),
+                    "content_excerpt": body[:2000],
+                    "body_extracted": bool(result.success and len(body.strip()) >= 300),
+                })
+            except Exception as exc:
+                results.append({"requested_url": url, "success": False, "error": f"{type(exc).__name__}: {str(exc)[:700]}"})
+    return results
 
 
 def main():
@@ -43,143 +133,109 @@ def main():
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
-        "target_url": URL,
+        "control_article": {"url": CONTROL_URL, "confirmed_title": CONTROL_TITLE},
+        "search_queries": SEARCH_QUERIES,
         "tests": {},
-        "acceptance": {},
         "security": "API key is never written to the report or logs",
     }
 
-    # 1) Search: test whether DeepSeek's search index can discover this exact WeChat article.
-    search_queries = [
-        "site:mp.weixin.qq.com/s VokmCM2LC5ceUNuQPEgklQ",
-        '"VokmCM2LC5ceUNuQPEgklQ"',
-    ]
+    # Search the three recruitment domains and collect distinct public WeChat article URLs.
     search_rows = []
-    for query in search_queries:
+    candidates = []
+    seen_urls = {CONTROL_URL}
+    for query in SEARCH_QUERIES:
         try:
-            resp = requests.post(
+            resp = post_json(
                 "https://api.deepseek.com/v1/tools/search",
-                headers=headers,
-                json={"query": query, "count": 10, "need_content": True},
-                timeout=60,
+                headers,
+                {"query": query, "count": 10, "need_content": True},
+                60,
             )
-            item = {"query": query, "http_status": resp.status_code}
+            row = {"query": query, "http_status": resp.status_code}
             if resp.ok:
                 payload = resp.json()
                 results = payload.get("results", [])
-                item["result_count"] = len(results)
-                item["results"] = [
-                    {
-                        "title": x.get("title"),
-                        "url": x.get("url"),
-                        "date": x.get("date"),
-                        "authority": x.get("authority"),
-                        "content_length": len(x.get("content") or ""),
-                        "content_sha256": digest(x.get("content") or ""),
-                        "content_excerpt": (x.get("content") or x.get("summary") or "")[:1200],
-                    }
-                    for x in results
-                ]
+                row["result_count"] = len(results)
+                row["results"] = []
+                for result in results:
+                    url = result.get("url") or ""
+                    title = result.get("title") or ""
+                    row["results"].append({
+                        "title": title,
+                        "url": url,
+                        "date": result.get("date"),
+                        "authority": result.get("authority"),
+                        "content_length": len(result.get("content") or ""),
+                        "content_excerpt": (result.get("content") or result.get("summary") or "")[:800],
+                    })
+                    if is_wechat_article(url) and url not in seen_urls and len(candidates) < MAX_DISCOVERED_ARTICLES:
+                        seen_urls.add(url)
+                        candidates.append({"url": url, "search_title": title, "search_date": result.get("date"), "query": query})
             else:
-                item["error"] = resp.text[:1000]
-            search_rows.append(item)
+                row["error"] = resp.text[:1000]
+            search_rows.append(row)
         except requests.RequestException as exc:
             search_rows.append({"query": query, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
     report["tests"]["deepseek_search"] = search_rows
+    report["discovered_articles"] = candidates
 
-    # 2) Fetch: direct URL retrieval, independent from search indexing.
+    # Fetch the user-confirmed control article and up to five independently discovered articles.
+    articles_to_fetch = [{"url": CONTROL_URL, "search_title": CONTROL_TITLE, "is_control": True}] + [
+        {**candidate, "is_control": False} for candidate in candidates
+    ]
+    fetch_results = []
+    for article in articles_to_fetch:
+        fetched = fetch_article(article["url"], headers, article.get("search_title"))
+        fetched["is_control"] = article["is_control"]
+        fetched["search_query"] = article.get("query")
+        fetched["search_date"] = article.get("search_date")
+        fetch_results.append(fetched)
+    report["tests"]["deepseek_fetch"] = fetch_results
+
+    # Crawl4AI remains robots-aware; test the control and at most two discovered pages.
+    crawl_urls = [x["url"] for x in articles_to_fetch[:1 + MAX_CRAWL4AI_ARTICLES]]
     try:
-        resp = requests.post(
-            "https://api.deepseek.com/v1/tools/fetch",
-            headers=headers,
-            json={"url": URL},
-            timeout=90,
-        )
-        item = {"http_status": resp.status_code}
-        if resp.ok:
-            payload = resp.json()
-            content = payload.get("content") or ""
-            item.update({
-                "response_keys": sorted(payload.keys()),
-                "requested_url": URL,
-                "returned_url": payload.get("url") or payload.get("source_url") or payload.get("final_url") or payload.get("canonical_url"),
-                "title": payload.get("title"),
-                "content_length": len(content),
-                "content_sha256": digest(content),
-                "publish_date_detected": publish_date(content),
-                "content_excerpt": content[:5000],
-                "body_extracted": len(content.strip()) >= 300,
-            })
-        else:
-            item["error"] = resp.text[:1500]
-        report["tests"]["deepseek_fetch"] = item
-    except requests.RequestException as exc:
-        report["tests"]["deepseek_fetch"] = {"error": f"{type(exc).__name__}: {str(exc)[:500]}"}
-
-    # 3) Crawl4AI: same URL, same GitHub Actions network, robots check enabled.
-    async def crawl():
-        from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
-        config = CrawlerRunConfig(
-            cache_mode=CacheMode.BYPASS,
-            check_robots_txt=True,
-            page_timeout=45000,
-        )
-        async with AsyncWebCrawler(config=BrowserConfig(headless=True)) as crawler:
-            result = await asyncio.wait_for(crawler.arun(url=URL, config=config), timeout=70)
-            markdown = result.markdown
-            body = markdown if isinstance(markdown, str) else getattr(markdown, "raw_markdown", "")
-            body = body or ""
-            return {
-                "success": bool(result.success),
-                "http_status": result.status_code,
-                "final_url": getattr(result, "redirected_url", None) or getattr(result, "url", URL),
-                "error": result.error_message,
-                "content_length": len(body),
-                "content_sha256": digest(body),
-                "publish_date_detected": publish_date(body),
-                "content_excerpt": body[:5000],
-                "body_extracted": bool(result.success and len(body.strip()) >= 300),
-            }
-
-    try:
-        report["tests"]["crawl4ai"] = asyncio.run(crawl())
+        report["tests"]["crawl4ai"] = asyncio.run(crawl_articles(crawl_urls))
     except Exception as exc:
-        report["tests"]["crawl4ai"] = {"success": False, "error": f"{type(exc).__name__}: {str(exc)[:1000]}"}
+        report["tests"]["crawl4ai"] = [{"error": f"{type(exc).__name__}: {str(exc)[:1000]}"}]
 
-    search_found = any(
-        "mp.weixin.qq.com" in (r.get("url") or "") and "VokmCM2LC5ceUNuQPEgklQ" in (r.get("url") or "")
-        for row in search_rows for r in row.get("results", [])
-    )
-    fetch = report["tests"]["deepseek_fetch"]
-    crawl_result = report["tests"]["crawl4ai"]
-    returned_url = fetch.get("returned_url") or ""
-    fetch_identity_verified = ("VokmCM2LC5ceUNuQPEgklQ" in returned_url) or (normalize_title(fetch.get("title")) == normalize_title(EXPECTED_TITLE))
-    crawl_identity_verified = "VokmCM2LC5ceUNuQPEgklQ" in (crawl_result.get("final_url") or "")
-    fetch_pass = bool(fetch.get("body_extracted")) and fetch_identity_verified
-    crawl_pass = bool(crawl_result.get("body_extracted")) and crawl_identity_verified
+    control_fetch = fetch_results[0] if fetch_results else {}
+    discovered_fetches = fetch_results[1:]
+    verified_discovered = [x for x in discovered_fetches if x.get("body_extracted") and x.get("identity_verified")]
+    crawl_body_count = sum(bool(x.get("body_extracted")) for x in report["tests"]["crawl4ai"])
     report["acceptance"] = {
-        "deepseek_search_found_exact_article": search_found,
-        "deepseek_fetch_extracted_body": bool(fetch.get("body_extracted")),
-        "expected_title": EXPECTED_TITLE,
-        "deepseek_fetch_title_matches_confirmed_article": normalize_title(fetch.get("title")) == normalize_title(EXPECTED_TITLE),
-        "deepseek_fetch_identity_verified": fetch_identity_verified,
-        "deepseek_fetch_pass": fetch_pass,
-        "crawl4ai_extracted_body": bool(crawl_result.get("body_extracted")),
-        "crawl4ai_identity_verified": crawl_identity_verified,
-        "crawl4ai_pass": crawl_pass,
-        "at_least_one_method_extracted_body": bool(fetch.get("body_extracted") or crawl_result.get("body_extracted")),
-        "article_identity_verified": bool(fetch_pass or crawl_pass or search_found),
-        "title_extracted": bool(fetch.get("title") or crawl_result.get("body_extracted")),
-        "publish_date_extracted": bool(fetch.get("publish_date_detected") or crawl_result.get("publish_date_detected")),
-        "final_acceptance": "PASS" if (fetch_pass or crawl_pass) else "UNVERIFIED",
+        "control_article_body_extracted": bool(control_fetch.get("body_extracted")),
+        "control_article_title_matches_user_confirmation": bool(control_fetch.get("identity_verified")),
+        "search_queries_returned_results": sum(bool(x.get("result_count")) for x in search_rows),
+        "unique_wechat_articles_discovered": len(candidates),
+        "discovered_articles_fetched": len(discovered_fetches),
+        "discovered_articles_with_verified_body": len(verified_discovered),
+        "crawl4ai_articles_with_body": crawl_body_count,
+        "multi_article_test_pass": len(verified_discovered) >= 2,
+        "final_acceptance": "PASS" if len(verified_discovered) >= 2 else "PARTIAL" if control_fetch.get("body_extracted") else "FAILED",
     }
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
-        "deepseek_search": [{"status": x.get("http_status"), "count": x.get("result_count"), "error": x.get("error")} for x in search_rows],
-        "deepseek_fetch": {k: v for k, v in fetch.items() if k != "content_excerpt"},
-        "crawl4ai": {k: v for k, v in crawl_result.items() if k != "content_excerpt"},
+        "search": [{"status": x.get("http_status"), "count": x.get("result_count"), "error": x.get("error")} for x in search_rows],
+        "deepseek_fetch": [{
+            "url": x.get("requested_url"),
+            "status": x.get("http_status"),
+            "title": x.get("title"),
+            "body_length": x.get("content_length"),
+            "date": x.get("publish_date_detected"),
+            "identity_verified": x.get("identity_verified"),
+            "body_extracted": x.get("body_extracted"),
+            "error": x.get("error"),
+        } for x in fetch_results],
+        "crawl4ai": [{
+            "url": x.get("requested_url"),
+            "status": x.get("http_status"),
+            "body_length": x.get("content_length"),
+            "body_extracted": x.get("body_extracted"),
+            "error": x.get("error"),
+        } for x in report["tests"]["crawl4ai"]],
     }, ensure_ascii=False, indent=2))
 
 
