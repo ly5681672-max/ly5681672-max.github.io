@@ -1,0 +1,60 @@
+{
+  "reviewed_on": "2026-12-04",
+  "source_scope": "中国石油大学（华东）化学化工学院2021年就业工作总结；统计为集团/企业整体就业去向，不含个人姓名及具体二级单位归属。",
+  "source_url": "https://cce.upc.edu.cn/zszlwwhygdksbkhxhgxy/listm.htm",
+  "note": "毕业去向只用于发现目标企业，不等于当前招聘。岗位是否可投，必须单独核验招聘届别、学历、实际地点、岗位职责和报名状态。",
+  "entries": [
+    {
+      "id": "upc-chem-sinopec-2021",
+      "employer": "中国石油化工集团有限公司",
+      "count": 82,
+      "group": "soe",
+      "unit_id": "sinopec-guangzhou-engineering",
+      "priority": "S",
+      "fit": "石油化工与工业催化方向具备产业相关性。优先跟踪广州及周边研究院、技术中心的博士研发岗位；不能将集团就业人数归因于广州工程公司。",
+      "role_watch": "工业催化剂研发、反应机理与动力学、炼化技术开发、计算化学与AI辅助研发",
+      "job_status": "当前未发现已核实且适用于2029届的目标区域正式研发岗位。2027届广州工程岗位已过届别窗口，且工艺设计职责不等同计算催化研发。",
+      "source_url": "https://cce.upc.edu.cn/zszlwwhygdksbkhxhgxy/listm.htm",
+      "monitor_url": "https://job.sinopec.com/"
+    },
+    {
+      "id": "upc-chem-cnpc-2021",
+      "employer": "中国石油天然气集团有限公司",
+      "count": 23,
+      "group": "soe",
+      "unit_id": "cnpc-hqcec-guangdong",
+      "priority": "A",
+      "fit": "能源化工行业关联明确；优先寻找目标区域的石油化工研究院、炼化技术中心和集团所属研究单位的催化/反应工程/计算研发岗位。广东寰球广业为现有广州目标单位，但不能据集团统计推断具体校友去向。",
+      "role_watch": "催化剂研发、石油化工反应动力学、化工工艺技术开发、DFT/计算化学（以具体岗位为准）",
+      "job_status": "当前未核实目标七市内适用于2029届的具体博士研发空缺；集团级就业数据仅作为拓展线索。",
+      "source_url": "https://cce.upc.edu.cn/zszlwwhygdksbkhxhgxy/listm.htm",
+      "monitor_url": "https://zhaopin.cnpc.com.cn/"
+    },
+    {
+      "id": "upc-chem-cnooc-2021",
+      "employer": "中国海洋石油集团有限公司",
+      "count": 11,
+      "group": "soe",
+      "unit_id": "cnooc-huizhou-petrochemical",
+      "priority": "A",
+      "fit": "惠州及大湾区有炼化产业布局，现有惠州石化和中海壳牌目标单位值得跟踪。优先催化剂研发、产品开发、反应工程与计算研究；排除生产运行、海上平台岗位。",
+      "role_watch": "惠州石化研发/技术中心、CNOOC Shell催化剂产品开发、聚烯烃催化与聚合机理",
+      "job_status": "惠州石化2027届工艺类生产技术储备岗已于2026-10-31截止，且不是明确的科研研发岗位；中海壳牌既有聚烯烃催化剂岗位须重新核验2029届批次。",
+      "source_url": "https://cce.upc.edu.cn/zszlwwhygdksbkhxhgxy/listm.htm",
+      "monitor_url": "https://cnooc.zhaopin.com/"
+    },
+    {
+      "id": "upc-chem-wanhua-2021",
+      "employer": "万华化学集团股份有限公司",
+      "count": 21,
+      "group": "listed",
+      "unit_id": "wanhua-chemical",
+      "priority": "A",
+      "fit": "化工新材料研发与催化研究有相邻性；企业已布局深圳研发中心，值得作为区域目标单位。需要核实深圳团队的实际研究对象和岗位是否涉及热催化、DFT或智能材料研发。",
+      "role_watch": "深圳研发中心博士研发、计算化学/材料模拟、催化剂及新工艺研发",
+      "job_status": "2027届博士专项研发岗当前公告工作地点为烟台，届别不匹配；不作为当前可投岗位。深圳研发中心的2029届岗位尚未公布。",
+      "source_url": "https://cce.upc.edu.cn/zszlwwhygdksbkhxhgxy/listm.htm",
+      "monitor_url": "https://www.whchem.com/"
+    }
+  ]
+}
