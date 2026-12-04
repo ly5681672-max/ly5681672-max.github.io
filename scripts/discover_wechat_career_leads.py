@@ -33,6 +33,24 @@ QUERIES = [
     "site:mp.weixin.qq.com/s 东莞 惠州 佛山 研究院 新材料 研发 博士招聘",
     "site:mp.weixin.qq.com/s 广州 深圳 AI4S 计算材料 计算化学 DFT 招聘",
 ]
+# Discovery sources only; never extend the official verification allowlist.
+EXTRA_CHANNELS = {
+    "upc": ("upc.edu.cn",),
+    "universities": ("tju.edu.cn", "dlut.edu.cn", "scut.edu.cn", "sysu.edu.cn", "tsinghua.edu.cn", "pku.edu.cn", "cas.cn"),
+    "guopin": ("iguopin.com",),
+    "liepin": ("liepin.com",),
+    "boss": ("zhipin.com",),
+    "zhaopin": ("zhaopin.com",),
+    "51job": ("51job.com",),
+    "gaoxiaojob": ("gaoxiaojob.com",),
+    "yingjiesheng": ("yingjiesheng.com",),
+}
+EXTRA_QUERIES = [
+    (channel, f"site:{domain} 广州 深圳 东莞 惠州 佛山 中山 珠海 {topic} 招聘")
+    for channel, domains in EXTRA_CHANNELS.items()
+    for domain in domains
+    for topic in ("博士 催化 化工 研发 校招", "计算化学 DFT VASP AI4S 材料研发")
+]
 MAX_FETCH = 10
 TARGET_CITIES = ("广州", "深圳", "佛山", "东莞", "惠州", "中山", "珠海")
 ROLE_TERMS = (
@@ -312,7 +330,7 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
                 "title": official_title,
                 "summary": "",
                 "publisher": article.get("title") or "微信公众号招聘线索",
-                "publisher_domain": "mp.weixin.qq.com",
+                "publisher_domain": urlparse(article.get("url", "")).hostname or "",
                 "discovery_url": article.get("url", ""),
                 "official_notice_url": url,
                 "publication_date": "",
@@ -326,7 +344,7 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
             trace["existing_verifier_result"] = reason
             if verified:
                 verified.update({
-                    "discovery_channel": "wechat_deepseek",
+                    "discovery_channel": article.get("discovery_channel", "wechat") + "_deepseek",
                     "wechat_article_url": article.get("url", ""),
                     "wechat_article_title": article.get("title", ""),
                     "official_source_trace": "DeepSeek Search/Fetch -> existing verify_active_notice",
@@ -386,10 +404,10 @@ def main() -> int:
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "source": "DeepSeek Search + Fetch",
         "selection_policy": (
-            "Supplementary discovery only. Canonical WeChat /s/<hash> URLs are fetched; "
+            "Supplementary discovery across WeChat, university and recruitment portals; "
             "no lead is published as a confirmed vacancy."
         ),
-        "queries": QUERIES,
+        "queries": QUERIES + [q for _, q in EXTRA_QUERIES],
         "search_results": [],
         "articles": [],
         "target_region_leads": [],
@@ -407,8 +425,9 @@ def main() -> int:
         "Content-Type": "application/json",
     })
     candidates: dict[str, dict] = {}
-    for query in QUERIES:
-        row = {"query": query}
+    extra_candidates = {}
+    for channel, query in [("wechat", q) for q in QUERIES] + EXTRA_QUERIES:
+        row = {"query": query, "channel": channel}
         try:
             payload = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
             results = payload.get("results") or []
@@ -417,6 +436,15 @@ def main() -> int:
             row["canonical_wechat_urls"] = 0
             for item in results:
                 url = item.get("url") or ""
+                if channel != "wechat":
+                    parsed = urlparse(url)
+                    if parsed.scheme == "https" and host_matches(parsed.hostname or "", EXTRA_CHANNELS[channel]):
+                        extra_candidates.setdefault(url, {
+                            "url": url, "search_title": item.get("title") or "",
+                            "search_date": item.get("date") or "", "search_query": query,
+                            "discovery_channel": channel,
+                        })
+                    continue
                 if not is_canonical_wechat_url(url):
                     continue
                 row["canonical_wechat_urls"] += 1
@@ -445,6 +473,14 @@ def main() -> int:
     for candidate in selected:
         report["articles"].append(fetch_article(session, candidate))
 
+    # Reserve a separate fetch budget per channel so WeChat coverage is unchanged.
+    for channel in EXTRA_CHANNELS:
+        pool = [x for x in extra_candidates.values() if x["discovery_channel"] == channel]
+        for candidate in sorted(pool, key=score, reverse=True)[:3]:
+            article = fetch_article(session, candidate)
+            article["discovery_channel"] = channel
+            report["articles"].append(article)
+    report["extra_channel_candidates"] = len(extra_candidates)
     report["target_region_leads"] = [
         item for item in report["articles"]
         if item.get("body_extracted") and item.get("identity_verified")
@@ -472,6 +508,8 @@ def main() -> int:
     report["acceptance"] = {
         "search_queries_succeeded": sum(bool(x.get("http_status") == 200) for x in report["search_results"]),
         "unique_canonical_articles_discovered": len(candidates),
+        "extra_channel_candidates": len(extra_candidates),
+        "channel_search_success": {channel: sum(x.get("http_status") == 200 and x.get("channel") == channel for x in report["search_results"]) for channel in ["wechat", *EXTRA_CHANNELS]},
         "articles_fetched": len(report["articles"]),
         "readable_identity_verified_articles": sum(
             bool(x.get("body_extracted") and x.get("identity_verified")) for x in report["articles"]
@@ -500,6 +538,7 @@ def main() -> int:
             "error": x.get("error"),
         } for x in report.get("official_source_traces", [])],
         "articles": [{
+            "discovery_channel": x.get("discovery_channel", "wechat"),
             "title": x.get("title"),
             "url": x.get("url"),
             "body_length": x.get("body_length"),
