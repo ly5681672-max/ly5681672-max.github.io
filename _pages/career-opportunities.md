@@ -11,6 +11,29 @@ nav_order: 4.5
 
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
+<section class="career-employer-section" id="career-alumni-destinations">
+<h2>校友就业去向反向拓展 · 化学化工学院</h2>
+<p>依据学院公开的2021年就业工作总结建立企业目标线索。人数为集团/企业层级统计，不代表具体子公司、研究院或岗位；用于发现值得跟踪的雇主，不代表当前存在可投空缺。</p>
+{% assign alumni = site.data.career_alumni_employers.entries %}
+<div class="career-decision-summary">
+{% for item in alumni %}
+  <div><strong>{{ item.count }}</strong><span>{{ item.employer | escape }}</span><small>{{ item.priority }}级 · 学院2021届就业去向</small></div>
+{% endfor %}
+</div>
+{% for item in alumni %}
+{% assign unit = site.data.career_target_units.units | where: "id", item.unit_id | first %}
+<article class="career-job-card" id="alumni-{{ item.id | escape }}">
+<h4>{{ item.priority }}级 · {{ item.employer | escape }}</h4>
+<p><strong>对应目标单位：</strong>{{ unit.name | default: "集团下属目标单位待进一步核实" | escape }} · {{ unit.location | escape }}</p>
+<p><strong>建议跟踪岗位：</strong>{{ item.role_watch | escape }}</p>
+<p>{{ item.fit | escape }}</p>
+<p><strong>当前招聘判断：</strong>{{ item.job_status | escape }}</p>
+<p><a href="{{ item.source_url | escape }}">学院就业来源 →</a> · <a href="{{ item.monitor_url | escape }}">招聘监测入口 →</a></p>
+</article>
+{% endfor %}
+<p class="career-jobs-meta">数据来源：<a href="{{ site.data.career_alumni_employers.source_url | escape }}">中国石油大学（华东）化学化工学院官方招生专栏（含《化学化工学院2021年就业工作总结》）</a>。集团级统计不可直接归因至所列二级单位。</p>
+</section>
+
 <section class="career-employer-section" id="career-featured-watch">
 <h2>重点关注 · 高价值岗位</h2>
 <p>按研究方向和方法能力分组。专业匹配不等于当前在招；报名状态、学历资格及用工性质以招聘原文复核为准。未核实岗位不计入“已核验在招”。</p>
