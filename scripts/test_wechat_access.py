@@ -141,8 +141,7 @@ def main():
 
     # Search the three recruitment domains and collect distinct public WeChat article URLs.
     search_rows = []
-    candidates = []
-    seen_urls = {CONTROL_URL}
+    candidate_pool = {}
     for query in SEARCH_QUERIES:
         try:
             resp = post_json(
@@ -168,15 +167,32 @@ def main():
                         "content_length": len(result.get("content") or ""),
                         "content_excerpt": (result.get("content") or result.get("summary") or "")[:800],
                     })
-                    if is_wechat_article(url) and url not in seen_urls and len(candidates) < MAX_DISCOVERED_ARTICLES:
-                        seen_urls.add(url)
-                        candidates.append({"url": url, "search_title": title, "search_date": result.get("date"), "query": query})
+                    if is_wechat_article(url) and url != CONTROL_URL:
+                        canonical_url = url.replace("http://mp.weixin.qq.com/", "https://mp.weixin.qq.com/")
+                        existing = candidate_pool.get(canonical_url)
+                        candidate = {"url": canonical_url, "search_title": title, "search_date": result.get("date"), "query": query}
+                        if existing is None or len(title) > len(existing.get("search_title", "")):
+                            candidate_pool[canonical_url] = candidate
             else:
                 row["error"] = resp.text[:1000]
             search_rows.append(row)
         except requests.RequestException as exc:
             search_rows.append({"query": query, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
     report["tests"]["deepseek_search"] = search_rows
+
+    # Prefer canonical /s/<hash> URLs, job-relevant titles, and newer indexed posts.
+    relevance_terms = ("招聘", "诚聘", "人才", "研发", "研究院", "催化剂", "材料", "化工", "计算", "人工智能", "博士")
+    candidates = list(candidate_pool.values())
+    def candidate_score(item):
+        title = item.get("search_title") or ""
+        url = item.get("url") or ""
+        clean_slug = bool(re.fullmatch(r"/s/[A-Za-z0-9_-]+", urlparse(url).path))
+        relevance = sum(term in title for term in relevance_terms)
+        employment = any(term in title for term in ("招聘", "诚聘", "人才招聘", "招聘启事", "招聘公告"))
+        date = item.get("search_date") or ""
+        return (int(clean_slug), int(employment), relevance, date)
+    candidates.sort(key=candidate_score, reverse=True)
+    candidates = candidates[:MAX_DISCOVERED_ARTICLES]
     report["discovered_articles"] = candidates
 
     # Fetch the user-confirmed control article and up to five independently discovered articles.
