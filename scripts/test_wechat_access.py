@@ -32,17 +32,18 @@ def normalize_title(text):
     return re.sub(r"[^\w\u4e00-\u9fff]", "", text or "").casefold()
 
 
-def publish_date(text):
+def explicit_publish_date(text):
+    # Do not mistake application deadlines, event dates, or historical dates
+    # mentioned in article body for the article's publication date.
     patterns = [
-        r"20\d{2}[-年/.]\d{1,2}[-月/.]\d{1,2}",
-        r"20\d{2}年\d{1,2}月\d{1,2}日",
+        r"(?:发布时间|发布日期|发布于|文章发布(?:时间)?|推送时间)\\s*[:：]?\\s*(20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?)",
+        r"(20\\d{2}[年./-]\\d{1,2}[月./-]\\d{1,2}日?)\\s*(?:发布|推送)",
     ]
     for pattern in patterns:
         match = re.search(pattern, text or "")
         if match:
-            return match.group(0)
+            return match.group(1)
     return None
-
 
 def is_wechat_article(url):
     try:
