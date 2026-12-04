@@ -7,7 +7,7 @@ nav: false
 nav_order: 3.5
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=numbered-headings-20261204">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-dashboard-20261204">
 
 <div class="clearfix academic-knowledge career-planning" markdown="1">
 
@@ -16,6 +16,90 @@ nav_order: 3.5
 {% assign priority_leads = leads | where: "review_track", "investigate" | where: "professional_fit_verified", true | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" %}
 {% assign pending_leads = leads | where: "review_track", "pending_scope" %}
 {% assign consideration_leads = leads | where: "consideration_eligible", true %}
+{% assign feed = site.data.career_job_updates %}
+{% assign evidence = site.data.career_recruitment_plans.position_evidence %}
+{% assign units = site.data.career_target_units.units %}
+{% assign counselor = site.data.career_counselor_jobs %}
+<section class="career-home-dashboard" id="career-dashboard" aria-labelledby="career-dashboard-title">
+  <div class="career-home-heading">
+    <div>
+      <p class="career-decision-kicker">CAREER INTELLIGENCE CENTER · 2026—2029</p>
+      <h2 id="career-dashboard-title">职业发展总览</h2>
+      <p class="career-home-subtitle">招聘机会、目标单位、投递时间与面试准备集中管理。</p>
+    </div>
+    <p class="career-home-updated">招聘数据更新：{% if feed.generated_at %}{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC{% else %}等待更新{% endif %}</p>
+  </div>
+
+  <div class="career-home-metrics" aria-label="职业规划关键数据">
+    <a class="career-home-metric" href="/career-opportunities/#career-match">
+      <span class="career-home-metric-label">已核实在招</span>
+      <strong>{{ feed.jobs.size | default: 0 }}</strong>
+      <small>仅统计公告核验后的在招岗位</small>
+    </a>
+    <a class="career-home-metric" href="/career-opportunities/#career-consideration">
+      <span class="career-home-metric-label">岗位证据线索</span>
+      <strong>{{ evidence.size }}</strong>
+      <small>招聘计划或岗位需求线索，不等于在招</small>
+    </a>
+    <a class="career-home-metric" href="/career-opportunities/#career-institutes">
+      <span class="career-home-metric-label">目标单位</span>
+      <strong>{{ units.size }}</strong>
+      <small>持续跟踪，不代表当前存在空缺</small>
+    </a>
+    <a class="career-home-metric" href="#career-counselor">
+      <span class="career-home-metric-label">高校跟踪名单</span>
+      <strong>{{ counselor.target_institutions.size }}</strong>
+      <small>辅导员及学生工作岗位目标高校</small>
+    </a>
+  </div>
+
+  <div class="career-home-section-heading">
+    <h3>两条就业主线</h3>
+    <span>独立筛选、分别评估</span>
+  </div>
+  <div class="career-home-pathways">
+    <a class="career-home-pathway" href="/career-opportunities/#career-match">
+      <span class="career-home-pathway-index">01</span>
+      <span class="career-home-pathway-content">
+        <strong>央国企科研研发</strong>
+        <small>热催化 · 催化剂计算设计 · DFT · 微观动力学 · AI for Catalysis</small>
+      </span>
+      <span class="career-home-pathway-link">查看岗位 →</span>
+    </a>
+    <a class="career-home-pathway" href="#career-counselor">
+      <span class="career-home-pathway-index">02</span>
+      <span class="career-home-pathway-content">
+        <strong>高校辅导员与学生工作</strong>
+        <small>2029届博士 · 中共党员 · 学生干部经历 · 广州/深圳优先</small>
+      </span>
+      <span class="career-home-pathway-link">查看岗位 →</span>
+    </a>
+  </div>
+
+  <div class="career-home-section-heading">
+    <h3>功能导航</h3>
+    <span>按求职任务快速进入</span>
+  </div>
+  <nav class="career-home-navigation" aria-label="职业发展功能导航">
+    <a href="/career-opportunities/#career-match"><strong>精准招聘岗位</strong><small>筛选、匹配与官方公告</small></a>
+    <a href="/career-opportunities/#career-featured-watch"><strong>重点岗位与企业动态</strong><small>目标单位及招聘线索</small></a>
+    <a href="/career-opportunities/#career-application-calendar"><strong>年度投递日历</strong><small>历年批次与招聘时间</small></a>
+    <a href="#career-interview"><strong>面试知识库</strong><small>真实面经、企业专项、专业知识</small></a>
+    <a href="#career-selection-standard"><strong>职业定位与筛选标准</strong><small>个人条件及最高招聘标准</small></a>
+    <a href="/career-opportunities/#career-weekly-review"><strong>招聘调研记录</strong><small>每周调研与更新依据</small></a>
+  </nav>
+
+  <div class="career-home-action">
+    <strong>当前招聘状态</strong>
+    {% if feed.jobs.size > 0 %}
+    <span>当前有 {{ feed.jobs.size }} 条公告通过招聘状态核验；请进入岗位清单查看资格和截止日期。</span>
+    {% else %}
+    <span>当前没有已核实且报名期内的专业匹配岗位。已有 {{ evidence.size }} 条岗位需求证据线索，仍需逐条核对招聘批次、资格和报名状态；不将线索当作可投岗位。</span>
+    {% endif %}
+    <a href="/career-opportunities/#career-match">查看岗位核验结果 →</a>
+  </div>
+</section>
+
 <section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
   <p class="career-decision-kicker">择业定位</p>
   <h2 id="career-decision-title">工业热催化 · 催化剂计算设计与智能研发</h2>
