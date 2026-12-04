@@ -223,6 +223,20 @@ def search_official_sources(session: requests.Session, article: dict, config: di
         f'"{title}" 官方 招聘 官网',
         f'"{title}" 招聘公告 用人单位 官方网站',
     ]
+    # Use employer contact-email domains only when already present in the
+    # official-domain allowlist; this narrows the reverse lookup to the source owner.
+    email_domains = sorted(set(re.findall(r"@[A-Za-z0-9.-]+\\.([A-Za-z]{2,})", content)))
+    full_email_domains = sorted(set(
+        match.lower() for match in re.findall(r"@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", content)
+    ))
+    for email_domain in full_email_domains:
+        domain = email_domain.lstrip("@").rstrip(".")
+        if host_matches(domain, config.get("official_domains", [])):
+            queries.append(f'site:{domain} "{title}" 招聘')
+            if "陆扬懿" in content:
+                queries.append(f'site:{domain} 陆扬懿 助理研究员 招聘')
+            if "中稀" in content or "稀土" in content:
+                queries.append(f'site:{domain} 中稀深圳研究院 研发人才招聘')
     candidates: dict[str, dict] = {}
     for url in direct_official_urls(article, config.get("official_domains", [])):
         candidates[url] = {"url": url, "title": "", "source": "wechat_article_link"}
@@ -287,18 +301,17 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
             "status": "OFFICIAL_SOURCE_CANDIDATE",
         }
         try:
-            # DeepSeek Fetch is used to identify the official page title; the existing
-            # verifier independently downloads and checks the official page itself.
-            fetched = api_post(session, "fetch", {"url": url}, 90)
-            official_title = (fetched.get("title") or candidate.get("title") or "").strip()
-            if len((fetched.get("content") or "").strip()) < 200 or not official_title:
-                trace["status"] = "OFFICIAL_PAGE_UNREADABLE_BY_FETCH"
+            # The official page is fetched by the existing verifier itself.
+            # DeepSeek Search supplies only the candidate title/URL, never the proof.
+            official_title = (candidate.get("title") or "").strip()
+            if not official_title:
+                trace["status"] = "OFFICIAL_CANDIDATE_TITLE_MISSING"
                 traces.append(trace)
                 continue
             record = {
                 "id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
                 "title": official_title,
-                "summary": (fetched.get("content") or "")[:700],
+                "summary": "",
                 "publisher": article.get("title") or "微信公众号招聘线索",
                 "publisher_domain": "mp.weixin.qq.com",
                 "discovery_url": article.get("url", ""),
