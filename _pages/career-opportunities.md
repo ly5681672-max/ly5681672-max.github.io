@@ -12,19 +12,31 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <section class="career-employer-section" id="career-featured-watch">
-<h2>重点关注 · 高价值岗位线索</h2>
-<p>优先跟踪正式就业；专业匹配不等于当前在招。以下不计入已核验在招统计。</p>
-{% assign featured = site.data.career_featured_watch.entries | sort: "rank" %}
-{% for item in featured %}
+<h2>重点关注 · 高价值岗位</h2>
+<p>按研究方向和方法能力分组。专业匹配不等于当前在招；报名状态、学历资格及用工性质以招聘原文复核为准。未核实岗位不计入“已核验在招”。</p>
+{% assign featured = site.data.career_featured_watch.entries %}
+<h3>一、催化与反应工程｜研究方向直接匹配</h3>
+<p>优先关注热催化、催化剂开发、聚合机理及反应工程岗位。</p>
+{% for item in featured %}{% if item.match_type == "catalysis_direct" %}
 {% assign unit = site.data.career_target_units.units | where: "id", item.unit_id | first %}
 <article class="career-job-card" id="featured-{{ item.unit_id | escape }}">
-<h3>{{ item.rank }}. {{ unit.name | default: item.unit_id | escape }}</h3>
-<p><strong>{{ item.position | escape }}</strong> · {{ unit.location | escape }}</p>
-<p>{{ item.fit | escape }}</p>
-<p><strong>核验状态：</strong>{{ item.verification | escape }}</p>
-<p><a href="{{ item.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ item.reviewed_on }}</p>
+<h4>{{ item.priority }}级 · {{ unit.name | default: item.unit_id | escape }}</h4>
+<p><strong>{{ item.position | escape }}</strong> · {{ unit.location | escape }}</p><p>{{ item.fit | escape }}</p>
+<p><strong>核验状态：</strong>{{ item.verification | escape }}</p><p><a href="{{ item.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ item.reviewed_on }}</p>
 </article>
-{% endfor %}
+{% endif %}{% endfor %}
+<h3>二、计算材料与AI模拟｜核心方法直接匹配</h3>
+<p>研究对象可能不同于催化，但DFT、VASP、Python、高通量计算、机器学习或多尺度模拟具有迁移价值。</p>
+{% for item in featured %}{% if item.match_type == "computation_direct" %}
+{% assign unit = site.data.career_target_units.units | where: "id", item.unit_id | first %}
+<article class="career-job-card" id="featured-{{ item.unit_id | escape }}">
+<h4>{{ item.priority }}级 · {{ unit.name | default: item.unit_id | escape }}</h4>
+<p><strong>{{ item.position | escape }}</strong> · {{ unit.location | escape }}</p><p>{{ item.fit | escape }}</p>
+<p><strong>核验状态：</strong>{{ item.verification | escape }}</p><p><a href="{{ item.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ item.reviewed_on }}</p>
+</article>
+{% endif %}{% endfor %}
+<h3>三、能力可迁移｜条件性关注</h3>
+<p>仅在具体岗位职责、博士资格和研发自主性核实后考虑，不与直接匹配岗位混排。</p>
 </section>
 
 <div class="career-jobs-summary">
