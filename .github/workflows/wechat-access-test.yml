@@ -1,0 +1,45 @@
+name: WeChat article access benchmark
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/test_wechat_access.py"
+      - ".github/workflows/wechat-access-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wechat-access-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate test script
+        run: python -m py_compile scripts/test_wechat_access.py
+      - name: Install Crawl4AI and browser
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install requests crawl4ai==0.9.6
+          python -m playwright install --with-deps chromium
+      - name: Test DeepSeek Search, Fetch and Crawl4AI
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: python scripts/test_wechat_access.py
+      - name: Upload raw benchmark evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wechat-access-benchmark
+          path: wechat-access-test-report.json
+          if-no-files-found: warn
+          retention-days: 14
