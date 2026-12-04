@@ -225,7 +225,6 @@ def search_official_sources(session: requests.Session, article: dict, config: di
     ]
     # Use employer contact-email domains only when already present in the
     # official-domain allowlist; this narrows the reverse lookup to the source owner.
-    email_domains = sorted(set(re.findall(r"@[A-Za-z0-9.-]+\\.([A-Za-z]{2,})", content)))
     full_email_domains = sorted(set(
         match.lower() for match in re.findall(r"@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", content)
     ))
