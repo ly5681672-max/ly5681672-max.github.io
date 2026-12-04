@@ -18,6 +18,39 @@ class WeChatCareerDiscoveryTests(unittest.TestCase):
         self.assertTrue(mod.host_matches("job.sinopec.com", ["sinopec.com"]))
         self.assertFalse(mod.host_matches("sinopec.com.evil.example", ["sinopec.com"]))
 
+    def test_article_employer_matches_curated_legal_entity_alias(self):
+        config = {
+            "official_domains": ["regcc.cn", "szbl.ac.cn"],
+            "employer_groups": [{
+                "id": "soe",
+                "title": "每日央国企岗位动态",
+                "domains": ["regcc.cn"],
+                "companies": [{
+                    "name": "中稀（深圳）研究院有限公司（中国稀土集团所属）",
+                    "domains": ["regcc.cn"],
+                }],
+            }],
+        }
+        article = {
+            "title": "中稀研究院全球诚聘科技创新领军人才",
+            "content": "用人单位：中稀（深圳）研究院有限公司，工作地点深圳。",
+        }
+        matches = mod.article_expected_employers(article, config)
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["name"], "中稀（深圳）研究院有限公司")
+        self.assertEqual(matches[0]["domains"], ["regcc.cn"])
+
+    def test_unmatched_article_does_not_infer_an_employer(self):
+        config = {
+            "official_domains": ["regcc.cn"],
+            "employer_groups": [{
+                "id": "soe", "title": "每日央国企岗位动态",
+                "domains": ["regcc.cn"], "companies": [],
+            }],
+        }
+        article = {"title": "博士研发招聘", "content": "广州某研究院招聘博士。"}
+        self.assertEqual(mod.article_expected_employers(article, config), [])
+
     def test_direct_links_must_be_https_and_allowlisted(self):
         article = {
             "content": (
