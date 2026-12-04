@@ -1,0 +1,67 @@
+{
+  "entries": [
+    {
+      "unit_id": "cnooc-shell-huizhou-epoxidation",
+      "rank": 1,
+      "position": "产品开发工程师（聚烯烃催化剂／聚合机理）",
+      "fit": "方向高度相关；聚合与环氧化不同，DFT及动力学可迁移；环氧化装置仅为未来观察",
+      "verification": "仓库记录有2026/2027届校招简章；本轮原PDF未能读取，当前报名状态待核实，不计在招",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://chem.lzu.edu.cn/ueditor/php/upload/file/20261019/1792394272479934.pdf"
+    },
+    {
+      "unit_id": "cas-dimst-dongguan",
+      "rank": 2,
+      "position": "材料数据中心副研究员",
+      "fit": "方法高度相关；科研机构优先",
+      "verification": "既有公告记录称接受应届博士；本轮原文无法访问，聘用及报名待核实",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=587803003"
+    },
+    {
+      "unit_id": "sslab-catalysis-informatics",
+      "rank": 3,
+      "position": "数据驱动材料研究组副研究员",
+      "fit": "方法相关；电催化边界待核实",
+      "verification": "官网列出副研究员招聘；学历、应届资格、聘用性质及非电催化任务待确认",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://frontbasic.sslab.org.cn/dmsrg/join/"
+    },
+    {
+      "unit_id": "nscc-shenzhen",
+      "rank": 4,
+      "position": "高性能计算部助理研究员／副研究员／研究员",
+      "fit": "计算化学、材料模拟明确对口；非博士后研究员序列，优先助理研究员",
+      "verification": "官网确认岗位；招聘简章列全年招聘。具体名额、应届资格及聘用形式须确认；研究员要求学术影响力及团队能力",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://nsccsz.cn/nsccsz2024/cpyc2024/cpyc2024.shtml"
+    },
+    {
+      "unit_id": "huasuan-shenzhen-dft",
+      "rank": 5,
+      "position": "高级模拟仿真计算（DFT）",
+      "fit": "方法高度相关；客户计算服务而非自主催化研发",
+      "verification": "官网明确博士、全职或兼职；应届资格及当前受理待确认",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html"
+    },
+    {
+      "unit_id": "huajucaizhi-shenzhen-ai-materials",
+      "rank": 6,
+      "position": "AI材料高级工程师",
+      "fit": "方法相关；高分子材料及机器学习力场",
+      "verification": "既有招聘记录称接受匹配应届博士；本轮原文无法访问，报名及聘用待核实",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://m.zhipin.com/job_detail/25adf5c15e3acac10nB70t6_GFVQ.html"
+    },
+    {
+      "unit_id": "tcl-csot-computational-chemistry",
+      "rank": 7,
+      "position": "研究科学家－计算化学（优先深圳）",
+      "fit": "方法相关，显示材料非催化；深圳经验不限为既有线索",
+      "verification": "第三方列表本轮无法读取；具体JD、应届资格及报名状态待核实",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://www.liepin.com/city-guangdong/zpjshxi6m5c/"
+    }
+  ]
+}
