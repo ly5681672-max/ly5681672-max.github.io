@@ -39,6 +39,13 @@ class WeChatCareerDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["name"], "中稀（深圳）研究院有限公司")
         self.assertEqual(matches[0]["domains"], ["regcc.cn"])
+        short_article = {
+            "title": "中稀研究院全球诚聘科技创新领军人才",
+            "content": "中稀研究院招聘科技创新人才，工作地点深圳。",
+        }
+        short_matches = mod.article_expected_employers(short_article, config)
+        self.assertEqual(len(short_matches), 1)
+        self.assertEqual(short_matches[0]["domains"], ["regcc.cn"])
 
     def test_unmatched_article_does_not_infer_an_employer(self):
         config = {

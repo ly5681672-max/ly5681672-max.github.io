@@ -275,7 +275,9 @@ def article_expected_employers(article: dict, config: dict) -> list[dict]:
             name = company.get("name", "")
             # Remove trailing ownership annotations, retaining the legal entity name.
             legal_name = re.sub(r"[（(]中国[^）)]*所属[）)]$", "", name).strip()
-            aliases = [name, legal_name]
+            short_name = re.sub(r"[（(][^）)]*[）)]", "", legal_name)
+            short_name = re.sub(r"(?:股份)?有限公司$", "", short_name).strip()
+            aliases = [name, legal_name, short_name]
             if any(alias and normalized(alias) in article_text for alias in aliases):
                 domains = [d for d in company.get("domains", [])
                            if host_matches(d, config.get("official_domains", []))]
@@ -411,9 +413,12 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
                 # recruitment pages without a title in the article's URL text.
                 # Fetch the allowlisted page title first, then let the original
                 # verifier independently fetch and validate the page body.
-                fetched = api_post(session, "fetch", {"url": url}, 90)
-                official_title = (fetched.get("title") or "").strip()
-                trace["deepseek_fetched_title"] = official_title
+                # Use the existing official-page reader for the title fallback;
+                # the same page will then be independently checked again by
+                # verify_active_notice, avoiding a second external parser/API.
+                _, fetched_heading, _ = verifier.fetch_official_notice(url, config)
+                official_title = (fetched_heading or "").strip()
+                trace["official_page_fetched_for_title"] = bool(official_title)
                 if not official_title:
                     trace["status"] = "OFFICIAL_CANDIDATE_TITLE_MISSING"
                     traces.append(trace)
