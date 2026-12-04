@@ -20,8 +20,8 @@ def digest(text):
 
 def publish_date(text):
     patterns = [
-        r"20\\d{2}[-年/.]\\d{1,2}[-月/.]\\d{1,2}",
-        r"20\\d{2}年\\d{1,2}月\\d{1,2}日",
+        r"20\d{2}[-年/.]\d{1,2}[-月/.]\d{1,2}",
+        r"20\d{2}年\d{1,2}月\d{1,2}日",
     ]
     for pattern in patterns:
         match = re.search(pattern, text or "")
@@ -153,7 +153,7 @@ def main():
         "publish_date_extracted": bool(fetch.get("publish_date_detected") or crawl_result.get("publish_date_detected")),
         "final_acceptance": "PASS" if (fetch.get("body_extracted") or crawl_result.get("body_extracted")) else "NOT_PASSED",
     }
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
