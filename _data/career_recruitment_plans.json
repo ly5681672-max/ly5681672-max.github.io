@@ -15,9 +15,7 @@
       "source_label": "广东工业大学就业指导中心发布的企业招聘简章",
       "evidence_url": "https://career.gdut.edu.cn/campus/view/id/1021176",
       "monitor_url": "https://job.sinopec.com/",
-      "markers": [
-        "中国石化"
-      ],
+      "markers": ["中国石化"],
       "next_action": "跟踪中国石化招聘平台广州石化新批次，旧公告不可投递",
       "research_priority": 2
     },
@@ -34,9 +32,7 @@
       "source_label": "四川大学就业指导中心企业招聘资料；天津大学就业指导中心2026-10-15宣讲记录",
       "evidence_url": "https://jy.scu.edu.cn/index/index/employjobdetail.html?data=MDAwMDAwMDAwMJG6n3_Ed6imi4qQtLh5eZmK0dSqypzddricp9CWi5qikaeWacSdqLqGfaK2w4iil5C4zNbGiL-E",
       "monitor_url": "https://job.sinopec.com/",
-      "markers": [
-        "中国石化"
-      ],
+      "markers": ["中国石化"],
       "next_action": "关注官方补录及新批次；不将旧招聘简章作为在招入口",
       "research_priority": 2
     },
@@ -53,9 +49,7 @@
       "source_label": "中国中化招聘系统岗位索引；详情页需JavaScript",
       "evidence_url": "https://wecruit.hotjob.cn/SU610b91ee0dcad4106ff11c21/pb/posDetail.html?postId=6aa352e242efacd5904b9b79&postType=campus",
       "monitor_url": "https://sinochem.hotjob.cn/SU610b91ee0dcad4106ff11c21/pb/school.html?workPlaceCode=0%2F4%2F396",
-      "markers": [
-        "广州合成材料研究院"
-      ],
+      "markers": ["广州合成材料研究院"],
       "next_action": "人工打开集团招聘系统核对博士岗位和投递状态",
       "research_priority": 1
     },
@@ -72,10 +66,7 @@
       "source_label": "巴斯夫中国官网成长毕业生计划",
       "evidence_url": "https://www.basf.com/cn/zh/careers/graduates/grow-program",
       "monitor_url": "https://www.basf.com/cn/zh/careers/graduates/grow-program",
-      "markers": [
-        "成长",
-        "毕业生"
-      ],
+      "markers": ["成长", "毕业生"],
       "next_action": "关注新发布的广州研发岗位及博士适用的校招项目",
       "research_priority": 1
     },
@@ -92,10 +83,7 @@
       "source_label": "赢创中国区官方职业页面",
       "evidence_url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
       "monitor_url": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
-      "markers": [
-        "fresh graduates",
-        "research"
-      ],
+      "markers": ["fresh graduates", "research"],
       "next_action": "跟踪中国区研发及应届生岗位，要求工作地点明确为广州",
       "research_priority": 2
     },
@@ -112,10 +100,7 @@
       "source_label": "科莱恩官网学生与毕业生栏目",
       "evidence_url": "https://www.clariant.com/zh-CN/Careers/Students-and-Graduates/Students-Graduates",
       "monitor_url": "https://www.clariant.com/zh-CN/Careers/Students-and-Graduates/Students-Graduates",
-      "markers": [
-        "毕业生",
-        "实习"
-      ],
+      "markers": ["毕业生", "实习"],
       "next_action": "关注中国区广州地点的博士研发或毕业生职位",
       "research_priority": 2
     },
@@ -132,10 +117,7 @@
       "source_label": "天津大学就业指导中心：天赐材料2027届秋季校园招聘",
       "evidence_url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
       "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
-      "markers": [
-        "天赐",
-        "博士"
-      ],
+      "markers": ["天赐", "博士"],
       "next_action": "已定位企业招聘系统中的研发/工艺博士岗位索引；人工核对当前广州岗位是否开放后再进入在招清单。",
       "research_priority": 1
     },
@@ -152,9 +134,7 @@
       "source_label": "新疆大学就业服务网2027届校招简章；西安电子科技大学就业信息网",
       "evidence_url": "https://job.xju.edu.cn/Web/Employ/NetEmployDetails?5QaYUBfJklYdjL65fzklQQa9a3c135fcThP1PNmyfIw=.shtml",
       "monitor_url": "https://www.cnlushan.com/",
-      "markers": [
-        "鹿山"
-      ],
+      "markers": ["鹿山"],
       "next_action": "企业官网为常设观察入口；具体博士岗位、招聘计划新批次及截止时间需向企业正式招聘渠道核实。",
       "research_priority": 1
     },
@@ -171,10 +151,7 @@
       "source_label": "中国电研官网招聘栏目（链接至公众号原文）；四川农业大学研究生院、华中科技大学就业网",
       "evidence_url": "https://www.cei1958.com/zxzx/zpxx/",
       "monitor_url": "https://www.cei1958.com/zxzx/zpxx/",
-      "markers": [
-        "2027届",
-        "校园招聘"
-      ],
+      "markers": ["2027届", "校园招聘"],
       "next_action": "跟踪官网招聘栏目及其公众号新文章；不将既有批次当作在招",
       "research_priority": 1
     },
@@ -191,9 +168,7 @@
       "source_label": "吉林大学就业网宝洁2027秋季校园招聘；宝洁官网职业页面",
       "evidence_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=a6b6867e08ea4799ac731d31481cc61d",
       "monitor_url": "https://careers.pg.com.cn/cn/zh/recent-grads",
-      "markers": [
-        "校园招聘"
-      ],
+      "markers": ["校园招聘"],
       "next_action": "通过宝洁招聘公众号与中国区招聘官网跟踪广州研发补招",
       "research_priority": 1
     },
@@ -210,9 +185,7 @@
       "source_label": "吉林大学就业网蓝月亮2027届博士招聘；企业官方招聘入口",
       "evidence_url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=e0d5ece60f544f46958aeba7ee2a2669",
       "monitor_url": "https://career.bluemoon.com.cn/campus",
-      "markers": [
-        "蓝月亮"
-      ],
+      "markers": ["蓝月亮"],
       "next_action": "通过蓝月亮校园招聘公众号和官方系统确认广州博士岗位状态",
       "research_priority": 1
     },
@@ -229,9 +202,7 @@
       "source_label": "南开大学就业网2027届校园招聘；企业官网及深交所上市公告",
       "evidence_url": "https://career.nankai.edu.cn/correcruit/content/id/120799.html",
       "monitor_url": "https://humanchem.com/",
-      "markers": [
-        "慧谷新材"
-      ],
+      "markers": ["慧谷新材"],
       "next_action": "关注企业校招新批次并确认广州研发岗位、博士要求和有效期",
       "research_priority": 1
     }
@@ -243,10 +214,7 @@
       "name": "中国中化招聘",
       "account": "中国中化招聘（sinochem1950）",
       "url": "https://career.nankai.edu.cn/correcruit/content/id/118971.html",
-      "markers": [
-        "中国中化招聘",
-        "sinochem1950"
-      ],
+      "markers": ["中国中化招聘", "sinochem1950"],
       "kind": "高校就业网发布的企业校招资料（公众号身份依据）",
       "query": "site:mp.weixin.qq.com 中国中化招聘 广州 化工 校园招聘"
     },
@@ -256,9 +224,7 @@
       "name": "中国电研",
       "account": "中国电研（官网招聘栏目链接公众号文章）",
       "url": "https://www.cei1958.com/zxzx/zpxx/",
-      "markers": [
-        "校园招聘"
-      ],
+      "markers": ["校园招聘"],
       "kind": "企业官方招聘栏目（直接发现公众号文章）",
       "discover_wechat": true,
       "query": "site:mp.weixin.qq.com 中国电研 校园招聘 广州 材料"
@@ -269,9 +235,7 @@
       "name": "巴斯夫招聘",
       "account": "巴斯夫招聘",
       "url": "https://www.basf.com/cn/zh/media/WeChat",
-      "markers": [
-        "巴斯夫招聘"
-      ],
+      "markers": ["巴斯夫招聘"],
       "kind": "企业官网官方微信账号目录",
       "query": "site:mp.weixin.qq.com 巴斯夫招聘 广州 化工 研发"
     },
@@ -281,9 +245,7 @@
       "name": "宝洁招聘",
       "account": "宝洁招聘",
       "url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=a6b6867e08ea4799ac731d31481cc61d",
-      "markers": [
-        "宝洁招聘"
-      ],
+      "markers": ["宝洁招聘"],
       "kind": "高校就业网发布的企业校招资料（公众号身份依据）",
       "query": "site:mp.weixin.qq.com 宝洁招聘 广州 研发 校园招聘"
     },
@@ -293,9 +255,7 @@
       "name": "天赐材料招聘",
       "account": "天赐材料招聘",
       "url": "https://school.gxjy.sdei.edu.cn/qust/jiuye/zhaopingg/detail/19722",
-      "markers": [
-        "天赐材料招聘"
-      ],
+      "markers": ["天赐材料招聘"],
       "kind": "高校就业网发布的企业校招资料（公众号身份依据）",
       "query": "site:mp.weixin.qq.com 天赐材料招聘 广州 博士 校园招聘"
     },
@@ -305,9 +265,7 @@
       "name": "蓝月亮校园招聘",
       "account": "蓝月亮校园招聘",
       "url": "https://jdjyw.jlu.edu.cn/mportal/recruit/details?id=e0d5ece60f544f46958aeba7ee2a2669",
-      "markers": [
-        "蓝月亮校园招聘"
-      ],
+      "markers": ["蓝月亮校园招聘"],
       "kind": "高校就业网发布的企业校招资料（公众号身份依据）",
       "query": "site:mp.weixin.qq.com 蓝月亮校园招聘 广州 化工 博士"
     }
@@ -330,11 +288,7 @@
       "monitor_url": "https://kingfa.zhiye.com/",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "研发工程师-化工工艺研究方向",
-        "工业催化",
-        "广州"
-      ],
+      "source_markers": ["研发工程师-化工工艺研究方向", "工业催化", "广州"],
       "reaction_fit": "未披露具体反应及催化剂体系。",
       "method_fit": "明确接受工业催化专业；未明确要求 DFT 或动力学计算。",
       "fit_summary": "工业催化专业明确，核实广州具体研发团队。",
@@ -371,11 +325,7 @@
       "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
       "reviewed_on": "2026-12-03",
       "priority": 1,
-      "source_markers": [
-        "研发工程师（博士）",
-        "广州",
-        "化学工程"
-      ],
+      "source_markers": ["研发工程师（博士）", "广州", "化学工程"],
       "reaction_fit": "广州环氧化、醇类氧化需求未确认。",
       "method_fit": "化工博士资格相关；广州计算化学及催化任务未核实。",
       "fit_summary": "广州博士研发计划明确，计算催化团队未确认。",
@@ -409,11 +359,7 @@
       "monitor_url": "https://kingfa.zhiye.com/",
       "reviewed_on": "2026-12-03",
       "priority": 1,
-      "source_markers": [
-        "研发工程师-精细化工方向",
-        "精细化工",
-        "广州"
-      ],
+      "source_markers": ["研发工程师-精细化工方向", "精细化工", "广州"],
       "reaction_fit": "仅明确精细化工方向，氧化反应需求未公布。",
       "method_fit": "化工专业相符；计算催化职责未公布。",
       "fit_summary": "精细化工专业相邻，需确认产品和反应体系。",
@@ -460,11 +406,7 @@
       "education_requirement": "正文硕士及以上；未明确本科985/211硬性限制，公告总标题与正文口径有差异。",
       "eligibility": "条件性匹配 · 在读身份与兼职形式待核实",
       "salary": "中级全职无责底薪2万元/月起，另有浮动收入；兼职计费未披露，不以全职待遇代替。",
-      "source_markers": [
-        "中级模拟仿真计算",
-        "VASP",
-        "兼职"
-      ],
+      "source_markers": ["中级模拟仿真计算", "VASP", "兼职"],
       "personal_advantage": "VASP/DFT建模与反应机理分析是直接可迁移能力；CatMAP/MKMCXX可作为附加优势，不是公告已确认要求。",
       "scope_verdict": "通用计算服务；排除电催化项目",
       "next_question": "能否接受在读博士远程兼职、热催化DFT项目如何验收与计酬？",
@@ -498,11 +440,7 @@
       "education_requirement": "要求博士学历；名校博士薪资上限另列，未写本科985/211硬性限制。",
       "eligibility": "毕业后观察 · 当前已获博士学位要求未满足",
       "salary": "高级全职无责底薪2.5万元/月起；名校博士可达60万元/年为宣传上限，非本人或兼职收入承诺。",
-      "source_markers": [
-        "高级模拟仿真计算",
-        "VASP",
-        "25k"
-      ],
+      "source_markers": ["高级模拟仿真计算", "VASP", "25k"],
       "personal_advantage": "DFT与热催化机理研究方向相符；毕业后比较，当前学历硬条件尚待满足。",
       "scope_verdict": "通用计算服务；排除电催化项目",
       "next_question": "博士毕业后是否可申请热催化计算、薪酬与项目分工如何？",
@@ -536,11 +474,7 @@
       "education_requirement": "学历口径存在差异，未明确本科985/211硬性限制。",
       "eligibility": "待核实 · 独立MD项目经验与学历要求",
       "salary": "官网称兼职按工作量计酬，月均可达1万元以上；属于招聘宣传，非保底或个人收入预测。",
-      "source_markers": [
-        "技术工程师（分子动力学）",
-        "不限工作地点",
-        "GROMACS"
-      ],
+      "source_markers": ["技术工程师（分子动力学）", "不限工作地点", "GROMACS"],
       "personal_advantage": "分子动力学为基础与拓展能力，不能等同于独立交付复杂MD项目的经验。",
       "scope_verdict": "通用计算服务；排除电催化项目",
       "next_question": "实际需要哪些软件、力场与独立项目经验？",
@@ -564,11 +498,7 @@
       "monitor_url": "https://gig.cas.cn/yjdw/rczp/202603/t20260315_8159479.html",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "矿物基环境功能材料与催化",
-        "机器学习",
-        "招满为止"
-      ],
+      "source_markers": ["矿物基环境功能材料与催化", "机器学习", "招满为止"],
       "reaction_fit": "环境污染物催化降解，与绿色氧化有方法交集；非环氧化直接方向。",
       "method_fit": "公告明确将数据分析、Python或机器学习建模作为优先背景，不要求必须为AI专业；未指定DFT软件。",
       "fit_summary": "机器学习背景为加分项；须确认热催化具体职责。",
@@ -607,11 +537,7 @@
       "monitor_url": "https://job.sinopec.com/",
       "reviewed_on": "2026-12-03",
       "priority": 1,
-      "source_markers": [
-        "炼化工艺设计A岗",
-        "博士研究生",
-        "工业催化"
-      ],
+      "source_markers": ["炼化工艺设计A岗", "博士研究生", "工业催化"],
       "reaction_fit": "公司有热催化炼化工艺技术，但岗位表未指定任何反应、催化剂或实验课题；不能用集团业务补全。",
       "method_fit": "招聘表无DFT、微观动力学、AI筛选、流程模拟软件的明确要求；工业催化专业属于报名条件而非研究职责。",
       "fit_summary": "仅能确认博士工艺设计招聘条件；不作为计算催化核心研发推荐，需核实技术中心分工。",
@@ -650,11 +576,7 @@
       "monitor_url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "反应动力学",
-        "化学反应工程",
-        "博士后"
-      ],
+      "source_markers": ["反应动力学", "化学反应工程", "博士后"],
       "reaction_fit": "公司具备流化催化裂化、渣油加氢、连续重整、DMTO等热催化工艺开发经历；属于单位技术背景，未证实博士后将承担这些项目。未见环氧化或醇氧化招聘任务。",
       "method_fit": "公告仅明确反应动力学，未指定微观动力学、VASP、CatMAP、MKMCXX或AI；不能将宏观动力学等同表面基元反应模型。",
       "fit_summary": "优先联系企业博士后工作站，核实是否有热催化本征动力学或分子尺度计算任务，而非仅装置工艺模拟。",
@@ -696,11 +618,7 @@
       "monitor_url": "https://www.gdecn.com/index.php/Recruitment/index",
       "reviewed_on": "2026-12-03",
       "priority": 1,
-      "source_markers": [
-        "工艺设计（化工）",
-        "化学工程与工艺",
-        "需求人数"
-      ],
+      "source_markers": ["工艺设计（化工）", "化学工程与工艺", "需求人数"],
       "reaction_fit": "没有指定热催化反应、催化剂或科研任务；无法建立与烯烃环氧化、醇氧化的直接对应。",
       "method_fit": "明确需求为CAD及工程设计，未见VASP、CatMAP、MKMCXX、催化机理或AI研发要求。",
       "fit_summary": "实际工作以工程制图、计算说明、设计协调和施工深化为主；不优先推荐博士投递。",
@@ -739,11 +657,7 @@
       "source_url": "https://www.gaoxiaojob.com/announcement/detail/434825.html",
       "monitor_url": "https://twww.sustech.edu.cn/zh/faculties/lilei.html",
       "reviewed_on": "2026-12-03",
-      "source_markers": [
-        "催化",
-        "博士后",
-        "机器学习"
-      ],
+      "source_markers": ["催化", "博士后", "机器学习"],
       "reaction_fit": "公告未指定烯烃环氧化或醇氧化；必须先确定独立热催化反应任务。",
       "method_fit": "明确机器学习、催化机理、动力学和数据驱动建模；未指定CatMAP、MKMCXX或SISSO。",
       "fit_summary": "优先咨询计算主导热催化项目；若明确课题符合，可作为上海院AI催化对标岗位的区域替代。",
@@ -787,11 +701,7 @@
       "source_url": "https://www.cailiaoren.com/m_zp_3196.html",
       "monitor_url": "https://twww.sustech.edu.cn/zh/faculties/gaozirui.html",
       "reviewed_on": "2026-12-03",
-      "source_markers": [
-        "热催化",
-        "加氢脱氢",
-        "反应动力学"
-      ],
+      "source_markers": ["热催化", "加氢脱氢", "反应动力学"],
       "reaction_fit": "明确热催化加氢脱氢与碳一化学，不是烯烃环氧化直接招聘。",
       "method_fit": "反应动力学分析为优先背景；未明确要求DFT、CatMAP或AI。",
       "fit_summary": "优先争取与实验数据协同的理论动力学课题，不把实验岗认定为AI催化岗。",
@@ -834,10 +744,7 @@
       "monitor_url": "https://m.gaoxiaojob.com/announcement/detail/392044.html",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "烯烃加氢催化剂调控制备",
-        "催化反应机理"
-      ],
+      "source_markers": ["烯烃加氢催化剂调控制备", "催化反应机理"],
       "reaction_fit": "烯烃热催化加氢与环氧化不同，但均涉及活性位和反应路径调控。",
       "method_fit": "公告明确反应机理，未明确DFT、CatMAP或AI筛选，不能自动认定纯计算岗。",
       "fit_summary": "具体相邻科研任务，有机理研究价值；计算主导职责未证实，不进入精准推荐。",
@@ -874,11 +781,7 @@
       "monitor_url": "https://c10514029.github.io/Guangxu-Chen-s-Lab/index-cn.html",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "博士后招募",
-        "热催化方向",
-        "塑料废弃物升级再生"
-      ],
+      "source_markers": ["博士后招募", "热催化方向", "塑料废弃物升级再生"],
       "reaction_fit": "热催化独立招收；储放氢、VOCs与塑料转化属于相邻反应方向，不是环氧化。",
       "method_fit": "招收热催化未明确DFT、微观动力学或SISSO；AI材料合成与催化另列，未证实属于同一热催化岗位。",
       "fit_summary": "可询问独立热催化计算课题；不推荐为已证实的AI热催化岗位。",
@@ -918,10 +821,7 @@
       "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "reviewed_on": "2026-12-03",
       "priority": 3,
-      "source_markers": [
-        "博士后",
-        "醇醛"
-      ],
+      "source_markers": ["博士后", "醇醛"],
       "reaction_fit": "醇醛电化学转化；与醇类氧化相邻，未明确为醇氧化，更非烯烃环氧化。",
       "method_fit": "催化机理研究可迁移；未明确要求 DFT、CatMAP。",
       "fit_summary": "醇醛电化学转化；需确认具体是否为氧化反应。",
@@ -951,10 +851,7 @@
       "monitor_url": "https://faculty.scut.edu.cn/hjyny/cgx1/main.psp",
       "reviewed_on": "2026-12-03",
       "priority": 2,
-      "source_markers": [
-        "AI + 材料合成 + 催化",
-        "博士后招募"
-      ],
+      "source_markers": ["AI + 材料合成 + 催化", "博士后招募"],
       "reaction_fit": "未指定环氧化或醇类氧化反应。",
       "method_fit": "明确AI辅助催化发现；VASP/DFT、CatMAP/MKMCXX及描述符研究是可迁移能力，不是公告指定软件要求。",
       "fit_summary": "明确AI催化发现需求；兼有醇类转化研究，优先询问计算主导课题。",
@@ -985,10 +882,7 @@
   "active_research_review": {
     "reviewed_on": "2026-12-03",
     "method": "ChatGPT多轮任务反向检索→官方或可信原文→研究任务/个人技术优势/热催化边界/地点/资格/招聘状态逐岗核验→Crawl4AI持续回读。",
-    "new_local_candidates": [
-      "giec-olefin-hydrogenation-2026",
-      "scut-chen-thermal-postdoc-2026"
-    ],
+    "new_local_candidates": ["giec-olefin-hydrogenation-2026", "scut-chen-thermal-postdoc-2026"],
     "rejected_or_conditional": [
       {
         "unit": "中国科学院深圳先进技术研究院",
@@ -1082,14 +976,9 @@
         "id": "sinopec",
         "name": "中国石化（广州石化、广州工程等）",
         "group": "soe",
-        "plan_ids": [
-          "sinopec-guangzhou-2027",
-          "sinopec-engineering-2027"
-        ],
+        "plan_ids": ["sinopec-guangzhou-2027", "sinopec-engineering-2027"],
         "monitor_url": "https://job.sinopec.com/",
-        "prepare_mmdd": [
-          "09-01"
-        ],
+        "prepare_mmdd": ["09-01"],
         "basis": "集团统一校招时间；广州具体单位、岗位和资格另核。建议每年9月1日开始关注，不是官方报名日。",
         "history": [
           {
@@ -1137,13 +1026,9 @@
         "id": "sinochem",
         "name": "中国中化（广州合成材料研究院等）",
         "group": "soe",
-        "plan_ids": [
-          "sinochem-gct-2027"
-        ],
+        "plan_ids": ["sinochem-gct-2027"],
         "monitor_url": "https://job.sinochem.com/",
-        "prepare_mmdd": [
-          "09-01"
-        ],
+        "prepare_mmdd": ["09-01"],
         "basis": "集团网申窗口，所属企业岗位可能提前关闭；建议9月1日开始关注。",
         "history": [
           {
@@ -1191,14 +1076,9 @@
         "id": "cei",
         "name": "中国电研（国机集团所属）",
         "group": "soe",
-        "plan_ids": [
-          "cei-2027"
-        ],
+        "plan_ids": ["cei-2027"],
         "monitor_url": "https://www.cei1958.com/zxzx/zpxx/",
-        "prepare_mmdd": [
-          "02-15",
-          "08-25"
-        ],
+        "prepare_mmdd": ["02-15", "08-25"],
         "basis": "官网历年秋招和春招发布日；建议春招2月15日、秋招8月25日开始关注，具体网申日待核。",
         "history": [
           {
@@ -1257,9 +1137,7 @@
         "id": "tinci",
         "name": "天赐材料",
         "group": "listed",
-        "plan_ids": [
-          "tinci-2027"
-        ],
+        "plan_ids": ["tinci-2027"],
         "monitor_url": "https://wecruit.hotjob.cn/SU62c3b55d2f9d241e4c8e260f/pb/school.html?orgCode=0%2F64",
         "prepare_mmdd": [],
         "basis": "已有宣讲会日期，尚不足以确定每年网申窗口。",
@@ -1278,17 +1156,13 @@
           }
         ],
         "unit_ids": [],
-        "employer_names": [
-          "广州天赐高新材料股份有限公司"
-        ]
+        "employer_names": ["广州天赐高新材料股份有限公司"]
       },
       {
         "id": "humanchem",
         "name": "慧谷新材",
         "group": "listed",
-        "plan_ids": [
-          "humanchem-2027"
-        ],
+        "plan_ids": ["humanchem-2027"],
         "monitor_url": "https://humanchem.com/",
         "prepare_mmdd": [],
         "basis": "已有高校公告发布日期，具体报名期限待核实。",
@@ -1307,9 +1181,7 @@
           }
         ],
         "unit_ids": [],
-        "employer_names": [
-          "慧谷新材"
-        ]
+        "employer_names": ["慧谷新材"]
       },
       {
         "id": "basf-grow",
@@ -1319,13 +1191,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。官网公布项目机制；具体年度、岗位和时间以新公告为准",
         "history": [],
-        "plan_ids": [
-          "basf-grow"
-        ],
+        "plan_ids": ["basf-grow"],
         "unit_ids": [],
-        "employer_names": [
-          "巴斯夫 BASF"
-        ]
+        "employer_names": ["巴斯夫 BASF"]
       },
       {
         "id": "evonik-early-career",
@@ -1335,15 +1203,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。按岗位发布，未核实广州下一批时间",
         "history": [],
-        "plan_ids": [
-          "evonik-early-career"
-        ],
-        "unit_ids": [
-          "evonik-hppo"
-        ],
-        "employer_names": [
-          "赢创 Evonik"
-        ]
+        "plan_ids": ["evonik-early-career"],
+        "unit_ids": ["evonik-hppo"],
+        "employer_names": ["赢创 Evonik"]
       },
       {
         "id": "clariant-early-career",
@@ -1353,13 +1215,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。官网介绍实习及毕业生项目，广州批次日期待公布",
         "history": [],
-        "plan_ids": [
-          "clariant-early-career"
-        ],
+        "plan_ids": ["clariant-early-career"],
         "unit_ids": [],
-        "employer_names": [
-          "科莱恩 Clariant"
-        ]
+        "employer_names": ["科莱恩 Clariant"]
       },
       {
         "id": "lushan-2027",
@@ -1369,13 +1227,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。2026年9月高校发布；西安电子科技大学页面过期时间2026-12-28，仅为页面期限",
         "history": [],
-        "plan_ids": [
-          "lushan-2027"
-        ],
+        "plan_ids": ["lushan-2027"],
         "unit_ids": [],
-        "employer_names": [
-          "广州鹿山新材料股份有限公司"
-        ]
+        "employer_names": ["广州鹿山新材料股份有限公司"]
       },
       {
         "id": "pg-2027",
@@ -1385,13 +1239,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。2026年9月网申及测评；下一批时间待公布",
         "history": [],
-        "plan_ids": [
-          "pg-2027"
-        ],
+        "plan_ids": ["pg-2027"],
         "unit_ids": [],
-        "employer_names": [
-          "宝洁 P&G"
-        ]
+        "employer_names": ["宝洁 P&G"]
       },
       {
         "id": "bluemoon-2027",
@@ -1401,13 +1251,9 @@
         "prepare_mmdd": [],
         "basis": "已收录招聘计划；具体网申日期尚待核实。2026年11月高校发布博士招聘资料；截止时间待核实",
         "history": [],
-        "plan_ids": [
-          "bluemoon-2027"
-        ],
+        "plan_ids": ["bluemoon-2027"],
         "unit_ids": [],
-        "employer_names": [
-          "蓝月亮集团"
-        ]
+        "employer_names": ["蓝月亮集团"]
       },
       {
         "id": "sinopec-guangdong-materials",
@@ -1418,9 +1264,7 @@
         "basis": "具体单位网申时间待核实；可参考集团历史记录，但不直接等同单位报名期。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "sinopec-guangdong-materials"
-        ],
+        "unit_ids": ["sinopec-guangdong-materials"],
         "employer_names": [],
         "parent_calendar_id": "sinopec"
       },
@@ -1433,9 +1277,7 @@
         "basis": "具体单位网申时间待核实；可参考集团历史记录，但不直接等同单位报名期。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "sinopec-guangzhou-engineering"
-        ],
+        "unit_ids": ["sinopec-guangzhou-engineering"],
         "employer_names": [],
         "parent_calendar_id": "sinopec"
       },
@@ -1448,9 +1290,7 @@
         "basis": "具体单位网申时间待核实；可参考集团历史记录，但不直接等同单位报名期。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "sinopec-guangzhou-petrochemical"
-        ],
+        "unit_ids": ["sinopec-guangzhou-petrochemical"],
         "employer_names": [],
         "parent_calendar_id": "sinopec"
       },
@@ -1463,9 +1303,7 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "cas-guangzhou-chemistry"
-        ],
+        "unit_ids": ["cas-guangzhou-chemistry"],
         "employer_names": []
       },
       {
@@ -1477,9 +1315,7 @@
         "basis": "具体单位网申时间待核实；可参考集团历史记录，但不直接等同单位报名期。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "sinochem-guangzhou-materials"
-        ],
+        "unit_ids": ["sinochem-guangzhou-materials"],
         "employer_names": [],
         "parent_calendar_id": "sinochem"
       },
@@ -1492,12 +1328,8 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "kingfa-catalyst"
-        ],
-        "employer_names": [
-          "金发科技（600143）"
-        ]
+        "unit_ids": ["kingfa-catalyst"],
+        "employer_names": ["金发科技（600143）"]
       },
       {
         "id": "gdcri-finechem",
@@ -1508,9 +1340,7 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "gdcri-finechem"
-        ],
+        "unit_ids": ["gdcri-finechem"],
         "employer_names": []
       },
       {
@@ -1522,9 +1352,7 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "cnpc-hqcec-guangdong"
-        ],
+        "unit_ids": ["cnpc-hqcec-guangdong"],
         "employer_names": []
       },
       {
@@ -1536,9 +1364,7 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "poly-gde-guangzhou"
-        ],
+        "unit_ids": ["poly-gde-guangzhou"],
         "employer_names": []
       },
       {
@@ -1550,9 +1376,7 @@
         "basis": "已纳入意向单位；历年实际投递日期待核实。",
         "history": [],
         "plan_ids": [],
-        "unit_ids": [
-          "gz-chemical-rd-design"
-        ],
+        "unit_ids": ["gz-chemical-rd-design"],
         "employer_names": []
       },
       {
@@ -1563,9 +1387,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "jnu-tianhao-computational-catalysis"
-        ],
+        "unit_ids": ["jnu-tianhao-computational-catalysis"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1577,9 +1399,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "sustech-wangyanggang-computational-catalysis"
-        ],
+        "unit_ids": ["sustech-wangyanggang-computational-catalysis"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1591,9 +1411,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "ceec-gedi-guangdong"
-        ],
+        "unit_ids": ["ceec-gedi-guangdong"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1605,9 +1423,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "gd-energy-sci-tech-institute"
-        ],
+        "unit_ids": ["gd-energy-sci-tech-institute"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1619,9 +1435,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "cnooc-huizhou-petrochemical"
-        ],
+        "unit_ids": ["cnooc-huizhou-petrochemical"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1633,9 +1447,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "sslab-catalysis-informatics"
-        ],
+        "unit_ids": ["sslab-catalysis-informatics"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1647,9 +1459,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "cas-giec-guangzhou"
-        ],
+        "unit_ids": ["cas-giec-guangzhou"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1661,9 +1471,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "cnooc-shell-huizhou-epoxidation"
-        ],
+        "unit_ids": ["cnooc-shell-huizhou-epoxidation"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1675,9 +1483,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "cas-dimst-dongguan"
-        ],
+        "unit_ids": ["cas-dimst-dongguan"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1689,9 +1495,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "huasuan-shenzhen-dft"
-        ],
+        "unit_ids": ["huasuan-shenzhen-dft"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1703,9 +1507,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "huajucaizhi-shenzhen-ai-materials"
-        ],
+        "unit_ids": ["huajucaizhi-shenzhen-ai-materials"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1717,9 +1519,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "cmrg-shenzhen-institute"
-        ],
+        "unit_ids": ["cmrg-shenzhen-institute"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1731,9 +1531,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "gdut-green-catalysis-team"
-        ],
+        "unit_ids": ["gdut-green-catalysis-team"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1745,9 +1543,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "nscc-shenzhen"
-        ],
+        "unit_ids": ["nscc-shenzhen"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1759,9 +1555,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "hz-green-energy-new-materials"
-        ],
+        "unit_ids": ["hz-green-energy-new-materials"],
         "plan_ids": [],
         "employer_names": []
       },
@@ -1773,9 +1567,7 @@
         "prepare_mmdd": [],
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
-        "unit_ids": [
-          "tcl-csot-computational-chemistry"
-        ],
+        "unit_ids": ["tcl-csot-computational-chemistry"],
         "plan_ids": [],
         "employer_names": []
       }
