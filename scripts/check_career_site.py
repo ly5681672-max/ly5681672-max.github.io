@@ -80,6 +80,14 @@ def main():
     calendar_plans = [pid for company in calendar["companies"] for pid in company.get("plan_ids", [])]
     calendar_employers = [name for company in calendar["companies"] for name in company.get("employer_names", [])]
     target_units = json.loads((ROOT / "_data/career_target_units.json").read_text(encoding="utf-8"))
+    featured = json.loads((ROOT / "_data/career_featured_watch.json").read_text(encoding="utf-8"))["entries"]
+    featured_ids = [item["unit_id"] for item in featured]
+    required_featured = {"cnooc-shell-huizhou-epoxidation", "cas-dimst-dongguan", "sslab-catalysis-informatics", "nscc-shenzhen", "huasuan-shenzhen-dft", "huajucaizhi-shenzhen-ai-materials", "tcl-csot-computational-chemistry"}
+    assert required_featured <= set(featured_ids), "missing confirmed priority unit"
+    assert len(featured_ids) == len(set(featured_ids)), "duplicate priority unit"
+    assert set(featured_ids) <= {unit["id"] for unit in target_units["units"]}, "priority unit missing from target data"
+    for uid in featured_ids:
+        assert "featured-" + uid in page.ids, "missing rendered priority unit: " + uid
     assert len(calendar_units) == len(set(calendar_units)), "duplicate calendar unit"
     assert len(calendar_plans) == len(set(calendar_plans)), "duplicate calendar plan"
     assert len(calendar_employers) == len(set(calendar_employers)), "duplicate calendar employer"
