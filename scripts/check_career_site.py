@@ -40,21 +40,24 @@ def main():
     page = CareerPage()
     page.feed((ROOT / "_site/career-opportunities/index.html").read_text(encoding="utf-8"))
     plans = json.loads((ROOT / "_data/career_recruitment_plans.json").read_text(encoding="utf-8"))
-    for group in ("soe", "foreign", "listed", "postdoc"):
+    config = json.loads((ROOT / "_data/career_job_sources.json").read_text(encoding="utf-8"))
+    employer_ids = [group["id"] for group in config["employer_groups"]]
+    assert len(employer_ids) == len(set(employer_ids)), "duplicate employer group"
+    assert {"soe", "foreign", "listed", "research"} <= set(employer_ids), "missing employer group configuration"
+    for group in (*employer_ids, "postdoc"):
         assert "career-" + group in page.ids, "missing group " + group
     for title in ("招聘计划与校招时间跟踪", "优先关注 · 在招校园招聘", "其他在招岗位 · 研发及实习"):
-        assert page.headings.count(("h3", title)) == 3, "not rendered as three real headings: " + title
+        assert page.headings.count(("h3", title)) == len(employer_ids), "missing or duplicate employer-group heading: " + title
     for plan in plans["records"]:
         title = plan["name"] + " · " + plan["kind"]
         assert ("h4", title) in page.headings, "missing rendered plan: " + title
-    config = json.loads((ROOT / "_data/career_job_sources.json").read_text(encoding="utf-8"))
     assert ("h2", "每日博士后招聘") in page.headings
     assert ("h3", "已核验在招博士后") in page.headings
     assert "博士后站及团队观察渠道（未证实具体课题，不推荐）" in " ".join(page.text)
     for source in config.get("postdoc_sources", []):
         assert ("h4", source["name"]) in page.headings, "missing postdoc source: " + source["id"]
     text = " ".join(page.text)
-    assert text.count("历史岗位与待核实线索（不代表推荐）") == 4
+    assert text.count("历史岗位与待核实线索（不代表推荐）") == len(employer_ids) + 1
     assert "career-match" in page.ids, "missing fit shortlist"
     assert "career-application-calendar" in page.ids, "missing annual recruitment calendar"
     calendar = plans["annual_application_calendar"]
@@ -210,7 +213,7 @@ def main():
     for channel in plans["public_source_channels"]:
         assert channel["account"] in text, "missing channel: " + channel["id"]
     assert "<h3>优先关注" not in text, "HTML heading incorrectly rendered as text"
-    print("Career page validated:", len(plans["records"]), "plans,", len(plans["public_source_channels"]), "channels, 3 employer groups.")
+    print("Career page validated:", len(plans["records"]), "plans,", len(plans["public_source_channels"]), "channels,", len(employer_ids), "employer groups.")
 
 
 if __name__ == "__main__":
