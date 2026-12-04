@@ -40,14 +40,18 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install DeepSeek HTTP client
+        run: python -m pip install requests
+      - name: Validate WeChat discovery script
+        run: python -m py_compile scripts/discover_wechat_career_leads.py
       - name: Run offline regression tests
-        run: python -m unittest discover -s tests -p "test_update_career*.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_update_career*.py" -v
+          python -m unittest discover -s tests -p "test_discover_wechat*.py" -v
       - name: Run calendar regression tests
         run: python -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
-      - name: Install DeepSeek HTTP client
-        run: python -m pip install requests
       - name: Run DeepSeek supplementary WeChat recruitment discovery
         continue-on-error: true
         env:
