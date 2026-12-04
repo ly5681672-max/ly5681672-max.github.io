@@ -431,7 +431,7 @@ def main() -> int:
         ),
         "confirmed_active_jobs": len(confirmed_jobs),
         "confirmed_active_jobs_added_to_feed": report.get("confirmed_active_jobs_added_to_feed", 0),
-        "public_jobs_added": len(confirmed_jobs),
+        "public_jobs_added": sum(1 for row in confirmed_jobs if row.get("professional_fit_verified") is True),
         "publication_gate": "Only jobs returned by existing verify_active_notice are merged; professional-fit gate remains unchanged.",
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
