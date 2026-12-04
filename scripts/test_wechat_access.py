@@ -20,7 +20,7 @@ def digest(text):
 
 
 def normalize_title(text):
-    return re.sub(r"[^\\w\\u4e00-\\u9fff]", "", text or "").casefold()
+    return re.sub(r"[^\w\u4e00-\u9fff]", "", text or "").casefold()
 
 
 def publish_date(text):
