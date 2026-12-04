@@ -41,6 +41,20 @@ class WeChatCareerDiscoveryTests(unittest.TestCase):
             ["2026-12-20"],
         )
 
+    def test_broad_job_fair_is_not_a_specific_research_lead(self):
+        self.assertFalse(
+            mod.is_target_recruitment_lead(
+                ["深圳", "广州"], ["招聘", "岗位", "研究员"], ["材料", "人工智能"]
+            )
+        )
+
+    def test_specific_catalysis_or_computational_job_is_a_lead_candidate(self):
+        self.assertTrue(
+            mod.is_target_recruitment_lead(
+                ["深圳"], ["招聘", "助理研究员"], ["计算化学", "第一性原理"]
+            )
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
