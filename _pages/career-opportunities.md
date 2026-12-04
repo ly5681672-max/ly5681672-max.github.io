@@ -56,7 +56,7 @@ nav_order: 4.5
   <nav class="career-quick-nav" aria-label="企业分类">
   {% for employer_group in site.data.career_job_sources.employer_groups %}
   {% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
-  <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% endcase %}</a>
+  <a href="#career-{{ employer_group.id | escape }}">{% case employer_group.id %}{% when "soe" %}央国企{% when "foreign" %}外企{% when "listed" %}上市企业{% when "research" %}科研机构{% endcase %}</a>
   {% endfor %}
   <a href="#career-match">重点岗位</a>
   <a href="#career-postdoc">博士后备选</a>
