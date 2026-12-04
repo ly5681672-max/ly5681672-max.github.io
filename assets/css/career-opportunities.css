@@ -818,3 +818,41 @@
     font-size: 16px;
   }
 }
+
+
+/* Numbered outline hierarchy for the career-planning page. */
+.post > article > .career-planning h3 {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.55;
+  margin: 1.55rem 0 0.7rem;
+  padding-left: 0;
+}
+.post > article > .career-planning h3.career-numbered-subsection {
+  font-size: 19px;
+  margin: 1.7rem 0 0.7rem;
+  padding: 0.6rem 0 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+.post > article > .career-planning #career-interview > h4.career-numbered-category {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  margin: 1.15rem 0 0.45rem;
+  padding: 0;
+  border: 0;
+}
+.post > article > .career-planning h3 + p,
+.post > article > .career-planning h3 + ul,
+.post > article > .career-planning h3 + table {
+  margin-top: 0.5rem;
+}
+@media (max-width: 600px) {
+  .post > article > .career-planning h3,
+  .post > article > .career-planning h3.career-numbered-subsection {
+    font-size: 18px;
+  }
+  .post > article > .career-planning #career-interview > h4.career-numbered-category {
+    font-size: 17px;
+  }
+}
