@@ -224,6 +224,19 @@ def main():
         fetched["search_date"] = article.get("search_date")
         fetch_results.append(fetched)
     report["tests"]["deepseek_fetch"] = fetch_results
+    # Explicit user-supplied UPC public page probes, independent of WeChat metrics.
+    upc_probes = [
+        fetch_article(url, headers) for url in (
+            "https://app.upc.edu.cn/wap/material?id=35868",
+            "https://career.upc.edu.cn/career/zpxx/zpxx",
+        )
+    ]
+    report["tests"]["upc_direct_fetch"] = upc_probes
+    print(json.dumps({"upc_direct_fetch": [
+        {k: v for k, v in row.items() if k != "content_excerpt"}
+        for row in upc_probes
+    ]}, ensure_ascii=False, indent=2))
+
 
     # Crawl4AI remains robots-aware; test the control and at most two discovered pages.
     crawl_urls = [x["url"] for x in articles_to_fetch[:1 + MAX_CRAWL4AI_ARTICLES]]

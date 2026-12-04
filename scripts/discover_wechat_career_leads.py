@@ -51,7 +51,41 @@ EXTRA_QUERIES = [
     for domain in domains
     for topic in ("博士 催化 化工 研发 校招", "计算化学 DFT VASP AI4S 材料研发")
 ]
+UPC_EVENT_TOPICS = ("校园宣讲会 企业名单", "春季秋季双选会 参会单位名单", "博士专项招聘会 参会企业")
+UPC_EVENT_ENTRY = "https://career.upc.edu.cn/career/zpxx/zpxx"
 MAX_FETCH = 10
+
+def discover_upc_events(session, now):
+    # Enterprise discovery deliberately has no city, degree or discipline gate.
+    rows, candidates = [], {}
+    for year in range(now.year - 4, now.year + 1):
+        for topic in UPC_EVENT_TOPICS:
+            query = f"site:upc.edu.cn 中国石油大学华东 {year} {topic}"
+            row = {"year": year, "query": query}
+            try:
+                result = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
+                items = result.get("results") or []
+                row["result_count"] = len(items)
+                for item in items:
+                    url = item.get("url") or ""
+                    if urlparse(url).scheme == "https" and host_matches(urlparse(url).hostname or "", ["upc.edu.cn"]):
+                        candidates.setdefault(url, {"url": url, "search_title": item.get("title") or "", "search_query": query, "search_date": item.get("date") or "", "search_year": year})
+            except Exception as exc:
+                row["error"] = str(exc)[:300]
+            rows.append(row)
+    # Preserve all discovered event URLs, including those not yet fetched.
+    evidence = []
+    for year in range(now.year - 4, now.year + 1):
+        pool = [x for x in candidates.values() if x["search_year"] == year]
+        for candidate in pool[:4]:
+            article = fetch_article(session, candidate)
+            body = article.get("content") or ""
+            # Names are candidates, not verified attendance or open vacancies.
+            names = sorted(set(re.findall(r"[\\u4e00-\\u9fffA-Za-z0-9（）()·]{2,60}(?:有限责任公司|股份有限公司|有限公司|研究院|设计院)", body)))
+            evidence.append({"url": candidate["url"], "search_year": year, "title": article.get("title"), "identity_verified": article.get("identity_verified"), "body_extracted": article.get("body_extracted"), "publication_date": article.get("explicit_publication_date"), "candidate_employers": names, "status": "UNVERIFIED", "error": article.get("error")})
+    entry = fetch_article(session, {"url": UPC_EVENT_ENTRY})
+    return {"searches": rows, "event_candidates": list(candidates.values()), "event_evidence": evidence, "entry_probe": {k:v for k,v in entry.items() if k != "content"}, "coverage": "bounded search sample; not exhaustive attendance roster"}
+
 TARGET_CITIES = ("广州", "深圳", "佛山", "东莞", "惠州", "中山", "珠海")
 ROLE_TERMS = (
     "招聘", "诚聘", "岗位", "研发工程师", "研究员", "副研究员", "助理研究员",
@@ -494,6 +528,8 @@ def main() -> int:
     config["reviewed_position_evidence"] = plans.get("position_evidence", [])
     verifier = load_existing_verifier()
     now = datetime.now(timezone.utc)
+    report["upc_campus_events"] = discover_upc_events(session, now)
+    print(json.dumps({"upc_campus_events": report["upc_campus_events"]}, ensure_ascii=False))
     report["official_source_traces"] = []
     confirmed_jobs = []
     for article in report["target_region_leads"]:
