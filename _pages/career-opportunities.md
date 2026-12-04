@@ -70,40 +70,111 @@ nav_order: 4.5
   <p><strong>专业边界：明确排除电催化。</strong></p><details class="career-more"><summary>完整专业筛选范围</summary><p class="career-jobs-meta">专业边界：热催化，明确排除电催化。首选：烯烃环氧化、钛硅分子筛、HPPO；次选：醇类氧化、选择性氧化；核心可迁移能力：VASP/DFT、CatMAP/MKMCXX 微观动力学、分子动力学基础与智能催化剂设计。在招公告与已公布岗位需求线索严格区分；岗位匹配依据具体职责，不以集团业务代替。</p></details>
 </div>
 
-<section class="career-employer-section" id="career-consideration">
-<h2>值得考虑 · 专业相关岗位</h2>
-<p class="career-jobs-meta">有实质专业交集即可考虑，不要求完全同一反应或同时使用所有计算工具。以下是岗位线索，不等同当前在招；具体资格、地点和课题以原文及招聘方确认结果为准。</p>
+<section class="career-employer-section career-decision-board" id="career-consideration">
+<h2>岗位决策清单 · 先判断是否值得投</h2>
+<p class="career-jobs-meta">先区分“当前可投”与“有专业交集的招聘线索”。只有公告报名期、具体岗位、招聘主体及专业资格均核验通过的岗位才计入已核实在招；其他岗位明确显示待核实，不把历史招聘计划当作当前投递机会。</p>
+<div class="career-decision-summary">
+  <div><strong>{{ feed.jobs.size }}</strong><span>已核实在招</span><small>报名期及专业匹配已核验</small></div>
+  <div><strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong><span>岗位证据档案</span><small>包含待核实、备选及历史线索</small></div>
+  <div><strong>{{ site.data.career_recruitment_plans.reviewed_on | escape }}</strong><span>最近逐岗复核</span><small>以单条岗位核查日期为准</small></div>
+</div>
+
 {% assign all_candidates = site.data.career_recruitment_plans.position_evidence | where: "consideration_eligible", true %}
 {% assign soe_candidates = all_candidates | where: "group", "soe" | sort: "overlap_level" %}
-{% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | sort: "overlap_level" %}
+{% assign other_candidates = all_candidates | where_exp: "r", "r.group != 'soe'" | where_exp: "r", "r.group != 'postdoc'" | where_exp: "r", "r.group != 'parttime'" | sort: "overlap_level" %}
+{% assign parttime_candidates = all_candidates | where: "group", "parttime" | sort: "overlap_level" %}
 {% assign postdoc_candidates = all_candidates | where: "group", "postdoc" | sort: "overlap_level" %}
-{% assign candidates = soe_candidates | concat: other_candidates %}
-{% for role in candidates %}
-<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
-<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
-<p class="career-role-position">{{ role.position | escape }}</p>
-<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
-<p><strong>地点：</strong>{{ role.location | escape }}</p>
-<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
-<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
-<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
+
+<h3>一、央国企正式就业 · 优先检查</h3>
+<p class="career-jobs-meta">不因央国企身份自动判定高匹配；重点看具体研发任务、博士资格、实际工作地点及是否有计算/催化研究职责。</p>
+{% for role in soe_candidates %}
+<article class="career-job-card career-readable-role career-decision-card" id="consider-{{ role.id | escape }}">
+  <div class="career-decision-card-heading">
+    <div><h4 class="career-role-unit">{{ role.unit | escape }}</h4><p class="career-role-position">{{ role.position | escape }}</p></div>
+    <span class="career-decision-level">{{ role.overlap_level | default: "待评" | escape }} · {{ role.review_class | default: "待逐岗核实" | escape }}</span>
+  </div>
+  <div class="career-decision-facts">
+    <div><b>工作地点</b><span>{{ role.location | default: "待核实" | escape }}</span></div>
+    <div><b>学历与资格</b><span>{{ role.degree | default: "待核实" | escape }}</span></div>
+    <div><b>招聘状态</b><span>{{ role.status | default: "待核实" | escape }}</span></div>
+    <div><b>投递起止</b><span>{% if role.application_start or role.application_deadline %}{{ role.application_start | default: "开始日期待核实" | escape }} 至 {{ role.application_deadline | default: "截止日期待核实" | escape }}{% else %}公告未提供可确认的网申起止日期；当前受理状态待核实{% endif %}</span></div>
+  </div>
+  <div class="career-decision-reason"><b>为什么与你相关</b><p>{{ role.fit_summary | default: role.match | default: "岗位与个人能力的对应关系待核实" | escape }}</p><p>{{ role.personal_advantage | default: "个人优势映射待逐岗核实" | escape }}</p></div>
+  <div class="career-decision-next"><b>投前必须确认</b><span>{{ role.next_question | default: role.gap | default: "核实具体研发任务、资格和招聘有效性" | escape }}</span></div>
+  <details class="career-more"><summary>展开科研任务、能力缺口与待遇证据</summary>
+    <p><strong>公告/岗位需求：</strong>{{ role.demand | default: "具体任务未披露" | escape }}</p>
+    <p><strong>反应方向：</strong>{{ role.reaction_fit | default: "未披露" | escape }}</p>
+    <p><strong>计算与催化方法：</strong>{{ role.method_fit | default: "未披露" | escape }}</p>
+    <p><strong>资格核查：</strong>{{ role.eligibility | default: role.education_requirement | default: "待核实" | escape }}</p>
+    <p><strong>主要缺口：</strong>{{ role.gap | default: "待核实" | escape }}</p>
+    <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+    <p class="career-jobs-meta">证据核查日期：{{ role.reviewed_on | default: "待核实" | escape }} · {{ role.source_kind | default: "来源类型待核实" | escape }}</p>
+  </details>
+  <p class="career-decision-links">{% if role.source_url %}<a href="{{ role.source_url | escape }}" target="_blank" rel="noopener noreferrer">查看岗位来源 ↗</a>{% endif %} · <a href="#position-{{ role.id | escape }}">查看完整证据档案</a></p>
 </article>
 {% else %}
-<p>暂无具备专业交集证据的岗位线索。</p>
+<p>当前没有通过条件性考虑门槛的央国企正式岗位线索。继续保留单位监测，不以企业业务代替具体岗位。</p>
 {% endfor %}
-<details class="career-source-fold"><summary>博士后备选线索（{{ postdoc_candidates.size }} 条）</summary>
-{% for role in postdoc_candidates %}
-<article class="career-job-card career-readable-role" id="consider-{{ role.id | escape }}">
-<h3 class="career-role-unit">{{ role.unit | escape }}</h3>
-<p class="career-role-position">{{ role.position | escape }}</p>
-<p class="career-role-verdict"><strong>{% if role.group == "postdoc" %}博士后备选 · {% elsif role.group == "soe" %}央国企正式就业线索 · {% else %}其他企业就业线索 · {% endif %}{{ role.overlap_level | escape }} · {{ role.overlap_basis | escape }}</strong></p>
-<p><strong>地点：</strong>{{ role.location | escape }}</p>
-<p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
-<details class="career-more"><summary>待核实事项与申请信息</summary><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
-<p><a href="{{ role.source_url | escape }}">招聘来源</a> · <a href="#position-{{ role.id | escape }}">完整岗位分析</a></p>
+
+<h3>二、其他企业研发 · 作为补充</h3>
+{% for role in other_candidates %}
+<article class="career-job-card career-readable-role career-decision-card" id="consider-{{ role.id | escape }}">
+  <div class="career-decision-card-heading">
+    <div><h4 class="career-role-unit">{{ role.unit | escape }}</h4><p class="career-role-position">{{ role.position | escape }}</p></div>
+    <span class="career-decision-level">{{ role.overlap_level | default: "待评" | escape }} · {{ role.review_class | default: "待逐岗核实" | escape }}</span>
+  </div>
+  <div class="career-decision-facts">
+    <div><b>工作地点</b><span>{{ role.location | default: "待核实" | escape }}</span></div>
+    <div><b>学历与资格</b><span>{{ role.degree | default: "待核实" | escape }}</span></div>
+    <div><b>招聘状态</b><span>{{ role.status | default: "待核实" | escape }}</span></div>
+    <div><b>投递起止</b><span>{% if role.application_start or role.application_deadline %}{{ role.application_start | default: "开始日期待核实" | escape }} 至 {{ role.application_deadline | default: "截止日期待核实" | escape }}{% else %}公告未提供可确认的网申起止日期；当前受理状态待核实{% endif %}</span></div>
+  </div>
+  <div class="career-decision-reason"><b>为什么与你相关</b><p>{{ role.fit_summary | default: role.match | default: "岗位与个人能力的对应关系待核实" | escape }}</p><p>{{ role.personal_advantage | default: "个人优势映射待逐岗核实" | escape }}</p></div>
+  <div class="career-decision-next"><b>投前必须确认</b><span>{{ role.next_question | default: role.gap | default: "核实具体研发任务、资格和招聘有效性" | escape }}</span></div>
+  <details class="career-more"><summary>展开科研任务、能力缺口与待遇证据</summary>
+    <p><strong>公告/岗位需求：</strong>{{ role.demand | default: "具体任务未披露" | escape }}</p>
+    <p><strong>反应方向：</strong>{{ role.reaction_fit | default: "未披露" | escape }}</p>
+    <p><strong>计算与催化方法：</strong>{{ role.method_fit | default: "未披露" | escape }}</p>
+    <p><strong>资格核查：</strong>{{ role.eligibility | default: role.education_requirement | default: "待核实" | escape }}</p>
+    <p><strong>主要缺口：</strong>{{ role.gap | default: "待核实" | escape }}</p>
+    <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
+    <p class="career-jobs-meta">证据核查日期：{{ role.reviewed_on | default: "待核实" | escape }} · {{ role.source_kind | default: "来源类型待核实" | escape }}</p>
+  </details>
+  <p class="career-decision-links">{% if role.source_url %}<a href="{{ role.source_url | escape }}" target="_blank" rel="noopener noreferrer">查看岗位来源 ↗</a>{% endif %} · <a href="#position-{{ role.id | escape }}">查看完整证据档案</a></p>
 </article>
 {% else %}
-<p>暂无具备专业交集证据的岗位线索。</p>
+<p>暂无其他企业正式研发岗位线索。</p>
+{% endfor %}
+
+<details class="career-source-fold career-decision-secondary"><summary>计算模拟兼职（{{ parttime_candidates.size }} 条，单独评估，不计入全职岗位）</summary>
+{% for role in parttime_candidates %}
+<article class="career-job-card career-decision-card" id="consider-{{ role.id | escape }}">
+  <h4 class="career-role-unit">{{ role.unit | escape }} · {{ role.position | escape }}</h4>
+  <p><strong>{{ role.review_class | default: role.grade | escape }}</strong> · {{ role.location | escape }}</p>
+  <p><strong>匹配：</strong>{{ role.fit_summary | escape }}</p>
+  <p><strong>当前状态：</strong>{{ role.status | escape }}</p>
+  <p><strong>投递时间：</strong>{% if role.application_deadline %}截止 {{ role.application_deadline | escape }}{% else %}未公布明确截止日，当前项目/兼职需求待确认{% endif %}</p>
+  <p><strong>需确认：</strong>{{ role.gap | escape }}</p>
+  <p><a href="{{ role.source_url | escape }}" target="_blank" rel="noopener noreferrer">查看岗位来源 ↗</a> · <a href="#position-{{ role.id | escape }}">完整分析</a></p>
+</article>
+{% endfor %}
+</details>
+
+<details class="career-source-fold career-decision-secondary"><summary>博士后备选（{{ postdoc_candidates.size }} 条，独立于正式就业主线）</summary>
+{% for role in postdoc_candidates %}
+<article class="career-job-card career-decision-card" id="consider-{{ role.id | escape }}">
+  <h4 class="career-role-unit">{{ role.unit | escape }}</h4>
+  <p class="career-role-position">{{ role.position | escape }}</p>
+  <p><strong>{{ role.review_class | default: role.grade | escape }}</strong> · {{ role.overlap_level | escape }} · {{ role.location | escape }}</p>
+  <p><strong>为什么与你相关：</strong>{{ role.fit_summary | escape }}</p>
+  <p><strong>个人优势：</strong>{{ role.personal_advantage | escape }}</p>
+  <p><strong>招聘状态：</strong>{{ role.status | escape }}</p>
+  <p><strong>投递时间：</strong>{% if role.application_start or role.application_deadline %}{{ role.application_start | default: "开始日期待核实" | escape }} 至 {{ role.application_deadline | default: "截止日期待核实" | escape }}{% else %}未提供可确认的网申起止日期；剩余名额/当前受理待核实{% endif %}</p>
+  <details class="career-more"><summary>资格与关键缺口</summary><p>{{ role.eligibility | default: role.education_requirement | escape }}</p><p>{{ role.gap | escape }}</p><p>{{ role.salary | escape }}</p></details>
+  <p><a href="{{ role.source_url | escape }}" target="_blank" rel="noopener noreferrer">查看岗位来源 ↗</a> · <a href="#position-{{ role.id | escape }}">完整证据档案</a></p>
+</article>
+{% else %}
+<p>暂无博士后备选线索。</p>
 {% endfor %}
 </details>
 </section>
