@@ -41,7 +41,9 @@
     "gzhu.edu.cn",
     "gdecn.com",
     "cncec.com.cn",
-    "sustech.edu.cn"
+    "sustech.edu.cn",
+    "regcc.cn",
+    "szbl.ac.cn"
   ],
   "discovery_domains": [
     "iguopin.com",
@@ -339,7 +341,11 @@
     "guangzhou"
   ],
   "profile_basis": {
-    "source_files": ["_pages/about.md", "_pages/projects.md", "_bibliography/papers.bib"],
+    "source_files": [
+      "_pages/about.md",
+      "_pages/projects.md",
+      "_bibliography/papers.bib"
+    ],
     "reviewed_on": "2026-12-03",
     "summary": "首选岗位：工业热催化领域的催化剂计算设计与智能建模研究员。博士主线为烯烃环氧化（含钛分子筛、异核活性位），硕士基础为醇类热催化氧化。技术组合：VASP/DFT电子结构与反应能量、CatMAP/MKMCXX微观动力学、SISSO/可解释描述符、机器学习辅助催化剂设计，具备一定分子动力学基础。区分已有研究能力与待验证的智能筛选、高通量、主动学习、机器学习势和计算实验闭环能力。优先广州、深圳及周边城市央国企研究院/技术中心核心研发及高质量博士后；优质外企、上市企业补充；计算服务兼职单列。专业硬边界：排除电催化、电化学反应及AI电催化，混合团队须核实独立热催化课题；热催化其他反应及非电催化通用计算按方法匹配评估。逐岗比较实际科研职责、个人优势、资格、待遇福利与成长性；利用公开学校、导师及学术合作资源寻找线索，不推定内推。 单位首选细化为央国企研究院、设计院、技术中心及其企业博士后，重点工艺技术开发、工业催化与反应动力学、智能建模；优先广州、深圳及周边城市实际岗位，工程设计须核实研发比例及驻场要求，不因单位属性放宽专业和资格门槛。 深度筛选明确区分科研职责与报考专业，优先具体热催化反应/计算任务，不以工程制图或泛化岗位填充；岗位证据不足仅作观察。 地域范围已扩大为广州、深圳及佛山、东莞、惠州、中山、珠海；实际长期工作地点仍须逐岗确认，不能以机构名称或总部地址代替。 已确认最高筛选标准：2026-12-03-v1；每日监测使用 selection_standard，周度调研逐岗复评，站内通知为发布成果入口。"
   },
@@ -467,9 +473,20 @@
         "gzlaohuasuo.com",
         "cei1958.com",
         "gdecn.com",
-        "cncec.com.cn"
+        "cncec.com.cn",
+        "regcc.cn"
       ],
-      "note": "央国企及其研究单位，保留原有监测来源；具体招聘主体仍须核验。"
+      "note": "央国企及其研究单位，保留原有监测来源；具体招聘主体仍须核验。",
+      "companies": [
+        {
+          "name": "中稀（深圳）研究院有限公司（中国稀土集团所属）",
+          "domains": [
+            "regcc.cn"
+          ],
+          "evidence": "https://www.regcc.cn/",
+          "careers": "https://www.regcc.cn/zgxtjt/zpdt/list_3.shtml"
+        }
+      ]
     },
     {
       "id": "foreign",
@@ -477,25 +494,37 @@
       "companies": [
         {
           "name": "巴斯夫 BASF",
-          "domains": ["basf.com", "basf.jobs"],
+          "domains": [
+            "basf.com",
+            "basf.jobs"
+          ],
           "evidence": "https://www.basf.com/cn/zh/legal/contact",
           "careers": "https://www.basf.com/cn/zh/careers"
         },
         {
           "name": "赢创 Evonik",
-          "domains": ["evonik.com", "evonik.cn", "evonik.wd3.myworkdayjobs.com"],
+          "domains": [
+            "evonik.com",
+            "evonik.cn",
+            "evonik.wd3.myworkdayjobs.com"
+          ],
           "evidence": "https://www.evonik.com/en/careers/global-work-culture/asia/china.html",
           "careers": "https://careers.evonik.com/zh"
         },
         {
           "name": "科莱恩 Clariant",
-          "domains": ["clariant.com", "clariant.cn"],
+          "domains": [
+            "clariant.com",
+            "clariant.cn"
+          ],
           "evidence": "https://www.clariant.com/zh-CN/Company",
           "careers": "https://careers.clariant.com/"
         },
         {
           "name": "宝洁 P&G",
-          "domains": ["careers.pg.com.cn"],
+          "domains": [
+            "careers.pg.com.cn"
+          ],
           "evidence": "https://www.pg.com.cn/contact-us/",
           "careers": "https://careers.pg.com.cn/cn/zh/"
         }
@@ -510,7 +539,9 @@
           "name": "广州天赐高新材料股份有限公司",
           "stock_code": "002709",
           "exchange": "深圳证券交易所",
-          "domains": ["tinci.com"],
+          "domains": [
+            "tinci.com"
+          ],
           "evidence": "https://www.cninfo.com.cn/new/disclosure/stock?orgId=9900022986&stockCode=002709",
           "careers": "https://tinci.com/pages_229/"
         },
@@ -518,13 +549,17 @@
           "name": "广州鹿山新材料股份有限公司",
           "stock_code": "603051",
           "exchange": "上海证券交易所",
-          "domains": ["cnlushan.com"],
+          "domains": [
+            "cnlushan.com"
+          ],
           "evidence": "https://www.sse.com.cn/assortment/stock/areatrade/area/detail.shtml?eqid=e272d792000000ef00000004642e7fd7",
           "careers": "https://www.cnlushan.com/"
         },
         {
           "name": "蓝月亮集团",
-          "domains": ["career.bluemoon.com.cn"],
+          "domains": [
+            "career.bluemoon.com.cn"
+          ],
           "stock_code": "06993",
           "exchange": "香港联合交易所",
           "evidence": "https://www.bluemoon.com.cn/investorRelations/info",
@@ -532,7 +567,9 @@
         },
         {
           "name": "慧谷新材",
-          "domains": ["humanchem.com"],
+          "domains": [
+            "humanchem.com"
+          ],
           "stock_code": "301683",
           "exchange": "深圳证券交易所",
           "evidence": "https://www.szse.cn/disclosure/notice/company/t20260331_619771.html",
@@ -540,7 +577,9 @@
         },
         {
           "name": "金发科技（600143）",
-          "domains": ["kingfa.com"],
+          "domains": [
+            "kingfa.com"
+          ],
           "stock_code": "600143",
           "exchange": "上海证券交易所",
           "evidence": "https://www.sse.com.cn/disclosure/listedinfo/summaries/indexDetail.shtml?SEQ=334679249",
@@ -548,139 +587,214 @@
         }
       ],
       "note": "上市化工及新材料企业（含港股）为监测来源；上市与国有、外资属性并不互斥，按已核验的集团来源归入一个主栏目。"
+    },
+    {
+      "id": "research",
+      "title": "科研机构岗位动态",
+      "companies": [
+        {
+          "name": "深圳湾实验室",
+          "domains": [
+            "szbl.ac.cn"
+          ],
+          "evidence": "https://szbl.ac.cn/",
+          "careers": "https://szbl.ac.cn/careers/announcements.htm"
+        }
+      ],
+      "note": "科研机构正式科研与技术岗位；与央国企正式岗位分组展示，博士后仍单独识别，不混入央国企岗位。"
     }
   ],
   "postdoc_sources": [
     {
       "id": "postdoc-sysu-shi",
       "name": "中山大学化学学院 · 石文课题组",
-      "domains": ["ce.sysu.edu.cn"],
+      "domains": [
+        "ce.sysu.edu.cn"
+      ],
       "direction": "理论与计算化学、催化科学、材料计算",
       "location": "广州校区具体工作地点须核对",
       "status": "官网注明长期招聘博士后；名额和当前受理状态待核实",
       "monitor_url": "https://ce.sysu.edu.cn/zh-hans/teacher/7983",
-      "markers": ["博士后", "计算化学"],
+      "markers": [
+        "博士后",
+        "计算化学"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-scut",
       "name": "华南理工大学化学与化工学院",
-      "domains": ["www2.scut.edu.cn", "scut.edu.cn"],
+      "domains": [
+        "www2.scut.edu.cn",
+        "scut.edu.cn"
+      ],
       "direction": "工业催化、化学工程、材料与计算相关团队",
       "location": "广州；具体校区、团队待核实",
       "status": "学院公布博士后申请渠道；具体团队名额待核实",
       "monitor_url": "https://www2.scut.edu.cn/ce/18484/list.htm",
-      "markers": ["博士后"],
+      "markers": [
+        "博士后"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-giec",
       "name": "中国科学院广州能源研究所",
-      "domains": ["giec.cas.cn", "casgiec.zhiye.com"],
+      "domains": [
+        "giec.cas.cn",
+        "casgiec.zhiye.com"
+      ],
       "direction": "生物质催化转化、能源化工、资源循环利用",
       "location": "广州；具体岗位地点待核实",
       "status": "官方招聘系统设有相关科研团队；博士后空缺须逐岗核实",
       "monitor_url": "https://casgiec.zhiye.com/job",
-      "markers": ["生物质催化转化"],
+      "markers": [
+        "生物质催化转化"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-gic",
       "name": "中科院广州化学有限公司",
-      "domains": ["gic.cas.cn", "gic.ac.cn"],
+      "domains": [
+        "gic.cas.cn",
+        "gic.ac.cn"
+      ],
       "direction": "精细化工、化工新材料、企业博士后工作站",
       "location": "广州；进站单位及地点待核实",
       "status": "官网确认设有博士后科研工作站；广州新批次待核实",
       "monitor_url": "https://www.gic.cas.cn/zpxx/gsjj/",
-      "markers": ["博士后科研工作站"],
+      "markers": [
+        "博士后科研工作站"
+      ],
       "research_priority": 1
     },
     {
       "id": "postdoc-lushan",
       "name": "鹿山新材（603051）",
-      "domains": ["cnlushan.com"],
+      "domains": [
+        "cnlushan.com"
+      ],
       "direction": "功能材料、高分子及化工研发",
       "location": "广州（现有校招计划记录）",
       "status": "已有2027届博士后招聘计划；当前报名状态待核实",
       "monitor_url": "https://www.cnlushan.com/",
-      "markers": ["鹿山"],
+      "markers": [
+        "鹿山"
+      ],
       "research_priority": 1
     },
     {
       "id": "postdoc-gzhu-catalysis",
       "name": "广州大学能源与催化研究所",
-      "domains": ["ec.gzhu.edu.cn"],
+      "domains": [
+        "ec.gzhu.edu.cn"
+      ],
       "direction": "仅关注明确的热催化选择性氧化、加氢及相关理论计算团队；原机构另有非目标方向，不作为推荐。",
       "location": "广州，具体岗位地点待核实",
       "status": "混合研究机构；须逐岗确认热催化课题及名额",
       "monitor_url": "https://ec.gzhu.edu.cn/info/organ.htm",
-      "markers": ["选择加氢", "选择氧化"],
+      "markers": [
+        "选择加氢",
+        "选择氧化"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-sysu-he",
       "name": "中山大学化学学院 · 何晓辉课题组",
-      "domains": ["ce.sysu.edu.cn"],
+      "domains": [
+        "ce.sysu.edu.cn"
+      ],
       "direction": "多相催化、原子级活性位与过氧化氢直接合成；氧化剂相关研究",
       "location": "广州番禺东校园（教师主页地址，实际进站地点须确认）",
       "status": "官网科研方向已核实；博士后名额及报名状态未核实",
       "monitor_url": "https://ce.sysu.edu.cn/zh-hans/teacher/7672",
-      "markers": ["过氧化氢", "催化"],
+      "markers": [
+        "过氧化氢",
+        "催化"
+      ],
       "research_priority": 3
     },
     {
       "id": "postdoc-sysu-jiang",
       "name": "中山大学化学学院 · 姜久兴课题组",
-      "domains": ["ce.sysu.edu.cn"],
+      "domains": [
+        "ce.sysu.edu.cn"
+      ],
       "direction": "新型分子筛结构与合成、孔道与活性位构效关系；官网检索资料列2024–2028分子筛骨架影响NH3-SCR机理及中间体的原位谱学项目。与TS-1材料及机理研究有交集，但不是环氧化或计算催化专项招聘。",
       "location": "广州大学城（教师主页地址，实际进站地点须确认）",
       "status": "教师主页检索摘要显示长期招聘博士后及专职科研；完整网页本次未能直接打开，名额、广州地点、具体计算课题、薪酬须复核。",
       "monitor_url": "https://ce.sysu.edu.cn/bisclab/zh-hans/teacher/291",
-      "markers": ["分子筛", "催化"],
+      "markers": [
+        "分子筛",
+        "催化"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-scut-li",
       "name": "华南理工大学 · 李雪辉绿色催化与能源研究中心",
-      "domains": ["scut.edu.cn"],
+      "domains": [
+        "scut.edu.cn"
+      ],
       "direction": "绿色催化、生物质选择性氧化与精细化学品制备",
       "location": "广州（具体校区及进站地点待核实）",
       "status": "官网科研方向已核实；博士后名额及报名状态未核实",
       "monitor_url": "https://www2.scut.edu.cn/cgce/main.htm",
-      "markers": ["催化", "氧化"],
+      "markers": [
+        "催化",
+        "氧化"
+      ],
       "research_priority": 3
     },
     {
       "id": "postdoc-lpec",
       "name": "中石化广州工程有限公司 · 博士后科研工作站",
-      "domains": ["lpec.sinopec.com"],
+      "domains": [
+        "lpec.sinopec.com"
+      ],
       "direction": "石油炼制工艺反应动力学、化学反应工程、环保炼化工艺",
       "location": "广州办公地址；具体进站及课题地点待确认",
       "status": "官网有博士后招收说明；当前受理与名额待确认",
       "monitor_url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml",
-      "markers": ["博士后", "反应动力学", "化学反应工程"],
+      "markers": [
+        "博士后",
+        "反应动力学",
+        "化学反应工程"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-sustech-li",
       "name": "南方科技大学 · 李磊课题组",
-      "domains": ["sustech.edu.cn"],
+      "domains": [
+        "sustech.edu.cn"
+      ],
       "direction": "计算催化、跨尺度动力学、机器学习势与催化剂智能设计；须确认独立热催化项目",
       "location": "深圳",
       "status": "2026年9月30日转载招聘；具体热催化课题、化工博士专业适用性及剩余名额待核实",
       "monitor_url": "https://twww.sustech.edu.cn/zh/faculties/lilei.html",
-      "markers": ["催化反应机理", "PyAMFF"],
+      "markers": [
+        "催化反应机理",
+        "PyAMFF"
+      ],
       "research_priority": 2
     },
     {
       "id": "postdoc-sustech-gao",
       "name": "南方科技大学 · 高子睿课题组",
-      "domains": ["sustech.edu.cn"],
+      "domains": [
+        "sustech.edu.cn"
+      ],
       "direction": "热催化加氢脱氢、碳一分子催化转化及实验机理研究；只关注热催化独立方向",
       "location": "深圳",
       "status": "官方教师页长期招聘博士后；计算主导课题和名额待核实",
       "monitor_url": "https://twww.sustech.edu.cn/zh/faculties/gaozirui.html",
-      "markers": ["博士后", "多相催化"],
+      "markers": [
+        "博士后",
+        "多相催化"
+      ],
       "research_priority": 2
     }
   ],
@@ -805,7 +919,17 @@
       "hydrogen peroxide activation",
       "direct synthesis of hydrogen peroxide"
     ],
-    "4": ["烯烃环氧化", "环氧化", "环氧丙烷", "HPPO", "epoxidation", "propylene oxide", "钛硅分子筛", "TS-1", "titanium silicalite"]
+    "4": [
+      "烯烃环氧化",
+      "环氧化",
+      "环氧丙烷",
+      "HPPO",
+      "epoxidation",
+      "propylene oxide",
+      "钛硅分子筛",
+      "TS-1",
+      "titanium silicalite"
+    ]
   },
   "research_priority_labels": {
     "1": "拓展 · 其他化工研发",
@@ -817,12 +941,17 @@
     {
       "id": "postdoc-sysu-fang",
       "name": "中山大学环境科学与工程学院 · 方晶云课题组",
-      "domains": ["sese.sysu.edu.cn"],
+      "domains": [
+        "sese.sysu.edu.cn"
+      ],
       "direction": "高级氧化、量子化学计算、光催化",
       "location": "广州大学城",
       "status": "官网注明长期招收博士后；当前名额待核实",
       "monitor_url": "https://sese.sysu.edu.cn/fangjingyun/admission",
-      "markers": ["博士后", "量子化学"],
+      "markers": [
+        "博士后",
+        "量子化学"
+      ],
       "research_priority": 2,
       "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
       "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
@@ -830,12 +959,17 @@
     {
       "id": "postdoc-giec-hydrogen",
       "name": "中国科学院广州能源研究所 · 制氢与利用研究室",
-      "domains": ["giec.cas.cn"],
+      "domains": [
+        "giec.cas.cn"
+      ],
       "direction": "电解水析氢、催化重整制氢、光催化还原CO₂",
       "location": "广州，具体岗位地点待核实",
       "status": "官网确认研究方向；未确认在招博士后名额",
       "monitor_url": "https://giec.cas.cn/jgdy2016/kybm2016/hsny/zqylyyjs/sysdt13/yjfx21/",
-      "markers": ["制氢", "催化"],
+      "markers": [
+        "制氢",
+        "催化"
+      ],
       "research_priority": 1,
       "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
       "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
@@ -843,12 +977,17 @@
     {
       "id": "postdoc-gzhu-liu",
       "name": "广州大学 · 刘兆清课题组",
-      "domains": ["gzhu.edu.cn"],
+      "domains": [
+        "gzhu.edu.cn"
+      ],
       "direction": "电催化醇类选择性氧化制羧酸；与硕士醇类氧化方向相关，反应体系有区别",
       "location": "广州（具体进站地点待核实）",
       "status": "学校科研报道已核实；博士后名额及报名状态未核实",
       "monitor_url": "https://iarc.gzhu.edu.cn/info/1006/3421.htm",
-      "markers": ["醇", "氧化"],
+      "markers": [
+        "醇",
+        "氧化"
+      ],
       "research_priority": 3,
       "scope_status": "EXCLUDED_OR_NONTHERMAL_FOCUS",
       "scope_reason": "电催化或非热催化为主要/混合方向，不进入推荐名单；保留原始观察记录。"
@@ -887,8 +1026,17 @@
     "version": "2026-12-03-v4",
     "approved_on": "2026-12-03",
     "title": "已确认 · 七项招聘筛选标准（央国企正式就业优先）",
-    "primary_cities": ["广州", "深圳"],
-    "additional_cities": ["佛山", "东莞", "惠州", "中山", "珠海"],
+    "primary_cities": [
+      "广州",
+      "深圳"
+    ],
+    "additional_cities": [
+      "佛山",
+      "东莞",
+      "惠州",
+      "中山",
+      "珠海"
+    ],
     "excluded_scope": "电催化、电化学反应及AI电催化岗位明确排除；混合团队先核实独立热催化课题。非电催化通用计算可作为方法拓展。",
     "salary_minimum": null,
     "graduation_year": null,
@@ -931,7 +1079,13 @@
       "parttime": "合规计算服务兼职，单独比较"
     },
     "daily_scope": "自动化仅核验官方公告身份、公开报名时间及页面筛选信号；全文关键词不等于岗位实际职责、城市或个人资格，不能自动认定高匹配。每日保留候选原文证据、来源变化及核验限制，交由周度逐岗复评。 专业推荐采用 professional_fit_gate；自动抓取不赋值 true，逐岗核验未完成时仅留作观察。 仅经岗位原文核验并有个人优势映射才进入推荐和通知；普通渠道变化后台保留。 发现阶段扩大至实质专业交集；未达到严格推荐门槛但具备具体研发任务证据者，逐岗核验后进入考虑清单，招聘有效性另行标注。",
-    "weekly_required": ["reviewed_on", "summary", "new_leads", "reclassified", "unresolved"],
+    "weekly_required": [
+      "reviewed_on",
+      "summary",
+      "new_leads",
+      "reclassified",
+      "unresolved"
+    ],
     "deep_fields": [
       "unit",
       "position",
