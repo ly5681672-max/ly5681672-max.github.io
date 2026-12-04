@@ -373,6 +373,20 @@
   font-size: 0.84rem;
   line-height: 1.65;
 }
+.career-planning .career-decision-lead {
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-planning .career-decision-lead h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 0 0 0.25rem;
+}
+.career-planning .career-decision-lead p {
+  margin: 0.25rem 0;
+  line-height: 1.7;
+}
 .career-planning .career-decision-ranks {
   margin: 0.2rem 0 0.55rem;
 }
@@ -476,12 +490,14 @@
   line-height: 1.5;
   margin: 1.25rem 0 0.75rem;
 }
-.career-dashboard .career-job-card {
+.career-dashboard .career-job-card,
+.career-planning .career-decision-lead {
   padding: 1.25rem 0 1.45rem;
   border-bottom: 1px solid var(--global-divider-color);
   scroll-margin-top: 8rem;
 }
-.career-dashboard .career-job-card h4 {
+.career-dashboard .career-job-card h4,
+.career-planning .career-decision-lead h3 {
   font-size: 20px;
   font-weight: 700;
   line-height: 1.5;
