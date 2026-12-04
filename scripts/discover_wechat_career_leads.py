@@ -72,6 +72,14 @@ def is_canonical_wechat_url(value: str) -> bool:
         return False
 
 
+
+def is_target_recruitment_lead(city_hits: list[str], role_hits: list[str],
+                              core_domain_hits: list[str]) -> bool:
+    """Avoid treating broad job fairs/materials/AI articles as specific research vacancies."""
+    return bool(city_hits and role_hits and core_domain_hits)
+
+
+
 def sha256(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -141,7 +149,7 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
         core_domain_hits = [term for term in CORE_DOMAIN_TERMS if term.casefold() in content.casefold()]
         postdoc = any(term.casefold() in content.casefold() for term in POSTDOC_TERMS)
         soe_signals = [term for term in SOE_TERMS if term in content]
-        relevant = bool(city_hits and role_hits and core_domain_hits)
+        relevant = is_target_recruitment_lead(city_hits, role_hits, core_domain_hits)
         result.update({
             "http_status": 200,
             "title": title,
