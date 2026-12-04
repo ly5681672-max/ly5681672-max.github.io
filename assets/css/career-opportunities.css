@@ -1192,3 +1192,65 @@
     gap: 0.15rem;
   }
 }
+
+
+/* Counselor module heading hierarchy: distinguish module, subsection, job title and field labels. */
+.career-planning .career-counselor-module > h2 {
+  color: #173b5e;
+  font-size: 25px;
+  font-weight: 750;
+  line-height: 1.45;
+  margin: 0.35rem 0 0.75rem;
+  padding: 0 0 0.65rem;
+  border-bottom: 2px solid #d9e3ec;
+}
+.career-planning .career-counselor-module > h3 {
+  color: #176b59;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 1.55rem 0 0.7rem;
+  padding: 0.48rem 0.75rem;
+  border-left: 4px solid #269477;
+  background: #f1f7f5;
+}
+.career-planning .career-counselor-module .career-decision-heading {
+  margin: 1.65rem 0 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-left: 4px solid #269477;
+  background: #f1f7f5;
+}
+.career-planning .career-counselor-module .career-decision-heading h3 {
+  color: #176b59;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.career-planning .career-counselor-module .career-decision-heading > span {
+  color: #687782;
+  font-size: 13px;
+}
+.career-planning .career-counselor-job h4 {
+  color: #202b35;
+  font-size: 20px;
+  font-weight: 750;
+  line-height: 1.55;
+}
+.career-planning .career-counselor-facts dt {
+  color: #465563;
+  font-weight: 700;
+}
+.career-planning .career-counselor-module .career-counselor-target strong,
+.career-planning .career-counselor-module .career-counselor-fit > strong,
+.career-planning .career-counselor-module .career-counselor-action > strong {
+  color: #344b5d;
+}
+@media (max-width: 600px) {
+  .career-planning .career-counselor-module > h2 {
+    font-size: 23px;
+  }
+  .career-planning .career-counselor-module > h3,
+  .career-planning .career-counselor-module .career-decision-heading h3 {
+    font-size: 18px;
+  }
+}
