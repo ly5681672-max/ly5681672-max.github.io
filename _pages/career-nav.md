@@ -5,6 +5,8 @@ nav: true
 nav_order: 5
 dropdown: true
 children:
+  - title: 职业总览
+    permalink: "/career-planning/#career-dashboard"
   - title: 职业定位
     permalink: "/career-planning/"
   - title: 精准招聘岗位
