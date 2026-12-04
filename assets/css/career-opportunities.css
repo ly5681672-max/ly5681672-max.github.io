@@ -624,3 +624,157 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* Counselor module: clear candidate profile, job conditions and action points. */
+.career-planning .career-counselor-module {
+  scroll-margin-top: 7rem;
+}
+.career-planning .career-counselor-module > .career-decision-kicker {
+  margin: 0 0 0.35rem;
+}
+.career-planning .career-counselor-profile {
+  margin: 0.65rem 0 0.9rem;
+}
+.career-planning .career-counselor-profile > div {
+  padding: 0.7rem 0;
+}
+.career-planning .career-counselor-target {
+  margin: 0.75rem 0 1.25rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-planning .career-counselor-module .career-decision-heading {
+  align-items: baseline;
+  margin: 1.35rem 0 0.35rem;
+}
+.career-planning .career-counselor-module .career-decision-heading h3 {
+  margin: 0;
+}
+.career-planning .career-counselor-job {
+  padding: 1rem 0 1.1rem;
+}
+.career-planning .career-counselor-job h4 {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 700;
+  margin: 0 0 0.3rem;
+}
+.career-planning .career-counselor-meta {
+  color: var(--global-text-color-light);
+  margin: 0.2rem 0 0.6rem;
+}
+.career-planning .career-counselor-facts {
+  margin: 0.65rem 0;
+}
+.career-planning .career-counselor-facts > div {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+.career-planning .career-counselor-facts dt {
+  font-weight: 700;
+  color: var(--global-theme-color);
+}
+.career-planning .career-counselor-facts dd {
+  margin: 0;
+  min-width: 0;
+  line-height: 1.75;
+}
+.career-planning .career-counselor-fit {
+  margin: 0.65rem 0 !important;
+}
+.career-planning .career-counselor-action {
+  padding-left: 0.75rem;
+  border-left: 2px solid var(--global-theme-color);
+  margin: 0.7rem 0 !important;
+}
+.career-planning .career-counselor-source {
+  font-size: 15px;
+  color: var(--global-text-color-light);
+  margin: 0.45rem 0 0 !important;
+}
+@media (max-width: 600px) {
+  .career-planning .career-counselor-facts > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.1rem;
+  }
+}
+
+
+/* Interview knowledge hierarchy: keep category headings clearly below page title. */
+.career-planning #career-interview {
+  margin-top: 2rem;
+}
+.career-planning #career-interview > h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0 0 0.65rem;
+}
+.career-planning #career-interview > h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.45;
+  margin: 2rem 0 0.75rem;
+  padding: 0.65rem 0 0;
+  border-top: 1px solid var(--global-divider-color);
+  color: var(--global-text-color);
+}
+.career-planning #career-interview > h3:first-of-type {
+  margin-top: 1.5rem;
+}
+.career-planning #career-interview > p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0.45rem 0 0.8rem;
+}
+.career-planning #career-interview > article.career-job-card {
+  padding: 1.05rem 0 1.15rem;
+  margin: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-planning #career-interview > article.career-job-card h4 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 0.55rem;
+}
+.career-planning #career-interview > article.career-job-card p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0.5rem 0 0.75rem;
+}
+.career-planning #career-interview > article.career-job-card .career-job-meta {
+  font-size: 15px;
+  line-height: 1.7;
+  margin: 0.35rem 0 0.65rem;
+  color: var(--global-text-color-light);
+}
+.career-planning #career-interview > article.career-job-card details {
+  margin: 0.45rem 0;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.career-planning #career-interview > article.career-job-card summary {
+  padding: 0.35rem 0;
+  min-height: 40px;
+  font-weight: 500;
+}
+@media (max-width: 600px) {
+  .career-planning #career-interview > h2 {
+    font-size: 22px;
+  }
+  .career-planning #career-interview > h3 {
+    font-size: 19px;
+    margin-top: 1.6rem;
+  }
+  .career-planning #career-interview > article.career-job-card h4 {
+    font-size: 17px;
+  }
+  .career-planning #career-interview > article.career-job-card p {
+    font-size: 16px;
+  }
+}
