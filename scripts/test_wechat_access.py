@@ -27,13 +27,13 @@ def digest(text):
 
 
 def normalize_title(text):
-    return re.sub(r"[^\\w\\u4e00-\\u9fff]", "", text or "").casefold()
+    return re.sub(r"[^\w\u4e00-\u9fff]", "", text or "").casefold()
 
 
 def publish_date(text):
     patterns = [
-        r"20\\d{2}[-年/.]\\d{1,2}[-月/.]\\d{1,2}",
-        r"20\\d{2}年\\d{1,2}月\\d{1,2}日",
+        r"20\d{2}[-年/.]\d{1,2}[-月/.]\d{1,2}",
+        r"20\d{2}年\d{1,2}月\d{1,2}日",
     ]
     for pattern in patterns:
         match = re.search(pattern, text or "")
@@ -214,7 +214,7 @@ def main():
         "multi_article_test_pass": len(verified_discovered) >= 2,
         "final_acceptance": "PASS" if len(verified_discovered) >= 2 else "PARTIAL" if control_fetch.get("body_extracted") else "FAILED",
     }
-    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
