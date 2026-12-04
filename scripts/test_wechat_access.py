@@ -226,10 +226,14 @@ def main():
 
     # Crawl4AI remains robots-aware; test the control and at most two discovered pages.
     crawl_urls = [x["url"] for x in articles_to_fetch[:1 + MAX_CRAWL4AI_ARTICLES]]
-    try:
-        report["tests"]["crawl4ai"] = asyncio.run(crawl_articles(crawl_urls))
-    except Exception as exc:
-        report["tests"]["crawl4ai"] = [{"error": f"{type(exc).__name__}: {str(exc)[:1000]}"}]
+    if os.environ.get("WECHAT_SKIP_CRAWL4AI", "").strip().lower() in {"1", "true", "yes"}:
+        report["tests"]["crawl4ai"] = []
+        report["crawl4ai_skipped_reason"] = "Repeated prior tests returned robots.txt 403; this run isolates DeepSeek Search/Fetch retrieval."
+    else:
+        try:
+            report["tests"]["crawl4ai"] = asyncio.run(crawl_articles(crawl_urls))
+        except Exception as exc:
+            report["tests"]["crawl4ai"] = [{"error": f"{type(exc).__name__}: {str(exc)[:1000]}"}]
 
     control_fetch = fetch_results[0] if fetch_results else {}
     discovered_fetches = fetch_results[1:]
