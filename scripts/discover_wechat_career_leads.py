@@ -266,6 +266,34 @@ def host_matches(host: str, domains: list[str]) -> bool:
     return any(host == domain or host.endswith("." + domain) for domain in domains)
 
 
+def article_expected_employers(article: dict, config: dict) -> list[dict]:
+    """Resolve article-mentioned employers against the existing curated employer map."""
+    article_text = normalized((article.get("title") or "") + "\\n" + (article.get("content") or ""))
+    matches = []
+    for group in config.get("employer_groups", []):
+        for company in group.get("companies", []):
+            name = company.get("name", "")
+            # Remove trailing ownership annotations, retaining the legal entity name.
+            legal_name = re.sub(r"[（(](?:中国|央企|国资|.*所属).*?[）)]$", "", name).strip()
+            aliases = [name, legal_name]
+            if any(alias and normalized(alias) in article_text for alias in aliases):
+                domains = [d for d in company.get("domains", [])
+                           if host_matches(d, config.get("official_domains", []))]
+                matches.append({"name": legal_name or name, "domains": domains,
+                                "group_id": group.get("id", "")})
+        group_name = group.get("title", "")
+        if group_name and normalized(group_name) in article_text:
+            domains = [d for d in group.get("domains", [])
+                       if host_matches(d, config.get("official_domains", []))]
+            matches.append({"name": group_name, "domains": domains,
+                            "group_id": group.get("id", "")})
+    unique = {}
+    for item in matches:
+        key = (item["name"], tuple(item["domains"]))
+        unique[key] = item
+    return list(unique.values())
+
+
 def search_official_sources(session: requests.Session, article: dict, config: dict,
                             verifier, report: dict) -> list[dict]:
     """Find official source candidates, but accept only allowlisted employer domains."""
@@ -279,24 +307,7 @@ def search_official_sources(session: requests.Session, article: dict, config: di
     # Match only employers already curated in the official-source configuration.
     # The article itself must mention the employer; DeepSeek cannot nominate a
     # new trusted domain or change the employer allowlist.
-    article_text = title + "\\n" + content
-    expected_employers = []
-    for group in config.get("employer_groups", []):
-        for company in group.get("companies", []):
-            company_name = company.get("name", "")
-            if company_name and normalized(company_name) in normalized(article_text):
-                expected_employers.append({
-                    "name": company_name,
-                    "domains": [d for d in company.get("domains", [])
-                                if host_matches(d, config.get("official_domains", []))],
-                })
-        group_name = group.get("title", "")
-        if group_name and normalized(group_name) in normalized(article_text):
-            expected_employers.append({
-                "name": group_name,
-                "domains": [d for d in group.get("domains", [])
-                            if host_matches(d, config.get("official_domains", []))],
-            })
+    expected_employers = article_expected_employers(article, config)
     for employer in expected_employers:
         for domain in employer["domains"]:
             queries.append(f'site:{domain} "{employer["name"]}" 招聘公告')
@@ -345,7 +356,22 @@ def search_official_sources(session: requests.Session, article: dict, config: di
                     continue
                 # Reuse the curated employer map; known postdoc sources remain a
                 # separate fallback channel and never become formal employment.
-                if verifier.identify_employer(url, config) is None and not known_postdoc:
+                matched_employer = verifier.identify_employer(url, config)
+                if matched_employer is None and not known_postdoc:
+                    continue
+                expected_domains = [
+                    domain for employer in expected_employers
+                    for domain in employer.get("domains", [])
+                ]
+                if expected_domains and not host_matches(host, expected_domains):
+                    report.setdefault("employer_mismatch_candidates", []).append({
+                        "article_url": article.get("url"),
+                        "url": url,
+                        "host": host,
+                        "expected_employers": expected_employers,
+                        "matched_employer": matched_employer,
+                        "status": "EMPLOYER_DOMAIN_MISMATCH",
+                    })
                     continue
                 candidates.setdefault(url, {
                     "url": url,
