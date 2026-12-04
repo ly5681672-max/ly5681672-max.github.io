@@ -1295,7 +1295,6 @@
   }
 }
 
-
 /* ==========================================================
    Career module visual hierarchy system
    Scope: career-planning and career-dashboard only.
@@ -1371,8 +1370,10 @@
   color: var(--career-text);
   line-height: 1.8;
 }
-.career-planning :is(.career-jobs-meta, .career-job-meta, .career-home-updated, .career-decision-note, .career-home-metric small, .career-home-pathway small),
-.career-dashboard :is(.career-jobs-meta, .career-job-meta, .career-home-updated, .career-decision-note, .career-home-metric small, .career-home-pathway small) {
+.career-planning
+  :is(.career-jobs-meta, .career-job-meta, .career-home-updated, .career-decision-note, .career-home-metric small, .career-home-pathway small),
+.career-dashboard
+  :is(.career-jobs-meta, .career-job-meta, .career-home-updated, .career-decision-note, .career-home-metric small, .career-home-pathway small) {
   color: var(--career-muted);
   font-size: 0.875rem;
   line-height: 1.65;
@@ -1885,7 +1886,10 @@
   .career-planning .career-home-pathway,
   .career-planning .career-home-navigation a,
   .career-dashboard .career-quick-nav a {
-    transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+    transition:
+      border-color 140ms ease,
+      background-color 140ms ease,
+      color 140ms ease;
   }
   .career-planning .career-home-pathway:hover,
   .career-planning .career-home-navigation a:hover,
