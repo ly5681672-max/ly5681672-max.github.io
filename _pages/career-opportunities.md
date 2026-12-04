@@ -14,14 +14,15 @@ nav_order: 4.5
 <section class="career-employer-section" id="career-featured-watch">
 <h2>重点关注 · 高价值岗位线索</h2>
 <p>优先跟踪正式就业；专业匹配不等于当前在招。以下不计入已核验在招统计。</p>
-{% assign featured = site.data.career_target_units.units | where_exp: "u", "u.featured_watch" | sort: "featured_watch.rank" %}
-{% for unit in featured %}
-<article class="career-job-card" id="featured-{{ unit.id | escape }}">
-<h3>{{ unit.name | escape }}</h3>
-<p><strong>{{ unit.featured_watch.position | escape }}</strong> · {{ unit.location | escape }}</p>
-<p>{{ unit.featured_watch.fit | escape }}</p>
-<p><strong>核验状态：</strong>{{ unit.featured_watch.verification | escape }}</p>
-<p><a href="{{ unit.featured_watch.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ unit.featured_watch.reviewed_on }}</p>
+{% assign featured = site.data.career_featured_watch.entries | sort: "rank" %}
+{% for item in featured %}
+{% assign unit = site.data.career_target_units.units | where: "id", item.unit_id | first %}
+<article class="career-job-card" id="featured-{{ item.unit_id | escape }}">
+<h3>{{ item.rank }}. {{ unit.name | default: item.unit_id | escape }}</h3>
+<p><strong>{{ item.position | escape }}</strong> · {{ unit.location | escape }}</p>
+<p>{{ item.fit | escape }}</p>
+<p><strong>核验状态：</strong>{{ item.verification | escape }}</p>
+<p><a href="{{ item.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ item.reviewed_on }}</p>
 </article>
 {% endfor %}
 </section>
