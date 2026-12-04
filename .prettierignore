@@ -12,3 +12,6 @@ _posts/*.md
 
 # Jekyll Liquid source: validate JSON after rendering.
 assets/data/career-notifications.json
+
+# Workflow YAML is maintained separately; the formatter bot cannot push workflow changes.
+.github/workflows/**
