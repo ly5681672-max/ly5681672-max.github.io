@@ -13,11 +13,13 @@ import requests
 CONTROL_URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
 CONTROL_TITLE = "新央企成立 - 中国特种化工集团有限公司"
 SEARCH_QUERIES = [
-    "site:mp.weixin.qq.com/s 2026 央企 国企 研究院 博士 招聘 研发",
-    "site:mp.weixin.qq.com/s 催化剂 化工 新材料 博士 招聘 研发岗",
-    "site:mp.weixin.qq.com/s AI 计算材料 计算化学 博士 招聘",
+    "site:mp.weixin.qq.com/s 2026 2027 央企 国企 社会招聘 博士 研发",
+    "site:mp.weixin.qq.com/s 研究院 招聘 博士 科研人员 研发岗",
+    "site:mp.weixin.qq.com/s 催化剂 化工 新材料 博士 招聘 研发工程师",
+    "site:mp.weixin.qq.com/s AI 计算材料 模拟计算 计算化学 博士招聘",
+    "site:mp.weixin.qq.com/s 新能源 新材料 央企 研究院 博士招聘",
 ]
-MAX_DISCOVERED_ARTICLES = 5
+MAX_DISCOVERED_ARTICLES = 8
 MAX_CRAWL4AI_ARTICLES = 3
 OUT = Path("wechat-access-test-report.json")
 
@@ -139,7 +141,7 @@ def main():
         "security": "API key is never written to the report or logs",
     }
 
-    # Search the three recruitment domains and collect distinct public WeChat article URLs.
+    # Search five recruitment domains and collect distinct public WeChat article URLs.
     search_rows = []
     candidate_pool = {}
     for query in SEARCH_QUERIES:
@@ -180,9 +182,23 @@ def main():
             search_rows.append({"query": query, "error": f"{type(exc).__name__}: {str(exc)[:500]}"})
     report["tests"]["deepseek_search"] = search_rows
 
+    # Query-style __biz/mid URLs returned WeChat's 65-character verification page
+    # in the first benchmark. Keep them in the search evidence, but only fetch
+    # canonical /s/<hash> article URLs in this success-rate experiment.
+    canonical_candidates = [
+        item for item in candidate_pool.values()
+        if re.fullmatch(r"/s/[A-Za-z0-9_-]+", urlparse(item.get("url") or "").path)
+    ]
+    report["search_diagnostics"] = {
+        "unique_wechat_urls": len(candidate_pool),
+        "canonical_hash_urls": len(canonical_candidates),
+        "query_parameter_urls_skipped": len(candidate_pool) - len(canonical_candidates),
+        "selection_rule": "Fetch only canonical /s/<hash> URLs; query-parameter URLs retained in search evidence but excluded from this retrieval-rate sample",
+    }
+
     # Prefer canonical /s/<hash> URLs, job-relevant titles, and newer indexed posts.
     relevance_terms = ("招聘", "诚聘", "人才", "研发", "研究院", "催化剂", "材料", "化工", "计算", "人工智能", "博士")
-    candidates = list(candidate_pool.values())
+    candidates = canonical_candidates
     def candidate_score(item):
         title = item.get("search_title") or ""
         url = item.get("url") or ""
