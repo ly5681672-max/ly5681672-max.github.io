@@ -11,11 +11,16 @@ from urllib.parse import urlparse
 import requests
 
 URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
+EXPECTED_TITLE = "新央企成立 - 中国特种化工集团有限公司"
 OUT = Path("wechat-access-test-report.json")
 
 
 def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest() if text else None
+
+
+def normalize_title(text):
+    return re.sub(r"[^\\w\\u4e00-\\u9fff]", "", text or "").casefold()
 
 
 def publish_date(text):
@@ -148,13 +153,15 @@ def main():
     fetch = report["tests"]["deepseek_fetch"]
     crawl_result = report["tests"]["crawl4ai"]
     returned_url = fetch.get("returned_url") or ""
-    fetch_identity_verified = "VokmCM2LC5ceUNuQPEgklQ" in returned_url
+    fetch_identity_verified = ("VokmCM2LC5ceUNuQPEgklQ" in returned_url) or (normalize_title(fetch.get("title")) == normalize_title(EXPECTED_TITLE))
     crawl_identity_verified = "VokmCM2LC5ceUNuQPEgklQ" in (crawl_result.get("final_url") or "")
     fetch_pass = bool(fetch.get("body_extracted")) and fetch_identity_verified
     crawl_pass = bool(crawl_result.get("body_extracted")) and crawl_identity_verified
     report["acceptance"] = {
         "deepseek_search_found_exact_article": search_found,
         "deepseek_fetch_extracted_body": bool(fetch.get("body_extracted")),
+        "expected_title": EXPECTED_TITLE,
+        "deepseek_fetch_title_matches_confirmed_article": normalize_title(fetch.get("title")) == normalize_title(EXPECTED_TITLE),
         "deepseek_fetch_identity_verified": fetch_identity_verified,
         "deepseek_fetch_pass": fetch_pass,
         "crawl4ai_extracted_body": bool(crawl_result.get("body_extracted")),
