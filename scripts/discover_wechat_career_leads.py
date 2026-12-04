@@ -217,36 +217,16 @@ def search_official_sources(session: requests.Session, article: dict, config: di
                 url = item.get("url") or ""
                 parsed = urlparse(url)
                 host = parsed.hostname or ""
-                if parsed.scheme != "https" or host in {"mp.weixin.qq.com", "weixin.qq.com"}:
+                if parsed.scheme != "https" or not host_matches(host, config.get("official_domains", [])):
                     continue
-                title = item.get("title") or ""
-                official_domains = config.get("official_domains", [])
-                postdoc_domains = [
-                    domain for source in config.get("postdoc_sources", [])
-                    for domain in source.get("domains", [])
-                ]
-                allowlisted = host_matches(host, official_domains)
-                known_postdoc = host_matches(host, postdoc_domains)
-                if not allowlisted and not known_postdoc:
-                    report.setdefault("unallowlisted_official_domain_candidates", []).append({
-                        "article_url": article.get("url"),
-                        "url": url,
-                        "host": host,
-                        "search_title": title,
-                        "search_query": query,
-                        "status": "DOMAIN_NOT_ALLOWLISTED",
-                    })
-                    continue
-                # Reuse the curated employer map; known postdoc sources remain a
-                # separate fallback channel and never become formal employment.
-                if verifier.identify_employer(url, config) is None and not known_postdoc:
+                # The original verifier also requires a known employer group/domain.
+                if verifier.identify_employer(url, config) is None:
                     continue
                 candidates.setdefault(url, {
                     "url": url,
-                    "title": title,
+                    "title": item.get("title") or "",
                     "source": "deepseek_official_search",
                     "search_query": query,
-                    "known_postdoc_source": known_postdoc,
                 })
         except Exception as exc:
             report.setdefault("official_search_errors", []).append({
@@ -290,10 +270,6 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
                 "publication_date": "",
                 "search_engine": "deepseek_wechat_official_trace",
             }
-            if article.get("postdoc_signal") and not candidate.get("known_postdoc_source"):
-                trace["status"] = "POSTDOC_SIGNAL_SEPARATE_TRACK"
-                traces.append(trace)
-                continue
             verified, reason = verifier.verify_active_notice(record, config, now)
             trace["existing_verifier_result"] = reason
             if verified:
@@ -453,7 +429,6 @@ def main() -> int:
             1 for row in report.get("official_source_traces", [])
             if row.get("official_notice_url")
         ),
-        "unallowlisted_domain_candidates": len(report.get("unallowlisted_official_domain_candidates", [])),
         "confirmed_active_jobs": len(confirmed_jobs),
         "confirmed_active_jobs_added_to_feed": report.get("confirmed_active_jobs_added_to_feed", 0),
         "public_jobs_added": sum(1 for row in confirmed_jobs if row.get("professional_fit_verified") is True),
@@ -463,7 +438,6 @@ def main() -> int:
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
-        "unallowlisted_official_domain_candidates": report.get("unallowlisted_official_domain_candidates", []),
         "official_source_traces": [{
             "wechat_article_title": x.get("wechat_article_title"),
             "official_notice_url": x.get("official_notice_url"),
