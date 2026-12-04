@@ -12,7 +12,7 @@ nav_order: 4.5
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
 <section class="career-employer-section" id="career-featured-watch">
-<h2>重点关注 · 四家高价值岗位线索</h2>
+<h2>重点关注 · 高价值岗位线索</h2>
 <p>优先跟踪正式就业；专业匹配不等于当前在招。以下不计入已核验在招统计。</p>
 {% assign featured = site.data.career_target_units.units | where_exp: "u", "u.featured_watch" | sort: "featured_watch.rank" %}
 {% for unit in featured %}
@@ -21,7 +21,7 @@ nav_order: 4.5
 <p><strong>{{ unit.featured_watch.position | escape }}</strong> · {{ unit.location | escape }}</p>
 <p>{{ unit.featured_watch.fit | escape }}</p>
 <p><strong>核验状态：</strong>{{ unit.featured_watch.verification | escape }}</p>
-<p><a href="{{ unit.featured_watch.source_url | escape }}">招聘原文 →</a> · 核查日期 {{ unit.featured_watch.reviewed_on }}</p>
+<p><a href="{{ unit.featured_watch.source_url | escape }}">招聘来源 →</a> · 核查日期 {{ unit.featured_watch.reviewed_on }}</p>
 </article>
 {% endfor %}
 </section>
