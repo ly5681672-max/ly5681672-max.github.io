@@ -16,6 +16,10 @@
       <dt>招聘状态</dt>
       <dd>{{ include.role.status | escape }}</dd>
     </div>
+    <div>
+      <dt>投递起止</dt>
+      <dd>{% if include.role.application_start or include.role.application_deadline %}{{ include.role.application_start | default: "开始日期待核实" | escape }} 至 {{ include.role.application_deadline | default: "截止日期待核实" | escape }}{% else %}原始岗位资料未提供可确认的网申起止日期；当前受理状态待核实{% endif %}</dd>
+    </div>
   </dl>
   <p class="career-role-boundary"><strong>专业边界：</strong>{{ include.role.scope_verdict | default: "待核实" | escape }}</p>
   {% if include.role.source_url %}
