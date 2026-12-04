@@ -13,6 +13,8 @@ children:
     permalink: "/career-opportunities/"
   - title: 年度投递日历
     permalink: "/career-opportunities/#career-application-calendar"
+  - title: 高校辅导员岗位
+    permalink: "/career-planning/#career-counselor"
   - title: 面试知识库
     permalink: "/career-planning/#career-interview"
 ---
