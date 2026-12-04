@@ -13,11 +13,11 @@ import requests
 CONTROL_URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
 CONTROL_TITLE = "新央企成立 - 中国特种化工集团有限公司"
 SEARCH_QUERIES = [
-    "site:mp.weixin.qq.com/s 2026 2027 央企 国企 社会招聘 博士 研发",
-    "site:mp.weixin.qq.com/s 研究院 招聘 博士 科研人员 研发岗",
-    "site:mp.weixin.qq.com/s 催化剂 化工 新材料 博士 招聘 研发工程师",
-    "site:mp.weixin.qq.com/s AI 计算材料 模拟计算 计算化学 博士招聘",
-    "site:mp.weixin.qq.com/s 新能源 新材料 央企 研究院 博士招聘",
+    "site:mp.weixin.qq.com/s 广州 深圳 央企 国企 研究院 博士 招聘 正式岗 研发",
+    "site:mp.weixin.qq.com/s 广东 国资委 研究院 博士 催化 化工 新材料 招聘",
+    "site:mp.weixin.qq.com/s 广州 深圳 催化剂 研发工程师 博士 招聘",
+    "site:mp.weixin.qq.com/s 东莞 惠州 佛山 研究院 新材料 研发 博士招聘",
+    "site:mp.weixin.qq.com/s 广州 深圳 AI4S 计算材料 计算化学 DFT 招聘 博士",
 ]
 MAX_DISCOVERED_ARTICLES = 8
 MAX_CRAWL4AI_ARTICLES = 3
@@ -82,7 +82,7 @@ def fetch_article(url, headers, expected_title=None):
             "title_matches_search_result": title_match,
             "content_length": len(content),
             "content_sha256": digest(content),
-            "publish_date_detected": publish_date(content),
+            "explicit_publish_date_detected": explicit_publish_date(content),
             "content_excerpt": content[:3000],
             "body_extracted": len(content.strip()) >= 300,
             "identity_verified": title_match or (url == CONTROL_URL and normalize_title(title) == normalize_title(CONTROL_TITLE)),
@@ -118,7 +118,7 @@ async def crawl_articles(urls):
                     "error": result.error_message,
                     "content_length": len(body),
                     "content_sha256": digest(body),
-                    "publish_date_detected": publish_date(body),
+                    "explicit_publish_date_detected": explicit_publish_date(body),
                     "content_excerpt": body[:2000],
                     "body_extracted": bool(result.success and len(body.strip()) >= 300),
                 })
@@ -260,7 +260,7 @@ def main():
             "status": x.get("http_status"),
             "title": x.get("title"),
             "body_length": x.get("content_length"),
-            "date": x.get("publish_date_detected"),
+            "explicit_publish_date": x.get("explicit_publish_date_detected"),
             "identity_verified": x.get("identity_verified"),
             "body_extracted": x.get("body_extracted"),
             "error": x.get("error"),
