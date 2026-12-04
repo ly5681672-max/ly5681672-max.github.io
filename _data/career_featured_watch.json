@@ -3,11 +3,26 @@
     {
       "unit_id": "cnooc-shell-huizhou-epoxidation",
       "rank": 1,
-      "position": "产品开发工程师（聚烯烃催化剂／聚合机理）",
+      "position": "产品开发工程师—聚烯烃催化剂研究／聚合机理与工艺",
       "fit": "方向高度相关；聚合与环氧化不同，DFT及动力学可迁移；环氧化装置仅为未来观察",
       "verification": "仓库记录有2026/2027届校招简章；本轮原PDF未能读取，当前报名状态待核实，不计在招",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://chem.lzu.edu.cn/ueditor/php/upload/file/20261019/1792394272479934.pdf"
+      "source_url": "https://chem.lzu.edu.cn/ueditor/php/upload/file/20261019/1792394272479934.pdf",
+      "match_type": "catalysis_direct",
+      "group_title": "催化与反应工程",
+      "priority": "S"
+    },
+    {
+      "unit_id": "atl-shenzhen-material-simulation",
+      "rank": 8,
+      "position": "材料计算模拟工程师",
+      "fit": "方法对口命中度很高：职责就是电子结构、力学与热力学稳定性计算、新材料性能预测、高通量自动化计算流程并指导实验，硬条件写『熟练掌握 VASP』与 Python 脚本开发——几乎逐条对应本人技能栈。属正式岗、大平台、深圳福田。短板：体系是锂电池材料，不做催化机理；要求1–3年经验，应届需以项目经历补。",
+      "verification": "依据现有招聘记录纳入重点关注；报名状态、岗位资格及原文有效性仍需逐岗复核，不自动计入已核验在招",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://www.liepin.com/job/1970319299.shtml",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "S"
     },
     {
       "unit_id": "cas-dimst-dongguan",
@@ -16,7 +31,10 @@
       "fit": "方法高度相关；科研机构优先",
       "verification": "既有公告记录称接受应届博士；本轮原文无法访问，聘用及报名待核实",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=587803003"
+      "source_url": "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=587803003",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
     },
     {
       "unit_id": "sslab-catalysis-informatics",
@@ -25,25 +43,34 @@
       "fit": "方法相关；电催化边界待核实",
       "verification": "官网列出副研究员招聘；学历、应届资格、聘用性质及非电催化任务待确认",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://frontbasic.sslab.org.cn/dmsrg/join/"
+      "source_url": "https://frontbasic.sslab.org.cn/dmsrg/join/",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
     },
     {
       "unit_id": "nscc-shenzhen",
       "rank": 4,
-      "position": "高性能计算部助理研究员／副研究员／研究员",
+      "position": "高性能计算部助理研究员序列",
       "fit": "计算化学、材料模拟明确对口；非博士后研究员序列，优先助理研究员",
       "verification": "官网确认岗位；招聘简章列全年招聘。具体名额、应届资格及聘用形式须确认；研究员要求学术影响力及团队能力",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://nsccsz.cn/nsccsz2024/cpyc2024/cpyc2024.shtml"
+      "source_url": "https://nsccsz.cn/nsccsz2024/cpyc2024/cpyc2024.shtml",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
     },
     {
       "unit_id": "huasuan-shenzhen-dft",
       "rank": 5,
-      "position": "高级模拟仿真计算（DFT）",
+      "position": "高级模拟仿真理论计算（DFT）",
       "fit": "方法高度相关；客户计算服务而非自主催化研发",
       "verification": "官网明确博士、全职或兼职；应届资格及当前受理待确认",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html"
+      "source_url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
     },
     {
       "unit_id": "huajucaizhi-shenzhen-ai-materials",
@@ -52,16 +79,58 @@
       "fit": "方法相关；高分子材料及机器学习力场",
       "verification": "既有招聘记录称接受匹配应届博士；本轮原文无法访问，报名及聘用待核实",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://m.zhipin.com/job_detail/25adf5c15e3acac10nB70t6_GFVQ.html"
+      "source_url": "https://m.zhipin.com/job_detail/25adf5c15e3acac10nB70t6_GFVQ.html",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
+    },
+    {
+      "unit_id": "eacomp-shenzhen-material-computation",
+      "rank": 9,
+      "position": "工艺仿真工程师／介观仿真算法工程师",
+      "fit": "方法对口：主做第一性原理／MD／介观多尺度建模，与 VASP、CatMAP 那套同源；博士可投『工艺仿真工程师』（经验不限、30–40K）与『介观仿真算法工程师』。公司90余人、科研人员占80%，与宁德时代、比亚迪、广汽、贝特瑞合作。短板：B轮民企、规模小；体系偏锂电池与高分子，不做催化；部分核心岗门槛写硕士。",
+      "verification": "依据现有招聘记录纳入重点关注；报名状态、岗位资格及原文有效性仍需逐岗复核，不自动计入已核验在招",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://m.liepin.com/company-jobs/12767537/",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "A"
+    },
+    {
+      "unit_id": "hz-green-energy-new-materials",
+      "rank": 10,
+      "position": "研发岗项目负责人",
+      "fit": "方向对口入库：公开招『化学、化工及相关专业博士』，研究内容写催化剂、离子液体、工艺优化集成与设备放大，属过程强化＋催化，与本人热催化背景相邻；依托中科院过程工程所，团队含院士／杰青。此前只看到博后岗，现核实其另有『研发岗项目负责人』正式岗（博士、经验不限），应作为投递候选而非仅观察。",
+      "verification": "依据现有招聘记录纳入重点关注；报名状态、岗位资格及原文有效性仍需逐岗复核，不自动计入已核验在招",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://m.liepin.com/city-zhaoqing/zphxchyjy4m3k/pn1/",
+      "match_type": "catalysis_direct",
+      "group_title": "催化与反应工程",
+      "priority": "A"
     },
     {
       "unit_id": "tcl-csot-computational-chemistry",
       "rank": 7,
-      "position": "研究科学家－计算化学（优先深圳）",
+      "position": "研究科学家—计算化学",
       "fit": "方法相关，显示材料非催化；深圳经验不限为既有线索",
       "verification": "第三方列表本轮无法读取；具体JD、应届资格及报名状态待核实",
       "reviewed_on": "2026-12-04",
-      "source_url": "https://www.liepin.com/city-guangdong/zpjshxi6m5c/"
+      "source_url": "https://www.liepin.com/city-guangdong/zpjshxi6m5c/",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "B"
+    },
+    {
+      "unit_id": "cmrg-shenzhen-institute",
+      "rank": 11,
+      "position": "稀土材料智能设计研发专家（经验门槛较高）",
+      "fit": "按方法对口入库：新材料应用研究所的主线就是『计算-数据-实验-仿真』四位一体，明确要 DFT／MD／机器学习力场／主动学习高通量筛选，与本人技术栈几乎逐条对应；央企研究院、正式岗、不要求博后。短板：社招专家岗要求5–10年研发经历且偏团队搭建，应届只能等校招批次；体系是稀土永磁与粉体，不做催化反应机理。",
+      "verification": "依据现有招聘记录纳入重点关注；报名状态、岗位资格及原文有效性仍需逐岗复核，不自动计入已核验在招",
+      "reviewed_on": "2026-12-04",
+      "source_url": "https://www.iguopin.com/company?id=141489501628273393",
+      "match_type": "computation_direct",
+      "group_title": "计算材料与AI模拟",
+      "priority": "B"
     }
   ]
 }
