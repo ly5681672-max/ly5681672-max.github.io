@@ -8,6 +8,7 @@ independently confirms employer, role, location, and application period.
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import os
 import re
@@ -19,6 +20,11 @@ from urllib.parse import urlparse
 import requests
 
 OUTPUT = Path("career-deepseek-wechat-report.json")
+ROOT = Path(__file__).resolve().parents[1]
+CAREER_FEED = ROOT / "_data/career_job_updates.json"
+CAREER_CONFIG = ROOT / "_data/career_job_sources.json"
+CAREER_PLANS = ROOT / "_data/career_recruitment_plans.json"
+CAREER_VERIFIER = ROOT / "scripts/update_career_jobs.py"
 API_BASE = "https://api.deepseek.com/v1/tools"
 QUERIES = [
     "site:mp.weixin.qq.com/s 广州 深圳 央企 国企 研究院 博士 招聘 正式岗 研发",
@@ -164,6 +170,164 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
         return result
 
 
+
+def load_existing_verifier():
+    spec = importlib.util.spec_from_file_location("career_jobs_verifier", CAREER_VERIFIER)
+    if spec is None or spec.loader is None:
+        raise RuntimeError("Could not load existing career verification module")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def direct_official_urls(article: dict, official_domains: list[str]) -> list[str]:
+    """Extract only HTTPS links on the existing official-domain allowlist."""
+    content = article.get("content") or ""
+    urls = re.findall(r"https://[^\s<>\"'）)】]+", content)
+    accepted = []
+    for url in urls:
+        url = url.rstrip(".,;，。；")
+        host = urlparse(url).hostname or ""
+        if host_matches(host, official_domains) and url not in accepted:
+            accepted.append(url)
+    return accepted
+
+
+def host_matches(host: str, domains: list[str]) -> bool:
+    host = (host or "").lower().split(":")[0].rstrip(".")
+    return any(host == domain or host.endswith("." + domain) for domain in domains)
+
+
+def search_official_sources(session: requests.Session, article: dict, config: dict,
+                            verifier, report: dict) -> list[dict]:
+    """Find official source candidates, but accept only allowlisted employer domains."""
+    title = article.get("title") or article.get("search_title") or ""
+    content = article.get("content") or ""
+    queries = [
+        f'"{title}" 官方 招聘 官网',
+        f'"{title}" 招聘公告 用人单位 官方网站',
+    ]
+    candidates: dict[str, dict] = {}
+    for url in direct_official_urls(article, config.get("official_domains", [])):
+        candidates[url] = {"url": url, "title": "", "source": "wechat_article_link"}
+    for query in queries:
+        try:
+            payload = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
+            for item in payload.get("results") or []:
+                url = item.get("url") or ""
+                parsed = urlparse(url)
+                host = parsed.hostname or ""
+                if parsed.scheme != "https" or not host_matches(host, config.get("official_domains", [])):
+                    continue
+                # The original verifier also requires a known employer group/domain.
+                if verifier.identify_employer(url, config) is None:
+                    continue
+                candidates.setdefault(url, {
+                    "url": url,
+                    "title": item.get("title") or "",
+                    "source": "deepseek_official_search",
+                    "search_query": query,
+                })
+        except Exception as exc:
+            report.setdefault("official_search_errors", []).append({
+                "article_url": article.get("url"),
+                "query": query,
+                "error": f"{type(exc).__name__}: {str(exc)[:300]}",
+            })
+    return list(candidates.values())[:5]
+
+
+def verify_article_official_sources(session: requests.Session, article: dict, config: dict,
+                                    verifier, now: datetime, report: dict) -> list[dict]:
+    traces = []
+    candidates = search_official_sources(session, article, config, verifier, report)
+    for candidate in candidates:
+        url = candidate["url"]
+        trace = {
+            "wechat_article_url": article.get("url"),
+            "wechat_article_title": article.get("title"),
+            "official_notice_url": url,
+            "candidate_source": candidate.get("source"),
+            "status": "OFFICIAL_SOURCE_CANDIDATE",
+        }
+        try:
+            # DeepSeek Fetch is used to identify the official page title; the existing
+            # verifier independently downloads and checks the official page itself.
+            fetched = api_post(session, "fetch", {"url": url}, 90)
+            official_title = (fetched.get("title") or candidate.get("title") or "").strip()
+            if len((fetched.get("content") or "").strip()) < 200 or not official_title:
+                trace["status"] = "OFFICIAL_PAGE_UNREADABLE_BY_FETCH"
+                traces.append(trace)
+                continue
+            record = {
+                "id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
+                "title": official_title,
+                "summary": (fetched.get("content") or "")[:700],
+                "publisher": article.get("title") or "微信公众号招聘线索",
+                "publisher_domain": "mp.weixin.qq.com",
+                "discovery_url": article.get("url", ""),
+                "official_notice_url": url,
+                "publication_date": "",
+                "search_engine": "deepseek_wechat_official_trace",
+            }
+            verified, reason = verifier.verify_active_notice(record, config, now)
+            trace["existing_verifier_result"] = reason
+            if verified:
+                verified.update({
+                    "discovery_channel": "wechat_deepseek",
+                    "wechat_article_url": article.get("url", ""),
+                    "wechat_article_title": article.get("title", ""),
+                    "official_source_trace": "DeepSeek Search/Fetch -> existing verify_active_notice",
+                })
+                trace["status"] = "CONFIRMED_ACTIVE"
+                trace["verified_job"] = verified
+            else:
+                trace["status"] = "OFFICIAL_SOURCE_FOUND_NOT_CONFIRMED"
+            traces.append(trace)
+        except Exception as exc:
+            trace["status"] = "OFFICIAL_SOURCE_CHECK_FAILED"
+            trace["error"] = f"{type(exc).__name__}: {str(exc)[:400]}"
+            traces.append(trace)
+    if not candidates:
+        traces.append({
+            "wechat_article_url": article.get("url"),
+            "wechat_article_title": article.get("title"),
+            "status": "OFFICIAL_SOURCE_NOT_FOUND_ON_ALLOWLIST",
+        })
+    return traces
+
+
+def merge_confirmed_jobs(jobs: list[dict]) -> int:
+    """Persist only records that passed the original active-notice verifier."""
+    if not jobs or not CAREER_FEED.exists():
+        return 0
+    data = json.loads(CAREER_FEED.read_text(encoding="utf-8"))
+    existing = {row.get("id"): row for row in data.get("jobs", []) if row.get("id")}
+    added = 0
+    for row in jobs:
+        if row.get("recruitment_status") != "ANNOUNCED_OPEN" or not row.get("official_notice_url"):
+            continue
+        key = row.get("id")
+        if not key:
+            continue
+        if key not in existing:
+            added += 1
+        existing[key] = row
+    data["jobs"] = sorted(
+        existing.values(),
+        key=lambda row: (
+            row.get("campus_priority", False),
+            row.get("research_priority", 1),
+            row.get("publication_date", ""),
+            row.get("match_score", 0),
+        ),
+        reverse=True,
+    )
+    data["wechat_official_trace_updated_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    CAREER_FEED.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return added
+
+
 def main() -> int:
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     report = {
@@ -234,6 +398,25 @@ def main() -> int:
         if item.get("body_extracted") and item.get("identity_verified")
         and item.get("target_relevance_candidate")
     ]
+
+    # Follow each relevant WeChat article to an official employer notice and
+    # invoke the exact same verifier used by the existing daily job pipeline.
+    config = json.loads(CAREER_CONFIG.read_text(encoding="utf-8"))
+    plans = json.loads(CAREER_PLANS.read_text(encoding="utf-8"))
+    config["reviewed_position_evidence"] = plans.get("position_evidence", [])
+    verifier = load_existing_verifier()
+    now = datetime.now(timezone.utc)
+    report["official_source_traces"] = []
+    confirmed_jobs = []
+    for article in report["target_region_leads"]:
+        traces = verify_article_official_sources(session, article, config, verifier, now, report)
+        report["official_source_traces"].extend(traces)
+        confirmed_jobs.extend(
+            trace["verified_job"] for trace in traces
+            if trace.get("status") == "CONFIRMED_ACTIVE" and trace.get("verified_job")
+        )
+    report["confirmed_active_jobs"] = len(confirmed_jobs)
+    report["confirmed_active_jobs_added_to_feed"] = merge_confirmed_jobs(confirmed_jobs)
     report["acceptance"] = {
         "search_queries_succeeded": sum(bool(x.get("http_status") == 200) for x in report["search_results"]),
         "unique_canonical_articles_discovered": len(candidates),
@@ -242,13 +425,26 @@ def main() -> int:
             bool(x.get("body_extracted") and x.get("identity_verified")) for x in report["articles"]
         ),
         "target_region_recruitment_leads": len(report["target_region_leads"]),
-        "public_jobs_added": 0,
-        "publication_gate": "Existing official-notice verification remains mandatory.",
+        "official_source_candidates_checked": sum(
+            1 for row in report.get("official_source_traces", [])
+            if row.get("official_notice_url")
+        ),
+        "confirmed_active_jobs": len(confirmed_jobs),
+        "confirmed_active_jobs_added_to_feed": report.get("confirmed_active_jobs_added_to_feed", 0),
+        "public_jobs_added": sum(1 for row in confirmed_jobs if row.get("professional_fit_verified") is True),
+        "publication_gate": "Only jobs returned by existing verify_active_notice are merged; professional-fit gate remains unchanged.",
     }
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
+        "official_source_traces": [{
+            "wechat_article_title": x.get("wechat_article_title"),
+            "official_notice_url": x.get("official_notice_url"),
+            "status": x.get("status"),
+            "existing_verifier_result": x.get("existing_verifier_result"),
+            "error": x.get("error"),
+        } for x in report.get("official_source_traces", [])],
         "articles": [{
             "title": x.get("title"),
             "url": x.get("url"),
