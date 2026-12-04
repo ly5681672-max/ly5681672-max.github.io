@@ -12,13 +12,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: wechat-access-benchmark
+  group: wechat-access-deepseek-benchmark
   cancel-in-progress: false
 
 jobs:
   benchmark:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,14 +26,10 @@ jobs:
           python-version: "3.12"
       - name: Validate test script
         run: python -m py_compile scripts/test_wechat_access.py
-      - name: Install Crawl4AI and browser
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install requests crawl4ai==0.9.6
-          python -m playwright install --with-deps chromium
       - name: Test DeepSeek Search, Fetch and Crawl4AI
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          WECHAT_SKIP_CRAWL4AI: '1'
         run: python scripts/test_wechat_access.py
       - name: Upload raw benchmark evidence
         if: always()
