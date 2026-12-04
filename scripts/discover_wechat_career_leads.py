@@ -274,7 +274,7 @@ def article_expected_employers(article: dict, config: dict) -> list[dict]:
         for company in group.get("companies", []):
             name = company.get("name", "")
             # Remove trailing ownership annotations, retaining the legal entity name.
-            legal_name = re.sub(r"[（(](?:中国|央企|国资|.*所属).*?[）)]$", "", name).strip()
+            legal_name = re.sub(r"[（(]中国[^）)]*所属[）)]$", "", name).strip()
             aliases = [name, legal_name]
             if any(alias and normalized(alias) in article_text for alias in aliases):
                 domains = [d for d in company.get("domains", [])
