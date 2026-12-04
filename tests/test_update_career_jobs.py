@@ -176,14 +176,18 @@ class CareerJobDiscoveryTests(unittest.TestCase):
             with patch.object(mod, "fetch_official_notice", return_value=(url, title, body + " Applications closed 报名已截止")):
                 self.assertIsNone(mod.verify_active_notice(record, self.config, now)[0])
 
-    def test_three_groups_are_configured_for_daily_search(self):
+    def test_employer_groups_are_configured_for_daily_search(self):
         groups = self.config["employer_groups"]
-        self.assertEqual([group["id"] for group in groups], ["soe", "foreign", "listed"])
+        self.assertEqual([group["id"] for group in groups], ["soe", "foreign", "listed", "research"])
         queries = " ".join(self.config["queries"] + self.config["campus_queries"])
-        for group in groups[1:]:
+        for group in groups[1:3]:
             for company in group["companies"]:
                 self.assertTrue(any(domain in queries for domain in company["domains"]))
                 self.assertTrue(company["evidence"].startswith("https://"))
+        research = groups[3]
+        self.assertEqual(research["companies"][0]["name"], "深圳湾实验室")
+        self.assertIn("szbl.ac.cn", research["companies"][0]["domains"])
+        self.assertTrue(research["companies"][0]["careers"].startswith("https://"))
 
 
     def test_recruitment_plan_registry_and_daily_channel_check(self):
