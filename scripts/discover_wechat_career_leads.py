@@ -43,6 +43,12 @@ DOMAIN_TERMS = (
     "催化", "化工", "材料", "计算化学", "计算材料", "第一性原理", "DFT",
     "微观动力学", "AI4S", "人工智能", "高通量", "反应工程", "分子筛",
 )
+# Broad terms such as "材料" or "人工智能" alone create too many false positives.
+CORE_DOMAIN_TERMS = (
+    "催化", "化学工程", "化工工艺", "计算化学", "计算材料", "第一性原理",
+    "密度泛函", "DFT", "微观动力学", "CatMAP", "VASP", "SISSO",
+    "反应工程", "分子筛", "热催化", "催化剂设计", "高通量计算",
+)
 POSTDOC_TERMS = ("博士后", "博后", "postdoc", "post-doctoral")
 SOE_TERMS = (
     "央企", "国企", "国资委", "中国石油", "中国石化", "中国海油", "中国中化",
@@ -64,6 +70,14 @@ def is_canonical_wechat_url(value: str) -> bool:
         )
     except ValueError:
         return False
+
+
+
+def is_target_recruitment_lead(city_hits: list[str], role_hits: list[str],
+                              core_domain_hits: list[str]) -> bool:
+    """Avoid treating broad job fairs/materials/AI articles as specific research vacancies."""
+    return bool(city_hits and role_hits and core_domain_hits)
+
 
 
 def sha256(value: str) -> str:
@@ -132,9 +146,10 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
         city_hits = [city for city in TARGET_CITIES if city in content]
         role_hits = [term for term in ROLE_TERMS if term.casefold() in content.casefold()]
         domain_hits = [term for term in DOMAIN_TERMS if term.casefold() in content.casefold()]
+        core_domain_hits = [term for term in CORE_DOMAIN_TERMS if term.casefold() in content.casefold()]
         postdoc = any(term.casefold() in content.casefold() for term in POSTDOC_TERMS)
         soe_signals = [term for term in SOE_TERMS if term in content]
-        relevant = bool(city_hits and role_hits and domain_hits)
+        relevant = is_target_recruitment_lead(city_hits, role_hits, core_domain_hits)
         result.update({
             "http_status": 200,
             "title": title,
@@ -148,6 +163,7 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
             "target_city_mentions": city_hits,
             "role_keyword_evidence": role_hits,
             "domain_keyword_evidence": domain_hits,
+            "core_domain_keyword_evidence": core_domain_hits,
             "ownership_signals_not_verified": soe_signals,
             "postdoc_signal": postdoc,
             "target_relevance_candidate": relevant,
@@ -207,6 +223,19 @@ def search_official_sources(session: requests.Session, article: dict, config: di
         f'"{title}" 官方 招聘 官网',
         f'"{title}" 招聘公告 用人单位 官方网站',
     ]
+    # Use employer contact-email domains only when already present in the
+    # official-domain allowlist; this narrows the reverse lookup to the source owner.
+    full_email_domains = sorted(set(
+        match.lower() for match in re.findall(r"@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}", content)
+    ))
+    for email_domain in full_email_domains:
+        domain = email_domain.lstrip("@").rstrip(".")
+        if host_matches(domain, config.get("official_domains", [])):
+            queries.append(f'site:{domain} "{title}" 招聘')
+            if "陆扬懿" in content:
+                queries.append(f'site:{domain} 陆扬懿 助理研究员 招聘')
+            if "中稀" in content or "稀土" in content:
+                queries.append(f'site:{domain} 中稀深圳研究院 研发人才招聘')
     candidates: dict[str, dict] = {}
     for url in direct_official_urls(article, config.get("official_domains", [])):
         candidates[url] = {"url": url, "title": "", "source": "wechat_article_link"}
@@ -217,16 +246,36 @@ def search_official_sources(session: requests.Session, article: dict, config: di
                 url = item.get("url") or ""
                 parsed = urlparse(url)
                 host = parsed.hostname or ""
-                if parsed.scheme != "https" or not host_matches(host, config.get("official_domains", [])):
+                if parsed.scheme != "https" or host in {"mp.weixin.qq.com", "weixin.qq.com"}:
                     continue
-                # The original verifier also requires a known employer group/domain.
-                if verifier.identify_employer(url, config) is None:
+                title = item.get("title") or ""
+                official_domains = config.get("official_domains", [])
+                postdoc_domains = [
+                    domain for source in config.get("postdoc_sources", [])
+                    for domain in source.get("domains", [])
+                ]
+                allowlisted = host_matches(host, official_domains)
+                known_postdoc = host_matches(host, postdoc_domains)
+                if not allowlisted and not known_postdoc:
+                    report.setdefault("unallowlisted_official_domain_candidates", []).append({
+                        "article_url": article.get("url"),
+                        "url": url,
+                        "host": host,
+                        "search_title": title,
+                        "search_query": query,
+                        "status": "DOMAIN_NOT_ALLOWLISTED",
+                    })
+                    continue
+                # Reuse the curated employer map; known postdoc sources remain a
+                # separate fallback channel and never become formal employment.
+                if verifier.identify_employer(url, config) is None and not known_postdoc:
                     continue
                 candidates.setdefault(url, {
                     "url": url,
-                    "title": item.get("title") or "",
+                    "title": title,
                     "source": "deepseek_official_search",
                     "search_query": query,
+                    "known_postdoc_source": known_postdoc,
                 })
         except Exception as exc:
             report.setdefault("official_search_errors", []).append({
@@ -251,18 +300,17 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
             "status": "OFFICIAL_SOURCE_CANDIDATE",
         }
         try:
-            # DeepSeek Fetch is used to identify the official page title; the existing
-            # verifier independently downloads and checks the official page itself.
-            fetched = api_post(session, "fetch", {"url": url}, 90)
-            official_title = (fetched.get("title") or candidate.get("title") or "").strip()
-            if len((fetched.get("content") or "").strip()) < 200 or not official_title:
-                trace["status"] = "OFFICIAL_PAGE_UNREADABLE_BY_FETCH"
+            # The official page is fetched by the existing verifier itself.
+            # DeepSeek Search supplies only the candidate title/URL, never the proof.
+            official_title = (candidate.get("title") or "").strip()
+            if not official_title:
+                trace["status"] = "OFFICIAL_CANDIDATE_TITLE_MISSING"
                 traces.append(trace)
                 continue
             record = {
                 "id": hashlib.sha256(url.encode("utf-8")).hexdigest()[:20],
                 "title": official_title,
-                "summary": (fetched.get("content") or "")[:700],
+                "summary": "",
                 "publisher": article.get("title") or "微信公众号招聘线索",
                 "publisher_domain": "mp.weixin.qq.com",
                 "discovery_url": article.get("url", ""),
@@ -270,6 +318,10 @@ def verify_article_official_sources(session: requests.Session, article: dict, co
                 "publication_date": "",
                 "search_engine": "deepseek_wechat_official_trace",
             }
+            if article.get("postdoc_signal") and not candidate.get("known_postdoc_source"):
+                trace["status"] = "POSTDOC_SIGNAL_SEPARATE_TRACK"
+                traces.append(trace)
+                continue
             verified, reason = verifier.verify_active_notice(record, config, now)
             trace["existing_verifier_result"] = reason
             if verified:
@@ -429,6 +481,7 @@ def main() -> int:
             1 for row in report.get("official_source_traces", [])
             if row.get("official_notice_url")
         ),
+        "unallowlisted_domain_candidates": len(report.get("unallowlisted_official_domain_candidates", [])),
         "confirmed_active_jobs": len(confirmed_jobs),
         "confirmed_active_jobs_added_to_feed": report.get("confirmed_active_jobs_added_to_feed", 0),
         "public_jobs_added": sum(1 for row in confirmed_jobs if row.get("professional_fit_verified") is True),
@@ -438,6 +491,7 @@ def main() -> int:
     print(json.dumps({
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
+        "unallowlisted_official_domain_candidates": report.get("unallowlisted_official_domain_candidates", []),
         "official_source_traces": [{
             "wechat_article_title": x.get("wechat_article_title"),
             "official_notice_url": x.get("official_notice_url"),

@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "_data"
 OUTPUT = DATA / "career_notifications.json"
-GROUPS = {"soe": "career-soe", "foreign": "career-foreign", "listed": "career-listed", "postdoc": "career-postdoc", "parttime": "career-parttime"}
+GROUPS = {"soe": "career-soe", "foreign": "career-foreign", "listed": "career-listed", "research": "career-research", "postdoc": "career-postdoc", "parttime": "career-parttime"}
 FIELDS = {
   "role": [
     "professional_fit_verified", "fit_evidence_quote",
