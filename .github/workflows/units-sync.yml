@@ -1,0 +1,25 @@
+name: units sync
+
+on:
+  push:
+    paths:
+      - .github/workflows/units-sync.yml
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sync units
+        run: python3 scripts/units_sync.py
+      - name: commit and push
+        run: |
+          git config user.name 'units-bot'
+          git config user.email 'units-bot@users.noreply.github.com'
+          git add _data/career_target_units.json
+          if git diff --staged --quiet; then echo 'no change'; exit 0; fi
+          git commit -m 'chore(career): 新增本周对口单位 深圳能源环保'
+          git push
