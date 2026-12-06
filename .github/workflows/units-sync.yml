@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - .github/workflows/units-sync.yml
+      - scripts/units_sync.py
 
 permissions:
   contents: write
