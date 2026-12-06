@@ -9,9 +9,9 @@
       "watch_roles": ["有机高分子材料研发助理研究员（博士，2027届校招，深圳区域）"],
       "evidence_note": "2027届校招简章岗位表：深圳区域该岗学历博士，专业“化学工程，工业催化，应用化学相关，主要是催化领域”。岗位职责：脱硝剂配方研究、实验室测试、生产工艺开发与中试；高分子防腐材料配方与工艺开发。",
       "sources": [
-        {"label": "2027届校招简章（黑龙江省大学生就业创业服务平台转载）", "url": "https://www.hljbys.org.cn/campus/view/id/70662/mark/jmsu"},
-        {"label": "岗位职责原文（应届生求职网转前程无忧）", "url": "https://m.yingjiesheng.com/job-008-138-984.html"},
-        {"label": "官方投递入口", "url": "https://seee.hotjob.cn/"}
+        { "label": "2027届校招简章（黑龙江省大学生就业创业服务平台转载）", "url": "https://www.hljbys.org.cn/campus/view/id/70662/mark/jmsu" },
+        { "label": "岗位职责原文（应届生求职网转前程无忧）", "url": "https://m.yingjiesheng.com/job-008-138-984.html" },
+        { "label": "官方投递入口", "url": "https://seee.hotjob.cn/" }
       ]
     }
   ]
