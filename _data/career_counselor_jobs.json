@@ -8,13 +8,38 @@
     "current_degree": "已取得硕士研究生学历及硕士学位；博士学位尚未取得",
     "major": "化学工程与技术",
     "political_status": "中共党员",
-    "student_leadership": ["本科期间担任生活部部长", "硕士期间连续三年担任团支书"],
-    "awards": ["多次获得优秀学生", "多次获得优秀学生干部"],
-    "evidence_available": ["学生干部任职证明", "获奖证明"]
+    "student_leadership": [
+      "本科期间担任生活部部长",
+      "硕士期间连续三年担任团支书"
+    ],
+    "awards": [
+      "多次获得优秀学生",
+      "多次获得优秀学生干部"
+    ],
+    "evidence_available": [
+      "学生干部任职证明",
+      "获奖证明"
+    ]
   },
   "selection_rules": {
-    "priority_locations": ["广州", "深圳", "佛山", "东莞", "惠州", "中山", "珠海"],
-    "city_priority": ["广州", "深圳", "佛山", "东莞", "惠州", "中山", "珠海"],
+    "priority_locations": [
+      "广州",
+      "深圳",
+      "佛山",
+      "东莞",
+      "惠州",
+      "中山",
+      "珠海"
+    ],
+    "city_priority": [
+      "广州",
+      "深圳",
+      "佛山",
+      "东莞",
+      "惠州",
+      "中山",
+      "珠海"
+    ],
     "target_roles": [
       "专职辅导员",
       "研究生辅导员",
@@ -65,11 +90,14 @@
       "student_leadership_requirement": "初级辅导师要求具有一定学生事务和高等教育机构全职或兼职工作经验；仅有在校学生干部任职是否满足，需招聘方确认",
       "profile_fit": "政治面貌符合；硕士学历学位已取得；专业未限定；年龄公告未列明。学生干部经历与其学生事务职责相关，但公告对初级岗位另有学生事务/高教机构工作经验要求，是否认可在校团支书、生活部部长经历需书面确认。博士预计2029年毕业不妨碍当前硕士学历门槛，但博士在读身份、到岗时间需确认。",
       "risk": "QUALIFICATION_REVIEW_REQUIRED",
-      "application_method": "邮件投递：sy@suat-sz.edu.cn；邮件主题“姓名+应聘职位”。需提交个人简历、最高学历学位证书、800—1200字学习心得及相关工作经历成果证明。",
+      "application_method": "邮件投递；需提交个人简历、最高学历学位证书、800—1200字学习心得及相关工作经历成果证明。",
       "source_url": "https://rczpw.suat-sz.edu.cn/info/1011/1271.htm",
       "source_type": "学校官方人才招聘网",
       "reviewed_at": "2026-12-04",
-      "next_action": "尽快联系学校确认目前是否仍有名额、在校博士能否应聘、在校学生干部经历能否满足初级辅导师经验条件，以及合同性质和年龄政策。"
+      "next_action": "尽快联系学校确认目前是否仍有名额、在校博士能否应聘、在校学生干部经历能否满足初级辅导师经验条件，以及合同性质和年龄政策。",
+      "application_email": "sy@suat-sz.edu.cn",
+      "email_subject": "姓名+应聘职位",
+      "application_instruction": "需提交个人简历、最高学历学位证书、800—1200字学习心得及相关工作经历成果证明。"
     },
     {
       "id": "baiyun-counselor-2026",
@@ -88,11 +116,14 @@
       "student_leadership_requirement": "在校期间担任学生干部或有高校学生工作经验者优先",
       "profile_fit": "政治面貌符合；已取得硕士学历学位；专业不限；本科生活部部长、硕士连续三年团支书及任职证明与公告优先条件直接相关。博士在读且预计2029年毕业是否影响应聘和到岗需联系学校确认。",
       "risk": "APPLICATION_STATUS_AND_CONTRACT_REVIEW_REQUIRED",
-      "application_method": "发送应聘人员登记表及近五年业绩成果清单至 RSC@baiyunu.edu.cn；邮件主题注明应聘岗位+学历+职称+姓名。",
+      "application_method": "邮件投递；发送应聘人员登记表及近五年业绩成果清单。",
       "source_url": "https://rlzy.baiyunu.edu.cn/info/1554/5258.htm",
       "source_type": "学校官方人事处公告",
       "reviewed_at": "2026-12-04",
-      "next_action": "联系学校确认是否仍接收简历、是否接受博士在读人员、实际合同性质及年龄要求。"
+      "next_action": "联系学校确认是否仍接收简历、是否接受博士在读人员、实际合同性质及年龄要求。",
+      "application_email": "RSC@baiyunu.edu.cn",
+      "email_subject": "应聘岗位+学历+职称+姓名",
+      "application_instruction": "发送应聘人员登记表及近五年业绩成果清单。"
     },
     {
       "id": "scut-counselor-2026-archive",
