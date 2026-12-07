@@ -86,7 +86,7 @@ def main():
     candidate_data=json.loads((a.root/'_data/domain_expert_milestone_candidates.json').read_text(encoding='utf-8'))
     update_data=json.loads((a.root/'_data/domain_expert_updates.json').read_text(encoding='utf-8'))
     profile_errors, profile_report=validate_research_profiles(experts,candidate_data,update_data)
-    (a.root/'domain-expert-research-profile-report.json').write_text(json.dumps({'experts':profile_report,'errors':profile_errors},ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+    (a.root/'domain-expert-research-profile-report.json').write_text(json.dumps({'experts':profile_report,'errors':profile_errors},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if profile_errors: raise SystemExit('FAIL research dossier completeness: '+'; '.join(profile_errors))
     from check_domain_expert_pronunciation import validate
     from check_domain_expert_affiliations import validate as validate_affiliations

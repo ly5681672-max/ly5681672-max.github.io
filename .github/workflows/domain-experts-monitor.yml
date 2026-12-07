@@ -48,7 +48,6 @@ jobs:
           python3 -m unittest discover -s tests -p "test_*domain_expert*.py" -v
           python3 -m unittest discover -s tests -p "test_sync_domain_experts.py" -v
           python3 -m unittest discover -s tests -p "test_domain_expert_research_profiles.py" -v
-          python3 scripts/check_domain_expert_research_profiles.py
       - name: Enrich missing IPA only from ORCID-matched Wikidata evidence
         run: python3 scripts/sync_domain_expert_pronunciations.py --apply
       - name: Check private OpenAlex API key prerequisite
@@ -93,6 +92,8 @@ jobs:
           else
             python3 scripts/verify_domain_expert_milestones.py
           fi
+      - name: Validate five expert dossiers and profile-matched papers
+        run: python3 scripts/check_domain_expert_research_profiles.py
       - name: Preserve evidence for inspection
         if: always()
         uses: actions/upload-artifact@v4
@@ -117,11 +118,37 @@ jobs:
             echo "No changed bibliographic metadata."
             exit 0
           fi
+          cp _data/domain_expert_updates.json "$RUNNER_TEMP/domain_expert_updates.json"
+          cp _data/domain_expert_milestone_candidates.json "$RUNNER_TEMP/domain_expert_milestone_candidates.json"
+          cp _data/domain_expert_milestones.json "$RUNNER_TEMP/domain_expert_milestones.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "research: weekly sync verified domain-expert DOI metadata"
-          # If the formatter concurrently updates a curated JSON file, preserve the newer main-branch version on that path; non-conflicting candidate/update data still rebases and commits.
           git pull --rebase -X ours origin main
+          cp "$RUNNER_TEMP/domain_expert_updates.json" _data/domain_expert_updates.json
+          cp "$RUNNER_TEMP/domain_expert_milestone_candidates.json" _data/domain_expert_milestone_candidates.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          target=Path('_data/domain_expert_milestones.json')
+          current=json.loads(target.read_text(encoding='utf-8'))
+          generated=json.loads(Path('$RUNNER_TEMP/domain_expert_milestones.json').read_text(encoding='utf-8'))
+          for item in generated:
+              url=item.get('url','')
+              existing=next((x for x in current if x.get('url')==url and url),None)
+              if existing is None:
+                  current.append(item)
+              else:
+                  ids=list(existing.get('expert_ids',[]))
+                  for expert_id in item.get('expert_ids',[]):
+                      if expert_id not in ids: ids.append(expert_id)
+                  existing['expert_ids']=ids
+          target.write_text(json.dumps(current,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+          PY
+          git add -- _data/domain_expert_updates.json _data/domain_expert_milestone_candidates.json _data/domain_expert_milestones.json
+          if ! git diff --cached --quiet; then
+            git commit -m "research: preserve validated expert research snapshots"
+          fi
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Rebuild GitHub Pages after bot commit
