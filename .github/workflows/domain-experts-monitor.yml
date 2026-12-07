@@ -127,12 +127,13 @@ jobs:
           git pull --rebase -X ours origin main
           cp "$RUNNER_TEMP/domain_expert_updates.json" _data/domain_expert_updates.json
           cp "$RUNNER_TEMP/domain_expert_milestone_candidates.json" _data/domain_expert_milestone_candidates.json
+          export GENERATED_MILESTONES="$RUNNER_TEMP/domain_expert_milestones.json"
           python3 - <<'PY'
-          import json
+          import json, os
           from pathlib import Path
           target=Path('_data/domain_expert_milestones.json')
           current=json.loads(target.read_text(encoding='utf-8'))
-          generated=json.loads(Path('$RUNNER_TEMP/domain_expert_milestones.json').read_text(encoding='utf-8'))
+          generated=json.loads(Path(os.environ['GENERATED_MILESTONES']).read_text(encoding='utf-8'))
           for item in generated:
               url=item.get('url','')
               existing=next((x for x in current if x.get('url')==url and url),None)

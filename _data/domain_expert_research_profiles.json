@@ -48,7 +48,11 @@
         "first-principles"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": ["dye-sensitized solar cell", "counter electrode", "graphene composite material"]
+      "exclude_title_terms": [
+        "dye-sensitized solar cell",
+        "counter electrode",
+        "graphene composite material"
+      ]
     },
     "zhao_zhijian": {
       "label": "多尺度理论模拟与机理指导的催化剂设计",
@@ -144,7 +148,12 @@
         "rate control"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": ["morita-baylis-hillman", "morita–baylis–hillman", "baylis-hillman", "organocatalytic"]
+      "exclude_title_terms": [
+        "morita-baylis-hillman",
+        "morita–baylis–hillman",
+        "baylis-hillman",
+        "organocatalytic"
+      ]
     },
     "li_weixue": {
       "label": "理论计算催化、SISSO与可解释描述符",
@@ -159,7 +168,18 @@
         "machine learning adsorption",
         "catalyst screening",
         "catalytic interface",
-        "single-atom catalyst stability"
+        "single-atom catalyst stability",
+        "cu/zno interface",
+        "methanol synthesis",
+        "co2 hydrogenation",
+        "fischer-tropsch synthesis",
+        "iron-carbide",
+        "nitrogen activation",
+        "cobalt crystal structures",
+        "ethanol adsorption",
+        "metal catalyst structure sensitivity",
+        "copper cluster",
+        "electroreduction"
       ],
       "context_terms": [
         "catalyst",
@@ -170,7 +190,15 @@
         "oxide support",
         "active site",
         "materials descriptor",
-        "surface"
+        "surface",
+        "methanol",
+        "fischer-tropsch",
+        "nitrogen activation",
+        "metal catalyst",
+        "co2 hydrogenation",
+        "ethanol adsorption",
+        "copper cluster",
+        "iron carbide"
       ],
       "method_terms": [
         "dft",
@@ -182,9 +210,22 @@
         "symbolic regression",
         "compressed sensing",
         "feature importance",
-        "feature stability"
+        "feature stability",
+        "theoretical calculation",
+        "theoretical calculations",
+        "first-principles",
+        "first principles",
+        "microkinetic",
+        "reaction mechanism",
+        "mechanism",
+        "spectroscopic characterization",
+        "density functional theory"
       ],
-      "adjacent_terms": ["feature importance", "feature stability", "machine learning feature selection"],
+      "adjacent_terms": [
+        "feature importance",
+        "feature stability",
+        "machine learning feature selection"
+      ],
       "exclude_title_terms": []
     },
     "ouyang_runhai": {
@@ -227,7 +268,12 @@
         "molecular dynamics",
         "machine learning potential"
       ],
-      "adjacent_terms": ["raman spectra", "raman spectroscopy", "vanadium oxide", "feature importance"],
+      "adjacent_terms": [
+        "raman spectra",
+        "raman spectroscopy",
+        "vanadium oxide",
+        "feature importance"
+      ],
       "exclude_title_terms": []
     }
   }

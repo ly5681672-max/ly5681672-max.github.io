@@ -22,6 +22,10 @@ class ExpertResearchProfileTests(unittest.TestCase):
     def test_zhao_accepts_multiscale_catalysis(self):
         self.assertIsNotNone(module.match_expert_profile(self.person('zhao_zhijian'),
           'Multiscale simulation of heterogeneous catalytic processes',''))
+    def test_li_accepts_metal_oxide_and_ftir_catalysis(self):
+        for title in ('In Situ Spectroscopic Characterization and Theoretical Calculations Identify Partially Reduced ZnO/Cu Interfaces for Methanol Synthesis from CO2',
+                      'Synthesis of Iron-Carbide Nanoparticles: Identification of the Active Phase and Mechanism of Fe-Based Fischer-Tropsch Synthesis'):
+            self.assertIsNotNone(module.match_expert_profile(self.person('li_weixue'),title,''))
     def test_li_and_ouyang_accept_sisso(self):
         for pid in ('li_weixue','ouyang_runhai'):
             self.assertIsNotNone(module.match_expert_profile(self.person(pid),
