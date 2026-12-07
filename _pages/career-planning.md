@@ -156,7 +156,11 @@ nav_order: 3.5
     <p class="career-counselor-action"><strong>下一步：</strong>{{ job.next_action | escape }}</p>
     <details class="career-decision-fold">
       <summary>查看投递方式</summary>
-      <p>{{ job.application_method | escape }}</p>
+      {% if job.application_email %}
+      <p>投递邮箱：<a href="mailto:{{ job.application_email | escape }}">{{ job.application_email | escape }}</a></p>
+      {% endif %}
+      {% if job.email_subject %}<p>邮件主题：<code>{{ job.email_subject | escape }}</code></p>{% endif %}
+      <p>{{ job.application_instruction | default: job.application_method | escape }}</p>
     </details>
     <p class="career-counselor-source"><a href="{{ job.source_url | escape }}" target="_blank" rel="noopener">学校官方招聘公告 →</a> · 最近核查：{{ job.reviewed_at | escape }}</p>
   </article>
