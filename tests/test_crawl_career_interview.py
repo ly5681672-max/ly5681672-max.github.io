@@ -43,10 +43,11 @@ class CrawlTests(unittest.IsolatedAsyncioTestCase):
     async def test_same_source_fallback(self):
         row = {"url": LPEC_URL, "success": False, "attempts": [{"error": "Timeout 45000ms", "status_code": None}]}
         reader = Mock(return_value="verified notice text")
-        result_row = await recover_lpec(row, reader)
+        result_row = await recover_lpec(row, reader, AsyncMock())
         self.assertTrue(result_row["success"])
         self.assertFalse(result_row["browser_success"])
         self.assertEqual(result_row["state"], "FETCHED_STATIC_FALLBACK")
+        self.assertEqual(result_row["fallback_attempts"], 1)
         reader.assert_called_once_with(LPEC_URL)
 
     async def test_no_fallback_for_denial(self):
@@ -57,7 +58,9 @@ class CrawlTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_failed_fallback_preserves_failure(self):
         row = {"url": LPEC_URL, "success": False, "attempts": [{"error": "timeout", "status_code": None}]}
-        reader = Mock(side_effect=ValueError("markers absent"))
-        result_row = await recover_lpec(row, reader)
+        reader = Mock(side_effect=ValueError("network unreachable"))
+        result_row = await recover_lpec(row, reader, AsyncMock())
         self.assertFalse(result_row["success"])
-        self.assertIn("markers absent", result_row["fallback_error"])
+        self.assertEqual(result_row["fallback_attempts"], 3)
+        self.assertEqual(reader.call_count, 3)
+        self.assertIn("network unreachable", result_row["fallback_error"])
