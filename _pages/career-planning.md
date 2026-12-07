@@ -84,6 +84,7 @@ nav_order: 3.5
     <a href="/career-opportunities/#career-match"><strong>精准招聘岗位</strong><small>筛选、匹配与官方公告</small></a>
     <a href="/career-opportunities/#career-featured-watch"><strong>重点岗位与企业动态</strong><small>目标单位及招聘线索</small></a>
     <a href="/career-opportunities/#career-application-calendar"><strong>年度投递日历</strong><small>历年批次与招聘时间</small></a>
+    <a href="#career-tracking-notes"><strong>岗位追踪注意事项</strong><small>手动维护的岗位跟进记录</small></a>
     <a href="#career-interview"><strong>面试知识库</strong><small>真实面经、企业专项、专业知识</small></a>
     <a href="#career-selection-standard"><strong>职业定位与筛选标准</strong><small>个人条件及最高招聘标准</small></a>
     <a href="/career-opportunities/#career-weekly-review"><strong>招聘调研记录</strong><small>每周调研与更新依据</small></a>
@@ -620,5 +621,43 @@ nav_order: 3.5
 每轮调研保留公告原文链接、检索日期、判断依据和待核实事项，确保岗位推荐可追溯、可比较、可更新。
 
 </details>
+
+
+<section class="career-decision-section career-tracking-module" id="career-tracking-notes" aria-labelledby="career-tracking-title">
+  <p class="career-decision-kicker">PERSONAL TRACKING WORKSPACE</p>
+  <h2 id="career-tracking-title">岗位追踪注意事项</h2>
+  <p class="career-decision-note">仅展示本人手动维护的 Markdown 文件。网站负责同步与呈现，不会自动新增、修改或删除追踪内容。</p>
+  {% capture career_tracking_raw %}{% include career-tracking-notes.md %}{% endcapture %}
+  {% assign career_tracking_parts = career_tracking_raw | split: "---" %}
+  {% if career_tracking_parts.size > 2 %}
+    {% assign career_tracking_body = career_tracking_parts | slice: 2, 100 | join: "---" %}
+  {% else %}
+    {% assign career_tracking_body = career_tracking_raw %}
+  {% endif %}
+  <div class="career-tracking-toolbar" role="group" aria-label="岗位追踪内容操作">
+    <span class="career-tracking-status" data-tracking-status role="status" aria-live="polite">正在读取 Markdown…</span>
+    <div class="career-tracking-actions">
+      <button type="button" data-action="expand">全部展开</button>
+      <button type="button" data-action="collapse">全部折叠</button>
+      <button type="button" data-action="copy-md">复制 Markdown</button>
+      <button type="button" data-action="copy-text">复制纯文本</button>
+      <button type="button" data-action="download-md">导出 .md</button>
+      <button type="button" data-action="download-txt">导出 .txt</button>
+      <button type="button" data-action="print">打印 / PDF</button>
+      <button type="button" data-action="email">邮件分享</button>
+    </div>
+  </div>
+  <div class="career-tracking-metadata" data-tracking-metadata aria-label="Markdown 元数据"></div>
+  <div class="career-tracking-tags" data-tracking-tags aria-label="自定义标签"></div>
+  <div class="career-tracking-scroll">
+    <div class="career-tracking-rendered" id="career-tracking-rendered" markdown="0">
+      {{ career_tracking_body | markdownify }}
+    </div>
+    <p class="career-tracking-empty" data-tracking-empty hidden>当前 Markdown 文件尚无追踪内容。请直接编辑 <code>_includes/career-tracking-notes.md</code>，提交后网站将自动同步。</p>
+  </div>
+  <textarea id="career-tracking-raw" class="career-tracking-raw" aria-hidden="true" tabindex="-1">{{ career_tracking_raw | escape }}</textarea>
+  <p class="career-tracking-footnote">内容源：<code>_includes/career-tracking-notes.md</code> · 更新时间以最近一次成功部署的版本为准。</p>
+</section>
+<script src="{{ '/assets/js/career-tracking-notes.js' | relative_url }}?v=20261207-1" defer></script>
 
 </div>
