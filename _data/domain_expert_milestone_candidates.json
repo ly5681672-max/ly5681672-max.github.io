@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:24:49+00:00",
+  "generated_at": "2026-12-07T08:28:01+00:00",
   "source": "OpenAlex",
   "selection": "历史高引用+主题规则初筛；非科学里程碑认证",
   "candidates": [
@@ -1776,6 +1776,24 @@
     {
       "expert_id": "li_weixue",
       "expert_name": "Wei-Xue Li（李微雪）",
+      "year": 2019,
+      "title": "Influence of Cobalt Crystal Structures on Activation of Nitrogen Molecule: A First-Principles Study",
+      "doi": "10.1021/acs.jpcc.9b00590",
+      "doi_url": "https://doi.org/10.1021/acs.jpcc.9b00590",
+      "source_url": "https://openalex.org/W2929396380",
+      "journal": "The Journal of Physical Chemistry C",
+      "cited_by_count": 38,
+      "relevance_tags": [
+        "微观动力学",
+        "理论计算催化、SISSO与可解释描述符"
+      ],
+      "abstract_excerpt": "Identification of the structure sensitivity of nitrogen molecule (N 2 ) activation and ammonia synthesis on metal surfaces is important for the mechanistic understanding and rational design of more efficient catalysts. In the present work, density functional theory calculations together with microkinetic simulations were performed to study the influence of cobalt crystal structures including hexagonal close-packed (HCP) and face-centered cubic (FCC) on nitrogen molecule dissociation and ammonia synthesis. Molecular and dissociative adsorption energies of N 2 as well as dissociation barriers are calculated for a total of ten cobalt surfaces. It is found that molecular adsorption energies on Co surfaces vary modestly on the order of 0.25 eV, whereas dissociative adsorption energies and the corresponding barriers vary considerably in magnitude by about 0.80 eV. First-principles microkinetic",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "li_weixue",
+      "expert_name": "Wei-Xue Li（李微雪）",
       "year": 2007,
       "title": "First Principle Study of Ethanol Adsorption and Formation of Hydrogen Bond on Rh(111) Surface",
       "doi": "10.1021/jp0686184",
@@ -1830,6 +1848,24 @@
       "cited_by_count": 79,
       "relevance_tags": ["SISSO/符号回归"],
       "abstract_excerpt": "Perovskite oxides are promising catalysts for the oxygen evolution reaction, yet the huge chemical space remains largely unexplored due to the lack of effective approaches. Here, we report the distilling of accurate descriptors from multi-source experimental data for accelerated catalyst discovery by using the newly designed method of sign-constrained multi-task learning within the framework of sure independence screening and sparsifying operator that overcomes the challenge of data inconsistency between different sources. While many previous descriptors for the catalytic activity were proposed based on respective small data sets, we obtained a new 2D descriptor (dB, nB) based on 13 experimental data sets collected from different publications. Great universality and predictive accuracy, and the bulk-surface correspondence, of this descriptor have been demonstrated. With this descriptor, ",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "ouyang_runhai",
+      "expert_name": "Runhai Ouyang（欧阳润海）",
+      "year": 2022,
+      "title": "Improving Symbolic Regression for Predicting Materials Properties with Iterative Variable Selection",
+      "doi": "10.1021/acs.jctc.2c00281",
+      "doi_url": "https://doi.org/10.1021/acs.jctc.2c00281",
+      "source_url": "https://openalex.org/W4285386134",
+      "journal": "Journal of Chemical Theory and Computation",
+      "cited_by_count": 72,
+      "relevance_tags": [
+        "SISSO/符号回归",
+        "SISSO方法、材料信息学与催化构效关系"
+      ],
+      "abstract_excerpt": "Symbolic regression offers a promising avenue for describing the structure-property relationships of materials with explicit mathematical expressions, yet it meets challenges when the key variables are unclear because of the high complexity of the problems. In this work, we propose to solve the difficulty by automatically searching for important variables from a large pool of input features. A new algorithm that integrates symbolic regression with iterative variable selection (VS) was designed for optimization of the model with a large amount of input features. Using the recent method SISSO for symbolic regression and random search for variable selection, we show that the VS-assisted SISSO (VS-SISSO) can effectively manage even hundreds of input features that the SISSO alone was computationally hindered, and it fastly converges to (near) optimal solutions when the model complexity is not",
       "review_status": "PROVISIONAL",
       "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
     },
@@ -2046,6 +2082,42 @@
     {
       "expert_id": "xiao_jianping",
       "expert_name": "Jianping Xiao（肖建平）",
+      "year": 2024,
+      "title": "Computational Insights on Structural Sensitivity of Cobalt in NO Electroreduction to Ammonia and Hydroxylamine",
+      "doi": "10.1021/jacs.4c01986",
+      "doi_url": "https://doi.org/10.1021/jacs.4c01986",
+      "source_url": "https://openalex.org/W4396780897",
+      "journal": "Journal of the American Chemical Society",
+      "cited_by_count": 78,
+      "relevance_tags": [
+        "微观动力学",
+        "多相催化机理、反应相图与微观动力学"
+      ],
+      "abstract_excerpt": "It has been reported that it was selective to produce ammonia on metallic cobalt in the electrocatalytic nitric oxide reduction reaction (eNORR), where hexagonal close-packed (hcp) cobalt outperforms face-centered cubic (fcc) cobalt. However, hydroxylamine is more selectively produced on a cobalt single-atom catalyst (Co-SAC). Herein, we uncover the structural sensitivity over hcp-Co, fcc-Co, and Co-SAC in eNORR by employing a recently developed constant potential simulation method and microkinetic modeling. It was found that the superior activity for ammonia production on hcp-Co can be attributed to its facile electron and proton transfer and a stronger lateral suppression effect from NO* over fcc-Co. The exceptional hydroxylamine selectivity on Co-SAC is due to the modified electronic structure, namely, a positively charged active center. It was found that it is more favorable to produ",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "xiao_jianping",
+      "expert_name": "Jianping Xiao（肖建平）",
+      "year": 2022,
+      "title": "Computational Design of Spinel Oxides through Coverage-Dependent Screening on the Reaction Phase Diagram",
+      "doi": "10.1021/acscatal.2c00237",
+      "doi_url": "https://doi.org/10.1021/acscatal.2c00237",
+      "source_url": "https://openalex.org/W4281386409",
+      "journal": "ACS Catalysis",
+      "cited_by_count": 59,
+      "relevance_tags": [
+        "微观动力学",
+        "多相催化机理、反应相图与微观动力学"
+      ],
+      "abstract_excerpt": "Binary spinel-type metal oxides provide additional opportunities to achieve various catalytic reactions. However, the complexity of the catalytic reaction network, particularly the one containing lattice O involved steps on oxide surfaces, makes it difficult to parse reliable reaction mechanisms. It further challenges the accurate description of catalytic activity in the computational design of catalysts. Therefore, in this work, the rational design of spinel oxides was set out with all elementary steps considered on either perfect or defect sites with also lattice O involved steps. As a result, 2108 possible reaction pathways were enumerated within a complete reaction network for HCl oxidation as a model reaction. The strategy of energy global optimization was performed to obtain favored mechanisms within all possible pathways, building an “energy level” activity trend, namely, the “rea",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "xiao_jianping",
+      "expert_name": "Jianping Xiao（肖建平）",
       "year": 2021,
       "title": "Unveiling Potential Dependence in NO Electroreduction to Ammonia",
       "doi": "10.1021/acs.jpclett.1c01691",
@@ -2055,6 +2127,24 @@
       "cited_by_count": 114,
       "relevance_tags": ["微观动力学"],
       "abstract_excerpt": "Recently, electrochemical NO reduction (eNORR) to ammonia has attracted enormous research interests due to the dual benefits in ammonia synthesis and denitrification fields. Herein, taking Ag as a model catalyst, we have developed a microkinetic model to rationalize the general selectivity trend of eNORR with varying potential, which has been observed widely in experiments, but not understood well. The model reproduces experiments well, quantitatively describing the selectivity turnover from N2O to NH3 and from NH3 to H2 with more negative potential. The first turnover of selectivity is due to the thermochemical coupling of two NO* limiting the N2O production. The second turnover is attributed to the larger transfer coefficient (β) of HER than NH3 production. This work reveals how electrode potential regulate the selectivity of eNORR, which is also beneficial to understand the commonly i",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "xiao_jianping",
+      "expert_name": "Jianping Xiao（肖建平）",
+      "year": 2021,
+      "title": "Understanding the Product Selectivity of Syngas Conversion on ZnO Surfaces with Complex Reaction Network and Structural Evolution",
+      "doi": "10.1021/acscatal.1c02111",
+      "doi_url": "https://doi.org/10.1021/acscatal.1c02111",
+      "source_url": "https://openalex.org/W3200164343",
+      "journal": "ACS Catalysis",
+      "cited_by_count": 76,
+      "relevance_tags": [
+        "微观动力学",
+        "多相催化机理、反应相图与微观动力学"
+      ],
+      "abstract_excerpt": "Recently, a bifunctional oxide–zeolite (OX-ZEO) catalyst was widely studied experimentally, which can selectively convert syngas to light olefins. The performance of OX-ZEO is exceptional, while the mechanism is controversial. In this work, we have first developed an algorithm based on graph theory to establish a complete reaction network for syngas conversion to methanol, ketene, and methane. Combined with density functional theory (DFT) calculations, the activity and selectivity of syngas conversion over zinc oxide (ZnO) are systematically studied by a reaction phase diagram. The key intermediate, ketene, is observed in experiments, which has been first confirmed theoretically in this work. The evolution of ZnO surfaces is found to be a key factor of diverse product selectivity. It is found that methanol production is more favored over the ZnO surfaces with a low oxygen vacancy concent",
       "review_status": "PROVISIONAL",
       "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
     },
@@ -2175,6 +2265,24 @@
       "cited_by_count": 209,
       "relevance_tags": ["机器学习"],
       "abstract_excerpt": "Low-cost, efficient catalyst high-throughput screening is crucial for future renewable energy technology. Interpretable machine learning is a powerful method for accelerating catalyst design by extracting physical meaning but faces huge challenges. This paper describes an interpretable descriptor model to unify activity and selectivity prediction for multiple electrocatalytic reactions (i.e., O2/CO2/N2 reduction and O2 evolution reactions), utilizing only easily accessible intrinsic properties. This descriptor, named ARSC, successfully decouples the atomic property (A), reactant (R), synergistic (S), and coordination effects (C) on the d-band shape of dual-atom sites, which is built upon our developed physically meaningful feature engineering and feature selection/sparsification (PFESS) method. Driven by this descriptor, we can rapidly locate optimal catalysts for various products instea",
+      "review_status": "PROVISIONAL",
+      "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
+    },
+    {
+      "expert_id": "zhao_zhijian",
+      "expert_name": "Zhi-Jian Zhao（赵志坚）",
+      "year": 2023,
+      "title": "High‐Throughput Screening of Electrocatalysts for Nitrogen Reduction Reactions Accelerated by Interpretable Intrinsic Descriptor",
+      "doi": "10.1002/anie.202300122",
+      "doi_url": "https://doi.org/10.1002/anie.202300122",
+      "source_url": "https://openalex.org/W4323652175",
+      "journal": "Angewandte Chemie International Edition",
+      "cited_by_count": 87,
+      "relevance_tags": [
+        "机器学习",
+        "多尺度理论模拟与机理指导的催化剂设计"
+      ],
+      "abstract_excerpt": "Developing easily accessible descriptors is crucial but challenging to rationally design single-atom catalysts (SACs). This paper describes a simple and interpretable activity descriptor, which is easily obtained from the atomic databases. The defined descriptor proves to accelerate high-throughput screening of more than 700 graphene-based SACs without computations, universal for 3-5d transition metals and C/N/P/B/O-based coordination environments. Meanwhile, the analytical formula of this descriptor reveals the structure-activity relationship at the molecular orbital level. Using electrochemical nitrogen reduction as an example, this descriptor's guidance role has been experimentally validated by 13 previous reports as well as our synthesized 4 SACs. Orderly combining machine learning with physical insights, this work provides a new generalized strategy for low-cost high-throughput scre",
       "review_status": "PROVISIONAL",
       "review_note": "书目与摘要候选；引用数不是科学贡献证明，关键发现及作者贡献须原文核验。"
     },
