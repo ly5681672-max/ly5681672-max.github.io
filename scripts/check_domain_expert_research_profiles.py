@@ -43,7 +43,7 @@ if __name__=='__main__':
     updates=json.loads((ROOT/'_data/domain_expert_updates.json').read_text(encoding='utf-8'))
     errors,report=validate(experts,candidates,updates)
     payload={'five_expert_dossier_audit':report,'errors':errors}
-    (ROOT/'domain-expert-research-profile-report.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+    (ROOT/'domain-expert-research-profile-report.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(payload,ensure_ascii=False,indent=2))
     if errors: raise SystemExit('FAIL: '+'; '.join(errors))
     print('PASS: five expert dossiers and all associated DOI papers meet profile relevance checks')
