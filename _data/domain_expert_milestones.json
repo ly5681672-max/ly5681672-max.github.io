@@ -402,9 +402,7 @@
     "evidence": "出版商登记摘要中的研究贡献原文片段（不等于全文核验）：“Herein, we present a data-driven framework for catalyst discovery that integrates semiempirical descriptor engineering, interpretable machine learning, and…”；具体结论请核对原文。",
     "url": "https://doi.org/10.1021/acscatal.6c02331",
     "publisher_source": "https://doi.org/10.1021/acscatal.6c02331",
-    "expert_ids": [
-      "liu_zhen_ecust"
-    ],
+    "expert_ids": ["liu_zhen_ecust"],
     "review_status": "CONFIRMED_ABSTRACT",
     "review_note": "自动核验Crossref出版商登记的DOI、题名、作者姓氏及摘要；只确认摘要原文存在，不代表全文审核或独立复现。",
     "verification_source": "Crossref publisher-deposited abstract",
