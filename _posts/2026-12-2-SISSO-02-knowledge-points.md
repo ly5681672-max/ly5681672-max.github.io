@@ -32,6 +32,7 @@ https://chatgpt.com/s/t_6b10cef1ef88819184feef4c581b9085
 
 6.分组边界按 sum(nsample(:itask-1)) + sum(ngroup(itask,:i-1)) + 1 计算?
 我要找到当前分组的起始位置，就先数一数前面所有任务占了多少位置，再数一数当前任务前面几组占了多少位置，最后加 1
+
 $$
 \sum_{j=1}^{itask-1}nsample(j)
 +
