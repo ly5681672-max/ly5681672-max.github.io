@@ -48,11 +48,7 @@
         "first-principles"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": [
-        "dye-sensitized solar cell",
-        "counter electrode",
-        "graphene composite material"
-      ]
+      "exclude_title_terms": ["dye-sensitized solar cell", "counter electrode", "graphene composite material"]
     },
     "zhao_zhijian": {
       "label": "多尺度理论模拟与机理指导的催化剂设计",
@@ -148,12 +144,7 @@
         "rate control"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": [
-        "morita-baylis-hillman",
-        "morita–baylis–hillman",
-        "baylis-hillman",
-        "organocatalytic"
-      ]
+      "exclude_title_terms": ["morita-baylis-hillman", "morita–baylis–hillman", "baylis-hillman", "organocatalytic"]
     },
     "li_weixue": {
       "label": "理论计算催化、SISSO与可解释描述符",
@@ -193,11 +184,7 @@
         "feature importance",
         "feature stability"
       ],
-      "adjacent_terms": [
-        "feature importance",
-        "feature stability",
-        "machine learning feature selection"
-      ],
+      "adjacent_terms": ["feature importance", "feature stability", "machine learning feature selection"],
       "exclude_title_terms": []
     },
     "ouyang_runhai": {
@@ -240,12 +227,7 @@
         "molecular dynamics",
         "machine learning potential"
       ],
-      "adjacent_terms": [
-        "raman spectra",
-        "raman spectroscopy",
-        "vanadium oxide",
-        "feature importance"
-      ],
+      "adjacent_terms": ["raman spectra", "raman spectroscopy", "vanadium oxide", "feature importance"],
       "exclude_title_terms": []
     }
   }
