@@ -31,7 +31,11 @@
         const value = pair[2].trim();
         if (!value) metadata[currentKey] = [];
         else if (value.startsWith("[") && value.endsWith("]")) {
-          metadata[currentKey] = value.slice(1, -1).split(",").map(v => v.trim().replace(/^['"]|['"]$/g, "")).filter(Boolean);
+          metadata[currentKey] = value
+            .slice(1, -1)
+            .split(",")
+            .map((v) => v.trim().replace(/^['"]|['"]$/g, ""))
+            .filter(Boolean);
         } else {
           metadata[currentKey] = value.replace(/^['"]|['"]$/g, "");
         }
@@ -57,7 +61,7 @@
     });
 
     const tags = Array.isArray(metadata.tags) ? metadata.tags : metadata.tags ? [metadata.tags] : [];
-    tags.forEach(tag => {
+    tags.forEach((tag) => {
       const chip = document.createElement("span");
       chip.className = "career-tracking-tag";
       chip.textContent = String(tag);
@@ -68,8 +72,7 @@
   function buildFoldTree(container) {
     const nodes = Array.from(container.childNodes);
     let index = 0;
-    const headingLevel = node => node.nodeType === Node.ELEMENT_NODE && /^H[1-6]$/.test(node.tagName)
-      ? Number(node.tagName.slice(1)) : 0;
+    const headingLevel = (node) => (node.nodeType === Node.ELEMENT_NODE && /^H[1-6]$/.test(node.tagName) ? Number(node.tagName.slice(1)) : 0);
 
     function parseChildren(parentLevel) {
       const fragment = document.createDocumentFragment();
@@ -113,10 +116,14 @@
   }
 
   root.querySelector("[data-action='expand']").addEventListener("click", () => {
-    root.querySelectorAll(".career-tracking-fold").forEach(item => { item.open = true; });
+    root.querySelectorAll(".career-tracking-fold").forEach((item) => {
+      item.open = true;
+    });
   });
   root.querySelector("[data-action='collapse']").addEventListener("click", () => {
-    root.querySelectorAll(".career-tracking-fold").forEach(item => { item.open = false; });
+    root.querySelectorAll(".career-tracking-fold").forEach((item) => {
+      item.open = false;
+    });
   });
   root.querySelector("[data-action='copy-md']").addEventListener("click", async () => {
     try {
@@ -134,8 +141,12 @@
       setStatus("复制失败，请检查浏览器剪贴板权限", "error");
     }
   });
-  root.querySelector("[data-action='download-md']").addEventListener("click", () => download(source, "岗位追踪注意事项.md", "text/markdown;charset=utf-8"));
-  root.querySelector("[data-action='download-txt']").addEventListener("click", () => download(rendered.innerText.trim(), "岗位追踪注意事项.txt", "text/plain;charset=utf-8"));
+  root
+    .querySelector("[data-action='download-md']")
+    .addEventListener("click", () => download(source, "岗位追踪注意事项.md", "text/markdown;charset=utf-8"));
+  root
+    .querySelector("[data-action='download-txt']")
+    .addEventListener("click", () => download(rendered.innerText.trim(), "岗位追踪注意事项.txt", "text/plain;charset=utf-8"));
   root.querySelector("[data-action='print']").addEventListener("click", () => window.print());
   root.querySelector("[data-action='email']").addEventListener("click", () => {
     const subject = encodeURIComponent("岗位追踪注意事项");
