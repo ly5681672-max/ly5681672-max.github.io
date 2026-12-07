@@ -84,8 +84,8 @@ def fetch_lpec_static(url):
     return text
 
 
-async def recover_lpec(row, reader=fetch_lpec_static):
-    """Recover only browser navigation timeouts, never explicit access denials."""
+async def recover_lpec(row, reader=fetch_lpec_static, sleep=asyncio.sleep):
+    """Retry the same official notice after browser timeouts; never bypass denials."""
     if row["success"] or row["url"] != LPEC_URL:
         return row
     errors = " ".join(str(a.get("error") or "") for a in row["attempts"]).lower()
@@ -95,14 +95,21 @@ async def recover_lpec(row, reader=fetch_lpec_static):
         return row
     if any(x in errors for x in ("robots", "forbidden", "captcha", "access denied")):
         return row
-    try:
-        body = await asyncio.to_thread(reader, row["url"])
-        row.update(success=True, state="FETCHED_STATIC_FALLBACK",
-                   method="official_notice_http", browser_success=False,
-                   content_sha256=hashlib.sha256(body.encode()).hexdigest(),
-                   text_length=len(body), error=None)
-    except Exception as exc:
-        row["fallback_error"] = type(exc).__name__ + ": " + str(exc)[:400]
+    for attempt in range(3):
+        try:
+            body = await asyncio.to_thread(reader, row["url"])
+            row.update(success=True, state="FETCHED_STATIC_FALLBACK",
+                       method="official_notice_http", browser_success=False,
+                       fallback_attempts=attempt + 1,
+                       content_sha256=hashlib.sha256(body.encode()).hexdigest(),
+                       text_length=len(body), error=None)
+            row.pop("fallback_error", None)
+            return row
+        except Exception as exc:
+            row["fallback_error"] = type(exc).__name__ + ": " + str(exc)[:400]
+            row["fallback_attempts"] = attempt + 1
+            if attempt < 2:
+                await sleep(5 * (2 ** attempt))
     return row
 
 
