@@ -1855,3 +1855,154 @@
     background: var(--career-teal-soft);
   }
 }
+
+
+/* Manual Markdown workspace: tool-like controls, readable hierarchy, and safe scrolling. */
+.career-planning .career-tracking-module {
+  margin-top: 1.6rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+.career-tracking-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin: 0.8rem 0;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-tracking-status {
+  color: var(--global-text-color-light);
+  font-size: 0.82rem;
+}
+.career-tracking-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+}
+.career-tracking-actions button {
+  border: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  background: transparent;
+  color: var(--global-theme-color);
+  padding: 0.3rem 0.1rem;
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+.career-tracking-actions button:hover,
+.career-tracking-actions button:focus-visible {
+  border-bottom-color: var(--global-theme-color);
+}
+.career-tracking-metadata,
+.career-tracking-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.8rem;
+  margin: 0.45rem 0;
+}
+.career-tracking-meta-item {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--global-text-color-light);
+}
+.career-tracking-meta-item strong {
+  color: var(--global-text-color);
+}
+.career-tracking-tag {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-left: 2px solid var(--global-theme-color);
+  background: var(--global-card-bg-color);
+  color: var(--global-theme-color);
+  font-size: 0.78rem;
+}
+.career-tracking-scroll {
+  max-height: min(72vh, 980px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem 0.85rem 0.8rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-tracking-rendered {
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}
+.career-tracking-rendered > :first-child {
+  margin-top: 0;
+}
+.career-tracking-rendered table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.career-tracking-fold {
+  margin: 0.45rem 0;
+  border-left: 2px solid var(--global-divider-color);
+  padding-left: 0.7rem;
+}
+.career-tracking-fold > summary {
+  min-height: 2.4rem;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--global-theme-color);
+  font-weight: 650;
+  line-height: 1.5;
+}
+.career-tracking-fold[open] {
+  border-left-color: var(--global-theme-color);
+}
+.career-tracking-fold .career-tracking-fold {
+  margin-left: 0.65rem;
+}
+.career-tracking-empty {
+  margin: 0.5rem 0;
+  padding: 0.8rem 0;
+  color: var(--global-text-color-light);
+  font-size: 0.9rem;
+}
+.career-tracking-raw {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: pre-wrap;
+}
+.career-tracking-footnote {
+  margin-top: 0.5rem !important;
+  color: var(--global-text-color-light);
+  font-size: 0.78rem;
+}
+@media print {
+  .career-tracking-toolbar,
+  .career-tracking-footnote,
+  .career-home-navigation {
+    display: none !important;
+  }
+  .career-tracking-scroll {
+    max-height: none;
+    overflow: visible;
+  }
+  .career-tracking-fold {
+    break-inside: avoid;
+  }
+}
+@media (max-width: 640px) {
+  .career-tracking-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .career-tracking-actions {
+    gap: 0.45rem 0.8rem;
+  }
+  .career-tracking-scroll {
+    max-height: 65vh;
+  }
+}
