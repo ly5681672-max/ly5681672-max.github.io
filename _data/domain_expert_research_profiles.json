@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "description": "Expert-specific relevance rules; keyword matches are provisional relevance signals, not verified scientific findings. Exclusions apply to titles only.",
+  "experts": {
+    "xiao_jianping": {
+      "label": "多相催化机理、反应相图与微观动力学",
+      "strong_terms": [
+        "microkinetic",
+        "micro-kinetic",
+        "reaction phase diagram",
+        "self-consistent kinetic",
+        "catrap",
+        "catrpd",
+        "epoxidation",
+        "olefin oxidation",
+        "heterogeneous catalysis",
+        "catalyst design",
+        "syngas conversion",
+        "higher alcohol synthesis",
+        "propane dehydrogenation",
+        "ammonia synthesis",
+        "co2 electroreduction",
+        "co2 reduction",
+        "selective oxidation"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "reaction",
+        "oxidation",
+        "reduction",
+        "hydrogenation",
+        "dehydrogenation",
+        "adsorption",
+        "active site",
+        "surface"
+      ],
+      "method_terms": [
+        "dft",
+        "density functional",
+        "microkinetic",
+        "kinetic model",
+        "machine learning",
+        "reaction phase",
+        "descriptor",
+        "reaction mechanism",
+        "first-principles"
+      ],
+      "adjacent_terms": [],
+      "exclude_title_terms": [
+        "dye-sensitized solar cell",
+        "counter electrode",
+        "graphene composite material"
+      ]
+    },
+    "zhao_zhijian": {
+      "label": "多尺度理论模拟与机理指导的催化剂设计",
+      "strong_terms": [
+        "multiscale simulation",
+        "machine learning-assisted catalyst",
+        "machine learning guided catalyst",
+        "machine-learning-guided catalyst",
+        "catalyst design",
+        "catalyst discovery",
+        "propane dehydrogenation",
+        "water-gas shift",
+        "water gas shift",
+        "co2 hydrogenation",
+        "co2 reduction",
+        "operando catalytic",
+        "active site of heterogeneous catalysis",
+        "alloy catalyst",
+        "reaction mechanism",
+        "catalyst descriptor"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "reaction",
+        "active site",
+        "adsorption",
+        "surface",
+        "alloy",
+        "dehydrogenation",
+        "hydrogenation",
+        "oxidation",
+        "reduction"
+      ],
+      "method_terms": [
+        "dft",
+        "density functional",
+        "molecular dynamics",
+        "computational fluid dynamics",
+        "microkinetic",
+        "machine learning",
+        "descriptor",
+        "global optimization",
+        "multiscale",
+        "first-principles"
+      ],
+      "adjacent_terms": [],
+      "exclude_title_terms": []
+    },
+    "liu_zhen_ecust": {
+      "label": "机理指导机器学习与烯烃聚合/CO₂耦合催化",
+      "strong_terms": [
+        "ethylene oligomerization",
+        "olefin oligomerization",
+        "ethylene trimerization",
+        "ethylene tetramerization",
+        "co2-ethylene coupling",
+        "co2 and ethylene coupling",
+        "chromium catalyst",
+        "cr/nnn",
+        "cr/pnp",
+        "ethylene polymerization",
+        "olefin polymerization",
+        "machine learning for catalyst",
+        "interpretable machine learning for",
+        "semiempirical descriptors to catalyst",
+        "catalyst discovery",
+        "transition-metal catalyst"
+      ],
+      "context_terms": [
+        "ethylene",
+        "olefin",
+        "oligomerization",
+        "polymerization",
+        "chromium",
+        "catalyst",
+        "catalysis",
+        "co2 coupling",
+        "descriptor",
+        "selectivity"
+      ],
+      "method_terms": [
+        "dft",
+        "density functional",
+        "machine learning",
+        "interpretable model",
+        "descriptor",
+        "semiempirical",
+        "molecular descriptor",
+        "catalyst screening",
+        "reaction mechanism",
+        "rate control"
+      ],
+      "adjacent_terms": [],
+      "exclude_title_terms": [
+        "morita-baylis-hillman",
+        "morita–baylis–hillman",
+        "baylis-hillman",
+        "organocatalytic"
+      ]
+    },
+    "li_weixue": {
+      "label": "理论计算催化、SISSO与可解释描述符",
+      "strong_terms": [
+        "sisso",
+        "symbolic regression",
+        "metal-support interaction",
+        "metal–support interaction",
+        "metal-oxide support interaction",
+        "catalyst descriptor",
+        "adsorption energy prediction",
+        "machine learning adsorption",
+        "catalyst screening",
+        "catalytic interface",
+        "single-atom catalyst stability"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "adsorption",
+        "metal-support",
+        "oxide support",
+        "active site",
+        "materials descriptor",
+        "surface"
+      ],
+      "method_terms": [
+        "dft",
+        "density functional",
+        "machine learning",
+        "interpretable",
+        "descriptor",
+        "sisso",
+        "symbolic regression",
+        "compressed sensing",
+        "feature importance",
+        "feature stability"
+      ],
+      "adjacent_terms": [
+        "feature importance",
+        "feature stability",
+        "machine learning feature selection"
+      ],
+      "exclude_title_terms": []
+    },
+    "ouyang_runhai": {
+      "label": "SISSO方法、材料信息学与催化构效关系",
+      "strong_terms": [
+        "sisso",
+        "mt-sisso",
+        "vs-sisso",
+        "symbolic regression",
+        "compressed sensing",
+        "metal-support interaction",
+        "metal–support interaction",
+        "catalyst descriptor",
+        "adsorption energy prediction",
+        "machine learning adsorption",
+        "catalyst screening",
+        "catalytic interface",
+        "single-atom alloy catalyst"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "adsorption",
+        "metal-support",
+        "oxide support",
+        "active site",
+        "materials descriptor",
+        "surface"
+      ],
+      "method_terms": [
+        "dft",
+        "density functional",
+        "machine learning",
+        "interpretable",
+        "descriptor",
+        "sisso",
+        "symbolic regression",
+        "compressed sensing",
+        "molecular dynamics",
+        "machine learning potential"
+      ],
+      "adjacent_terms": [
+        "raman spectra",
+        "raman spectroscopy",
+        "vanadium oxide",
+        "feature importance"
+      ],
+      "exclude_title_terms": []
+    }
+  }
+}

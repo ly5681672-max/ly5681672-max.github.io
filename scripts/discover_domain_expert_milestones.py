@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 import re
 from sync_domain_experts import ROOT, fetch_json, get_author_id, normalize_doi, reconstruct_abstract, match_relevance
+from sync_domain_experts import match_expert_profile, profile_audit_fields
 
 OUTPUT = ROOT / '_data/domain_expert_milestone_candidates.json'
 
@@ -29,6 +30,11 @@ def select_candidates(works, expert, limit=8):
         relevance = match_relevance(title, abstract, expert['group'])
         if not relevance:
             continue
+        expert_match = match_expert_profile(expert, title, abstract)
+        if expert_match is None:
+            continue
+        if expert_match.get('tags'):
+            relevance['tags'] = list(dict.fromkeys(relevance['tags'] + expert_match['tags']))
         source = ((row.get('primary_location') or {}).get('source') or {})
         selected.append({
             'expert_id': expert['id'], 'expert_name': expert['name'],
@@ -57,8 +63,11 @@ def select_candidates(works, expert, limit=8):
 
 def gather(experts):
     records = []
-    report = {'processed':[], 'skipped_no_orcid':[], 'errors':[]}
+    report = {'processed':[], 'skipped_no_orcid':[], 'errors':[], 'profile_incomplete':[]}
     for expert in experts:
+        missing_profile = profile_audit_fields(expert)
+        if missing_profile:
+            report['profile_incomplete'].append({'expert': expert.get('name'), 'missing_fields': missing_profile})
         if not expert.get('orcid'):
             report['skipped_no_orcid'].append(expert['name'])
             continue
@@ -69,7 +78,14 @@ def gather(experts):
                 'sort':'cited_by_count:desc', 'per_page':200,
                 'select':'id,title,doi,publication_year,type,is_retracted,cited_by_count,authorships,primary_location,abstract_inverted_index',
             }
-            rows = fetch_json('works',params).get('results',[])
+            rows_by_id = {}
+            # Combine citation-ranked historical works and recent publications.
+            for sort in ('cited_by_count:desc', 'publication_date:desc'):
+                query = dict(params)
+                query['sort'] = sort
+                for row in fetch_json('works', query).get('results', []):
+                    rows_by_id[row.get('id') or row.get('doi') or row.get('title')] = row
+            rows = list(rows_by_id.values())
             # Verify authorship in each work rather than trusting only the filter.
             rows = [r for r in rows if any(
                 str(a.get('author',{}).get('id','')).rsplit('/',1)[-1]==aid

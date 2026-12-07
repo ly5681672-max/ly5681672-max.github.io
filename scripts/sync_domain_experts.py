@@ -52,6 +52,53 @@ PRIORITY_JOURNALS = {
 DOI_PATTERN = re.compile(r'^10\.\d{4,9}/\S+$', re.I)
 
 
+
+PROFILE_PATH = ROOT / '_data/domain_expert_research_profiles.json'
+EXPERT_RESEARCH_PROFILES = json.loads(PROFILE_PATH.read_text(encoding='utf-8'))['experts']
+
+
+def match_expert_profile(expert: dict, title: str, abstract: str = '') -> dict | None:
+    """Expert-specific relevance guard after ORCID/authorship validation."""
+    profile = EXPERT_RESEARCH_PROFILES.get(expert.get('id'))
+    if not profile:
+        return {'tags': [], 'match_type': 'general'}
+    low_title = title.casefold()
+    full = (title + ' ' + abstract).casefold()
+    if any(term.casefold() in low_title for term in profile.get('exclude_title_terms', [])):
+        return None
+    strong = [term for term in profile.get('strong_terms', []) if term.casefold() in full]
+    context = [term for term in profile.get('context_terms', []) if term.casefold() in full]
+    methods = [term for term in profile.get('method_terms', []) if term.casefold() in full]
+    adjacent = [term for term in profile.get('adjacent_terms', []) if term.casefold() in full]
+    if strong:
+        return {'tags': [profile['label']], 'match_type': 'direct', 'matched_terms': strong[:5]}
+    if context and methods:
+        return {'tags': [profile['label']], 'match_type': 'context_method',
+                'matched_terms': context[:2] + methods[:3]}
+    if adjacent and methods:
+        return {'tags': [profile['label'] + '（方法学延伸）'], 'match_type': 'adjacent_method',
+                'matched_terms': adjacent[:2] + methods[:2]}
+    return None
+
+
+def profile_audit_fields(person: dict) -> list[str]:
+    required = {'intro': 75, 'current_position': 8, 'research_summary': 45,
+                'latest_research_note': 45, 'career_history_note': 45}
+    errors = []
+    for field, minimum in required.items():
+        if len(str(person.get(field, '')).strip()) < minimum:
+            errors.append(field)
+    evidence = person.get('profile_evidence') or {}
+    if evidence.get('review_status') != 'CONFIRMED_SOURCE':
+        errors.append('profile_evidence.review_status')
+    for field in ('affiliation_url', 'career_url', 'research_url'):
+        if not str(evidence.get(field, '')).startswith('https://'):
+            errors.append('profile_evidence.' + field)
+    if len(person.get('topics', [])) < 3:
+        errors.append('topics')
+    return errors
+
+
 def fetch_json(path: str, params: dict, timeout: int = 20) -> dict:
     url = f'{API}/{path}?{urlencode(params)}'
     headers = {'User-Agent': 'academic-domain-experts/0.2 (verified bibliography monitor)'}
@@ -212,9 +259,15 @@ def gather(experts: list, days: int, date_now: datetime):
                 title = row.get('title') or ''
                 if not title:
                     continue
-                found = match_relevance(title, reconstruct_abstract(row.get('abstract_inverted_index')), person['group'])
+                abstract = reconstruct_abstract(row.get('abstract_inverted_index'))
+                found = match_relevance(title, abstract, person['group'])
                 if not found:
                     continue
+                expert_match = match_expert_profile(person, title, abstract)
+                if expert_match is None:
+                    continue
+                if expert_match.get('tags'):
+                    found['tags'] = list(dict.fromkeys(found['tags'] + expert_match['tags']))
                 date = row.get('publication_date') or ''
                 if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
                     continue
