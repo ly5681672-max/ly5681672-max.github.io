@@ -144,7 +144,7 @@ jobs:
                   for expert_id in item.get('expert_ids',[]):
                       if expert_id not in ids: ids.append(expert_id)
                   existing['expert_ids']=ids
-          target.write_text(json.dumps(current,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+          target.write_text(json.dumps(current,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
           PY
           git add -- _data/domain_expert_updates.json _data/domain_expert_milestone_candidates.json _data/domain_expert_milestones.json
           if ! git diff --cached --quiet; then
