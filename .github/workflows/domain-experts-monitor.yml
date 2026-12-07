@@ -132,7 +132,9 @@ jobs:
           import json, os
           from pathlib import Path
           target=Path('_data/domain_expert_milestones.json')
-          current=json.loads(target.read_text(encoding='utf-8'))
+          current_text=target.read_text(encoding='utf-8')
+          if current_text.endswith('\\\\n'): current_text=current_text[:-2]
+          current=json.loads(current_text)
           generated=json.loads(Path(os.environ['GENERATED_MILESTONES']).read_text(encoding='utf-8'))
           for item in generated:
               url=item.get('url','')
