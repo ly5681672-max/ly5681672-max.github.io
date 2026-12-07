@@ -12,7 +12,7 @@ class CounselorContactTests(unittest.TestCase):
                 continue
             with self.subTest(job=job["id"]):
                 email = job.get("application_email", "")
-                self.assertRegex(email, r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$")
+                self.assertRegex(email, r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
                 self.assertTrue(job.get("email_subject", "").strip())
                 self.assertTrue(job.get("application_instruction", "").strip())
                 self.assertNotIn("@", job.get("application_method", ""))
