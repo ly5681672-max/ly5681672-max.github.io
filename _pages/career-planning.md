@@ -622,7 +622,7 @@ nav_order: 3.5
 
 </details>
 
-<section class="career-decision-section career-tracking-module" id="career-tracking-notes" aria-labelledby="career-tracking-title">
+<section class="career-decision-section career-tracking-module" data-career-tracking id="career-tracking-notes" aria-labelledby="career-tracking-title">
   <p class="career-decision-kicker">PERSONAL TRACKING WORKSPACE</p>
   <h2 id="career-tracking-title">岗位追踪注意事项</h2>
   <p class="career-decision-note">仅展示本人手动维护的 Markdown 文件。网站负责同步与呈现，不会自动新增、修改或删除追踪内容。</p>
