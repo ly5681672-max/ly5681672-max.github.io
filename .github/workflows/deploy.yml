@@ -191,6 +191,7 @@ jobs:
         run: |
           python3 scripts/check_career_site.py
           python3 scripts/check_career_interview.py --site
+          python3 -m unittest discover -s tests -p "test_career_counselor_contacts.py" -v
           python3 -m unittest discover -s tests -p "test_update_career_notifications.py" -v
           node --check assets/js/career-notifications.js
       - name: Verify built talk posters
