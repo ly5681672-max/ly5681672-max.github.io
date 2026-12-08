@@ -5,10 +5,19 @@ on:
     # Daily 08:40 China Standard Time (00:40 UTC).
     - cron: "40 0 * * *"
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "Daily economy or explicitly approved deep search (within hard limits)"
+        type: choice
+        options: [daily, deep]
+        default: daily
   push:
+    branches: [main]
     paths:
       - "scripts/update_career_jobs.py"
       - "scripts/discover_wechat_career_leads.py"
+      - "scripts/career_api_budget.py"
+      - "tests/test_career_api_budget.py"
       - "scripts/sync_career_calendar.py"
       - "tests/test_sync_career_calendar.py"
       - "scripts/update_career_notifications.py"
@@ -27,7 +36,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: career-opportunities-monitor
+  group: career-paid-api
   cancel-in-progress: false
 
 jobs:
@@ -37,6 +46,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
@@ -49,15 +60,40 @@ jobs:
         run: |
           python -m unittest discover -s tests -p "test_update_career*.py" -v
           python -m unittest discover -s tests -p "test_discover_wechat*.py" -v
+          python -m unittest discover -s tests -p "test_career_api_budget.py" -v
       - name: Run calendar regression tests
         run: python -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
-      - name: Run DeepSeek supplementary WeChat recruitment discovery
+      - name: Restore public-source response cache
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
+        uses: actions/cache/restore@v4
+        with:
+          path: .career-api-cache
+          key: career-public-api-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: career-public-api-v1-
+      - name: Prepare existing robots-aware Crawl4AI fallback
+        id: crawler
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
+        continue-on-error: true
+        run: |
+          python -m pip install crawl4ai==0.9.6
+          python -m playwright install --with-deps chromium
+      - name: Run budgeted DeepSeek supplementary recruitment discovery
+        id: paid
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
         continue-on-error: true
         env:
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CAREER_API_MODE: ${{ inputs.mode || 'daily' }}
+          CAREER_CRAWLER_READY: ${{ steps.crawler.outcome == 'success' && '1' || '0' }}
         run: python scripts/discover_wechat_career_leads.py
+      - name: Save public-source response cache
+        if: always() && steps.paid.outcome != 'skipped' && steps.paid.outcome != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .career-api-cache
+          key: career-public-api-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Generate site-only recruitment notifications
         run: python scripts/update_career_notifications.py
       - name: Preserve discovery report
@@ -68,6 +104,7 @@ jobs:
           path: |
             career-job-monitor-report.json
             career-deepseek-wechat-report.json
+            _data/career_api_usage.json
           if-no-files-found: ignore
           retention-days: 30
       - name: Commit updated job feed
@@ -76,6 +113,7 @@ jobs:
         run: |
           set -euo pipefail
           git add -- _data/career_job_updates.json _data/career_notifications.json
+          if [[ -f _data/career_api_usage.json ]]; then git add -- _data/career_api_usage.json; fi
           if git diff --cached --quiet; then
             echo "No change in the daily career feed."
             exit 0
@@ -112,3 +150,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: Expose paid provider failure after preserving independent recruitment updates
+        if: always() && steps.paid.outcome == 'failure'
+        run: |
+          echo "::error::Paid supplementary discovery failed or was blocked; see usage and preserved evidence. The independent recruitment results remain separate."
+          exit 1

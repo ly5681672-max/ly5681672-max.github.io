@@ -19,6 +19,9 @@ from urllib.parse import urlparse
 
 import requests
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from career_api_budget import Budget, BudgetBlocked, cached_json, publish_summary, clock
+
 OUTPUT = Path("career-deepseek-wechat-report.json")
 ROOT = Path(__file__).resolve().parents[1]
 CAREER_FEED = ROOT / "_data/career_job_updates.json"
@@ -55,15 +58,30 @@ UPC_EVENT_TOPICS = ("校园宣讲会 企业名单", "春季秋季双选会 参�
 UPC_EVENT_ENTRY = "https://career.upc.edu.cn/career/zpxx/zpxx"
 MAX_FETCH = 10
 
+
+def discovery_queries(now):
+    # Rotate all portal topics across seven days; Monday includes extra discovery.
+    day = now.weekday()
+    wechat = QUERIES if day == 0 else [QUERIES[day % len(QUERIES)], QUERIES[(day + 2) % len(QUERIES)]]
+    # 30 portal queries: 6 on Monday and 4 on each remaining day.
+    start = 0 if day == 0 else 6 + (day - 1) * 4
+    return [("wechat", q) for q in wechat] + EXTRA_QUERIES[start:start + (6 if day == 0 else 4)]
+
+
 def discover_upc_events(session, now):
     # Enterprise discovery deliberately has no city, degree or discipline gate.
     rows, candidates = [], {}
-    for year in range(now.year - 4, now.year + 1):
-        for topic in UPC_EVENT_TOPICS:
+    # Current-year events are incremental; historical years rotate on Mondays.
+    years = [now.year]
+    if now.weekday() == 0:
+        years.append(now.year - 1 - ((now.day - 1) // 7) % 4)
+    for year in years:
+        topics = UPC_EVENT_TOPICS if year != now.year else (UPC_EVENT_TOPICS[now.weekday() % len(UPC_EVENT_TOPICS)],)
+        for topic in topics:
             query = f"site:upc.edu.cn 中国石油大学华东 {year} {topic}"
             row = {"year": year, "query": query}
             try:
-                result = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
+                result = api_post(session, "search", {"query": query, "count": 10, "need_content": False}, 60, days=30 if year != now.year else 1)
                 items = result.get("results") or []
                 row["result_count"] = len(items)
                 for item in items:
@@ -75,15 +93,16 @@ def discover_upc_events(session, now):
             rows.append(row)
     # Preserve all discovered event URLs, including those not yet fetched.
     evidence = []
-    for year in range(now.year - 4, now.year + 1):
+    for year in years:
         pool = [x for x in candidates.values() if x["search_year"] == year]
-        for candidate in pool[:4]:
-            article = fetch_article(session, candidate)
+        for candidate in pool[:1]:
+            article = fetch_article(session, candidate, days=180 if year != now.year else 30)
             body = article.get("content") or ""
             # Names are candidates, not verified attendance or open vacancies.
             names = sorted(set(re.findall(r"[\\u4e00-\\u9fffA-Za-z0-9（）()·]{2,60}(?:有限责任公司|股份有限公司|有限公司|研究院|设计院)", body)))
             evidence.append({"url": candidate["url"], "search_year": year, "title": article.get("title"), "identity_verified": article.get("identity_verified"), "body_extracted": article.get("body_extracted"), "publication_date": article.get("explicit_publication_date"), "candidate_employers": names, "status": "UNVERIFIED", "error": article.get("error")})
-    entry = fetch_article(session, {"url": UPC_EVENT_ENTRY})
+    # Daily official-school link monitoring is handled by the existing primary pipeline.
+    entry = {"url": UPC_EVENT_ENTRY, "status": "DIRECT_CHANNEL_PRIORITY"}
     return {"searches": rows, "event_candidates": list(candidates.values()), "event_evidence": evidence, "entry_probe": {k:v for k,v in entry.items() if k != "content"}, "coverage": "bounded search sample; not exhaustive attendance roster"}
 
 TARGET_CITIES = ("广州", "深圳", "佛山", "东莞", "惠州", "中山", "珠海")
@@ -162,26 +181,55 @@ def extract_deadlines(text: str) -> list[str]:
     return sorted(values)
 
 
-def api_post(session: requests.Session, endpoint: str, payload: dict, timeout: int) -> dict:
-    last_error = None
-    for attempt in range(3):
-        try:
-            response = session.post(f"{API_BASE}/{endpoint}", json=payload, timeout=timeout)
-            if response.status_code in (429, 500, 502, 503, 504) and attempt < 2:
-                response.raise_for_status()
-            response.raise_for_status()
-            data = response.json()
-            if not isinstance(data, dict):
-                raise ValueError("DeepSeek returned a non-object JSON response")
+def api_post(session: requests.Session, endpoint: str, payload: dict, timeout: int, days=None) -> dict:
+    return cached_json(session.career_budget, session, endpoint, payload, timeout, days=days)
+
+def public_candidate_body(session, candidate):
+    """Reuse the existing public official reader, then robots-aware Crawl4AI."""
+    url = candidate["url"]
+    host = urlparse(url).hostname or ""
+    if urlparse(url).scheme != "https" or not host or host_matches(host, ["mp.weixin.qq.com", "weixin.qq.com"]):
+        return None
+    expected = candidate.get("search_title") or ""
+    if not expected:
+        return None
+    config = session.career_config
+    try:
+        if host_matches(host, config.get("official_domains", [])) or host_matches(host, ["upc.edu.cn"]):
+            _, title, body = session.career_verifier.fetch_official_notice(url, {"official_domains": [host]})
+            if len(body.strip()) >= 300 and normalized(title) == normalized(expected):
+                session.career_budget.direct_hits += 1
+                return {"title": title, "content": body, "source": "direct_official"}
+    except Exception:
+        pass  # Existing independent official verification still applies.
+    if os.getenv("CAREER_CRAWLER_READY") != "1":
+        return None
+    if not any(host_matches(host, domains) for domains in EXTRA_CHANNELS.values()):
+        return None
+    try:
+        import asyncio
+        from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
+        async def read():
+            cfg = CrawlerRunConfig(cache_mode=CacheMode.BYPASS, check_robots_txt=True, page_timeout=15000)
+            async with AsyncWebCrawler(config=BrowserConfig(headless=True)) as crawler:
+                result = await asyncio.wait_for(crawler.arun(url=url, config=cfg), timeout=25)
+                md = result.markdown
+                body = md if isinstance(md, str) else getattr(md, "raw_markdown", "")
+                final = getattr(result, "redirected_url", None) or getattr(result, "url", url)
+                headings = re.findall(r"^#{1,6}\\s+(.+)$", body or "", re.M)
+                title = next((x for x in headings if normalized(x) == normalized(expected)), "")
+                if result.success and urlparse(final).hostname == host and title and len(body.strip()) >= 300:
+                    return {"title": title, "content": body, "source": "crawl4ai"}
+        data = asyncio.run(read())
+        if data:
+            session.career_budget.crawl_hits += 1
             return data
-        except (requests.RequestException, ValueError) as exc:
-            last_error = exc
-            if attempt == 2:
-                raise
-    raise RuntimeError(str(last_error))
+    except Exception as exc:
+        print("Crawl4AI candidate retrieval unavailable:", type(exc).__name__)
+    return None
 
 
-def fetch_article(session: requests.Session, candidate: dict) -> dict:
+def fetch_article(session: requests.Session, candidate: dict, days=None) -> dict:
     result = {
         "url": candidate["url"],
         "search_title": candidate.get("search_title", ""),
@@ -189,7 +237,8 @@ def fetch_article(session: requests.Session, candidate: dict) -> dict:
         "search_query": candidate.get("search_query", ""),
     }
     try:
-        payload = api_post(session, "fetch", {"url": candidate["url"]}, 90)
+        payload = public_candidate_body(session, candidate) or api_post(session, "fetch", {"url": candidate["url"]}, 90, days=days)
+        result["retrieval_source"] = payload.get("source", "deepseek_or_cache")
         title = payload.get("title") or ""
         content = payload.get("content") or ""
         title_match = bool(title and candidate.get("search_title") and
@@ -329,9 +378,9 @@ def search_official_sources(session: requests.Session, article: dict, config: di
     candidates: dict[str, dict] = {}
     for url in direct_official_urls(article, config.get("official_domains", [])):
         candidates[url] = {"url": url, "title": "", "source": "wechat_article_link"}
-    for query in queries:
+    for query in list(dict.fromkeys(queries))[:2]:
         try:
-            payload = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
+            payload = api_post(session, "search", {"query": query, "count": 10, "need_content": False}, 60)
             for item in payload.get("results") or []:
                 url = item.get("url") or ""
                 parsed = urlparse(url)
@@ -393,8 +442,16 @@ def search_official_sources(session: requests.Session, article: dict, config: di
 
 def verify_article_official_sources(session: requests.Session, article: dict, config: dict,
                                     verifier, now: datetime, report: dict) -> list[dict]:
-    traces = []
+    direct = [{"url": url, "title": "", "source": "wechat_article_link"} for url in direct_official_urls(article, config.get("official_domains", []))]
+    traces = verify_candidates(article, config, verifier, now, direct)
+    if any(row.get("status") == "CONFIRMED_ACTIVE" for row in traces):
+        return traces
     candidates = search_official_sources(session, article, config, verifier, report)
+    return traces + verify_candidates(article, config, verifier, now, [c for c in candidates if c["url"] not in {x["url"] for x in direct}])
+
+
+def verify_candidates(article, config, verifier, now, candidates):
+    traces = []
     for candidate in candidates:
         url = candidate["url"]
         trace = {
@@ -498,6 +555,9 @@ def merge_confirmed_jobs(jobs: list[dict]) -> int:
 
 def main() -> int:
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    budget = Budget()
+    now = clock()
+    planned = discovery_queries(now)
     report = {
         "checked_at": datetime.now(timezone.utc).isoformat(),
         "source": "DeepSeek Search + Fetch",
@@ -505,7 +565,7 @@ def main() -> int:
             "Supplementary discovery across WeChat, university and recruitment portals; "
             "no lead is published as a confirmed vacancy."
         ),
-        "queries": QUERIES + [q for _, q in EXTRA_QUERIES],
+        "queries": [q for _, q in planned],
         "search_results": [],
         "articles": [],
         "target_region_leads": [],
@@ -515,19 +575,27 @@ def main() -> int:
         report["error"] = "DEEPSEEK_API_KEY is missing; supplementary discovery was skipped."
         OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(json.dumps({"error": report["error"]}, ensure_ascii=False))
-        return 0
+        publish_summary(budget.summary("MISSING_API_KEY"))
+        return 2
 
     session = requests.Session()
+    session.career_budget = budget
+    config = json.loads(CAREER_CONFIG.read_text(encoding="utf-8"))
+    plans = json.loads(CAREER_PLANS.read_text(encoding="utf-8"))
+    config["reviewed_position_evidence"] = plans.get("position_evidence", [])
+    verifier = load_existing_verifier()
+    session.career_config = config
+    session.career_verifier = verifier
     session.headers.update({
         "Authorization": f"Bearer {key}",
         "Content-Type": "application/json",
     })
     candidates: dict[str, dict] = {}
     extra_candidates = {}
-    for channel, query in [("wechat", q) for q in QUERIES] + EXTRA_QUERIES:
+    for channel, query in planned:
         row = {"query": query, "channel": channel}
         try:
-            payload = api_post(session, "search", {"query": query, "count": 10, "need_content": True}, 60)
+            payload = api_post(session, "search", {"query": query, "count": 10, "need_content": False}, 60)
             results = payload.get("results") or []
             row["http_status"] = 200
             row["result_count"] = len(results)
@@ -561,23 +629,25 @@ def main() -> int:
 
     def score(item: dict) -> tuple:
         title = item.get("search_title", "")
-        text = title + " " + item.get("search_query", "")
+        text = title
         city = sum(city in text for city in TARGET_CITIES)
         role = sum(term in text for term in ROLE_TERMS)
         domain = sum(term in text for term in DOMAIN_TERMS)
         return city, role, domain, item.get("search_date", "")
 
+    # Campus enterprise discovery gets a bounded slot; other candidates ranked
+    # together by actual title rather than the search query (which repeats keywords).
+    report["upc_campus_events"] = discover_upc_events(session, now)
     selected = sorted(candidates.values(), key=score, reverse=True)[:MAX_FETCH]
-    for candidate in selected:
-        report["articles"].append(fetch_article(session, candidate))
-
-    # Reserve a separate fetch budget per channel so WeChat coverage is unchanged.
-    for channel in EXTRA_CHANNELS:
-        pool = [x for x in extra_candidates.values() if x["discovery_channel"] == channel]
-        for candidate in sorted(pool, key=score, reverse=True)[:3]:
-            article = fetch_article(session, candidate)
-            article["discovery_channel"] = channel
-            report["articles"].append(article)
+    pool = selected + sorted(extra_candidates.values(), key=score, reverse=True)
+    seen = set()
+    for candidate in sorted(pool, key=score, reverse=True):
+        if candidate["url"] in seen:
+            continue
+        seen.add(candidate["url"])
+        article = fetch_article(session, candidate)
+        article["discovery_channel"] = candidate.get("discovery_channel", "wechat")
+        report["articles"].append(article)
     report["extra_channel_candidates"] = len(extra_candidates)
     report["target_region_leads"] = [
         item for item in report["articles"]
@@ -587,12 +657,7 @@ def main() -> int:
 
     # Follow each relevant WeChat article to an official employer notice and
     # invoke the exact same verifier used by the existing daily job pipeline.
-    config = json.loads(CAREER_CONFIG.read_text(encoding="utf-8"))
-    plans = json.loads(CAREER_PLANS.read_text(encoding="utf-8"))
-    config["reviewed_position_evidence"] = plans.get("position_evidence", [])
-    verifier = load_existing_verifier()
     now = datetime.now(timezone.utc)
-    report["upc_campus_events"] = discover_upc_events(session, now)
     print(json.dumps({"upc_campus_events": report["upc_campus_events"]}, ensure_ascii=False))
     report["official_source_traces"] = []
     confirmed_jobs = []
@@ -625,8 +690,16 @@ def main() -> int:
         "public_jobs_added": sum(1 for row in confirmed_jobs if row.get("professional_fit_verified") is True),
         "publication_gate": "Only jobs returned by existing verify_active_notice are merged; professional-fit gate remains unchanged.",
     }
+    summary = budget.summary("OK" if report["acceptance"]["search_queries_succeeded"] else "NO_SUCCESSFUL_SEARCH")
+    summary["confirmed_active_jobs"] = report["confirmed_active_jobs"]
+    summary["new_jobs_added"] = report["confirmed_active_jobs_added_to_feed"]
+    summary["search_queries_succeeded"] = report["acceptance"]["search_queries_succeeded"]
+    summary["candidate_count"] = len(candidates) + len(extra_candidates)
+    report["api_usage"] = summary
+    publish_summary(summary)
     OUTPUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
+        "api_usage": summary,
         "checked_at": report["checked_at"],
         "acceptance": report["acceptance"],
         "unallowlisted_official_domain_candidates": report.get("unallowlisted_official_domain_candidates", []),
@@ -651,7 +724,7 @@ def main() -> int:
             "error": x.get("error"),
         } for x in report["articles"]],
     }, ensure_ascii=False, indent=2))
-    return 0
+    return 2 if summary["status"] != "OK" else 0
 
 
 if __name__ == "__main__":

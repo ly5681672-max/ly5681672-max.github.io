@@ -1,18 +1,13 @@
 name: WeChat article access benchmark
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/test_wechat_access.py"
-      - ".github/workflows/wechat-access-test.yml"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: wechat-access-deepseek-benchmark
+  group: career-paid-api
   cancel-in-progress: false
 
 jobs:
@@ -21,6 +16,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

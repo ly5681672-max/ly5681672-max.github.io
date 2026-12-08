@@ -15,6 +15,10 @@ nav_order: 4.6
 <p>仅站内通知。仅推送经过具体科研任务和个人竞争优势核验的岗位及筛选/周度总结；普通企业渠道变化不再通知。历史事件不代表当前在招。不开启浏览器推送，不需要 ChatGPT 通知或第三方服务。</p>
 <p><a href="/career-planning/#career-selection-standard">最高筛选标准 {{ site.data.career_job_sources.selection_standard.version | escape }}</a> · <a href="/career-opportunities/#career-weekly-review">周度深度调研记录</a>。新增招聘线索与已核验报名期公告分别标识；复评不等于新增招聘。</p>
 <p class="career-jobs-meta">监测更新：{{ notifications.updated_at | date: "%Y-%m-%d %H:%M" }} UTC · 每日监测，周度深度更新资料后随监测同步。已读状态仅保存在当前浏览器。</p>
+{% assign api = site.data.career_api_usage %}
+{% if api %}
+<p class="career-jobs-meta"><strong>DeepSeek 用量（{{ api.day }}，北京时间，最近监测快照）</strong>：当日 {{ api.day_total | default: "未知" }}/{{ api.daily_limit }} 次；本月 {{ api.month_total | default: "未知" }}/{{ api.monthly_limit }} 次；本次缓存命中 {{ api.cache_hits }} 次；新入库岗位 {{ api.new_jobs_added | default: 0 }}；状态：{{ api.status | escape }}。<a href="https://github.com/ly5681672-max/ly5681672-max.github.io/blob/career-api-usage/usage.json">实时额度账本</a></p>
+{% endif %}
 <div class="career-notification-toolbar" aria-label="通知筛选">
   <button type="button" id="career-notifications-all" aria-pressed="true">全部</button>
   <button type="button" id="career-notifications-unread" aria-pressed="false">仅未读</button>

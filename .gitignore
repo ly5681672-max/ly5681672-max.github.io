@@ -19,3 +19,6 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# Public-source retrieval cache (Actions cache, never commit raw responses)
+.career-api-cache/
