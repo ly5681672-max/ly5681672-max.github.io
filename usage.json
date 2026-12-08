@@ -2,12 +2,12 @@
   "blocked": null,
   "days": {
     "2026-12-08": {
-      "fetch": 1,
+      "fetch": 2,
       "search": 7
     }
   },
   "months": {
-    "2026-12": 8
+    "2026-12": 9
   },
   "schema": 1
 }
