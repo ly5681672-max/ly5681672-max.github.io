@@ -1,6 +1,13 @@
 {
-  "schema": 1,
-  "days": {},
-  "months": {},
-  "blocked": null
+  "blocked": null,
+  "days": {
+    "2026-12-08": {
+      "fetch": 0,
+      "search": 1
+    }
+  },
+  "months": {
+    "2026-12": 1
+  },
+  "schema": 1
 }
