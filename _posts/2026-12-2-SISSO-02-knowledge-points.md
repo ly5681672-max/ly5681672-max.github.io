@@ -42,5 +42,6 @@ $$
 7.rung 读作：/rʌŋ/ 特征经过数学运算扩展的层级，也就是特征生成的深度， PhiNN（ΦNN）当前程序所指的特征空间名称
 ![2026-12-2-SISSO-02-knowledge-points.md-2026-12-07_10-53-27-32c57911](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-07_10-53-27-32c57911.png)
 
-8.
-
+8.<intercept> 在 SISSO 中通常表示 截距项（Intercept），也就是回归模型中的常数项。
+<maxae> 通常表示 Maximum Absolute Error（最大绝对误差）
+![2026-12-2-SISSO-02-knowledge-points.md-2026-12-07_10-57-09-cdd30c76](https://raw.githubusercontent.com/ly5681672-max/ly5681672-max.github.io/main/assets/img/learning-notes/2026-12-2-SISSO-02-knowledge-points.md-2026-12-07_10-57-09-cdd30c76.png)
