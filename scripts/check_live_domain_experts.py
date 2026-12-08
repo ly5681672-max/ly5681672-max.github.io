@@ -9,6 +9,41 @@ import time
 from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[1]
+class DatasetHTML(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self.active = None
+        self.datasets = {}
+    def handle_starttag(self, tag, attrs):
+        name = dict(attrs).get("id")
+        if tag == "script" and name in ("domain-expert-papers-data", "domain-expert-candidates-data"):
+            self.active = name
+            self.datasets[name] = ""
+    def handle_data(self, data):
+        if self.active:
+            self.datasets[self.active] += data
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.active = None
+
+def verify_datasets(page, updates, candidates):
+    doc = DatasetHTML()
+    doc.feed(page)
+    errors = []
+    for name, expected, key in (
+        ("domain-expert-papers-data", updates, "papers"),
+        ("domain-expert-candidates-data", candidates, "candidates"),
+    ):
+        try:
+            actual = json.loads(doc.datasets[name])
+            if actual.get("generated_at") != expected.get("generated_at") or not expected.get("generated_at"):
+                errors.append(f"{name}: deployed timestamp differs from repository")
+            if actual.get(key) != expected.get(key):
+                errors.append(f"{name}: deployed records differ from repository")
+        except (KeyError, ValueError, TypeError) as exc:
+            errors.append(f"{name}: missing or invalid deployed dataset: {exc}")
+    return errors
+
 class TimelineHTML(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -103,7 +138,7 @@ def main():
             with urlopen(Request(url,headers={'Cache-Control':'no-cache','User-Agent':'expert-site-acceptance/1.0'}),timeout=25) as response:
                 if response.status!=200: raise ValueError(f'HTTP {response.status}')
                 page=response.read().decode('utf-8')
-            errors=verify(page,experts,candidates,milestones)
+            errors=verify(page,experts,candidates,milestones) + verify_datasets(page,update_data,candidate_data)
         except Exception as exc:
             errors=[f'HTTP retrieval failed: {type(exc).__name__}: {exc}']
         if not errors:
