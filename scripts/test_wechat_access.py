@@ -9,6 +9,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
+from career_api_budget import Budget
+
+BUDGET = None
 
 CONTROL_URL = "https://mp.weixin.qq.com/s/VokmCM2LC5ceUNuQPEgklQ"
 CONTROL_TITLE = "新央企成立 - 中国特种化工集团有限公司"
@@ -56,7 +59,7 @@ def is_wechat_article(url):
 
 
 def post_json(url, headers, payload, timeout):
-    return requests.post(url, headers=headers, json=payload, timeout=timeout)
+    return BUDGET.request(requests.post, url.rsplit('/', 1)[-1], url, headers=headers, json=payload, timeout=timeout)
 
 
 def fetch_article(url, headers, expected_title=None):
@@ -129,6 +132,8 @@ async def crawl_articles(urls):
 
 
 def main():
+    global BUDGET
+    BUDGET = Budget()
     key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
     if not key:
         raise RuntimeError("DEEPSEEK_API_KEY is missing in GitHub Actions secrets")
@@ -264,6 +269,7 @@ def main():
         "multi_article_test_pass": len(verified_discovered) >= 2,
         "final_acceptance": "PASS" if len(verified_discovered) >= 2 else "PARTIAL" if control_fetch.get("body_extracted") else "FAILED",
     }
+    report["api_usage"] = BUDGET.summary()
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "checked_at": report["checked_at"],
