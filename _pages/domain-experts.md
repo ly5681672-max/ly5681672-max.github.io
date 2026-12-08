@@ -13,6 +13,9 @@ nav_order: 5
 
 <p>将领域专家、研究方法、论文证据连接起来，重点关注 <strong>AI 结合知识学习</strong> 和 <strong>烯烃环氧化</strong>。图中专家—主题关联是依据官方简介<strong>人工整理</strong>的研究兴趣，不代表合作关系或已证明的因果关系。点选专家可查看简介、来源、对应主题与近期论文。</p>
 
+<p id="academic-tracking-status" role="status" data-latest="{{ site.data.domain_expert_updates.generated_at | escape }}" data-candidates="{{ site.data.domain_expert_milestone_candidates.generated_at | escape }}">领域专家追踪最近有效检索：{{ site.data.domain_expert_updates.generated_at | default: "尚无记录" | escape }}（UTC）。</p>
+<script src="{{ '/assets/js/academic-tracking-status.js' | relative_url }}" defer></script>
+
 {% assign feng_updates = site.data.domain_expert_updates %}
 <section class="domain-focus-updates" id="feng-xiang-latest" aria-label="冯翔教授最新论文通知">
   <h2>重点关注 · 冯翔教授最新论文</h2>

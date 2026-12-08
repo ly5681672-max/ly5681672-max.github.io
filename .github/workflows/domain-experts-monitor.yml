@@ -4,6 +4,10 @@ on:
   schedule:
     # Daily 08:23 China Standard Time (00:23 UTC).
     - cron: "23 0 * * *"
+    # Catch-up checks at 10:30, 13:30 and 17:30 Beijing time.
+    - cron: "30 2 * * *"
+    - cron: "30 5 * * *"
+    - cron: "30 9 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -16,6 +20,10 @@ on:
     paths:
       - "scripts/sync_domain_expert_pronunciations.py"
       - "scripts/sync_domain_experts.py"
+      - "scripts/check_domain_expert_freshness.py"
+      - "scripts/check_live_domain_experts.py"
+      - "tests/test_check_domain_expert_freshness.py"
+      - "tests/test_check_live_domain_experts.py"
       - "tests/test_domain_expert_pronunciations.py"
       - "scripts/discover_domain_expert_milestones.py"
       - "scripts/check_domain_expert_research_profiles.py"
@@ -40,17 +48,49 @@ jobs:
   monitor:
     if: github.repository == 'ly5681672-max/ly5681672-max.github.io'
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Delayed scheduled runs must inspect current main, not an old event SHA.
+          ref: main
+      - name: Validate academic API isolation and freshness logic
+        run: |
+          python3 scripts/check_domain_expert_freshness.py --check-isolation
+          python3 -m unittest discover -s tests -p "test_check_domain_expert_freshness.py" -v
+          python3 -m unittest discover -s tests -p "test_check_live_domain_experts.py" -v
+      - name: Decide whether retrieval or deployment recovery is needed
+        id: gate
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "schedule" ]] && python3 scripts/check_domain_expert_freshness.py --require-today; then
+            echo "sync=false" >> "$GITHUB_OUTPUT"
+            if python3 scripts/check_live_domain_experts.py --attempts 1 --interval 0; then
+              echo "Today's academic data and public page are already verified."
+              echo "repair=false" >> "$GITHUB_OUTPUT"
+            else
+              echo "::warning::Today's repository data exists but public acceptance failed; retry deployment without querying academic APIs."
+              echo "repair=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "sync=true" >> "$GITHUB_OUTPUT"
+            echo "repair=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Validate identity and relevance safeguards
+        if: steps.gate.outputs.sync == 'true'
         run: |
           python3 -m unittest discover -s tests -p "test_*domain_expert*.py" -v
           python3 -m unittest discover -s tests -p "test_sync_domain_experts.py" -v
           python3 -m unittest discover -s tests -p "test_domain_expert_research_profiles.py" -v
       - name: Enrich missing IPA only from ORCID-matched Wikidata evidence
+        if: steps.gate.outputs.sync == 'true'
         run: python3 scripts/sync_domain_expert_pronunciations.py --apply
       - name: Check private OpenAlex API key prerequisite
+        if: steps.gate.outputs.sync == 'true'
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         shell: bash
@@ -60,6 +100,7 @@ jobs:
             exit 1
           fi
       - name: Retrieve DOI-verified metadata from OpenAlex
+        if: steps.gate.outputs.sync == 'true'
         shell: bash
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
@@ -72,6 +113,7 @@ jobs:
             python3 scripts/sync_domain_experts.py --dry-run
           fi
       - name: Discover historical milestone candidates (not verified findings)
+        if: steps.gate.outputs.sync == 'true'
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           EVENT_NAME: ${{ github.event_name }}
@@ -83,6 +125,7 @@ jobs:
             python3 scripts/discover_domain_expert_milestones.py --dry-run
           fi
       - name: Verify publisher-deposited abstracts for formal milestones
+        if: steps.gate.outputs.sync == 'true'
         env:
           EVENT_NAME: ${{ github.event_name }}
           SELECTED_MODE: ${{ inputs.mode }}
@@ -93,6 +136,7 @@ jobs:
             python3 scripts/verify_domain_expert_milestones.py
           fi
       - name: Validate five expert dossiers and profile-matched papers
+        if: steps.gate.outputs.sync == 'true'
         run: python3 scripts/check_domain_expert_research_profiles.py
       - name: Preserve evidence for inspection
         if: always()
@@ -109,7 +153,7 @@ jobs:
           retention-days: 30
       - name: Commit only validated research metadata
         id: commit
-        if: github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'apply')
+        if: steps.gate.outputs.sync == 'true' && (github.event_name == 'schedule' || github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'apply'))
         shell: bash
         run: |
           set -euo pipefail
@@ -155,7 +199,19 @@ jobs:
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Rebuild GitHub Pages after bot commit
-        if: steps.commit.outputs.changed == 'true'
+        if: steps.commit.outputs.changed == 'true' || steps.gate.outputs.repair == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy.yml --ref main
+      - name: Verify actual public publication after retrieval or recovery
+        if: steps.commit.outputs.changed == 'true' || steps.gate.outputs.repair == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git checkout --detach origin/main
+          python3 scripts/check_domain_expert_freshness.py --require-today
+          python3 scripts/check_live_domain_experts.py --attempts 30 --interval 20
+      - name: Report academic update failure
+        if: failure()
+        run: echo "::error::Academic tracking not accepted; inspect failed step and preserved evidence. Scheduled catch-up checks will retry."

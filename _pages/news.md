@@ -7,6 +7,9 @@ nav: false
 nav_order: 5
 ---
 
+<p id="academic-tracking-status" role="status" data-latest="{{ site.data.domain_expert_updates.generated_at | escape }}" data-candidates="{{ site.data.domain_expert_milestone_candidates.generated_at | escape }}">领域专家追踪最近有效检索：{{ site.data.domain_expert_updates.generated_at | default: "尚无记录" | escape }}（UTC）。</p>
+<script src="{{ '/assets/js/academic-tracking-status.js' | relative_url }}" defer></script>
+
 {% assign academic_updates = site.news | sort: "date" | reverse %}
 
 <div class="academic-news-list">
