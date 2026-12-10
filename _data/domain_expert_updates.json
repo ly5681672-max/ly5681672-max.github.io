@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T19:15:56+00:00",
+  "generated_at": "2026-12-10T17:08:41+00:00",
   "window_days": 180,
   "papers": [
     {
@@ -1269,25 +1269,6 @@
         "Núria López",
         "Heather J. Kulik",
         "Xiaonan Wang"
-      ]
-    },
-    {
-      "title": "Quantitative prediction of siRNA complexation by ionizable drugs enables their codelivery in nanoparticles",
-      "doi": "10.1126/sciadv.aed2731",
-      "doi_url": "https://doi.org/10.1126/sciadv.aed2731",
-      "source_url": "https://openalex.org/W7164485370",
-      "publication_date": "2026-06-12",
-      "journal": "Science Advances",
-      "priority_journal": true,
-      "publication_type": "article",
-      "group": "ai",
-      "group_label": "AI 结合知识学习",
-      "relevance": "中",
-      "match_tags": [
-        "机器学习"
-      ],
-      "author_names": [
-        "Alán Aspuru-Guzik"
       ]
     }
   ],
