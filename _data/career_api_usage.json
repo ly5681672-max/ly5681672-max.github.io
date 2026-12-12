@@ -1,20 +1,20 @@
 {
-  "checked_at": "2026-12-11T23:55:42+08:00",
-  "day": "2026-12-11",
+  "checked_at": "2026-12-12T23:13:00+08:00",
+  "day": "2026-12-12",
   "daily_limit": 250,
   "monthly_limit": 450,
   "day_search": 8,
   "day_fetch": 4,
   "day_total": 12,
-  "month_total": 48,
+  "month_total": 60,
   "mode": "daily",
   "run_attempts": 12,
   "run_http_200": 10,
-  "cache_hits": 0,
+  "cache_hits": 1,
   "direct_hits": 0,
   "crawl_hits": 0,
   "errors": {
-    "504": 2
+    "404": 2
   },
   "status": "OK",
   "confirmed_active_jobs": 0,
