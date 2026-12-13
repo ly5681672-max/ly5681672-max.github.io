@@ -22,5 +22,5 @@ jobs:
           git config user.email 'units-bot@users.noreply.github.com'
           git add _data/career_target_units.json
           if git diff --staged --quiet; then echo 'no change'; exit 0; fi
-          git commit -m 'chore(career): 新增本周对口单位 深圳能源环保'
+          git commit -m 'chore(career): 同步本周意向企业动态'
           git push
