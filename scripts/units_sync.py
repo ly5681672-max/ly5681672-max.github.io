@@ -4,60 +4,61 @@ import pathlib
 P = pathlib.Path('_data/career_target_units.json')
 d = json.loads(P.read_text(encoding='utf-8'))
 units = d['units']
-uid = 'szeep-shenzhen-catalyst-rd'
 
-if any(u['id'] == uid for u in units):
-    print('already present, skip')
-    raise SystemExit(0)
+UID = 'xinyanzhicai-shenzhen-computational-chemistry'
 
 new = {
-    'id': uid,
-    'name': '深圳能源环保股份有限公司（深能环保）',
-    'ownership': '深圳市属国有企业深圳能源集团旗下固废处置专业化公司；国务院国资委“科改示范企业”标杆',
-    'location': '广东深圳',
+    'id': UID,
+    'name': '新研智材（深圳）',
+    'ownership': '民营 AI for Science 材料计算企业（天使轮，1–49 人）',
+    'location': '深圳南山区康泰创新广场',
     'focus': [
-        '有机高分子脱硝剂配方',
-        'SCR脱硝催化',
-        '高分子防腐材料',
-        '中试放大与工艺开发',
+        '第一性原理（DFT）与分子动力学（MD）模拟',
+        '多尺度与粗粒化模拟',
+        '机器学习势函数与力场开发',
+        'GPU 加速与材料模拟平台',
     ],
     'watch_roles': [
-        '有机高分子材料研发助理研究员（博士，2027届校招，深圳区域）',
+        '计算化学研发工程师（硕士及以上，博士可投，15–40K，招 1 人）',
     ],
-    'fit': '按方向对口入库：2027届校招简章把该博士岗的专业要求直接写成“化学工程、工业催化、应用化学相关，主要是催化领域”，是集团内唯一明确以催化为专业口径的博士岗。但岗位职责原文是脱硝剂与防腐材料的配方研究、实验室测试、生产工艺开发与中试试验，偏配方与工艺放大，不做反应机理或DFT计算，与TS-1／环氧化主线距离较远，属“催化领域内的边缘对口”。',
+    'fit': '按方法对口入库：岗位职责直接写“参与分子建模、分子动力学（MD）和第一性原理（DFT）等核心模拟能力的研发”，要求熟悉 VASP／CP2K／Quantum ESPRESSO，加分项明确列出机器学习势函数、粗粒化、GPU/CUDA、模拟＋AI、LLM Agent 在计算化学中的应用，与 VASP／微观动力学／机器学习那条技术栈高度重合。短板：天使轮小公司（1–49 人），学历门槛写硕士及以上（博士不占优），业务服务高分子、复合材料与半导体封装，不做催化反应机理；15–40K 带宽大，实际定薪需面谈。',
     'status': 'TARGET_WATCH',
     'sources': [
         {
-            'label': '2027届校园招聘简章（黑龙江省大学生就业创业服务平台转载，2026-10-27）',
-            'url': 'https://www.hljbys.org.cn/campus/view/id/70662/mark/jmsu',
+            'label': '计算化学研发工程师（猎聘，2026-12-11 更新）',
+            'url': 'https://www.liepin.com/job/1984130625.shtml',
         },
         {
-            'label': '岗位职责原文（应届生求职网转前程无忧，2026-10-30）',
-            'url': 'https://m.yingjiesheng.com/job-008-138-984.html',
-        },
-        {
-            'label': '官方投递入口',
-            'url': 'https://seee.hotjob.cn/',
+            'label': '广东计算化学招聘专区（猎聘，2026-12-10 更新）',
+            'url': 'https://www.liepin.com/city-guangdong/zpjshxi6m5c/',
         },
     ],
-    'evidence_note': '简章岗位表：深圳区域“有机高分子材料研发助理研究员”，学历博士，专业“化学工程，工业催化，应用化学相关，主要是催化领域”。岗位职责：①有机高分子脱硝剂配方研究、实验室测试、脱硝药剂生产工艺开发与中试；②高分子防腐材料理论研究、配方开发、工艺开发与中试。简章未标薪资与截止日，投递入口 seee.hotjob.cn；未核实是否已截止。同批另有“碳核算与数字化助理研究员”博士岗，专业为环境科学／计算机／统计，不对口。',
-    'research_priority': 3,
-    'group': 'soe',
-    'institute_type': '市属国企环保技术研发',
-    'watch_rank': 28,
+    'evidence_note': '猎聘职位页：15–40K、深圳南山、硕士及以上、招 1 人、90 天前发布并于 2026-12-11 更新；职责为分子建模／MD／DFT 模拟能力研发、算法与 GPU 优化、材料模拟平台建设；专业能力要求“满足以下至少两个方向”：MD（LAMMPS／GROMACS）、DFT（VASP／CP2K／QE）、算法开发（Python／C++／Linux＋Git）。公司注册时间 2025-06，天使轮，规模 1–49 人；未标截止日期。',
+    'research_priority': 2,
+    'group': 'enterprise',
+    'institute_type': '民营 AI for Science 材料计算企业',
+    'watch_rank': 29,
 }
 
-note = ('中国中化2027届校招网申开放至2026-12-31（sinochem.hotjob.cn）；'
-        '广州合成材料研究院在招“材料检测工程师”博士岗（广州），另有复材制样、分析检测等硕士／本科岗。'
-        '检测评价为主，与计算催化直接匹配度低，仅作相邻方向观察。')
+changed = []
 
-units.append(new)
+if not any(u['id'] == UID for u in units):
+    units.append(new)
+    changed.append('新增 ' + new['name'])
+
 for u in units:
-    if u['id'] == 'sinochem-guangzhou-materials':
-        u['evidence_note'] = note
-    if u['id'] == 'wanhua-chemical':
-        u['watch_rank'] = 27
+    if u['id'] == 'cmrg-shenzhen-institute':
+        role = '高级研发人员（稀土催化及粉体材料方向，博士，社招，需 3–5 年经验）'
+        if role not in u['watch_roles']:
+            u['watch_roles'].append(role)
+            changed.append('更新 中稀（深圳）研究院 watch_roles')
+        tail = ('2026-12 补充：中稀科创（中国稀土集团创新科技有限公司，深圳南山，国企 100–299 人）在招'
+                '“高级研发人员（稀土催化及粉体材料方向）”3–4 万/月、博士、3–5 年经验，业务口径含工业尾气催化治理与稀土脱硫脱硝催化剂；'
+                '同平台另有“稀土材料智能设计方向研发专家”50–80K、5–10 年博士。招聘主体显示名与本院名称不一致，疑为同一深圳创新平台，法人关系待电话核实。')
+        if tail not in u['evidence_note']:
+            u['evidence_note'] = u['evidence_note'].rstrip() + tail
+            changed.append('更新 中稀（深圳）研究院 evidence_note')
 
-d['generated_at'] = '2026-12-06'
-P.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding='utf-8')
-print('appended, total units:', len(units))
+d['generated_at'] = '2026-12-13'
+P.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
+print('units:', len(units), '| changes:', changed)
