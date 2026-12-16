@@ -849,7 +849,7 @@
     "institution": "Tianjin University",
     "institution_zh": "天津大学",
     "intro": "天津大学化工学院理论催化研究者，研究多尺度模拟驱动的多相催化机理与催化剂设计，结合密度泛函理论、分子力学及计算流体力学，并开展人工智能辅助的催化剂设计、全局优化和工况条件下催化剂模型研究。",
-    "topics": ["多尺度理论模拟", "机理指导催化剂设计", "AI辅助催化剂设计", "电子结构描述符", "反应条件下催化剂模型"],
+    "topics": ["多尺度理论模拟", "机理指导催化剂设计", "AI辅助催化剂设计", "电子结构描述符", "反应条件下催化剂模型", "双原子催化", "可解释机器学习"],
     "official_url": "https://gonglab.tju.edu.cn/info/1187/2356.htm",
     "orcid": "0000-0002-8856-5078",
     "openalex_author_id": "A5084194253",
@@ -868,16 +868,16 @@
     "intro_review_status": "CONFIRMED",
     "intro_source_url": "https://gonglab.tju.edu.cn/info/1187/2356.htm",
     "current_affiliation_status": "CONFIRMED",
-    "research_summary": "多尺度理论模拟与异相催化机理研究，采用DFT、分子力学和计算流体力学等方法；研究方向还包括AI辅助催化剂设计、全局优化算法、工况条件下催化剂动态模型，以及合金催化剂的活性和选择性描述符。",
-    "latest_research_note": "天津大学课题组公开资料将人工智能辅助催化剂设计、工况条件下催化剂动态模型及丙烷脱氢、CO₂还原体系的描述符构建列为研究重点。该条记录概述公开研究方向，不代表对其最新论文结论的全文审查。",
+    "research_summary": "多尺度理论模拟与异相催化机理研究，采用DFT、分子力学和计算流体力学等方法；研究方向还包括AI辅助催化剂设计、全局优化算法、工况条件下催化剂动态模型，以及合金催化剂的活性和选择性描述符。在双原子催化研究中，利用可解释机器学习关联位点本征性质与催化活性、选择性。",
+    "latest_research_note": "赵志坚作为共同通讯作者，在 Nature Communications（2024）发表双原子位点设计研究。团队利用易获取的本征性质构建可解释描述符，用于预测氧还原、二氧化碳还原、氮还原和析氧四类电催化反应的活性与选择性。",
     "career_history_note": "2002—2006年就读于浙江大学化学系，2006—2008年在浙江大学攻读硕士，2008—2012年在德国慕尼黑工业大学攻读博士；2013—2014年在美国普渡大学从事博士后研究，2014—2015年在斯坦福大学从事博士后研究；2015年起任职天津大学。",
     "current_position": "天津大学化工学院教授（课题组主页标注Professor；校级个人主页职称字段口径存在差异）",
     "profile_evidence": {
       "affiliation_url": "https://scet.tju.edu.cn/info/1162/2643.htm",
       "career_url": "https://gonglab.tju.edu.cn/info/1187/2356.htm",
-      "research_url": "https://gonglab.tju.edu.cn/info/1187/2356.htm",
+      "research_url": "https://doi.org/10.1038/s41467-024-52519-8",
       "review_status": "CONFIRMED_SOURCE",
-      "reviewed_on": "2026-12-07"
+      "reviewed_on": "2026-12-16"
     }
   },
   {
