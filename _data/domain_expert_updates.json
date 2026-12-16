@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:36:33+00:00",
+  "generated_at": "2026-12-16T11:43:50+00:00",
   "window_days": 180,
   "papers": [
     {
@@ -16,6 +16,84 @@
       "relevance": "高",
       "match_tags": ["机器学习"],
       "author_names": ["Yueqiang Cao（曹约强）"]
+    },
+    {
+      "title": "El Agente Estructural: An Artificially Intelligent Molecular Editor",
+      "doi": "10.1002/ange.8919170",
+      "doi_url": "https://doi.org/10.1002/ange.8919170",
+      "source_url": "https://openalex.org/W7127916439",
+      "publication_date": "2026-12-15",
+      "journal": "Angewandte Chemie",
+      "priority_journal": false,
+      "publication_type": "article",
+      "group": "ai",
+      "group_label": "AI 结合知识学习",
+      "relevance": "中",
+      "match_tags": [
+        "RAG/LLM"
+      ],
+      "author_names": [
+        "Alán Aspuru-Guzik"
+      ]
+    },
+    {
+      "title": "Beyond Energies and Forces: Latent Representations of Foundation Interatomic Potentials",
+      "doi": "10.48550/arxiv.2612.21444",
+      "doi_url": "https://doi.org/10.48550/arxiv.2612.21444",
+      "source_url": "https://openalex.org/W7252459279",
+      "publication_date": "2026-12-14",
+      "journal": "arXiv",
+      "priority_journal": false,
+      "publication_type": "preprint",
+      "group": "ai",
+      "group_label": "AI 结合知识学习",
+      "relevance": "中",
+      "match_tags": [
+        "RAG/LLM"
+      ],
+      "author_names": [
+        "Hongliang Xin"
+      ]
+    },
+    {
+      "title": "Swarms as Hot Molecules: A Thermodynamics of Agentic Communication",
+      "doi": "10.48550/arxiv.2612.21331",
+      "doi_url": "https://doi.org/10.48550/arxiv.2612.21331",
+      "source_url": "https://openalex.org/W7252441566",
+      "publication_date": "2026-12-14",
+      "journal": "arXiv",
+      "priority_journal": false,
+      "publication_type": "preprint",
+      "group": "ai",
+      "group_label": "AI 结合知识学习",
+      "relevance": "中",
+      "match_tags": [
+        "RAG/LLM"
+      ],
+      "author_names": [
+        "Alán Aspuru-Guzik"
+      ]
+    },
+    {
+      "title": "SCALE Catalysis: A Community Framework for Evolving Knowledge",
+      "doi": "10.48550/arxiv.2612.21094",
+      "doi_url": "https://doi.org/10.48550/arxiv.2612.21094",
+      "source_url": "https://openalex.org/W7252407519",
+      "publication_date": "2026-12-13",
+      "journal": "arXiv",
+      "priority_journal": false,
+      "publication_type": "preprint",
+      "group": "ai",
+      "group_label": "AI 结合知识学习",
+      "relevance": "高",
+      "match_tags": [
+        "知识图谱"
+      ],
+      "author_names": [
+        "Hongliang Xin",
+        "John R. Kitchin",
+        "Heather J. Kulik"
+      ]
     },
     {
       "title": "Physics-based molecular fingerprints from spectral graph theory provide efficient geometry-aware measures of chemical similarity",
