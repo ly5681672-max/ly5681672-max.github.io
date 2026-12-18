@@ -1,16 +1,16 @@
 {
-  "checked_at": "2026-12-17T14:42:17+08:00",
-  "day": "2026-12-17",
+  "checked_at": "2026-12-18T14:00:10+08:00",
+  "day": "2026-12-18",
   "daily_limit": 250,
   "monthly_limit": 450,
-  "day_search": 7,
+  "day_search": 8,
   "day_fetch": 4,
-  "day_total": 11,
-  "month_total": 122,
+  "day_total": 12,
+  "month_total": 134,
   "mode": "daily",
-  "run_attempts": 11,
-  "run_http_200": 11,
-  "cache_hits": 6,
+  "run_attempts": 12,
+  "run_http_200": 12,
+  "cache_hits": 2,
   "direct_hits": 0,
   "crawl_hits": 0,
   "errors": {},
@@ -18,5 +18,5 @@
   "confirmed_active_jobs": 0,
   "new_jobs_added": 0,
   "search_queries_succeeded": 6,
-  "candidate_count": 35
+  "candidate_count": 39
 }
