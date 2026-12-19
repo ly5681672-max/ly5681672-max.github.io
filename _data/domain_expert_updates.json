@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T05:30:19+00:00",
+  "generated_at": "2026-12-19T05:21:41+00:00",
   "window_days": 180,
   "papers": [
     {
@@ -19,6 +19,25 @@
       ],
       "author_names": [
         "Yueqiang Cao（曹约强）"
+      ]
+    },
+    {
+      "title": "Heterogeneous Catalytic Oxidative Upcycling of Waste PET: Mechanistic Insights and Catalyst Design for Selective Oxidation",
+      "doi": "10.1021/acs.iecr.6c05064",
+      "doi_url": "https://doi.org/10.1021/acs.iecr.6c05064",
+      "source_url": "https://openalex.org/W7252711681",
+      "publication_date": "2026-12-17",
+      "journal": "Industrial & Engineering Chemistry Research",
+      "priority_journal": false,
+      "publication_type": "article",
+      "group": "epox",
+      "group_label": "烯烃环氧化",
+      "relevance": "中",
+      "match_tags": [
+        "选择性氧化"
+      ],
+      "author_names": [
+        "Xiang Feng（冯翔）"
       ]
     },
     {
