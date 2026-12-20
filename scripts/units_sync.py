@@ -4,61 +4,60 @@ import pathlib
 P = pathlib.Path('_data/career_target_units.json')
 d = json.loads(P.read_text(encoding='utf-8'))
 units = d['units']
+changed = []
 
-UID = 'xinyanzhicai-shenzhen-computational-chemistry'
+UID = 'yanqu-kexuezhinanzhen-computational-service'
 
 new = {
     'id': UID,
-    'name': '新研智材（深圳）',
-    'ownership': '民营 AI for Science 材料计算企业（天使轮，1–49 人）',
-    'location': '深圳南山区康泰创新广场',
+    'name': '杭州研趣信息技术有限公司（科学指南针）',
+    'ownership': '民营科研服务企业（B 轮，500–999 人）',
+    'location': '深圳福田区／南山区／西丽；广州越秀区（环市中路）',
     'focus': [
-        '第一性原理（DFT）与分子动力学（MD）模拟',
-        '多尺度与粗粒化模拟',
-        '机器学习势函数与力场开发',
-        'GPU 加速与材料模拟平台',
+        '第一性原理（VASP）计算外包交付',
+        '量子化学（Gaussian）与分子动力学（LAMMPS／GROMACS）',
+        '材料计算方案设计与计算课程交付',
     ],
     'watch_roles': [
-        '计算化学研发工程师（硕士及以上，博士可投，15–40K，招 1 人）',
+        '模拟计算工程师（第一性原理／量子化学方向，博士，25–50K，深圳福田区／南山区／西丽，经验不限）',
+        '模拟计算工程师（广州越秀，20–40K，3–5 年博士）',
     ],
-    'fit': '按方法对口入库：岗位职责直接写“参与分子建模、分子动力学（MD）和第一性原理（DFT）等核心模拟能力的研发”，要求熟悉 VASP／CP2K／Quantum ESPRESSO，加分项明确列出机器学习势函数、粗粒化、GPU/CUDA、模拟＋AI、LLM Agent 在计算化学中的应用，与 VASP／微观动力学／机器学习那条技术栈高度重合。短板：天使轮小公司（1–49 人），学历门槛写硕士及以上（博士不占优），业务服务高分子、复合材料与半导体封装，不做催化反应机理；15–40K 带宽大，实际定薪需面谈。',
+    'fit': '按方法对口入库：JD 原文要求“熟练掌握 VASP 及其他第一性原理计算相关软件”“发表过不少于 2 篇含有模拟计算内容的文章者优先”，与 VASP＋DFT 技术栈直接对应，且深圳福田／南山／西丽三处岗位均标“经验不限、博士”，应届可投。性质必须说清：这是科研计算服务外包岗，日常是接高校院所的机时订单、出方案、算完交付、做客户维护与授课，不做催化剂机理攻关，职业上限偏计算交付与团队管理，不是研发科学家；与已在库的深圳华算科技同类。',
     'status': 'TARGET_WATCH',
     'sources': [
         {
-            'label': '计算化学研发工程师（猎聘，2026-12-11 更新）',
-            'url': 'https://www.liepin.com/job/1984130625.shtml',
+            'label': '杭州研趣（科学指南针）深圳在招职位（猎聘）',
+            'url': 'https://m.liepin.com/company-jobs/9245384/city-050090/',
         },
         {
-            'label': '广东计算化学招聘专区（猎聘，2026-12-10 更新）',
-            'url': 'https://www.liepin.com/city-guangdong/zpjshxi6m5c/',
+            'label': '模拟计算工程师岗位列表（猎聘，2026-12-15 更新）',
+            'url': 'https://m.liepin.com/zpmnjsgcs2y4r/',
+        },
+        {
+            'label': '模拟计算工程师（第一性原理博士）JD 原文（国家大学生就业服务平台）',
+            'url': 'https://www.ncss.cn/student/m/jobs/YQRzbgk1Svs8FZUqSRu5DQ/detail.html?type=null',
         },
     ],
-    'evidence_note': '猎聘职位页：15–40K、深圳南山、硕士及以上、招 1 人、90 天前发布并于 2026-12-11 更新；职责为分子建模／MD／DFT 模拟能力研发、算法与 GPU 优化、材料模拟平台建设；专业能力要求“满足以下至少两个方向”：MD（LAMMPS／GROMACS）、DFT（VASP／CP2K／QE）、算法开发（Python／C++／Linux＋Git）。公司注册时间 2025-06，天使轮，规模 1–49 人；未标截止日期。',
+    'evidence_note': '猎聘企业页：检测／认证，B 轮，500–999 人；深圳福田区“模拟计算工程师”25–50K、经验不限、博士（2026-11-16 发布），深圳南山区与西丽同岗 25–50K，广州环市中路 20–40K／3–5 年博士（2026-12-15 更新）。JD（国家大学生就业服务平台版本）：负责与高校院所客户沟通、按需求完成计算任务、编写计算课件并授课、客户维护；任职资格为博士学历、熟悉 VASP 等第一性原理软件，发表不少于 2 篇含模拟计算内容文章者优先，年薪 30–50 万+（底薪＋计算业绩提成）。公司旗下平台“科学指南针”，2014 年成立，经纬等机构投资，全国近 30 个办事处、20 个自营实验室。',
     'research_priority': 2,
     'group': 'enterprise',
-    'institute_type': '民营 AI for Science 材料计算企业',
-    'watch_rank': 29,
+    'institute_type': '民营科研计算服务企业',
+    'watch_rank': 30,
 }
-
-changed = []
 
 if not any(u['id'] == UID for u in units):
     units.append(new)
     changed.append('新增 ' + new['name'])
 
 for u in units:
-    if u['id'] == 'cmrg-shenzhen-institute':
-        role = '高级研发人员（稀土催化及粉体材料方向，博士，社招，需 3–5 年经验）'
-        if role not in u['watch_roles']:
-            u['watch_roles'].append(role)
-            changed.append('更新 中稀（深圳）研究院 watch_roles')
-        tail = ('2026-12 补充：中稀科创（中国稀土集团创新科技有限公司，深圳南山，国企 100–299 人）在招'
-                '“高级研发人员（稀土催化及粉体材料方向）”3–4 万/月、博士、3–5 年经验，业务口径含工业尾气催化治理与稀土脱硫脱硝催化剂；'
-                '同平台另有“稀土材料智能设计方向研发专家”50–80K、5–10 年博士。招聘主体显示名与本院名称不一致，疑为同一深圳创新平台，法人关系待电话核实。')
+    if u['id'] == 'szeep-shenzhen-catalyst-rd':
+        tail = ('2026-12 母校渠道线索：深圳能源集团股份有限公司（深能环保母公司）12 月上旬在中国石油大学（华东）'
+                '举办校园宣讲会并安排两场专场面试（08:00–14:00、13:30–19:00），具体日期页面未明示，待核实；'
+                '说明其 2027 届校招正在推进且直接来校面试，是比网申更早的接触窗口。')
         if tail not in u['evidence_note']:
             u['evidence_note'] = u['evidence_note'].rstrip() + tail
-            changed.append('更新 中稀（深圳）研究院 evidence_note')
+            changed.append('更新 深能环保 evidence_note')
 
-d['generated_at'] = '2026-12-13'
+d['generated_at'] = '2026-12-20'
 P.write_text(json.dumps(d, ensure_ascii=False, indent=2), encoding='utf-8')
 print('units:', len(units), '| changes:', changed)
