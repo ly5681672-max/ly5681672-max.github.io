@@ -1,5 +1,6 @@
 name: units sync
 
+# 变更本文件同时用于触发 Deploy site（deploy 的 paths 包含 **.yml）
 on:
   push:
     paths:
