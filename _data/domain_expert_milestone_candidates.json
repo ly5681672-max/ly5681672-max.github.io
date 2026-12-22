@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T19:22:34+00:00",
+  "generated_at": "2026-12-22T17:08:09+00:00",
   "source": "OpenAlex",
   "selection": "历史高引用+主题规则初筛；非科学里程碑认证",
   "candidates": [
@@ -12,7 +12,7 @@
       "doi_url": "https://doi.org/10.1038/s41929-023-00911-w",
       "source_url": "https://openalex.org/W4322492989",
       "journal": "Nature Catalysis",
-      "cited_by_count": 348,
+      "cited_by_count": 350,
       "relevance_tags": [
         "机器学习"
       ],
@@ -46,7 +46,7 @@
       "doi_url": "https://doi.org/10.1038/s41467-022-29926-w",
       "source_url": "https://openalex.org/W4225114738",
       "journal": "Nature Communications",
-      "cited_by_count": 492,
+      "cited_by_count": 491,
       "relevance_tags": [
         "机器学习"
       ],
@@ -131,7 +131,7 @@
       "doi_url": "https://doi.org/10.1021/cs200462f",
       "source_url": "https://openalex.org/W2333192667",
       "journal": "ACS Catalysis",
-      "cited_by_count": 164,
+      "cited_by_count": 165,
       "relevance_tags": [
         "催化描述符"
       ],
@@ -148,7 +148,7 @@
       "doi_url": "https://doi.org/10.1021/acscatal.4c04272",
       "source_url": "https://openalex.org/W4408448357",
       "journal": "ACS Catalysis",
-      "cited_by_count": 98,
+      "cited_by_count": 99,
       "relevance_tags": [
         "机器学习"
       ],
@@ -267,7 +267,7 @@
       "doi_url": "https://doi.org/10.1063/1.1737365",
       "source_url": "https://openalex.org/W2069988560",
       "journal": "The Journal of Chemical Physics",
-      "cited_by_count": 1507,
+      "cited_by_count": 1508,
       "relevance_tags": [
         "催化描述符"
       ],
@@ -284,7 +284,7 @@
       "doi_url": "https://doi.org/10.1038/s41929-024-01132-5",
       "source_url": "https://openalex.org/W4393379673",
       "journal": "Nature Catalysis",
-      "cited_by_count": 183,
+      "cited_by_count": 184,
       "relevance_tags": [
         "机器学习"
       ],
@@ -301,7 +301,7 @@
       "doi_url": "https://doi.org/10.1038/s43588-023-00437-y",
       "source_url": "https://openalex.org/W4367626474",
       "journal": "Nature Computational Science",
-      "cited_by_count": 156,
+      "cited_by_count": 158,
       "relevance_tags": [
         "机器学习",
         "催化描述符"
@@ -439,7 +439,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.1c00347",
       "source_url": "https://openalex.org/W3181257149",
       "journal": "Chemical Reviews",
-      "cited_by_count": 416,
+      "cited_by_count": 417,
       "relevance_tags": [
         "机器学习"
       ],
@@ -490,7 +490,7 @@
       "doi_url": "https://doi.org/10.1039/c9sc02298h",
       "source_url": "https://openalex.org/W2959623824",
       "journal": "Chemical Science",
-      "cited_by_count": 298,
+      "cited_by_count": 300,
       "relevance_tags": [
         "机器学习"
       ],
@@ -524,7 +524,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpca.7b08750",
       "source_url": "https://openalex.org/W2749580687",
       "journal": "The Journal of Physical Chemistry A",
-      "cited_by_count": 339,
+      "cited_by_count": 341,
       "relevance_tags": [
         "机器学习"
       ],
@@ -558,7 +558,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.7b00776",
       "source_url": "https://openalex.org/W2802791016",
       "journal": "Chemical Reviews",
-      "cited_by_count": 5197,
+      "cited_by_count": 5198,
       "relevance_tags": [
         "选择性氧化"
       ],
@@ -575,7 +575,7 @@
       "doi_url": "https://doi.org/10.1002/anie.200500382",
       "source_url": "https://openalex.org/W2158814908",
       "journal": "Angewandte Chemie International Edition",
-      "cited_by_count": 1208,
+      "cited_by_count": 1209,
       "relevance_tags": [
         "选择性氧化"
       ],
@@ -626,7 +626,7 @@
       "doi_url": "https://doi.org/10.1038/35086546",
       "source_url": "https://openalex.org/W1986092589",
       "journal": "Nature",
-      "cited_by_count": 1130,
+      "cited_by_count": 1131,
       "relevance_tags": [
         "分子筛"
       ],
@@ -660,7 +660,7 @@
       "doi_url": "https://doi.org/10.1021/cr960406n",
       "source_url": "https://openalex.org/W2054111649",
       "journal": "Chemical Reviews",
-      "cited_by_count": 6481,
+      "cited_by_count": 6482,
       "relevance_tags": [
         "分子筛"
       ],
@@ -833,7 +833,7 @@
       "doi_url": "https://doi.org/10.1126/science.aan6515",
       "source_url": "https://openalex.org/W2753076645",
       "journal": "Science",
-      "cited_by_count": 751,
+      "cited_by_count": 752,
       "relevance_tags": [
         "H₂O₂/OOH",
         "选择性氧化"
@@ -885,7 +885,7 @@
       "doi_url": "https://doi.org/10.1002/anie.201108706",
       "source_url": "https://openalex.org/W2147654039",
       "journal": "Angewandte Chemie International Edition",
-      "cited_by_count": 702,
+      "cited_by_count": 704,
       "relevance_tags": [
         "H₂O₂/OOH",
         "分子筛",
@@ -921,7 +921,7 @@
       "doi_url": "https://doi.org/10.1126/science.1168980",
       "source_url": "https://openalex.org/W1972243282",
       "journal": "Science",
-      "cited_by_count": 1024,
+      "cited_by_count": 1025,
       "relevance_tags": [
         "H₂O₂/OOH"
       ],
@@ -938,7 +938,7 @@
       "doi_url": "https://doi.org/10.1016/j.jcat.2005.09.015",
       "source_url": "https://openalex.org/W2988019223",
       "journal": "Journal of Catalysis",
-      "cited_by_count": 624,
+      "cited_by_count": 626,
       "relevance_tags": [
         "H₂O₂/OOH"
       ],
@@ -972,7 +972,7 @@
       "doi_url": "https://doi.org/10.1039/c5cs00376h",
       "source_url": "https://openalex.org/W2159775165",
       "journal": "Chemical Society Reviews",
-      "cited_by_count": 1241,
+      "cited_by_count": 1243,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1108,7 +1108,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.7b00738",
       "source_url": "https://openalex.org/W2802665194",
       "journal": "Chemical Reviews",
-      "cited_by_count": 898,
+      "cited_by_count": 899,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1142,7 +1142,7 @@
       "doi_url": "https://doi.org/10.1073/pnas.1002358107",
       "source_url": "https://openalex.org/W2068654934",
       "journal": "Proceedings of the National Academy of Sciences",
-      "cited_by_count": 1124,
+      "cited_by_count": 1126,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1159,7 +1159,7 @@
       "doi_url": "https://doi.org/10.1002/anie.201004689",
       "source_url": "https://openalex.org/W2096605011",
       "journal": "Angewandte Chemie International Edition",
-      "cited_by_count": 798,
+      "cited_by_count": 799,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1380,7 +1380,7 @@
       "doi_url": "https://doi.org/10.1038/s41586-025-09269-4",
       "source_url": "https://openalex.org/W4413020503",
       "journal": "Nature",
-      "cited_by_count": 258,
+      "cited_by_count": 260,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1431,7 +1431,7 @@
       "doi_url": "https://doi.org/10.1021/acscatal.9b04186",
       "source_url": "https://openalex.org/W2996448308",
       "journal": "ACS Catalysis",
-      "cited_by_count": 696,
+      "cited_by_count": 697,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1803,7 +1803,7 @@
       "doi_url": "https://doi.org/10.1103/revmodphys.94.015004",
       "source_url": "https://openalex.org/W4213212652",
       "journal": "Reviews of Modern Physics",
-      "cited_by_count": 2969,
+      "cited_by_count": 2970,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1820,7 +1820,7 @@
       "doi_url": "https://doi.org/10.1016/j.matt.2021.02.015",
       "source_url": "https://openalex.org/W3143460494",
       "journal": "Matter",
-      "cited_by_count": 695,
+      "cited_by_count": 698,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1888,7 +1888,7 @@
       "doi_url": "https://doi.org/10.1021/acscentsci.7b00572",
       "source_url": "https://openalex.org/W2529996553",
       "journal": "ACS Central Science",
-      "cited_by_count": 4738,
+      "cited_by_count": 4742,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1905,7 +1905,7 @@
       "doi_url": "https://doi.org/10.1126/science.aat2663",
       "source_url": "https://openalex.org/W2883583109",
       "journal": "Science",
-      "cited_by_count": 2549,
+      "cited_by_count": 2551,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1922,7 +1922,7 @@
       "doi_url": "https://doi.org/10.1088/2058-9565/aa8072",
       "source_url": "https://openalex.org/W2562234976",
       "journal": "Quantum Science and Technology",
-      "cited_by_count": 794,
+      "cited_by_count": 795,
       "relevance_tags": [
         "机器学习"
       ],
@@ -2157,7 +2157,7 @@
       "doi_url": "https://doi.org/10.1126/sciadv.aav0693",
       "source_url": "https://openalex.org/W2785060548",
       "journal": "Science Advances",
-      "cited_by_count": 2163,
+      "cited_by_count": 2165,
       "relevance_tags": [
         "SISSO/符号回归",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2263,7 +2263,7 @@
       "doi_url": "https://doi.org/10.1016/j.gee.2022.12.001",
       "source_url": "https://openalex.org/W4310836146",
       "journal": "Green Energy & Environment",
-      "cited_by_count": 184,
+      "cited_by_count": 185,
       "relevance_tags": [
         "机器学习"
       ],
@@ -2492,7 +2492,7 @@
       "doi_url": "https://doi.org/10.1038/ncomms15438",
       "source_url": "https://openalex.org/W2619468913",
       "journal": "Nature Communications",
-      "cited_by_count": 894,
+      "cited_by_count": 895,
       "relevance_tags": [
         "催化描述符",
         "多相催化机理、反应相图与微观动力学"
