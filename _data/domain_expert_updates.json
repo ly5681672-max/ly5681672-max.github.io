@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T17:06:49+00:00",
+  "generated_at": "2026-12-23T16:49:20+00:00",
   "window_days": 180,
   "papers": [
     {
@@ -1127,6 +1127,25 @@
       ],
       "author_names": [
         "Wei-Xue Li（李微雪）"
+      ]
+    },
+    {
+      "title": "Boosting electrocatalytic epoxidation of cyclooctene via the synergy of oxygen vacancies and Cu-doping in manganese oxides",
+      "doi": "10.1016/j.ces.2026.124650",
+      "doi_url": "https://doi.org/10.1016/j.ces.2026.124650",
+      "source_url": "https://openalex.org/W7168800441",
+      "publication_date": "2026-07-16",
+      "journal": "Chemical Engineering Science",
+      "priority_journal": false,
+      "publication_type": "article",
+      "group": "epox",
+      "group_label": "烯烃环氧化",
+      "relevance": "高",
+      "match_tags": [
+        "烯烃环氧化"
+      ],
+      "author_names": [
+        "Xiang Feng（冯翔）"
       ]
     },
     {
