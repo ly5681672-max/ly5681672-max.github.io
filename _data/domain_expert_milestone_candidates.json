@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T16:50:21+00:00",
+  "generated_at": "2026-12-24T16:46:38+00:00",
   "source": "OpenAlex",
   "selection": "历史高引用+主题规则初筛；非科学里程碑认证",
   "candidates": [
@@ -12,7 +12,7 @@
       "doi_url": "https://doi.org/10.1038/s41929-023-00911-w",
       "source_url": "https://openalex.org/W4322492989",
       "journal": "Nature Catalysis",
-      "cited_by_count": 350,
+      "cited_by_count": 353,
       "relevance_tags": [
         "机器学习"
       ],
@@ -63,7 +63,7 @@
       "doi_url": "https://doi.org/10.1021/acscatal.9b05248",
       "source_url": "https://openalex.org/W3012271055",
       "journal": "ACS Catalysis",
-      "cited_by_count": 148,
+      "cited_by_count": 149,
       "relevance_tags": [
         "机器学习"
       ],
@@ -97,7 +97,7 @@
       "doi_url": "https://doi.org/10.1039/c7ta01812f",
       "source_url": "https://openalex.org/W2760744264",
       "journal": "Journal of Materials Chemistry A",
-      "cited_by_count": 391,
+      "cited_by_count": 392,
       "relevance_tags": [
         "机器学习"
       ],
@@ -114,7 +114,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpclett.5b01660",
       "source_url": "https://openalex.org/W2462003543",
       "journal": "The Journal of Physical Chemistry Letters",
-      "cited_by_count": 460,
+      "cited_by_count": 461,
       "relevance_tags": [
         "机器学习"
       ],
@@ -182,7 +182,7 @@
       "doi_url": "https://doi.org/10.1038/s41929-018-0056-y",
       "source_url": "https://openalex.org/W2797402103",
       "journal": "Nature Catalysis",
-      "cited_by_count": 538,
+      "cited_by_count": 539,
       "relevance_tags": [
         "机器学习"
       ],
@@ -233,7 +233,7 @@
       "doi_url": "https://doi.org/10.1063/1.4746117",
       "source_url": "https://openalex.org/W1985477584",
       "journal": "The Journal of Chemical Physics",
-      "cited_by_count": 88,
+      "cited_by_count": 89,
       "relevance_tags": [
         "催化描述符"
       ],
@@ -336,7 +336,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.1c00690",
       "source_url": "https://openalex.org/W4225108171",
       "journal": "Chemical Reviews",
-      "cited_by_count": 172,
+      "cited_by_count": 174,
       "relevance_tags": [
         "机器学习",
         "微观动力学"
@@ -456,7 +456,7 @@
       "doi_url": "https://doi.org/10.1021/jacs.1c07217",
       "source_url": "https://openalex.org/W3175436502",
       "journal": "Journal of the American Chemical Society",
-      "cited_by_count": 229,
+      "cited_by_count": 228,
       "relevance_tags": [
         "机器学习"
       ],
@@ -473,7 +473,7 @@
       "doi_url": "https://doi.org/10.1021/acscentsci.0c00026",
       "source_url": "https://openalex.org/W3012320417",
       "journal": "ACS Central Science",
-      "cited_by_count": 214,
+      "cited_by_count": 215,
       "relevance_tags": [
         "机器学习"
       ],
@@ -524,7 +524,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpca.7b08750",
       "source_url": "https://openalex.org/W2749580687",
       "journal": "The Journal of Physical Chemistry A",
-      "cited_by_count": 341,
+      "cited_by_count": 342,
       "relevance_tags": [
         "机器学习"
       ],
@@ -558,7 +558,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.7b00776",
       "source_url": "https://openalex.org/W2802791016",
       "journal": "Chemical Reviews",
-      "cited_by_count": 5200,
+      "cited_by_count": 5201,
       "relevance_tags": [
         "选择性氧化"
       ],
@@ -609,7 +609,7 @@
       "doi_url": "https://doi.org/10.1016/s0021-9517(02)00132-x",
       "source_url": "https://openalex.org/W2128405848",
       "journal": "Journal of Catalysis",
-      "cited_by_count": 1487,
+      "cited_by_count": 1488,
       "relevance_tags": [
         "分子筛"
       ],
@@ -660,7 +660,7 @@
       "doi_url": "https://doi.org/10.1021/cr960406n",
       "source_url": "https://openalex.org/W2054111649",
       "journal": "Chemical Reviews",
-      "cited_by_count": 6486,
+      "cited_by_count": 6485,
       "relevance_tags": [
         "分子筛"
       ],
@@ -729,7 +729,7 @@
       "doi_url": "https://doi.org/10.1021/acs.chemrev.6b00082",
       "source_url": "https://openalex.org/W2465777275",
       "journal": "Chemical Reviews",
-      "cited_by_count": 231,
+      "cited_by_count": 232,
       "relevance_tags": [
         "分子筛"
       ],
@@ -972,7 +972,7 @@
       "doi_url": "https://doi.org/10.1039/c5cs00376h",
       "source_url": "https://openalex.org/W2159775165",
       "journal": "Chemical Society Reviews",
-      "cited_by_count": 1243,
+      "cited_by_count": 1246,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1023,7 +1023,7 @@
       "doi_url": "https://doi.org/10.1002/chem.201002624",
       "source_url": "https://openalex.org/W2101801262",
       "journal": "Chemistry - A European Journal",
-      "cited_by_count": 321,
+      "cited_by_count": 322,
       "relevance_tags": [
         "分子筛"
       ],
@@ -1244,7 +1244,7 @@
       "doi_url": "https://doi.org/10.1021/jacs.3c14495",
       "source_url": "https://openalex.org/W4391684514",
       "journal": "Journal of the American Chemical Society",
-      "cited_by_count": 82,
+      "cited_by_count": 83,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1380,7 +1380,7 @@
       "doi_url": "https://doi.org/10.1038/s41586-025-09269-4",
       "source_url": "https://openalex.org/W4413020503",
       "journal": "Nature",
-      "cited_by_count": 262,
+      "cited_by_count": 263,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1465,7 +1465,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpcc.8b11279",
       "source_url": "https://openalex.org/W2902127761",
       "journal": "The Journal of Physical Chemistry C",
-      "cited_by_count": 238,
+      "cited_by_count": 239,
       "relevance_tags": [
         "催化描述符"
       ],
@@ -1803,7 +1803,7 @@
       "doi_url": "https://doi.org/10.1103/revmodphys.94.015004",
       "source_url": "https://openalex.org/W4213212652",
       "journal": "Reviews of Modern Physics",
-      "cited_by_count": 2973,
+      "cited_by_count": 2981,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1837,7 +1837,7 @@
       "doi_url": "https://doi.org/10.1021/acs.accounts.0c00785",
       "source_url": "https://openalex.org/W3128426563",
       "journal": "Accounts of Chemical Research",
-      "cited_by_count": 546,
+      "cited_by_count": 548,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1854,7 +1854,7 @@
       "doi_url": "https://doi.org/10.1088/2632-2153/aba947",
       "source_url": "https://openalex.org/W3009321976",
       "journal": "Machine Learning: Science and Technology",
-      "cited_by_count": 1547,
+      "cited_by_count": 1548,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1888,7 +1888,7 @@
       "doi_url": "https://doi.org/10.1021/acscentsci.7b00572",
       "source_url": "https://openalex.org/W2529996553",
       "journal": "ACS Central Science",
-      "cited_by_count": 4746,
+      "cited_by_count": 4752,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1905,7 +1905,7 @@
       "doi_url": "https://doi.org/10.1126/science.aat2663",
       "source_url": "https://openalex.org/W2883583109",
       "journal": "Science",
-      "cited_by_count": 2557,
+      "cited_by_count": 2565,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1922,7 +1922,7 @@
       "doi_url": "https://doi.org/10.1088/2058-9565/aa8072",
       "source_url": "https://openalex.org/W2562234976",
       "journal": "Quantum Science and Technology",
-      "cited_by_count": 795,
+      "cited_by_count": 796,
       "relevance_tags": [
         "机器学习"
       ],
@@ -1957,7 +1957,7 @@
       "doi_url": "https://doi.org/10.1126/science.adp6034",
       "source_url": "https://openalex.org/W4404577752",
       "journal": "Science",
-      "cited_by_count": 503,
+      "cited_by_count": 507,
       "relevance_tags": [
         "机器学习",
         "理论计算催化、SISSO与可解释描述符"
@@ -2012,7 +2012,7 @@
       "doi_url": "https://doi.org/10.1126/science.abi9828",
       "source_url": "https://openalex.org/W3210780992",
       "journal": "Science",
-      "cited_by_count": 873,
+      "cited_by_count": 876,
       "relevance_tags": [
         "机器学习",
         "理论计算催化、SISSO与可解释描述符"
@@ -2030,7 +2030,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpcc.9b00590",
       "source_url": "https://openalex.org/W2929396380",
       "journal": "The Journal of Physical Chemistry C",
-      "cited_by_count": 38,
+      "cited_by_count": 39,
       "relevance_tags": [
         "微观动力学",
         "理论计算催化、SISSO与可解释描述符"
@@ -2084,7 +2084,7 @@
       "doi_url": "https://doi.org/10.1126/science.adp6034",
       "source_url": "https://openalex.org/W4404577752",
       "journal": "Science",
-      "cited_by_count": 503,
+      "cited_by_count": 507,
       "relevance_tags": [
         "机器学习",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2120,7 +2120,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jctc.2c00281",
       "source_url": "https://openalex.org/W4285386134",
       "journal": "Journal of Chemical Theory and Computation",
-      "cited_by_count": 73,
+      "cited_by_count": 74,
       "relevance_tags": [
         "SISSO/符号回归",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2157,7 +2157,7 @@
       "doi_url": "https://doi.org/10.1126/sciadv.aav0693",
       "source_url": "https://openalex.org/W2785060548",
       "journal": "Science Advances",
-      "cited_by_count": 2168,
+      "cited_by_count": 2169,
       "relevance_tags": [
         "SISSO/符号回归",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2193,7 +2193,7 @@
       "doi_url": "https://doi.org/10.1103/physrevmaterials.2.083802",
       "source_url": "https://openalex.org/W2810294304",
       "journal": "Physical Review Materials",
-      "cited_by_count": 1179,
+      "cited_by_count": 1184,
       "relevance_tags": [
         "SISSO/符号回归",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2211,7 +2211,7 @@
       "doi_url": "https://doi.org/10.1088/1367-2630/aa57bf",
       "source_url": "https://openalex.org/W2567115595",
       "journal": "New Journal of Physics",
-      "cited_by_count": 160,
+      "cited_by_count": 162,
       "relevance_tags": [
         "SISSO/符号回归",
         "SISSO方法、材料信息学与催化构效关系"
@@ -2366,7 +2366,7 @@
       "doi_url": "https://doi.org/10.1021/jacs.4c01986",
       "source_url": "https://openalex.org/W4396780897",
       "journal": "Journal of the American Chemical Society",
-      "cited_by_count": 78,
+      "cited_by_count": 79,
       "relevance_tags": [
         "微观动力学",
         "多相催化机理、反应相图与微观动力学"
@@ -2402,7 +2402,7 @@
       "doi_url": "https://doi.org/10.1021/acs.jpclett.1c01691",
       "source_url": "https://openalex.org/W3186898603",
       "journal": "The Journal of Physical Chemistry Letters",
-      "cited_by_count": 116,
+      "cited_by_count": 117,
       "relevance_tags": [
         "微观动力学",
         "多相催化机理、反应相图与微观动力学"
@@ -2510,7 +2510,7 @@
       "doi_url": "https://doi.org/10.1038/s41467-024-52519-8",
       "source_url": "https://openalex.org/W4402619868",
       "journal": "Nature Communications",
-      "cited_by_count": 218,
+      "cited_by_count": 223,
       "relevance_tags": [
         "机器学习",
         "多尺度理论模拟与机理指导的催化剂设计"
@@ -2528,7 +2528,7 @@
       "doi_url": "https://doi.org/10.1002/anie.202300122",
       "source_url": "https://openalex.org/W4323652175",
       "journal": "Angewandte Chemie International Edition",
-      "cited_by_count": 87,
+      "cited_by_count": 88,
       "relevance_tags": [
         "机器学习",
         "多尺度理论模拟与机理指导的催化剂设计"
@@ -2582,7 +2582,7 @@
       "doi_url": "https://doi.org/10.1039/c8sc00802g",
       "source_url": "https://openalex.org/W2790712349",
       "journal": "Chemical Science",
-      "cited_by_count": 183,
+      "cited_by_count": 184,
       "relevance_tags": [
         "微观动力学",
         "多尺度理论模拟与机理指导的催化剂设计"
@@ -2618,7 +2618,7 @@
       "doi_url": "https://doi.org/10.1016/j.jcat.2016.11.008",
       "source_url": "https://openalex.org/W2559852576",
       "journal": "Journal of Catalysis",
-      "cited_by_count": 149,
+      "cited_by_count": 150,
       "relevance_tags": [
         "微观动力学",
         "多尺度理论模拟与机理指导的催化剂设计"
