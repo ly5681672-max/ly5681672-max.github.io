@@ -10,9 +10,17 @@
   color: var(--el-ink);
   padding: 0.8rem 0 0.9rem;
 }
-#career-enterprise-library * { box-sizing: border-box; }
-#career-enterprise-library button, #career-enterprise-library input, #career-enterprise-library select { font: inherit; }
-#career-enterprise-library button { cursor: pointer; }
+#career-enterprise-library * {
+  box-sizing: border-box;
+}
+#career-enterprise-library button,
+#career-enterprise-library input,
+#career-enterprise-library select {
+  font: inherit;
+}
+#career-enterprise-library button {
+  cursor: pointer;
+}
 #career-enterprise-library .career-el-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -30,104 +38,522 @@
   gap: 0.15rem;
   min-width: 0;
 }
-#career-enterprise-library .career-el-stat[aria-pressed="true"] { border-color: #7da2c4; box-shadow: 0 0 0 1px #7da2c4; }
-#career-enterprise-library .career-el-stat strong { display: block; font-size: 2rem; line-height: 1.15; font-weight: 750; }
-#career-enterprise-library .career-el-stat span { display: block; color: var(--el-ink); font-weight: 650; font-size: 0.95rem; }
-#career-enterprise-library .career-el-stat small { color: var(--el-muted); font-size: 0.8rem; line-height: 1.4; }
-#career-enterprise-library .career-el-blue { color: #245c9d; }
-#career-enterprise-library .career-el-amber { color: #b45309; }
-#career-enterprise-library .career-el-gray { color: #64748b; }
-#career-enterprise-library .career-el-green { color: #059669; }
+#career-enterprise-library .career-el-stat[aria-pressed="true"] {
+  border-color: #7da2c4;
+  box-shadow: 0 0 0 1px #7da2c4;
+}
+#career-enterprise-library .career-el-stat strong {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 750;
+}
+#career-enterprise-library .career-el-stat span {
+  display: block;
+  color: var(--el-ink);
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+#career-enterprise-library .career-el-stat small {
+  color: var(--el-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+#career-enterprise-library .career-el-blue {
+  color: #245c9d;
+}
+#career-enterprise-library .career-el-amber {
+  color: #b45309;
+}
+#career-enterprise-library .career-el-gray {
+  color: #64748b;
+}
+#career-enterprise-library .career-el-green {
+  color: #059669;
+}
 #career-enterprise-library .career-el-unlinked {
-  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
-  padding: 0.6rem 0.75rem; border: 1px solid #e8d7ac; background: #fff9ed; border-radius: 5px; margin-bottom: 0.8rem;
-  font-size: 0.85rem; color: #8a5319;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e8d7ac;
+  background: #fff9ed;
+  border-radius: 5px;
+  margin-bottom: 0.8rem;
+  font-size: 0.85rem;
+  color: #8a5319;
 }
-#career-enterprise-library .career-el-unlinked span, #career-enterprise-library .career-el-unlinked strong { color: inherit; }
+#career-enterprise-library .career-el-unlinked span,
+#career-enterprise-library .career-el-unlinked strong {
+  color: inherit;
+}
 #career-enterprise-library .career-el-link {
-  border: 0; background: transparent; color: var(--el-blue); padding: 0.18rem 0; font-size: 0.86rem; font-weight: 650;
-  text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: var(--el-blue);
+  padding: 0.18rem 0;
+  font-size: 0.86rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
 }
-#career-enterprise-library .career-el-filter-panel { background: var(--el-paper); border: 1px solid var(--el-line); border-radius: 7px; padding: 0.8rem; margin-bottom: 0.7rem; }
-#career-enterprise-library .career-el-quick { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.7rem; }
-#career-enterprise-library .career-el-quick button { background: var(--el-paper); color: var(--el-muted); border: 1px solid var(--el-line); border-radius: 5px; padding: 0.38rem 0.65rem; font-size: 0.85rem; white-space: nowrap; }
-#career-enterprise-library .career-el-quick button[aria-pressed="true"] { background: #173b5e; border-color: #173b5e; color: #fff; font-weight: 650; }
-#career-enterprise-library .career-el-search-row { display: flex; gap: 0.7rem; align-items: center; margin-bottom: 0.75rem; }
-#career-enterprise-library .career-el-search { display: flex; align-items: center; gap: 0.5rem; flex: 1; min-width: 0; margin: 0; padding: 0.45rem 0.65rem; border: 1px solid var(--el-line); border-radius: 5px; color: var(--el-muted); }
-#career-enterprise-library .career-el-search input { flex: 1; width: 100%; min-width: 0; border: 0; padding: 0; background: transparent; color: var(--el-ink); font-size: 0.93rem; }
-#career-enterprise-library .career-el-search:focus-within { outline: 2px solid var(--el-blue); outline-offset: 2px; }
-#career-enterprise-library .career-el-sort { display: flex; gap: 0.45rem; align-items: center; margin: 0; font-size: 0.85rem; color: var(--el-muted); white-space: nowrap; }
-#career-enterprise-library select { min-width: 0; border: 1px solid var(--el-line); background: var(--el-paper); color: var(--el-ink); border-radius: 4px; font-size: 0.85rem; padding: 0.43rem 0.5rem; }
-#career-enterprise-library .career-el-filters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.55rem; }
-#career-enterprise-library .career-el-filters label { display: flex; flex-direction: column; gap: 0.3rem; color: var(--el-muted); font-size: 0.84rem; font-weight: 600; margin: 0; min-width: 0; }
-#career-enterprise-library .career-el-filters select { width: 100%; font-weight: 400; }
-#career-enterprise-library .career-el-results { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin: 0 0.1rem 0.6rem; color: var(--el-muted); font-size: 0.85rem; }
-#career-enterprise-library .career-el-results span { color: var(--el-muted); }
-#career-enterprise-library .career-el-result-wrap { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 0.8rem; }
-#career-enterprise-library .career-el-result-wrap.career-el-has-detail { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
-#career-enterprise-library .career-el-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-#career-enterprise-library .career-el-has-detail .career-el-gallery { grid-template-columns: minmax(0, 1fr); }
+#career-enterprise-library .career-el-filter-panel {
+  background: var(--el-paper);
+  border: 1px solid var(--el-line);
+  border-radius: 7px;
+  padding: 0.8rem;
+  margin-bottom: 0.7rem;
+}
+#career-enterprise-library .career-el-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.7rem;
+}
+#career-enterprise-library .career-el-quick button {
+  background: var(--el-paper);
+  color: var(--el-muted);
+  border: 1px solid var(--el-line);
+  border-radius: 5px;
+  padding: 0.38rem 0.65rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+#career-enterprise-library .career-el-quick button[aria-pressed="true"] {
+  background: #173b5e;
+  border-color: #173b5e;
+  color: #fff;
+  font-weight: 650;
+}
+#career-enterprise-library .career-el-search-row {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+#career-enterprise-library .career-el-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--el-line);
+  border-radius: 5px;
+  color: var(--el-muted);
+}
+#career-enterprise-library .career-el-search input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--el-ink);
+  font-size: 0.93rem;
+}
+#career-enterprise-library .career-el-search:focus-within {
+  outline: 2px solid var(--el-blue);
+  outline-offset: 2px;
+}
+#career-enterprise-library .career-el-sort {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--el-muted);
+  white-space: nowrap;
+}
+#career-enterprise-library select {
+  min-width: 0;
+  border: 1px solid var(--el-line);
+  background: var(--el-paper);
+  color: var(--el-ink);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  padding: 0.43rem 0.5rem;
+}
+#career-enterprise-library .career-el-filters {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+#career-enterprise-library .career-el-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  color: var(--el-muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: 0;
+  min-width: 0;
+}
+#career-enterprise-library .career-el-filters select {
+  width: 100%;
+  font-weight: 400;
+}
+#career-enterprise-library .career-el-results {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0 0.1rem 0.6rem;
+  color: var(--el-muted);
+  font-size: 0.85rem;
+}
+#career-enterprise-library .career-el-results span {
+  color: var(--el-muted);
+}
+#career-enterprise-library .career-el-result-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 0.8rem;
+}
+#career-enterprise-library .career-el-result-wrap.career-el-has-detail {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+}
+#career-enterprise-library .career-el-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+#career-enterprise-library .career-el-has-detail .career-el-gallery {
+  grid-template-columns: minmax(0, 1fr);
+}
 #career-enterprise-library .career-el-company {
-  background: var(--el-paper); border: 1px solid var(--el-line); border-radius: 7px;
-  padding: 0.85rem; display: flex; flex-direction: column; gap: 0.48rem; min-width: 0;
+  background: var(--el-paper);
+  border: 1px solid var(--el-line);
+  border-radius: 7px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  min-width: 0;
   box-shadow: 0 1px 2px rgb(24 44 72 / 4%);
 }
-#career-enterprise-library .career-el-selected { border-color: #7598b7; box-shadow: 0 0 0 1px #7598b7; }
-#career-enterprise-library .career-el-card-heading { display: flex; gap: 0.5rem; justify-content: space-between; align-items: flex-start; }
-#career-enterprise-library .career-el-company h3 { font-size: 1.08rem; font-weight: 750; line-height: 1.4; color: var(--el-ink); margin: 0; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-badge { display: inline-block; font-size: 0.76rem; font-weight: 650; padding: 0.14rem 0.42rem; border-radius: 4px; white-space: nowrap; line-height: 1.45; flex: none; }
-#career-enterprise-library .career-el-meta { font-size: 0.86rem; color: var(--el-muted); margin: 0; line-height: 1.5; }
-#career-enterprise-library .career-el-meta strong { color: var(--el-navy); }
-#career-enterprise-library .career-el-directions { display: flex; gap: 0.3rem; flex-wrap: wrap; }
-#career-enterprise-library .career-el-directions span { font-size: 0.8rem; color: #52677a; background: #eef3f7; border-radius: 4px; padding: 2px 6px; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-roles { border-top: 1px solid var(--el-line); padding-top: 0.6rem; display: flex; flex-direction: column; gap: 0.42rem; }
-#career-enterprise-library .career-el-role-row { display: flex; align-items: flex-start; gap: 0.3rem; flex-wrap: wrap; }
-#career-enterprise-library .career-el-role-name { flex: 1 1 140px; font-weight: 650; color: var(--el-ink); font-size: 0.87rem; line-height: 1.5; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-role-more { font-size: 0.81rem; color: var(--el-muted); margin: 0; }
-#career-enterprise-library .career-el-summary { font-size: 0.9rem; line-height: 1.65; color: var(--el-ink); margin: 0; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-summary strong { color: inherit; }
-#career-enterprise-library .career-el-next { font-size: 0.86rem; color: #23577c; background: #eef5fb; padding: 0.45rem 0.55rem; border-left: 2px solid #759bbb; border-radius: 3px; line-height: 1.55; margin: 0; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-next strong { color: inherit; }
-#career-enterprise-library .career-el-date { color: var(--el-muted); font-size: 0.8rem; margin: 0; line-height: 1.5; }
-#career-enterprise-library .career-el-card-footer { margin-top: auto; border-top: 1px solid var(--el-line); padding-top: 0.55rem; display: flex; gap: 0.45rem 0.65rem; flex-wrap: wrap; align-items: center; }
-#career-enterprise-library .career-el-open { background: #173b5e; border: 1px solid #173b5e; color: #fff; font-size: 0.85rem; font-weight: 650; border-radius: 5px; padding: 0.42rem 0.6rem; }
-#career-enterprise-library .career-el-card-footer a, #career-enterprise-library .career-el-detail a { color: var(--el-blue); text-decoration: underline; text-underline-offset: 2px; font-size: 0.84rem; font-weight: 600; overflow-wrap: anywhere; }
-#career-enterprise-library .career-el-more { border: 1px solid var(--el-line); background: var(--el-paper); color: var(--el-blue); font-size: 0.88rem; padding: 0.65rem; border-radius: 6px; grid-column: 1/-1; }
-#career-enterprise-library .career-el-empty { grid-column: 1/-1; text-align: center; background: var(--el-paper); border: 1px solid var(--el-line); border-radius: 6px; padding: 1.5rem; color: var(--el-muted); margin: 0; }
-#career-enterprise-library .career-el-detail { background: var(--el-paper); border: 1px solid #a8bdcf; border-radius: 7px; min-width: 0; box-shadow: 0 2px 12px rgb(33 56 75 / 8%); padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; overflow-wrap: anywhere; scroll-margin-top: 6rem; }
-#career-enterprise-library .career-el-detail-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.55rem; padding-bottom: 0.7rem; border-bottom: 1px solid var(--el-line); }
-#career-enterprise-library .career-el-detail-heading h3 { font-size: 1.2rem; margin: 0 0 0.3rem; font-weight: 750; color: var(--el-ink); line-height: 1.4; }
-#career-enterprise-library .career-el-close { border: 1px solid var(--el-line); background: var(--el-paper); border-radius: 4px; color: var(--el-muted); padding: 0.3rem 0.5rem; font-size: 0.85rem; white-space: nowrap; }
-#career-enterprise-library .career-el-detail section > h4 { font-size: 1rem; font-weight: 750; color: var(--el-ink); border-left: 3px solid #059669; padding-left: 0.5rem; margin: 0 0 0.4rem; }
-#career-enterprise-library .career-el-detail p { font-size: 0.88rem; color: var(--el-ink); line-height: 1.65; margin: 0.1rem 0; }
-#career-enterprise-library .career-el-detail-role { padding: 0.65rem 0; border-bottom: 1px solid var(--el-line); display: flex; gap: 0.4rem; flex-direction: column; }
-#career-enterprise-library .career-el-detail-role:last-child { border-bottom: 0; }
-#career-enterprise-library .career-el-detail-role h4 { font-size: 0.95rem; margin: 0; font-weight: 700; color: var(--el-ink); }
-#career-enterprise-library .career-el-detail-badges, #career-enterprise-library .career-el-links { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-#career-enterprise-library .career-el-detail .career-el-risk { color: #85501e; background: #fff9ed; padding: 0.45rem 0.5rem; border-radius: 4px; }
-#career-enterprise-library .career-el-risk strong { color: inherit; }
-#career-enterprise-library .career-el-sources { display: flex; flex-direction: column; gap: 0.4rem; }
-#career-enterprise-library .career-el-boundary { margin: 0.8rem 0 0; color: var(--el-muted); font-size: 0.81rem; line-height: 1.55; }
-#career-workbench-enterprises .career-el-archive-title { font-size: 1rem; font-weight: 650; padding-top: 0.9rem; margin-top: 0.8rem; border-top: 1px solid var(--wb-border, #dfe5ec); }
-html[data-theme="dark"] #career-enterprise-library { --el-ink: #e5e7eb; --el-muted: #a9b4c5; --el-line: #364454; --el-paper: #151d27; --el-soft: #18212c; --el-blue: #93c5fd; --el-navy: #bfdbfe; }
-html[data-theme="dark"] #career-enterprise-library .career-el-blue { color: #93c5fd; }
-html[data-theme="dark"] #career-enterprise-library .career-el-amber { color: #fbbf24; }
-html[data-theme="dark"] #career-enterprise-library .career-el-gray { color: #cbd5e1; }
-html[data-theme="dark"] #career-enterprise-library .career-el-green { color: #34d399; }
-html[data-theme="dark"] #career-enterprise-library .career-el-unlinked, html[data-theme="dark"] #career-enterprise-library .career-el-detail .career-el-risk { color: #ffddb0; background: #502f16; border-color: #79552f; }
-html[data-theme="dark"] #career-enterprise-library .career-el-next, html[data-theme="dark"] #career-enterprise-library .career-el-directions span { color: #d7e8fb; background: #233b52; }
-@media(max-width: 1100px) {
-  #career-enterprise-library .career-el-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #career-enterprise-library .career-el-result-wrap.career-el-has-detail { grid-template-columns: minmax(0, 1fr); }
-  #career-enterprise-library .career-el-has-detail .career-el-detail { grid-row: 1; }
+#career-enterprise-library .career-el-selected {
+  border-color: #7598b7;
+  box-shadow: 0 0 0 1px #7598b7;
 }
-@media(max-width: 760px) {
-  #career-enterprise-library .career-el-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #career-enterprise-library .career-el-stat { padding: 0.7rem 0.6rem; }
-  #career-enterprise-library .career-el-stat strong { font-size: 1.7rem; }
-  #career-enterprise-library .career-el-gallery { grid-template-columns: minmax(0, 1fr); }
-  #career-enterprise-library .career-el-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #career-enterprise-library .career-el-search-row { flex-wrap: wrap; }
-  #career-enterprise-library .career-el-search { flex-basis: 100%; }
-  #career-enterprise-library .career-el-unlinked { flex-wrap: wrap; }
+#career-enterprise-library .career-el-card-heading {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+#career-enterprise-library .career-el-company h3 {
+  font-size: 1.08rem;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--el-ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 650;
+  padding: 0.14rem 0.42rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  line-height: 1.45;
+  flex: none;
+}
+#career-enterprise-library .career-el-meta {
+  font-size: 0.86rem;
+  color: var(--el-muted);
+  margin: 0;
+  line-height: 1.5;
+}
+#career-enterprise-library .career-el-meta strong {
+  color: var(--el-navy);
+}
+#career-enterprise-library .career-el-directions {
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+#career-enterprise-library .career-el-directions span {
+  font-size: 0.8rem;
+  color: #52677a;
+  background: #eef3f7;
+  border-radius: 4px;
+  padding: 2px 6px;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-roles {
+  border-top: 1px solid var(--el-line);
+  padding-top: 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+#career-enterprise-library .career-el-role-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+#career-enterprise-library .career-el-role-name {
+  flex: 1 1 140px;
+  font-weight: 650;
+  color: var(--el-ink);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-role-more {
+  font-size: 0.81rem;
+  color: var(--el-muted);
+  margin: 0;
+}
+#career-enterprise-library .career-el-summary {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--el-ink);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-summary strong {
+  color: inherit;
+}
+#career-enterprise-library .career-el-next {
+  font-size: 0.86rem;
+  color: #23577c;
+  background: #eef5fb;
+  padding: 0.45rem 0.55rem;
+  border-left: 2px solid #759bbb;
+  border-radius: 3px;
+  line-height: 1.55;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-next strong {
+  color: inherit;
+}
+#career-enterprise-library .career-el-date {
+  color: var(--el-muted);
+  font-size: 0.8rem;
+  margin: 0;
+  line-height: 1.5;
+}
+#career-enterprise-library .career-el-card-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--el-line);
+  padding-top: 0.55rem;
+  display: flex;
+  gap: 0.45rem 0.65rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#career-enterprise-library .career-el-open {
+  background: #173b5e;
+  border: 1px solid #173b5e;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 650;
+  border-radius: 5px;
+  padding: 0.42rem 0.6rem;
+}
+#career-enterprise-library .career-el-card-footer a,
+#career-enterprise-library .career-el-detail a {
+  color: var(--el-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#career-enterprise-library .career-el-more {
+  border: 1px solid var(--el-line);
+  background: var(--el-paper);
+  color: var(--el-blue);
+  font-size: 0.88rem;
+  padding: 0.65rem;
+  border-radius: 6px;
+  grid-column: 1/-1;
+}
+#career-enterprise-library .career-el-empty {
+  grid-column: 1/-1;
+  text-align: center;
+  background: var(--el-paper);
+  border: 1px solid var(--el-line);
+  border-radius: 6px;
+  padding: 1.5rem;
+  color: var(--el-muted);
+  margin: 0;
+}
+#career-enterprise-library .career-el-detail {
+  background: var(--el-paper);
+  border: 1px solid #a8bdcf;
+  border-radius: 7px;
+  min-width: 0;
+  box-shadow: 0 2px 12px rgb(33 56 75 / 8%);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+#career-enterprise-library .career-el-detail-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--el-line);
+}
+#career-enterprise-library .career-el-detail-heading h3 {
+  font-size: 1.2rem;
+  margin: 0 0 0.3rem;
+  font-weight: 750;
+  color: var(--el-ink);
+  line-height: 1.4;
+}
+#career-enterprise-library .career-el-close {
+  border: 1px solid var(--el-line);
+  background: var(--el-paper);
+  border-radius: 4px;
+  color: var(--el-muted);
+  padding: 0.3rem 0.5rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+#career-enterprise-library .career-el-detail section > h4 {
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--el-ink);
+  border-left: 3px solid #059669;
+  padding-left: 0.5rem;
+  margin: 0 0 0.4rem;
+}
+#career-enterprise-library .career-el-detail p {
+  font-size: 0.88rem;
+  color: var(--el-ink);
+  line-height: 1.65;
+  margin: 0.1rem 0;
+}
+#career-enterprise-library .career-el-detail-role {
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--el-line);
+  display: flex;
+  gap: 0.4rem;
+  flex-direction: column;
+}
+#career-enterprise-library .career-el-detail-role:last-child {
+  border-bottom: 0;
+}
+#career-enterprise-library .career-el-detail-role h4 {
+  font-size: 0.95rem;
+  margin: 0;
+  font-weight: 700;
+  color: var(--el-ink);
+}
+#career-enterprise-library .career-el-detail-badges,
+#career-enterprise-library .career-el-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+#career-enterprise-library .career-el-detail .career-el-risk {
+  color: #85501e;
+  background: #fff9ed;
+  padding: 0.45rem 0.5rem;
+  border-radius: 4px;
+}
+#career-enterprise-library .career-el-risk strong {
+  color: inherit;
+}
+#career-enterprise-library .career-el-sources {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+#career-enterprise-library .career-el-boundary {
+  margin: 0.8rem 0 0;
+  color: var(--el-muted);
+  font-size: 0.81rem;
+  line-height: 1.55;
+}
+#career-workbench-enterprises .career-el-archive-title {
+  font-size: 1rem;
+  font-weight: 650;
+  padding-top: 0.9rem;
+  margin-top: 0.8rem;
+  border-top: 1px solid var(--wb-border, #dfe5ec);
+}
+html[data-theme="dark"] #career-enterprise-library {
+  --el-ink: #e5e7eb;
+  --el-muted: #a9b4c5;
+  --el-line: #364454;
+  --el-paper: #151d27;
+  --el-soft: #18212c;
+  --el-blue: #93c5fd;
+  --el-navy: #bfdbfe;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-blue {
+  color: #93c5fd;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-amber {
+  color: #fbbf24;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-gray {
+  color: #cbd5e1;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-green {
+  color: #34d399;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-unlinked,
+html[data-theme="dark"] #career-enterprise-library .career-el-detail .career-el-risk {
+  color: #ffddb0;
+  background: #502f16;
+  border-color: #79552f;
+}
+html[data-theme="dark"] #career-enterprise-library .career-el-next,
+html[data-theme="dark"] #career-enterprise-library .career-el-directions span {
+  color: #d7e8fb;
+  background: #233b52;
+}
+@media (max-width: 1100px) {
+  #career-enterprise-library .career-el-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #career-enterprise-library .career-el-result-wrap.career-el-has-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #career-enterprise-library .career-el-has-detail .career-el-detail {
+    grid-row: 1;
+  }
+}
+@media (max-width: 760px) {
+  #career-enterprise-library .career-el-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #career-enterprise-library .career-el-stat {
+    padding: 0.7rem 0.6rem;
+  }
+  #career-enterprise-library .career-el-stat strong {
+    font-size: 1.7rem;
+  }
+  #career-enterprise-library .career-el-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #career-enterprise-library .career-el-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #career-enterprise-library .career-el-search-row {
+    flex-wrap: wrap;
+  }
+  #career-enterprise-library .career-el-search {
+    flex-basis: 100%;
+  }
+  #career-enterprise-library .career-el-unlinked {
+    flex-wrap: wrap;
+  }
 }
