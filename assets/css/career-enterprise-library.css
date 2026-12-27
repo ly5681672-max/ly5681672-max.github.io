@@ -264,6 +264,37 @@
   line-height: 1.45;
   flex: none;
 }
+#career-enterprise-library .career-el-priority {
+  color: #047857;
+  background: #d7f3e5;
+}
+#career-enterprise-library .career-el-observe,
+#career-enterprise-library .career-el-nonpostdoc,
+#career-enterprise-library .career-el-closed {
+  color: #596574;
+  background: #edf0f3;
+}
+#career-enterprise-library .career-el-pending {
+  color: #98520b;
+  background: #fff0cb;
+}
+#career-enterprise-library .career-el-active {
+  color: #047857;
+  background: #d7f3e5;
+}
+#career-enterprise-library .career-el-formal {
+  color: #245c9d;
+  background: #e7f0fc;
+}
+#career-enterprise-library .career-el-postdoc {
+  color: #7445ad;
+  background: #f1e9fa;
+}
+#career-enterprise-library .career-el-parttime,
+#career-enterprise-library .career-el-mixed {
+  color: #147e83;
+  background: #dceff1;
+}
 #career-enterprise-library .career-el-meta {
   font-size: 0.86rem;
   color: var(--el-muted);
