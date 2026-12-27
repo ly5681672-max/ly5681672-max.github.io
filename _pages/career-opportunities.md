@@ -11,6 +11,8 @@ nav_order: 4.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v3">
 
+<link rel="stylesheet" href="{{ '/assets/css/career-enterprise-library.css' | relative_url }}?v=20261227-v1">
+
 <div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
 <aside class="career-wb-sidebar" aria-label="职业规划导航">
@@ -146,6 +148,8 @@ nav_order: 4.5
 <section class="career-wb-archive" id="career-workbench-enterprises">
 <h2 class="career-wb-panel-title">意向企业库</h2>
 <p class="career-wb-boundary">{{ site.data.career_target_units.units.size }} 家目标单位 · 央国企研发优先，单位线索不等于在招岗位。</p>
+{% include career-enterprise-library.html %}
+<h3 class="career-el-archive-title">完整企业研究与招聘档案</h3>
 <details class="career-source-fold career-wb-archive-fold"><summary>央国企研究院与设计院专项</summary>
 <section class="career-employer-section" id="career-institutes">
 <h2>首选 · 央国企研究院与设计院</h2>
@@ -714,4 +718,5 @@ nav_order: 4.5
 </div>
 </div>
 
-<script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v3" defer></script>
+<script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v1" defer></script>
+<script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>

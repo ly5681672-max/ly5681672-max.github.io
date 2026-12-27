@@ -1,0 +1,11 @@
+---
+layout: null
+---
+{
+  "units": {{ site.data.career_target_units.units | jsonify }},
+  "featured": {{ site.data.career_featured_watch.entries | jsonify }},
+  "evidence": {{ site.data.career_recruitment_plans.position_evidence | jsonify }},
+  "jobs": {{ site.data.career_job_updates.jobs | jsonify }},
+  "calendar": {{ site.data.career_recruitment_plans.annual_application_calendar.companies | jsonify }},
+  "generated_at": {{ site.data.career_job_updates.generated_at | jsonify }}
+}

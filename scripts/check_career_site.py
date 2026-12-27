@@ -213,6 +213,22 @@ def main():
     for channel in plans["public_source_channels"]:
         assert channel["account"] in text, "missing channel: " + channel["id"]
     assert "<h3>优先关注" not in text, "HTML heading incorrectly rendered as text"
+    # The generated enterprise view is a projection of the original databases, not a second data source.
+    enterprise = json.loads((ROOT / "_site/assets/data/career-enterprise-library.json").read_text(encoding="utf-8"))
+    featured = json.loads((ROOT / "_data/career_featured_watch.json").read_text(encoding="utf-8"))
+    feed = json.loads((ROOT / "_data/career_job_updates.json").read_text(encoding="utf-8"))
+    assert enterprise["units"] == targets["units"]
+    assert enterprise["featured"] == featured["entries"]
+    assert enterprise["evidence"] == plans["position_evidence"]
+    assert enterprise["jobs"] == feed["jobs"]
+    assert enterprise["calendar"] == plans["annual_application_calendar"]["companies"]
+    assert len({unit["id"] for unit in enterprise["units"]}) == len(enterprise["units"]), "duplicate enterprise unit id"
+    for control in ("career-enterprise-library", "career-enterprise-gallery", "career-enterprise-detail", "career-enterprise-unlinked"):
+        assert control in page.ids, "missing enterprise library control: " + control
+    for entry in enterprise["featured"]:
+        assert "featured-" + entry["unit_id"] in page.ids, "missing enterprise featured evidence link"
+    for path in ("assets/js/career-enterprise-library.js", "assets/css/career-enterprise-library.css"):
+        assert (ROOT / "_site" / path).is_file(), "missing enterprise library asset: " + path
     print("Career page validated:", len(plans["records"]), "plans,", len(plans["public_source_channels"]), "channels,", len(employer_ids), "employer groups.")
 
 

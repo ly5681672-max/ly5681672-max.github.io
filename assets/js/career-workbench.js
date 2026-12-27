@@ -156,6 +156,8 @@
     deadlineLine.hidden = deadlines.length === 0;
     if (deadlines.length) deadlineLine.textContent = "最早截止：" + deadlines[0] + "（北京时间）";
     updateStats();
+    // Share the existing strict live-notice decision with the enterprise view; do not reclassify notices there.
+    document.dispatchEvent(new CustomEvent("career:active-state", { detail: { ids: Array.from(activeIds), chinaDate } }));
     const signature = cards
       .map(function (card) {
         return card.dataset.available + ":" + card.dataset.status;
