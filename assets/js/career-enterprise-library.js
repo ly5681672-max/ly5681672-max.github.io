@@ -113,6 +113,7 @@
       id: kind + ":" + id,
       anchor: (kind === "featured" ? "featured-" : kind === "active" ? "job-" : "position-") + id,
       title,
+      aiCatalysisFocus: row.ai_catalysis_focus === true,
       sourceKind: kind,
       sourceLabel: kind === "featured" ? "重点关注记录" : kind === "active" ? "近期核验公告" : "岗位证据档案",
       type: typeOf(row, unit, kind),
@@ -214,6 +215,13 @@
       entry.roles.sort(cmpRole);
       entry.priority = entry.roles.some((role) => role.priority);
       entry.directions = directionKeys(entry, entry.roles);
+      // Specialty watch: explicit role flag or a single focus phrase linking AI with catalysis.
+      // Do not combine unrelated material-AI and catalysis keywords from different research lines.
+      entry.aiCatalysisWatch = entry.roles.some((role) => role.aiCatalysisFocus) || entry.focus.some((focus) =>
+        /催化|环氧化|加氢|脱氢/.test(str(focus)) &&
+        /AI|机器学习|智能|数据驱动|信息学/i.test(str(focus)) &&
+        !/电催化|电化学|恒电势/.test(str(focus))
+      );
       entry.recent =
         entry.roles
           .map((r) => r.date)
@@ -256,7 +264,10 @@
       (stat === "linked" && !unit.roles.length) ||
       ((stat === "monitor" || quick === "monitor") && unit.roles.length) ||
       (stat === "active" && !unit.roles.some((r) => r.status === "active")) ||
-      (quick === "priority" && !unit.priority)
+      (quick === "priority" && !unit.priority) ||
+      (quick === "soe" && !unit.org.keys.includes("soe")) ||
+      (quick === "research" && !unit.org.keys.some((key) => key === "research" || key === "university")) ||
+      (quick === "ai-catalysis" && !unit.aiCatalysisWatch)
     )
       return false;
     if (
@@ -458,11 +469,14 @@
       esc(unit.location || "地点待核实") +
       '</p><div class="career-el-directions">' +
       unit.focus.map((f) => "<span>" + esc(f) + "</span>").join("") +
-      "</div></section><section><h4>具体岗位线索</h4>" +
+      "</div>" +
+      (unit.record.evidence_note ? "<p><strong>产业与跟踪依据：</strong>" + esc(unit.record.evidence_note) + "</p>" : "") +
+      "</section><section><h4>具体岗位线索</h4>" +
       (unit.roles.length ? unit.roles.map(detailRole).join("") : "<p>暂无关联具体岗位证据，不认定为在招。</p>") +
       "</section><section><h4>跟踪方向（非现有空缺）</h4><p>" +
       esc(unit.watch.join("；") || "待核实") +
       '</p></section><section><h4>证据与招聘渠道</h4><div class="career-el-sources">' +
+      anchor("career-unit-" + unit.id, "完整单位产业依据 ↗") +
       unit.sources.map((s) => external(s.url, s.label + " ↗")).join("") +
       calendarLink(unit) +
       (unit.calendar && unit.calendar.parent ? anchor("calendar-" + unit.calendar.parent, "集团招聘日历 ↗") : "") +
@@ -477,6 +491,7 @@
       .sort((a, b) => compare(a, b, sort.value));
     stats.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.elStat === stat)));
     quicks.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.elQuick === quick)));
+    q("[data-el-ai-note]").hidden = quick !== "ai-catalysis";
     Object.entries(model.totals).forEach(([key, count]) => {
       const el = q('[data-el-count="' + key + '"]');
       if (el) el.textContent = key === "active" && !live ? "—" : String(count);

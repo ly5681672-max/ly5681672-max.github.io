@@ -19,14 +19,6 @@
     <button type="button" class="career-el-link" data-el-unlinked>查看待关联记录 →</button>
   </div>
   <div class="career-el-filter-panel">
-    <div class="career-el-quick" aria-label="快速筛选">
-      <button type="button" data-el-quick="all" aria-pressed="true">全部</button>
-      <button type="button" data-el-quick="priority" aria-pressed="false">重点核实</button>
-      <button type="button" data-el-quick="formal" aria-pressed="false">正式岗线索</button>
-      <button type="button" data-el-quick="postdoc" aria-pressed="false">博后备选</button>
-      <button type="button" data-el-quick="parttime" aria-pressed="false">兼职</button>
-      <button type="button" data-el-quick="monitor" aria-pressed="false">仅监测</button>
-    </div>
     <div class="career-el-search-row">
       <label class="career-el-search"
         ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
@@ -110,6 +102,18 @@
         </select></label
       >
     </div>
+    <div class="career-el-quick" aria-label="快捷视图">
+      <button type="button" data-el-quick="all" aria-pressed="true">全部企业</button>
+      <button type="button" data-el-quick="priority" aria-pressed="false">重点核实</button>
+      <button type="button" data-el-quick="soe" aria-pressed="false">央国企/国有设计院</button>
+      <button type="button" data-el-quick="research" aria-pressed="false">科研院所/高校</button>
+      <button type="button" data-el-quick="ai-catalysis" aria-pressed="false">AI for Catalysis</button>
+      <button type="button" data-el-quick="formal" aria-pressed="false">正式岗线索</button>
+      <button type="button" data-el-quick="postdoc" aria-pressed="false">博后备选</button>
+      <button type="button" data-el-quick="parttime" aria-pressed="false">兼职</button>
+      <button type="button" data-el-quick="monitor" aria-pressed="false">仅监测</button>
+    </div>
+    <p class="career-el-specialty-note" data-el-ai-note hidden>仅展示有催化与 AI 交叉跟踪依据的目标单位，不代表独立热催化课题、岗位专业匹配或当前招聘已核验。未关联主体仍在待关联记录中。<a href="#career-ai-catalysis">完整专项证据 →</a></p>
   </div>
   <div class="career-el-results">
     <span data-el-results role="status" aria-live="polite">正在加载企业档案…</span
