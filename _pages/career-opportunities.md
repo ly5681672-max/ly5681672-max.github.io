@@ -11,7 +11,7 @@ nav_order: 4.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v3">
 
-<link rel="stylesheet" href="{{ '/assets/css/career-enterprise-library.css' | relative_url }}?v=20261227-v1">
+<link rel="stylesheet" href="{{ '/assets/css/career-enterprise-library.css' | relative_url }}?v=20261227-v2">
 
 <div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
@@ -718,5 +718,5 @@ nav_order: 4.5
 </div>
 </div>
 
-<script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v1" defer></script>
+<script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v2" defer></script>
 <script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>

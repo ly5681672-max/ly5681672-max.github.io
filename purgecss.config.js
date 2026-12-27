@@ -24,6 +24,8 @@ module.exports = {
       // and page chrome (scroll-progress bar, ToC) bleeds through a zoomed image.
       "medium-zoom-overlay",
       "medium-zoom-image--opened",
+      // Enterprise cards and status badges are created by JavaScript after rendering.
+      /^career-el-/,
     ],
     // MathJax adds this element at runtime, including its jax/display attributes.
     greedy: [/mjx-container/],
