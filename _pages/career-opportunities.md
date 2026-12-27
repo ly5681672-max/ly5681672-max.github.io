@@ -9,8 +9,363 @@ nav_order: 4.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-application-timeline-20261227-v1">
 
-<div class="career-dashboard">
+<link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v1">
+
+<div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
+<aside class="career-wb-sidebar" aria-label="职业规划导航">
+  <h2>职业规划</h2>
+  <nav class="career-wb-nav">
+    <a href="#career-workbench-today" aria-current="location"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>今日决策</span></a>
+    <a href="#career-workbench-jobs"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>岗位决策中心</span></a>
+    <a href="#career-workbench-enterprises"><i class="fa-solid fa-building" aria-hidden="true"></i><span>意向企业库</span></a>
+    <a href="#career-application-calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>年度投递日历</span></a>
+    <a href="#career-workbench-archive"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>调研与证据档案</span></a>
+  </nav>
+  <p class="career-wb-profile"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 2029届博士 · 广州优先</p>
+</aside>
+<div class="career-wb-main">
+{% include career-workbench.html feed=feed %}
+
+<section class="career-employer-section" id="career-application-calendar">
+<h2>年度招聘投递日历</h2>
+<p class="career-jobs-meta">央国企正式就业优先 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
+{% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
+{% assign calendar_soe = calendar.companies | where: "group", "soe" %}
+{% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
+{% assign calendar_companies = calendar_soe | concat: calendar_other %}
+{% assign timeline_groups = "soe,other" | split: "," %}
+{% for timeline_group in timeline_groups %}
+{% if timeline_group == "soe" %}
+{% assign group_companies = calendar_soe %}
+{% else %}
+{% assign group_companies = calendar_other %}
+{% endif %}
+{% comment %}Sort by actual known start, publication, event or deadline; unknown dates are not invented. IDs are stable source keys.{% endcomment %}
+{%- capture timeline_keys -%}
+{%- for company in group_companies -%}
+{%- for batch in company.history -%}
+{%- assign sort_date = batch.application_start | default: batch.publication_date | default: batch.event_date | default: batch.application_deadline | default: "0000-00-00" -%}
+{{ sort_date }}~{{ company.id }}~{{ batch.id }}|
+{%- endfor -%}
+{%- endfor -%}
+{%- endcapture -%}
+{% assign sorted_keys = timeline_keys | split: "|" | sort | reverse %}
+<h3 class="career-timeline-heading">{% if timeline_group == "soe" %}央国企 · 历年招聘时间{% else %}其他企业与科研机构 · 历年招聘时间{% endif %}</h3>
+{% assign seen_companies = "|" %}
+{% assign pending_started = false %}
+<div class="career-application-timeline">
+{% for key in sorted_keys %}
+{% assign parts = key | split: "~" %}
+{% if parts.size == 3 %}
+{% assign company = group_companies | where: "id", parts[1] | first %}
+{% assign batch = company.history | where: "id", parts[2] | first %}
+{% assign company_token = company.id | prepend: "|" | append: "|" %}
+{% assign first_company = false %}
+{% unless seen_companies contains company_token %}
+{% assign first_company = true %}
+{% assign seen_companies = seen_companies | append: company.id | append: "|" %}
+{% endunless %}
+{% if parts[0] == "0000-00-00" and pending_started == false %}
+{% assign pending_started = true %}
+<p class="career-timeline-pending-label">以下批次尚无可确认日期</p>
+{% endif %}
+<article class="career-timeline-entry{% if parts[0] == "0000-00-00" %} career-timeline-entry-pending{% endif %}" id="calendar-{{ batch.id | escape }}">
+<div class="career-timeline-date">
+{% if batch.application_start %}
+<span class="career-timeline-date-kind">网申{% if batch.application_deadline %}起止{% else %}开始{% endif %}</span>
+<time datetime="{{ batch.application_start | escape }}">{{ batch.application_start | escape }}</time>{% if batch.application_deadline %}<span class="career-timeline-date-separator">至</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>{% endif %}
+{% elsif batch.publication_date %}
+<span class="career-timeline-date-kind">公告发布</span><time datetime="{{ batch.publication_date | escape }}">{{ batch.publication_date | escape }}</time>
+{% elsif batch.event_date %}
+<span class="career-timeline-date-kind">宣讲日期</span><time datetime="{{ batch.event_date | escape }}">{{ batch.event_date | escape }}</time>
+{% elsif batch.application_deadline %}
+<span class="career-timeline-date-kind">网申截止</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>
+{% else %}
+<span class="career-timeline-date-kind">日期待核实</span>
+{% endif %}
+</div>
+<div class="career-timeline-card">
+<h4{% if first_company %} id="calendar-{{ company.id | escape }}"{% endif %}>{{ company.name | escape }}</h4>
+<p class="career-timeline-batch">{{ batch.cohort }}届 · {{ batch.batch | escape }}</p>
+{% if batch.application_start or batch.application_deadline %}
+<p class="career-timeline-window"><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
+{% else %}
+<p class="career-jobs-meta">网申开始及截止：待核实</p>
+{% endif %}
+{% if batch.publication_date and batch.application_start %}<p class="career-jobs-meta">公告发布：{{ batch.publication_date | escape }}</p>{% endif %}
+{% if batch.event_date %}<p class="career-jobs-meta">宣讲：{{ batch.event_date | escape }}（非网申日期）</p>{% endif %}
+{% if company.prepare_mmdd.size > 0 and first_company %}
+<p class="career-timeline-prepare"><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>
+{% endif %}
+<details class="career-more career-timeline-evidence"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
+{% if first_company %}
+<p class="career-timeline-monitor"><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
+<p class="career-jobs-meta">{{ company.basis | escape }}</p>
+{% endif %}
+</div>
+</article>
+{% endif %}
+{% else %}
+<p class="career-jobs-meta">暂无已收录招聘时间。</p>
+{% endfor %}
+</div>
+{% endfor %}
+{% assign pending_count = 0 %}
+{% for company in calendar_companies %}
+{% if company.history.size == 0 %}{% assign pending_count = pending_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if pending_count > 0 %}
+<details class="career-source-fold career-timeline-pending">
+<summary>日期待核实的企业（{{ pending_count }} 家）</summary>
+{% for company in calendar_companies %}
+{% if company.history.size == 0 %}
+<article class="career-timeline-unknown" id="calendar-{{ company.id | escape }}">
+<h4>{{ company.name | escape }}</h4>
+{% if company.prepare_mmdd.size > 0 %}<p><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>{% endif %}
+<p class="career-jobs-meta">历年网申开始及截止：待核实</p>
+{% if company.parent_calendar_id %}<p><a href="#calendar-{{ company.parent_calendar_id | escape }}">参考集团历年时间</a>（非本单位报名期）</p>{% endif %}
+<p><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
+<p class="career-jobs-meta">{{ company.basis | escape }}</p>
+</article>
+{% endif %}
+{% endfor %}
+</details>
+{% endif %}
+<details class="career-source-fold"><summary>其余已收录企业的时间待核实</summary>
+{% assign calendar_plan_ids = calendar.companies | map: "plan_ids" | join: "," | split: "," %}
+{% for plan in site.data.career_recruitment_plans.records %}
+{% unless calendar_plan_ids contains plan.id %}
+<p><a href="#plan-{{ plan.id | escape }}">{{ plan.name | escape }}</a> · {{ plan.cycle | escape }}</p>
+{% endunless %}
+{% endfor %}
+</details>
+<p class="career-jobs-meta">下一年度具体报名日以正式新公告为准；历史日期仅用于提前准备，不代表该企业当前有匹配岗位。</p>
+</section>
+
+<section class="career-wb-archive" id="career-workbench-enterprises">
+<h2 class="career-wb-panel-title">意向企业库</h2>
+<p class="career-wb-boundary">{{ site.data.career_target_units.units.size }} 家目标单位 · 央国企研发优先，单位线索不等于在招岗位。</p>
+<details class="career-source-fold career-wb-archive-fold"><summary>央国企研究院与设计院专项</summary>
+<section class="career-employer-section" id="career-institutes">
+<h2>首选 · 央国企研究院与设计院</h2>
+{% assign institute_units = site.data.career_target_units.units | where: "group", "soe" | sort: "watch_rank" %}
+<p class="career-jobs-meta">以具体岗位为推荐对象；单位档案仅供后台监测。先核实目标城市博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
+{% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
+{% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
+<h3>重点联系 · 有具体研究任务依据</h3>
+<p class="career-jobs-meta">仅列有明确科研课题或技术任务依据的首选单位线索；目前尚无目标城市已核实直接需要烯烃环氧化、DFT或AI热催化设计的央国企岗位。下列课题仍须确认实际任务和资格。</p>
+{% assign institute_roles = institute_roles | concat: enterprise_postdocs | sort: "priority" | reverse %}
+{% assign priority_institutes = institute_roles | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
+{% for role in priority_institutes %}
+<article class="career-job-card career-readable-role" id="priority-{{ role.id | escape }}">
+<h4 class="career-role-unit">{{ role.unit | escape }}</h4>
+<p class="career-role-position">{{ role.position | escape }}</p>
+<p class="career-role-verdict"><strong>{{ role.review_class | escape }}</strong></p>
+<p>{{ role.fit_summary | escape }}</p>
+<p><strong>薪酬：</strong>{{ role.salary | escape }}</p>
+<p><a href="#position-{{ role.id | escape }}">查看岗位详情、资格与申请路径 →</a></p>
+</article>
+{% else %}
+<p>暂无达到高匹配推荐门槛的具体岗位；不以普通工艺设计岗或未核实课题填充。</p>
+{% endfor %}
+<details class="career-source-fold">
+<summary>待核实科研线索、备选及低匹配岗位（不推荐）</summary>
+{% for role in institute_roles %}
+{% unless role.review_track == "investigate" and role.professional_fit_verified == true %}
+<article class="career-job-card">
+<h4><a href="#position-{{ role.id | escape }}">{{ role.unit | escape }} · {{ role.position | escape }}</a></h4>
+<p><strong>{{ role.review_class | default: "待逐岗深度核实" | escape }}</strong> · {{ role.fit_summary | escape }}</p>
+<p>{{ role.demand | escape }}</p>
+<p>资格：{{ role.degree | escape }}；{{ role.location | escape }}</p>
+<p>薪资：{{ role.salary | escape }} · {{ role.status | escape }}</p>
+<p><a href="{{ role.source_url | escape }}">原始招聘资料（非已核验在招）</a></p>
+</article>
+{% endunless %}
+{% endfor %}
+</details>
+<details class="career-source-fold">
+<summary>相关央国企 · 潜在正式就业目标（非在招证明）</summary>
+<p>以下单位有相关技术业务或可迁移方向，供定向关注正式就业机会；不能把企业业务或渠道当作具体在招岗位。</p>
+{% for unit in institute_units %}
+<article class="career-job-card" id="institute-{{ unit.id | escape }}">
+<h4><strong class="career-unit-name">{{ unit.name | escape }}</strong></h4>
+<p class="career-job-meta">{{ unit.institute_type | escape }} · {{ unit.ownership | escape }}</p>
+<p><strong>地点：</strong>{{ unit.location | escape }}</p>
+<p><strong>跟踪岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
+<p><strong>个人适配：</strong>{{ unit.fit | escape }}</p>
+<details class="career-more">
+<summary>证据与关注渠道</summary>
+<p>{{ unit.evidence_note | escape }}</p>
+<p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</details>
+</article>
+{% endfor %}
+</details>
+</section>
+
+
+</details>
+
+<details class="career-source-fold career-wb-archive-fold"><summary>企业分类、招聘渠道与当前公告</summary>
+{% for employer_group in site.data.career_job_sources.employer_groups %}
+<section class="career-employer-section" data-career-section>
+<h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
+{% assign groups = "campus,other" | split: "," %}
+{% for group in groups %}
+<div class="career-active-group" hidden>
+{% case group %}
+{% when "campus" %}
+<h3>优先关注 · 在招校园招聘</h3>
+{% when "other" %}
+<h3>其他在招岗位 · 研发及实习</h3>
+{% endcase %}
+{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true | where: "employer_group", employer_group.id | where: "display_group", group | sort: "research_priority" | reverse %}
+{% for job in jobs %}
+<article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
+  <h4>{{ job.matched_position | default: job.title | escape }}</h4>
+  <p class="career-job-meta"><strong class="career-live-label">专业方向已核验 · 公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
+  <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
+  <p><strong>公告原文线索：</strong>{{ job.fit_evidence_quote | escape }}</p>
+  <p><strong>个人科研竞争优势：</strong>{{ job.personal_advantage | escape }}</p>
+  <p class="career-jobs-meta">已核实科研方向与实际地点；个人资格、待遇及最终投递决定仍须复核。</p>
+  <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
+  <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
+  <details class="career-more">
+  <summary>核验详情</summary>
+  <p>发布来源：{{ job.publisher | escape }}（{{ job.publisher_domain | escape }}）</p>
+  {% if job.stock_code != "" and job.stock_code %}<p>{{ job.exchange | escape }} {{ job.stock_code | escape }}；实际招聘主体以公告为准。</p>{% endif %}
+  <p>发布日期：{{ job.publication_date | default: "待核实" | escape }} · 报名期：{{ job.application_start | escape }} 至 {{ job.application_deadline | escape }}</p>
+  <p>最近核验：{{ job.verified_at | escape }}；{{ job.timing_note | escape }}</p>
+  </details>
+</article>
+{% endfor %}
+</div>
+{% endfor %}
+<p class="career-no-active">当前暂无已核验在招公告。</p>
+
+<details class="career-source-fold"><summary>历史岗位与待核实线索（不代表推荐）</summary>
+{% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", employer_group.id | sort: "priority" | reverse %}
+{% for role in position_rows %}
+{% include career-role-readable.html role=role feed=feed %}
+{% else %}
+<p class="career-jobs-meta">尚未取得能同时说明具体岗位、目标城市地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
+{% endfor %}
+
+</details>
+<details class="career-source-fold"><summary>企业观察名单与招聘计划（不代表专业匹配）</summary>
+{% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
+{% if targets.size > 0 %}
+<h3>后台观察单位（不推荐）</h3>
+{% for target in targets %}
+<p><strong class="career-unit-name">{{ target.name | escape }}</strong> · {{ target.watch_roles | join: "、" | escape }}<br><small>{{ target.location | escape }}</small></p>
+{% endfor %}
+{% endif %}
+<h3>招聘计划与校招时间跟踪</h3>
+{% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
+{% assign priority_groups = "primary,adjacent" | split: "," %}
+{% for priority_group in priority_groups %}
+{% if priority_group == "primary" %}
+{% assign selected_plans = plans | where_exp: "p", "p.research_priority > 1" | sort: "research_priority" | reverse %}
+{% else %}
+{% assign selected_plans = plans | where: "research_priority", 1 %}
+{% if selected_plans.size > 0 %}
+<details class="career-source-fold">
+<summary>拓展观察：其他化工与材料方向（{{ selected_plans.size }} 条）</summary>
+{% endif %}
+{% endif %}
+{% for plan in selected_plans %}
+{% assign check = feed.plan_channel_checks[plan.id] %}
+<article class="career-job-card career-plan" id="plan-{{ plan.id | escape }}">
+  <h4><strong class="career-unit-name">{{ plan.name | escape }}</strong> <small>· {{ plan.kind | escape }}</small></h4>
+  <p class="career-plan-status">{{ plan.status | escape }}</p>
+  <p>{{ plan.scope | escape }}</p>
+  <p class="career-plan-roles">{{ plan.roles | escape }}</p>
+  <p class="career-jobs-meta">时间：{{ plan.cycle | escape }}</p>
+  <details class="career-more">
+    <summary>匹配分析与招聘渠道</summary>
+    <p><strong>匹配分析：</strong>{{ plan.fit | escape }}</p>
+    <p><strong>后续关注：</strong>{{ plan.next_action | escape }}</p>
+    <p class="career-job-note">计划依据：{{ plan.source_label | escape }} · 资料核查：{{ site.data.career_recruitment_plans.reviewed_on | escape }}</p>
+    <p class="career-job-note">每日渠道检查：{% case check.state %}{% when "SOURCE_VISIBLE" %}可读取（不代表在招）{% when "MANUAL_REVIEW_REQUIRED" %}需人工核查{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待检查{% endcase %}{% if check.checked_at %} · {{ check.checked_at | escape }}{% endif %}{% if check.changed %} · 内容有变化，待复核{% endif %}</p>
+    <p><a href="{{ plan.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非投递链接） ↗</a></p>
+  </details>
+</article>
+{% else %}
+{% if priority_group == "primary" %}<p>暂无已收录的核心方向招聘计划。</p>{% endif %}
+{% endfor %}
+{% if priority_group == "adjacent" and selected_plans.size > 0 %}</details>{% endif %}
+{% endfor %}
+<details class="career-source-fold">
+<summary>官方微信公众号与补充招聘渠道</summary>
+{% assign channels = site.data.career_recruitment_plans.public_source_channels | where: "group", employer_group.id %}
+{% for channel in channels %}
+{% assign channel_check = feed.public_source_checks[channel.id] %}
+<p><strong class="career-unit-name">{{ channel.account | escape }}</strong> · 微信搜索名称关注。{% if channel.discover_wechat %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网招聘动态（公众号文章索引） ↗</a>{% elsif channel.id == "wechat-basf" %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网微信账号目录 ↗</a>{% endif %}<br>
+<small>{{ channel.kind | escape }} · {% case channel_check.state %}{% when "SOURCE_VISIBLE" %}来源可读取{% when "MANUAL_REVIEW_REQUIRED" %}需人工核实{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if channel_check.article_count %} · 官网发现 {{ channel_check.article_count }} 篇招聘公众号文章（不代表在招）{% endif %}{% if channel_check.new_article_count and channel_check.new_article_count > 0 %} · 新发现 {{ channel_check.new_article_count }} 篇，待核验{% endif %}</small></p>
+{% else %}
+<p>暂无已核实身份的公众号渠道。</p>
+{% endfor %}
+<p class="career-jobs-note">每日检索公开可索引的公众号招聘信息，并检查对应官网或高校来源。公众号历史文章不作为在招投递链接；未公开索引或仅微信内可读的内容仍需人工核验。</p>
+{% if employer_group.companies %}
+<details>
+  <summary>查看首批监测企业及身份依据（不是在招岗位链接）</summary>
+  <ul>
+  {% for company in employer_group.companies %}
+  <li><strong class="career-unit-name">{{ company.name | escape }}</strong>{% if company.stock_code %}（{{ company.exchange | escape }} {{ company.stock_code | escape }}）{% endif %} · <a href="{{ company.evidence | escape }}" target="_blank" rel="noopener noreferrer">身份依据</a> · <a href="{{ company.careers | escape }}" target="_blank" rel="noopener noreferrer">企业官网入口</a></li>
+  {% endfor %}
+  </ul>
+</details>
+{% endif %}
+</details>
+</details>
+</section>
+{% endfor %}
+
+
+</details>
+
+<details class="career-source-fold">
+<summary>全部目标单位、产业依据与关注渠道</summary>
+<p class="career-job-note">观察名单，不代表当前招聘空缺；集团技术与实际岗位地点须分别核实。</p>
+{% assign units = site.data.career_target_units.units | sort: "research_priority" | reverse %}
+{% for unit in units %}
+<article class="career-job-card">
+  <div class="career-job-meta"><span>{{ unit.ownership | escape }}</span><span>{{ unit.status | escape }}</span></div>
+  <h3><strong class="career-unit-name">{{ unit.name | escape }}</strong></h3>
+  <p><strong>工作地点：</strong>{{ unit.location | escape }}</p>
+  <p><strong>重点研究方向：</strong>{% for tag in unit.focus %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
+  <p><strong>建议关注岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
+  <p><strong>个人方向匹配：</strong>{{ unit.fit | escape }}</p>
+  <p class="career-job-note">{{ unit.evidence_note | escape }}</p>
+  <p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+</article>
+{% endfor %}
+</details>
+
+</section>
+
+<section class="career-wb-archive" id="career-workbench-archive">
+<h2 class="career-wb-panel-title">调研与证据档案</h2>
+<section class="career-employer-section" id="career-weekly-review">
+<h2>每周深度调研 · 网站更新记录</h2>
+<details class="career-source-fold"><summary>展开调研记录</summary>
+{% assign weekly = site.data.career_recruitment_plans.weekly_review %}
+{% if weekly and weekly.reviewed_on %}
+<p class="career-jobs-meta">实际完成日期：{{ weekly.reviewed_on | escape }}</p>
+<p>{{ weekly.summary | escape }}</p>
+<p><strong>新增机会：</strong>{{ weekly.new_leads | escape }}</p>
+<p><strong>复评与调整：</strong>{{ weekly.reclassified | escape }}</p>
+<p><strong>仍待核实：</strong>{{ weekly.unresolved | escape }}</p>
+{% else %}
+<p>尚未完成按本版最高标准执行的首次周度深度调研；已有岗位与原始资料继续保留，不虚构调研日期或成果。</p>
+{% endif %}
+<p class="career-jobs-meta">每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。</p>
+</details>
+</section>
+
+
+<details class="career-source-fold career-wb-archive-fold"><summary>岗位决策依据、校友去向与高价值岗位完整档案</summary>
 <section class="career-employer-section" id="career-alumni-destinations">
 <h2>校友就业去向反向拓展 · 化学化工学院</h2>
 <p>依据学院公开的2021年就业工作总结建立企业目标线索。人数为集团/企业层级统计，不代表具体子公司、研究院或岗位；用于发现值得跟踪的雇主，不代表当前存在可投空缺。</p>
@@ -202,196 +557,10 @@ nav_order: 4.5
 </details>
 </section>
 
-<section class="career-employer-section" id="career-application-calendar">
-<h2>年度招聘投递日历</h2>
-<p class="career-jobs-meta">央国企正式就业优先 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
-{% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
-{% assign calendar_soe = calendar.companies | where: "group", "soe" %}
-{% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
-{% assign calendar_companies = calendar_soe | concat: calendar_other %}
-{% assign timeline_groups = "soe,other" | split: "," %}
-{% for timeline_group in timeline_groups %}
-{% if timeline_group == "soe" %}
-{% assign group_companies = calendar_soe %}
-{% else %}
-{% assign group_companies = calendar_other %}
-{% endif %}
-{% comment %}Sort by actual known start, publication, event or deadline; unknown dates are not invented. IDs are stable source keys.{% endcomment %}
-{%- capture timeline_keys -%}
-{%- for company in group_companies -%}
-{%- for batch in company.history -%}
-{%- assign sort_date = batch.application_start | default: batch.publication_date | default: batch.event_date | default: batch.application_deadline | default: "0000-00-00" -%}
-{{ sort_date }}~{{ company.id }}~{{ batch.id }}|
-{%- endfor -%}
-{%- endfor -%}
-{%- endcapture -%}
-{% assign sorted_keys = timeline_keys | split: "|" | sort | reverse %}
-<h3 class="career-timeline-heading">{% if timeline_group == "soe" %}央国企 · 历年招聘时间{% else %}其他企业与科研机构 · 历年招聘时间{% endif %}</h3>
-{% assign seen_companies = "|" %}
-{% assign pending_started = false %}
-<div class="career-application-timeline">
-{% for key in sorted_keys %}
-{% assign parts = key | split: "~" %}
-{% if parts.size == 3 %}
-{% assign company = group_companies | where: "id", parts[1] | first %}
-{% assign batch = company.history | where: "id", parts[2] | first %}
-{% assign company_token = company.id | prepend: "|" | append: "|" %}
-{% assign first_company = false %}
-{% unless seen_companies contains company_token %}
-{% assign first_company = true %}
-{% assign seen_companies = seen_companies | append: company.id | append: "|" %}
-{% endunless %}
-{% if parts[0] == "0000-00-00" and pending_started == false %}
-{% assign pending_started = true %}
-<p class="career-timeline-pending-label">以下批次尚无可确认日期</p>
-{% endif %}
-<article class="career-timeline-entry{% if parts[0] == "0000-00-00" %} career-timeline-entry-pending{% endif %}" id="calendar-{{ batch.id | escape }}">
-<div class="career-timeline-date">
-{% if batch.application_start %}
-<span class="career-timeline-date-kind">网申{% if batch.application_deadline %}起止{% else %}开始{% endif %}</span>
-<time datetime="{{ batch.application_start | escape }}">{{ batch.application_start | escape }}</time>{% if batch.application_deadline %}<span class="career-timeline-date-separator">至</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>{% endif %}
-{% elsif batch.publication_date %}
-<span class="career-timeline-date-kind">公告发布</span><time datetime="{{ batch.publication_date | escape }}">{{ batch.publication_date | escape }}</time>
-{% elsif batch.event_date %}
-<span class="career-timeline-date-kind">宣讲日期</span><time datetime="{{ batch.event_date | escape }}">{{ batch.event_date | escape }}</time>
-{% elsif batch.application_deadline %}
-<span class="career-timeline-date-kind">网申截止</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>
-{% else %}
-<span class="career-timeline-date-kind">日期待核实</span>
-{% endif %}
-</div>
-<div class="career-timeline-card">
-<h4{% if first_company %} id="calendar-{{ company.id | escape }}"{% endif %}>{{ company.name | escape }}</h4>
-<p class="career-timeline-batch">{{ batch.cohort }}届 · {{ batch.batch | escape }}</p>
-{% if batch.application_start or batch.application_deadline %}
-<p class="career-timeline-window"><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
-{% else %}
-<p class="career-jobs-meta">网申开始及截止：待核实</p>
-{% endif %}
-{% if batch.publication_date and batch.application_start %}<p class="career-jobs-meta">公告发布：{{ batch.publication_date | escape }}</p>{% endif %}
-{% if batch.event_date %}<p class="career-jobs-meta">宣讲：{{ batch.event_date | escape }}（非网申日期）</p>{% endif %}
-{% if company.prepare_mmdd.size > 0 and first_company %}
-<p class="career-timeline-prepare"><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>
-{% endif %}
-<details class="career-more career-timeline-evidence"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
-{% if first_company %}
-<p class="career-timeline-monitor"><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
-<p class="career-jobs-meta">{{ company.basis | escape }}</p>
-{% endif %}
-</div>
-</article>
-{% endif %}
-{% else %}
-<p class="career-jobs-meta">暂无已收录招聘时间。</p>
-{% endfor %}
-</div>
-{% endfor %}
-{% assign pending_count = 0 %}
-{% for company in calendar_companies %}
-{% if company.history.size == 0 %}{% assign pending_count = pending_count | plus: 1 %}{% endif %}
-{% endfor %}
-{% if pending_count > 0 %}
-<details class="career-source-fold career-timeline-pending">
-<summary>日期待核实的企业（{{ pending_count }} 家）</summary>
-{% for company in calendar_companies %}
-{% if company.history.size == 0 %}
-<article class="career-timeline-unknown" id="calendar-{{ company.id | escape }}">
-<h4>{{ company.name | escape }}</h4>
-{% if company.prepare_mmdd.size > 0 %}<p><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>{% endif %}
-<p class="career-jobs-meta">历年网申开始及截止：待核实</p>
-{% if company.parent_calendar_id %}<p><a href="#calendar-{{ company.parent_calendar_id | escape }}">参考集团历年时间</a>（非本单位报名期）</p>{% endif %}
-<p><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
-<p class="career-jobs-meta">{{ company.basis | escape }}</p>
-</article>
-{% endif %}
-{% endfor %}
-</details>
-{% endif %}
-<details class="career-source-fold"><summary>其余已收录企业的时间待核实</summary>
-{% assign calendar_plan_ids = calendar.companies | map: "plan_ids" | join: "," | split: "," %}
-{% for plan in site.data.career_recruitment_plans.records %}
-{% unless calendar_plan_ids contains plan.id %}
-<p><a href="#plan-{{ plan.id | escape }}">{{ plan.name | escape }}</a> · {{ plan.cycle | escape }}</p>
-{% endunless %}
-{% endfor %}
-</details>
-<p class="career-jobs-meta">下一年度具体报名日以正式新公告为准；历史日期仅用于提前准备，不代表该企业当前有匹配岗位。</p>
-</section>
 
-<section class="career-employer-section" id="career-weekly-review">
-<h2>每周深度调研 · 网站更新记录</h2>
-<details class="career-source-fold"><summary>展开调研记录</summary>
-{% assign weekly = site.data.career_recruitment_plans.weekly_review %}
-{% if weekly and weekly.reviewed_on %}
-<p class="career-jobs-meta">实际完成日期：{{ weekly.reviewed_on | escape }}</p>
-<p>{{ weekly.summary | escape }}</p>
-<p><strong>新增机会：</strong>{{ weekly.new_leads | escape }}</p>
-<p><strong>复评与调整：</strong>{{ weekly.reclassified | escape }}</p>
-<p><strong>仍待核实：</strong>{{ weekly.unresolved | escape }}</p>
-{% else %}
-<p>尚未完成按本版最高标准执行的首次周度深度调研；已有岗位与原始资料继续保留，不虚构调研日期或成果。</p>
-{% endif %}
-<p class="career-jobs-meta">每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。</p>
 </details>
-</section>
 
-<section class="career-employer-section" id="career-institutes">
-<h2>首选 · 央国企研究院与设计院</h2>
-{% assign institute_units = site.data.career_target_units.units | where: "group", "soe" | sort: "watch_rank" %}
-<p class="career-jobs-meta">以具体岗位为推荐对象；单位档案仅供后台监测。先核实目标城市博士研发职责、热催化方向、院校资格、待遇福利及长期地点；工程设计须另查现场工作比例。以下单位及招聘线索均不等同当前在招。</p>
-{% assign institute_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" | sort: "priority" | reverse %}
-{% assign enterprise_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "id", "lpec-postdoc-kinetics" %}
-<h3>重点联系 · 有具体研究任务依据</h3>
-<p class="career-jobs-meta">仅列有明确科研课题或技术任务依据的首选单位线索；目前尚无目标城市已核实直接需要烯烃环氧化、DFT或AI热催化设计的央国企岗位。下列课题仍须确认实际任务和资格。</p>
-{% assign institute_roles = institute_roles | concat: enterprise_postdocs | sort: "priority" | reverse %}
-{% assign priority_institutes = institute_roles | where: "review_track", "investigate" | where: "professional_fit_verified", true %}
-{% for role in priority_institutes %}
-<article class="career-job-card career-readable-role" id="priority-{{ role.id | escape }}">
-<h4 class="career-role-unit">{{ role.unit | escape }}</h4>
-<p class="career-role-position">{{ role.position | escape }}</p>
-<p class="career-role-verdict"><strong>{{ role.review_class | escape }}</strong></p>
-<p>{{ role.fit_summary | escape }}</p>
-<p><strong>薪酬：</strong>{{ role.salary | escape }}</p>
-<p><a href="#position-{{ role.id | escape }}">查看岗位详情、资格与申请路径 →</a></p>
-</article>
-{% else %}
-<p>暂无达到高匹配推荐门槛的具体岗位；不以普通工艺设计岗或未核实课题填充。</p>
-{% endfor %}
-<details class="career-source-fold">
-<summary>待核实科研线索、备选及低匹配岗位（不推荐）</summary>
-{% for role in institute_roles %}
-{% unless role.review_track == "investigate" and role.professional_fit_verified == true %}
-<article class="career-job-card">
-<h4><a href="#position-{{ role.id | escape }}">{{ role.unit | escape }} · {{ role.position | escape }}</a></h4>
-<p><strong>{{ role.review_class | default: "待逐岗深度核实" | escape }}</strong> · {{ role.fit_summary | escape }}</p>
-<p>{{ role.demand | escape }}</p>
-<p>资格：{{ role.degree | escape }}；{{ role.location | escape }}</p>
-<p>薪资：{{ role.salary | escape }} · {{ role.status | escape }}</p>
-<p><a href="{{ role.source_url | escape }}">原始招聘资料（非已核验在招）</a></p>
-</article>
-{% endunless %}
-{% endfor %}
-</details>
-<details class="career-source-fold">
-<summary>相关央国企 · 潜在正式就业目标（非在招证明）</summary>
-<p>以下单位有相关技术业务或可迁移方向，供定向关注正式就业机会；不能把企业业务或渠道当作具体在招岗位。</p>
-{% for unit in institute_units %}
-<article class="career-job-card" id="institute-{{ unit.id | escape }}">
-<h4><strong class="career-unit-name">{{ unit.name | escape }}</strong></h4>
-<p class="career-job-meta">{{ unit.institute_type | escape }} · {{ unit.ownership | escape }}</p>
-<p><strong>地点：</strong>{{ unit.location | escape }}</p>
-<p><strong>跟踪岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
-<p><strong>个人适配：</strong>{{ unit.fit | escape }}</p>
-<details class="career-more">
-<summary>证据与关注渠道</summary>
-<p>{{ unit.evidence_note | escape }}</p>
-<p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-</details>
-</article>
-{% endfor %}
-</details>
-</section>
-
+<details class="career-source-fold career-wb-archive-fold"><summary>专业匹配优先与 AI for Catalysis 专项</summary>
 <section class="career-employer-section" id="career-match">
 <h2>专业匹配优先看</h2>
 <p><strong>核心机会：</strong>工业热催化剂计算设计、热催化反应动力学、AI 辅助催化剂筛选。具体岗位需能发挥上述科研能力，而不只是符合化工专业。下列排序是已收录招聘线索的研究相关性排序，不是录用概率或正式投递推荐。</p>
@@ -462,120 +631,10 @@ nav_order: 4.5
 <p class="career-jobs-meta">关注关键词：AI for Science、AI for Catalysis、催化剂高通量筛选、构效关系与性能预测、符号回归、主动学习、机器学习势、DFT 与微观动力学数据融合。岗位所需的新技能须独立核实，不将学习目标当作已掌握能力。</p>
 </section>
 
-{% for employer_group in site.data.career_job_sources.employer_groups %}
-<section class="career-employer-section" data-career-section>
-<h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
-{% assign groups = "campus,other" | split: "," %}
-{% for group in groups %}
-<div class="career-active-group" hidden>
-{% case group %}
-{% when "campus" %}
-<h3>优先关注 · 在招校园招聘</h3>
-{% when "other" %}
-<h3>其他在招岗位 · 研发及实习</h3>
-{% endcase %}
-{% assign jobs = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true | where: "employer_group", employer_group.id | where: "display_group", group | sort: "research_priority" | reverse %}
-{% for job in jobs %}
-<article class="career-job-card" id="job-{{ job.id | escape }}" hidden data-active-deadline="{{ job.application_deadline | escape }}" data-active-start="{{ job.application_start | escape }}" data-verified-at="{{ job.verified_at | escape }}">
-  <h4>{{ job.matched_position | default: job.title | escape }}</h4>
-  <p class="career-job-meta"><strong class="career-live-label">专业方向已核验 · 公告报名期内</strong> · {{ job.recruitment_type | escape }}{% case job.research_priority %}{% when 4 %} · 环氧化关键词{% when 3 %} · 氧化催化关键词{% when 2 %} · 催化研发关键词{% else %} · 拓展方向{% endcase %}</p>
-  <p><strong class="career-unit-name">{{ job.employer_name | default: job.publisher | escape }}</strong> · {{ job.industry_tags | join: "、" | escape }}</p>
-  <p><strong>公告原文线索：</strong>{{ job.fit_evidence_quote | escape }}</p>
-  <p><strong>个人科研竞争优势：</strong>{{ job.personal_advantage | escape }}</p>
-  <p class="career-jobs-meta">已核实科研方向与实际地点；个人资格、待遇及最终投递决定仍须复核。</p>
-  <p>{{ job.location | escape }} · 截止 {{ job.application_deadline | escape }}</p>
-  <p><a href="{{ job.official_notice_url | escape }}" target="_blank" rel="noopener noreferrer">在招官方公告 ↗</a></p>
-  <details class="career-more">
-  <summary>核验详情</summary>
-  <p>发布来源：{{ job.publisher | escape }}（{{ job.publisher_domain | escape }}）</p>
-  {% if job.stock_code != "" and job.stock_code %}<p>{{ job.exchange | escape }} {{ job.stock_code | escape }}；实际招聘主体以公告为准。</p>{% endif %}
-  <p>发布日期：{{ job.publication_date | default: "待核实" | escape }} · 报名期：{{ job.application_start | escape }} 至 {{ job.application_deadline | escape }}</p>
-  <p>最近核验：{{ job.verified_at | escape }}；{{ job.timing_note | escape }}</p>
-  </details>
-</article>
-{% endfor %}
-</div>
-{% endfor %}
-<p class="career-no-active">当前暂无已核验在招公告。</p>
-
-<details class="career-source-fold"><summary>历史岗位与待核实线索（不代表推荐）</summary>
-{% assign position_rows = site.data.career_recruitment_plans.position_evidence | where: "group", employer_group.id | sort: "priority" | reverse %}
-{% for role in position_rows %}
-{% include career-role-readable.html role=role feed=feed %}
-{% else %}
-<p class="career-jobs-meta">尚未取得能同时说明具体岗位、目标城市地点与专业要求的匹配招聘证据；以下观察名单不等于岗位需求。</p>
-{% endfor %}
 
 </details>
-<details class="career-source-fold"><summary>企业观察名单与招聘计划（不代表专业匹配）</summary>
-{% assign targets = site.data.career_target_units.units | where: "group", employer_group.id | where_exp: "u", "u.research_priority > 1" | sort: "research_priority" | reverse %}
-{% if targets.size > 0 %}
-<h3>后台观察单位（不推荐）</h3>
-{% for target in targets %}
-<p><strong class="career-unit-name">{{ target.name | escape }}</strong> · {{ target.watch_roles | join: "、" | escape }}<br><small>{{ target.location | escape }}</small></p>
-{% endfor %}
-{% endif %}
-<h3>招聘计划与校招时间跟踪</h3>
-{% assign plans = site.data.career_recruitment_plans.records | where: "group", employer_group.id %}
-{% assign priority_groups = "primary,adjacent" | split: "," %}
-{% for priority_group in priority_groups %}
-{% if priority_group == "primary" %}
-{% assign selected_plans = plans | where_exp: "p", "p.research_priority > 1" | sort: "research_priority" | reverse %}
-{% else %}
-{% assign selected_plans = plans | where: "research_priority", 1 %}
-{% if selected_plans.size > 0 %}
-<details class="career-source-fold">
-<summary>拓展观察：其他化工与材料方向（{{ selected_plans.size }} 条）</summary>
-{% endif %}
-{% endif %}
-{% for plan in selected_plans %}
-{% assign check = feed.plan_channel_checks[plan.id] %}
-<article class="career-job-card career-plan" id="plan-{{ plan.id | escape }}">
-  <h4><strong class="career-unit-name">{{ plan.name | escape }}</strong> <small>· {{ plan.kind | escape }}</small></h4>
-  <p class="career-plan-status">{{ plan.status | escape }}</p>
-  <p>{{ plan.scope | escape }}</p>
-  <p class="career-plan-roles">{{ plan.roles | escape }}</p>
-  <p class="career-jobs-meta">时间：{{ plan.cycle | escape }}</p>
-  <details class="career-more">
-    <summary>匹配分析与招聘渠道</summary>
-    <p><strong>匹配分析：</strong>{{ plan.fit | escape }}</p>
-    <p><strong>后续关注：</strong>{{ plan.next_action | escape }}</p>
-    <p class="career-job-note">计划依据：{{ plan.source_label | escape }} · 资料核查：{{ site.data.career_recruitment_plans.reviewed_on | escape }}</p>
-    <p class="career-job-note">每日渠道检查：{% case check.state %}{% when "SOURCE_VISIBLE" %}可读取（不代表在招）{% when "MANUAL_REVIEW_REQUIRED" %}需人工核查{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待检查{% endcase %}{% if check.checked_at %} · {{ check.checked_at | escape }}{% endif %}{% if check.changed %} · 内容有变化，待复核{% endif %}</p>
-    <p><a href="{{ plan.monitor_url | escape }}" target="_blank" rel="noopener noreferrer">招聘监测渠道（非投递链接） ↗</a></p>
-  </details>
-</article>
-{% else %}
-{% if priority_group == "primary" %}<p>暂无已收录的核心方向招聘计划。</p>{% endif %}
-{% endfor %}
-{% if priority_group == "adjacent" and selected_plans.size > 0 %}</details>{% endif %}
-{% endfor %}
-<details class="career-source-fold">
-<summary>官方微信公众号与补充招聘渠道</summary>
-{% assign channels = site.data.career_recruitment_plans.public_source_channels | where: "group", employer_group.id %}
-{% for channel in channels %}
-{% assign channel_check = feed.public_source_checks[channel.id] %}
-<p><strong class="career-unit-name">{{ channel.account | escape }}</strong> · 微信搜索名称关注。{% if channel.discover_wechat %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网招聘动态（公众号文章索引） ↗</a>{% elsif channel.id == "wechat-basf" %} <a href="{{ channel.url | escape }}" target="_blank" rel="noopener noreferrer">官网微信账号目录 ↗</a>{% endif %}<br>
-<small>{{ channel.kind | escape }} · {% case channel_check.state %}{% when "SOURCE_VISIBLE" %}来源可读取{% when "MANUAL_REVIEW_REQUIRED" %}需人工核实{% when "SOURCE_UNREADABLE" %}自动读取受限{% else %}待首次检查{% endcase %}{% if channel_check.article_count %} · 官网发现 {{ channel_check.article_count }} 篇招聘公众号文章（不代表在招）{% endif %}{% if channel_check.new_article_count and channel_check.new_article_count > 0 %} · 新发现 {{ channel_check.new_article_count }} 篇，待核验{% endif %}</small></p>
-{% else %}
-<p>暂无已核实身份的公众号渠道。</p>
-{% endfor %}
-<p class="career-jobs-note">每日检索公开可索引的公众号招聘信息，并检查对应官网或高校来源。公众号历史文章不作为在招投递链接；未公开索引或仅微信内可读的内容仍需人工核验。</p>
-{% if employer_group.companies %}
-<details>
-  <summary>查看首批监测企业及身份依据（不是在招岗位链接）</summary>
-  <ul>
-  {% for company in employer_group.companies %}
-  <li><strong class="career-unit-name">{{ company.name | escape }}</strong>{% if company.stock_code %}（{{ company.exchange | escape }} {{ company.stock_code | escape }}）{% endif %} · <a href="{{ company.evidence | escape }}" target="_blank" rel="noopener noreferrer">身份依据</a> · <a href="{{ company.careers | escape }}" target="_blank" rel="noopener noreferrer">企业官网入口</a></li>
-  {% endfor %}
-  </ul>
-</details>
-{% endif %}
-</details>
-</details>
-</section>
-{% endfor %}
 
+<details class="career-source-fold career-wb-archive-fold"><summary>博士后备选与兼职线索</summary>
 <section class="career-employer-section" data-career-section>
 <h2 id="career-postdoc">每日博士后招聘</h2>
 <p class="career-jobs-meta">广州、深圳及周边 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
@@ -647,23 +706,9 @@ nav_order: 4.5
 <p class="career-jobs-note">兼职前核实学校及课题组规定、软件商业授权、数据保密、项目验收和报酬结算。遵守科研诚信，不承接代写、伪造数据或未经授权使用课题组资源的任务。</p>
 </section>
 
-<details class="career-source-fold">
-<summary>全部目标单位、产业依据与关注渠道</summary>
-<p class="career-job-note">观察名单，不代表当前招聘空缺；集团技术与实际岗位地点须分别核实。</p>
-{% assign units = site.data.career_target_units.units | sort: "research_priority" | reverse %}
-{% for unit in units %}
-<article class="career-job-card">
-  <div class="career-job-meta"><span>{{ unit.ownership | escape }}</span><span>{{ unit.status | escape }}</span></div>
-  <h3><strong class="career-unit-name">{{ unit.name | escape }}</strong></h3>
-  <p><strong>工作地点：</strong>{{ unit.location | escape }}</p>
-  <p><strong>重点研究方向：</strong>{% for tag in unit.focus %}<span class="career-job-tag">{{ tag | escape }}</span>{% endfor %}</p>
-  <p><strong>建议关注岗位：</strong>{{ unit.watch_roles | join: "、" | escape }}</p>
-  <p><strong>个人方向匹配：</strong>{{ unit.fit | escape }}</p>
-  <p class="career-job-note">{{ unit.evidence_note | escape }}</p>
-  <p>{% for source in unit.sources %}<a href="{{ source.url | escape }}" target="_blank" rel="noopener noreferrer">{{ source.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-</article>
-{% endfor %}
+
 </details>
+
 <details class="career-source-fold">
 <summary>筛选规则、官方招聘入口与背调档案</summary>
 <p>依据本站 <a href="/">个人简介</a>、<a href="/projects/">科研项目</a>及<a href="/publications/">论文成果</a>。广州、深圳优先，佛山、东莞、惠州、中山、珠海补充；催化化工、计算催化、AI 辅助化工研发，应届博士校招优先。365天检索窗口不等于招聘有效期。只展示官方公告明确报名期内且24小时内核验的链接；计划另列，不推断未公布的日期或人数。岗位资格与实际地点以原公告为准；跨类别企业仅归入一个主栏目。公众号仅监测公开可访问来源。</p>
@@ -671,34 +716,8 @@ nav_order: 4.5
 <p>常设招聘入口（非在招链接）：<a href="https://job.sinopec.com/">中国石化</a> · <a href="https://zhaopin.cnpc.com.cn/">中国石油校招</a> · <a href="https://www.sinochem.com/">中国中化</a> · <a href="https://www.cnooc.com.cn/">中国海油</a> · <a href="https://gdgd.sinopec.com/gdgd/index.shtml">中石化广东高端材料研究院</a> · <a href="https://www.gic.cas.cn/zpxx/zpxx/">广州化学</a> · <a href="https://www.sasac.gov.cn/">国资委</a> · <a href="https://www.iguopin.com/">国聘网</a></p>
 <p>企业深度背调：现有央国企档案存放于 <code>career/央企调研/</code>。</p>
 </details>
+</section>
+</div>
 </div>
 
-<script>
-(function () {
-  function refreshActiveNotices() {
-    const now = Date.now();
-    const chinaDate = new Date(now + 8 * 3600000).toISOString().slice(0, 10);
-    let total = 0;
-    document.querySelectorAll("[data-career-section]").forEach(function (section) {
-      let sectionCount = 0;
-      section.querySelectorAll(".career-active-group").forEach(function (group) {
-        let count = 0;
-        group.querySelectorAll("[data-active-deadline]").forEach(function (card) {
-          const checked = Date.parse(card.dataset.verifiedAt);
-          const fresh = Number.isFinite(checked) && now >= checked && now - checked < 24 * 3600000;
-          const valid = fresh && card.dataset.activeStart < chinaDate && chinaDate < card.dataset.activeDeadline;
-          card.hidden = !valid;
-          if (valid) count++;
-        });
-        group.hidden = count === 0;
-        sectionCount += count;
-      });
-      section.querySelector(".career-no-active").hidden = sectionCount > 0;
-      total += sectionCount;
-    });
-    document.getElementById("career-total-active").textContent = total;
-  }
-  refreshActiveNotices();
-  window.setInterval(refreshActiveNotices, 60000);
-})();
-</script>
+<script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v1" defer></script>

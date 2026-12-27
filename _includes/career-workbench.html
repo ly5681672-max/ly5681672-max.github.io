@@ -1,0 +1,107 @@
+{% assign wb_plans = site.data.career_recruitment_plans %}
+{% assign wb_active = include.feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true | sort: "application_deadline" %}
+<section class="career-wb-overview" id="career-workbench-today">
+  <div class="career-wb-heading">
+    <div>
+      <h1>职业发展工作台</h1>
+      <p>热催化 · 计算催化 · AI for Catalysis</p>
+    </div>
+    <p class="career-wb-updated">{% if include.feed.generated_at %}最近更新 <time datetime="{{ include.feed.generated_at | escape }}" data-wb-updated>{{ include.feed.generated_at | date: "%Y-%m-%d" }}</time>{% else %}等待首次检索{% endif %}</p>
+  </div>
+  <div class="career-wb-stats">
+    <a class="career-wb-stat" href="#career-workbench-jobs" data-wb-stat-filter="active">
+      <strong class="career-wb-number career-wb-number-green" data-wb-active-count>—</strong>
+      <span>已核实在招</span>
+    </a>
+    <a class="career-wb-stat" href="#career-workbench-archive">
+      <strong class="career-wb-number career-wb-number-orange">{{ wb_plans.position_evidence.size }}</strong>
+      <span>岗位证据档案</span>
+    </a>
+    <a class="career-wb-stat" href="#career-application-calendar">
+      <strong class="career-wb-number career-wb-number-gray">{{ wb_plans.annual_application_calendar.companies.size }}</strong>
+      <span>投递日历企业</span>
+    </a>
+  </div>
+  <div class="career-wb-actions">
+    <div class="career-wb-panel">
+      <h2 class="career-wb-panel-title">今日行动</h2>
+      <p class="career-wb-alert" data-wb-alert data-state="checking" role="status" aria-live="polite"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span data-wb-alert-text>正在核验在招公告状态</span></p>
+      <ul class="career-wb-action-list">
+        <li>关注央国企正式研发岗位</li>
+        <li>核实历史招聘线索的2029届资格</li>
+        <li data-wb-deadline hidden></li>
+      </ul>
+    </div>
+    <div class="career-wb-panel">
+      <h2 class="career-wb-panel-title">投递准备</h2>
+      <ul class="career-wb-action-list">
+        <li>秋招重点关注 <strong class="career-wb-key-date">9–12月</strong></li>
+        <li>历史日期不代表当前在招</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="career-wb-jobs" id="career-workbench-jobs">
+  <div class="career-wb-section-heading">
+    <h2 class="career-wb-panel-title">岗位决策中心</h2>
+    <button type="button" class="career-wb-link career-wb-show-all" data-wb-show-all aria-expanded="false" aria-controls="career-workbench-cards">查看全部</button>
+  </div>
+  <div class="career-wb-filters" aria-label="岗位筛选">
+    <label>企业性质
+      <select data-wb-filter="group">
+        <option value="">全部</option><option value="soe">央国企关注组</option><option value="foreign">外企</option><option value="listed">上市企业</option><option value="research">科研机构</option><option value="enterprise">其他企业</option><option value="unknown">性质待核实</option>
+      </select>
+    </label>
+    <label>城市
+      <select data-wb-filter="location">
+        <option value="">全部</option><option value="广州">广州</option><option value="深圳">深圳</option><option value="惠州">惠州</option><option value="东莞">东莞</option><option value="佛山">佛山</option><option value="中山">中山</option><option value="珠海">珠海</option>
+      </select>
+    </label>
+    <label>岗位类型
+      <select data-wb-filter="type">
+        <option value="">全部</option><option value="nonpostdoc">非博后岗位线索</option><option value="postdoc">博士后</option><option value="parttime">兼职</option>
+      </select>
+    </label>
+    <label>招聘状态
+      <select data-wb-filter="status">
+        <option value="">全部</option><option value="active">已核实在招</option><option value="pending">待核实</option><option value="closed">已截止</option>
+      </select>
+    </label>
+  </div>
+  <div class="career-wb-cards" id="career-workbench-cards">
+    {% for job in wb_active %}
+    {% assign wb_valid_group = job.employer_group | default: "unknown" %}
+    {% assign wb_type = "nonpostdoc" %}
+    {% if job.display_group == "postdoc" %}{% assign wb_type = "postdoc" %}{% endif %}
+    {% assign wb_title = job.employer_name | default: job.publisher %}
+    {% assign wb_position = job.matched_position | default: job.title %}
+    {% assign wb_anchor = job.id | prepend: "job-" %}
+    {% include career-workbench-card.html kind="active" title=wb_title position=wb_position location=job.location group=wb_valid_group type=wb_type status="active" fit=job.personal_advantage match_label="专业匹配已核验" match_style="green" anchor=wb_anchor deadline=job.application_deadline start=job.application_start verified_at=job.verified_at %}
+    {% endfor %}
+    {% assign wb_featured = site.data.career_featured_watch.entries | sort: "rank" %}
+    {% for item in wb_featured %}
+    {% assign unit = site.data.career_target_units.units | where: "id", item.unit_id | first %}
+    {% assign wb_title = unit.name | default: item.unit_id %}
+    {% assign wb_anchor = item.unit_id | prepend: "featured-" %}
+    {% assign wb_match = "方向相关" %}
+    {% if item.match_type == "computation_direct" %}{% assign wb_match = "方法匹配" %}{% endif %}
+    {% include career-workbench-card.html kind="featured" title=wb_title position=item.position location=unit.location group=unit.group ownership=unit.ownership type="nonpostdoc" status="pending" fit=item.fit match_label=wb_match match_style="green" anchor=wb_anchor %}
+    {% endfor %}
+    {% assign wb_roles = wb_plans.position_evidence | sort: "priority" | reverse %}
+    {% for role in wb_roles %}
+    {% assign wb_group = role.group %}
+    {% assign wb_type = "nonpostdoc" %}
+    {% if role.group == "postdoc" or role.group == "parttime" %}{% assign wb_type = role.group %}{% assign wb_group = "unknown" %}{% endif %}
+    {% assign wb_match = "观察线索" %}
+    {% assign wb_style = "neutral" %}
+    {% if role.professional_fit_verified == true %}{% assign wb_match = "专业匹配已核验" %}{% assign wb_style = "green" %}{% elsif role.consideration_eligible == true %}{% assign wb_match = "条件性考虑" %}{% endif %}
+    {% if role.review_track == "low" %}{% assign wb_match = "低匹配" %}{% assign wb_style = "neutral" %}{% endif %}
+    {% assign wb_anchor = role.id | prepend: "position-" %}
+    {% assign wb_fit = role.fit_summary | default: role.match %}
+    {% include career-workbench-card.html kind="evidence" title=role.unit position=role.position location=role.location group=wb_group type=wb_type status="pending" fit=wb_fit match_label=wb_match match_style=wb_style anchor=wb_anchor deadline=role.application_deadline %}
+    {% endfor %}
+  </div>
+  <p class="career-wb-empty" data-wb-empty hidden>没有符合当前筛选条件的岗位线索。</p>
+  <p class="career-wb-filter-meta" data-wb-filter-meta aria-live="polite"></p>
+  <p class="career-wb-boundary">历史线索与待核实岗位不等于当前可投；地点、届别和资格以招聘原文为准。</p>
+</section>
