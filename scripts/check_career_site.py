@@ -36,9 +36,55 @@ class CareerPage(HTMLParser):
             self.heading = None
 
 
+
+class CareerArchiveLayout(HTMLParser):
+    """Check archive placement and default-collapsed state after Jekyll rendering."""
+
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []
+        self.parents = {}
+        self.groups = []
+        self.quick = set()
+        self.weekly_dates = []
+        self.weekly_links = []
+        self.enterprise_archive_folds = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        ancestors = [node_id for _, node_id in self.stack if node_id]
+        node_id = attrs.get("id")
+        if node_id:
+            self.parents.setdefault(node_id, ancestors)
+        if tag == "details" and "career-workbench-enterprises" in ancestors:
+            self.enterprise_archive_folds.append(node_id)
+        if tag == "details" and self.stack and self.stack[-1][1] == "career-workbench-archive":
+            self.groups.append((node_id, "open" in attrs))
+        if tag == "button" and "data-el-quick" in attrs:
+            self.quick.add(attrs["data-el-quick"])
+        if "career-enterprise-weekly-summary" in ancestors:
+            if tag == "time":
+                self.weekly_dates.append(attrs.get("datetime"))
+            if tag == "a":
+                self.weekly_links.append(attrs.get("href"))
+        if tag not in self.VOID:
+            self.stack.append((tag, node_id))
+
+    def handle_endtag(self, tag):
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index][0] == tag:
+                del self.stack[index:]
+                break
+
+
 def main():
     page = CareerPage()
-    page.feed((ROOT / "_site/career-opportunities/index.html").read_text(encoding="utf-8"))
+    html = (ROOT / "_site/career-opportunities/index.html").read_text(encoding="utf-8")
+    page.feed(html)
+    archive_layout = CareerArchiveLayout()
+    archive_layout.feed(html)
     plans = json.loads((ROOT / "_data/career_recruitment_plans.json").read_text(encoding="utf-8"))
     config = json.loads((ROOT / "_data/career_job_sources.json").read_text(encoding="utf-8"))
     employer_ids = [group["id"] for group in config["employer_groups"]]
@@ -229,6 +275,30 @@ def main():
         assert "featured-" + entry["unit_id"] in page.ids, "missing enterprise featured evidence link"
     for path in ("assets/js/career-enterprise-library.js", "assets/css/career-enterprise-library.css"):
         assert (ROOT / "_site" / path).is_file(), "missing enterprise library asset: " + path
+
+    # The enterprise workspace is independent of the three compact archives.
+    assert not archive_layout.enterprise_archive_folds, "archival panels leaked into enterprise workbench"
+    assert archive_layout.groups == [
+        ("career-archive-evidence", False),
+        ("career-archive-weekly", False),
+        ("career-archive-method", False),
+    ], "archive sections must be three distinct default-collapsed groups"
+    for anchor in ("career-institutes", "career-featured-watch", "career-ai-catalysis", "career-consideration", "career-postdoc", "career-parttime"):
+        assert "career-archive-evidence" in archive_layout.parents[anchor], "misplaced evidence anchor: " + anchor
+    for anchor in ("career-alumni-destinations", "career-policy"):
+        assert "career-archive-method" in archive_layout.parents[anchor], "misplaced method anchor: " + anchor
+    assert "career-archive-weekly" in archive_layout.parents["career-weekly-review"]
+    assert "career-workbench-enterprises" in archive_layout.parents["career-enterprise-weekly-summary"]
+    assert "#career-weekly-review" in archive_layout.weekly_links, "missing weekly full-record link"
+    weekly = plans.get("weekly_review") or {}
+    assert archive_layout.weekly_dates == ([weekly["reviewed_on"]] if weekly.get("reviewed_on") else []), "weekly summary date is not sourced from the actual review"
+    assert {"all", "priority", "soe", "research", "ai-catalysis", "formal", "postdoc", "parttime", "monitor"} <= archive_layout.quick
+    for unit in enterprise["units"]:
+        assert "career-archive-evidence" in archive_layout.parents["career-unit-" + unit["id"]], "missing linked enterprise dossier"
+    for role in enterprise["evidence"]:
+        if "position-" + role["id"] in archive_layout.parents:
+            assert "career-archive-evidence" in archive_layout.parents["position-" + role["id"]], "misplaced position evidence"
+    assert "/assets/css/career-archive.css" in html and (ROOT / "_site/assets/css/career-archive.css").is_file()
     print("Career page validated:", len(plans["records"]), "plans,", len(plans["public_source_channels"]), "channels,", len(employer_ids), "employer groups.")
 
 
