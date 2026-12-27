@@ -1,0 +1,64 @@
+name: Career weekly ingest
+
+# 统一入库规则：ChatGPT/豆包周度调研成果只写「岗位证据库 + 周度调研摘要」，
+# 不直接写 _data/career_job_updates.json（该文件由每日监测重新生成）。
+# 本工作流同时对新入库的官方公告做一次即时复核，然后重建页面。
+on:
+  push:
+    paths:
+      - "scripts/career_weekly_ingest.py"
+      - "_data/career_weekly_ingest_queue.json"
+      - ".github/workflows/career-weekly-ingest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: career-weekly-ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    if: github.repository == 'ly5681672-max/ly5681672-max.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile check
+        run: python -m py_compile scripts/career_weekly_ingest.py scripts/career_evidence_recheck.py
+      - name: Merge weekly queue into position evidence
+        run: python scripts/career_weekly_ingest.py --apply
+      - name: Re-check newly ingested notices (no paid search)
+        continue-on-error: true
+        run: python scripts/career_evidence_recheck.py --apply
+      - name: Commit merged evidence assets
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- _data/career_recruitment_plans.json _data/career_job_updates.json
+          if git diff --cached --quiet; then
+            echo "No change in weekly evidence assets."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "career-weekly-bot"
+          git config user.email "career-weekly-bot@users.noreply.github.com"
+          git commit -m "career: ingest weekly position evidence and weekly review"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && echo "changed=true" >> "$GITHUB_OUTPUT" && exit 0
+            sleep 5
+          done
+          echo "Weekly ingest could not be pushed without overwriting concurrent changes" >&2
+          exit 1
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
