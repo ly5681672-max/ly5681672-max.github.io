@@ -11,7 +11,7 @@ Unified ingestion rule (see docs/CAREER_INGEST_RULES.md):
 The weekly queue is written to `_data/career_weekly_ingest_queue.json`. This script
 validates it (https sources, unique id, unit binding, verified-fit gate), appends or
 updates `position_evidence`, rotates `weekly_review` into `weekly_review_history`,
-and records an audit entry in `ingest_log`. It is idempotent per `week_of`.
+and records an audit entry in `ingest_log`. It is idempotent per `week_of` + `revision`.
 
 Usage: python3 scripts/career_weekly_ingest.py [--dry-run|--apply] [--force]
 """
@@ -30,6 +30,8 @@ PLANS = ROOT / "_data" / "career_recruitment_plans.json"
 UNITS = ROOT / "_data" / "career_target_units.json"
 HISTORY_CAP = 52
 REQUIRED = ("id", "unit", "unit_id", "position", "location", "degree", "source_url", "reviewed_on")
+# Only these groups are rendered by the career page; anything else would hide the evidence.
+RENDERED_GROUPS = {"soe", "foreign", "listed", "research", "postdoc", "parttime"}
 HTTPS = re.compile(r"^https://[^\s]+$")
 
 
@@ -122,8 +124,8 @@ def validate(row: dict, existing_ids: dict) -> list[str]:
             errors.append("professional_fit_verified=true 仅允许 review_track=investigate")
     if row.get("review_track") not in {"investigate", "backup", "low", "pending_scope", "parttime"}:
         errors.append(f"review_track 取值不合法：{row.get('review_track')}")
-    if row.get("group") not in {"soe", "listed", "joint", "enterprise", "research", "university", "postdoc", "parttime", "foreign"}:
-        errors.append(f"group 取值不合法：{row.get('group')}")
+    if row.get("group") not in RENDERED_GROUPS:
+        errors.append(f"group 必须是页面可渲染分组之一（{'、'.join(sorted(RENDERED_GROUPS))}），当前：{row.get('group')}")
     if row.get("id") in existing_ids:
         errors.append(f"id 已存在（{row.get('id')}），如需更新请放进 position_evidence_update")
     return errors
@@ -152,7 +154,7 @@ def merge_evidence(plans: dict, queue: dict, units: dict, force: bool) -> dict:
         row["ingested_by"] = "weekly-ingest"
         evidence.append(row)
         existing_ids.add(row["id"])
-        existing_pairs.add((norm(row.get("source_url")), norm(row.get("position"))))
+        existing_pairs.add((norm(row.get("source_url")), norm(row.get("position")))
         changes["added"].append(row["id"])
 
     for patch in queue.get("position_evidence_update") or []:
@@ -161,19 +163,21 @@ def merge_evidence(plans: dict, queue: dict, units: dict, force: bool) -> dict:
         if current is None:
             changes["errors"].append({"id": target_id, "errors": ["更新目标不存在"]})
             continue
+        if patch.get("group") and patch["group"] not in RENDERED_GROUPS:
+            changes["errors"].append({"id": target_id, "errors": [f"group 不可渲染：{patch['group']}"]})
+            continue
         if patch.get("unit_id"):
             patch["unit_id"] = resolve_unit_id(patch, by_id, by_name)
         for field in ("source_url", "monitor_url", "official_notice_url"):
             if patch.get(field) and not HTTPS.match(str(patch[field])):
                 changes["errors"].append({"id": target_id, "errors": [f"{field} 必须是 https 绝对链接"]})
-        if any(row.get("id") == target_id for row in evidence):
-            for key, value in patch.items():
-                if key == "id":
-                    continue
-                if current.get(key) != value:
-                    current[key] = value
-            current["ingested_by"] = "weekly-ingest"
-            changes["updated"].append(target_id)
+        for key, value in patch.items():
+            if key == "id":
+                continue
+            if current.get(key) != value:
+                current[key] = value
+        current["ingested_by"] = "weekly-ingest"
+        changes["updated"].append(target_id)
 
     # Backfill unit_id on older rows when (and only when) the unit name resolves uniquely.
     changes["linked"] = 0
@@ -224,10 +228,12 @@ def main(argv=None) -> int:
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", week):
         raise SystemExit("[ingest] week_of 必须是 YYYY-MM-DD")
 
+    revision = int(queue.get("revision") or 1)
     log = plans.setdefault("ingest_log", [])
-    applied = any(item.get("week_of") == week for item in log) and not args.force
+    applied = any(item.get("week_of") == week and int(item.get("revision") or 1) == revision
+                  for item in log) and not args.force
     if applied:
-        print(f"[ingest] {week} 已入库，跳过（幂等）")
+        print(f"[ingest] {week}（revision {revision}）已入库，跳过（幂等）")
         return 0
 
     changes = merge_evidence(plans, queue, units, args.force)
@@ -239,6 +245,7 @@ def main(argv=None) -> int:
     now = datetime.now(timezone(timedelta(hours=8)))
     log.append({
         "week_of": week,
+        "revision": revision,
         "applied_at": now.isoformat(timespec="seconds"),
         "source": queue.get("source") or "doubao-weekly-research",
         "added": changes["added"],
@@ -246,7 +253,7 @@ def main(argv=None) -> int:
         "linked_unit_ids": changes["linked"],
         "weekly_review": weekly_changed,
     })
-    print(json.dumps({"week_of": week, **changes, "weekly_review_rotated": weekly_changed}, ensure_ascii=False, indent=2))
+    print(json.dumps({"week_of": week, "revision": revision, **changes, "weekly_review_rotated": weekly_changed}, ensure_ascii=False, indent=2))
     if args.apply:
         write(PLANS, plans)
         print(f"[ingest] 已写入 {PLANS.relative_to(ROOT)}；position_evidence={len(plans['position_evidence'])}，"
