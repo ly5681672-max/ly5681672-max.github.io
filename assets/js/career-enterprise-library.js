@@ -390,7 +390,11 @@
       '</h4><div class="career-el-detail-badges">' +
       badge(TYPES[role.type], role.type) +
       badge(STATES[role.status], role.status) +
-      badge(MATCH[role.match], { verified: "active", method: "priority", direct: "priority", conditional: "pending", backup: "observe", low: "observe" }[role.match] || "observe") +
+      badge(
+        MATCH[role.match],
+        { verified: "active", method: "priority", direct: "priority", conditional: "pending", backup: "observe", low: "observe" }[role.match] ||
+          "observe"
+      ) +
       (role.historical ? badge("往届线索", "observe") : "") +
       '</div><p class="career-el-date">' +
       esc(role.sourceLabel) +
