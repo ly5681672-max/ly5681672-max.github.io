@@ -7,7 +7,7 @@ nav: false
 nav_order: 4.5
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-hierarchy-20261204-v1">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-application-timeline-20261227-v1">
 
 <div class="career-dashboard">
 {% assign feed = site.data.career_job_updates %}
@@ -204,38 +204,109 @@ nav_order: 4.5
 
 <section class="career-employer-section" id="career-application-calendar">
 <h2>年度招聘投递日历</h2>
-<p class="career-jobs-meta">央国企正式就业优先 · 按届别保留历年实际日期；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
+<p class="career-jobs-meta">央国企正式就业优先 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
 {% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
 {% assign calendar_soe = calendar.companies | where: "group", "soe" %}
 {% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
 {% assign calendar_companies = calendar_soe | concat: calendar_other %}
-{% for company in calendar_companies %}
-<article class="career-job-card career-readable-role" id="calendar-{{ company.id | escape }}">
-<h3 class="career-role-unit">{{ company.name | escape }}</h3>
-{% if company.prepare_mmdd.size > 0 %}
-<p class="career-role-verdict"><strong>每年建议关注：{{ company.prepare_mmdd | join: "、" | escape }}</strong></p>
-{% endif %}
-{% if company.history.size == 0 %}
-<p>历年网申开始及截止：待核实</p>
-{% if company.parent_calendar_id %}<p><a href="#calendar-{{ company.parent_calendar_id | escape }}">参考集团历年时间</a>（非本单位报名期）</p>{% endif %}
-{% endif %}
-{% for batch in company.history %}
-<div id="calendar-{{ batch.id | escape }}">
-<p><strong>{{ batch.cohort }}届 · {{ batch.batch | escape }}</strong></p>
-{% if batch.application_start or batch.application_deadline %}
-<p><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
+{% assign timeline_groups = "soe,other" | split: "," %}
+{% for timeline_group in timeline_groups %}
+{% if timeline_group == "soe" %}
+{% assign group_companies = calendar_soe %}
 {% else %}
-<p>网申开始及截止：待核实</p>
+{% assign group_companies = calendar_other %}
 {% endif %}
-{% if batch.publication_date %}<p class="career-jobs-meta">公告发布：{{ batch.publication_date | escape }}</p>{% endif %}
+{% comment %}Sort by actual known start, publication, event or deadline; unknown dates are not invented. IDs are stable source keys.{% endcomment %}
+{%- capture timeline_keys -%}
+{%- for company in group_companies -%}
+{%- for batch in company.history -%}
+{%- assign sort_date = batch.application_start | default: batch.publication_date | default: batch.event_date | default: batch.application_deadline | default: "0000-00-00" -%}
+{{ sort_date }}~{{ company.id }}~{{ batch.id }}|
+{%- endfor -%}
+{%- endfor -%}
+{%- endcapture -%}
+{% assign sorted_keys = timeline_keys | split: "|" | sort | reverse %}
+<h3 class="career-timeline-heading">{% if timeline_group == "soe" %}央国企 · 历年招聘时间{% else %}其他企业与科研机构 · 历年招聘时间{% endif %}</h3>
+{% assign seen_companies = "|" %}
+{% assign pending_started = false %}
+<div class="career-application-timeline">
+{% for key in sorted_keys %}
+{% assign parts = key | split: "~" %}
+{% if parts.size == 3 %}
+{% assign company = group_companies | where: "id", parts[1] | first %}
+{% assign batch = company.history | where: "id", parts[2] | first %}
+{% assign company_token = company.id | prepend: "|" | append: "|" %}
+{% assign first_company = false %}
+{% unless seen_companies contains company_token %}
+{% assign first_company = true %}
+{% assign seen_companies = seen_companies | append: company.id | append: "|" %}
+{% endunless %}
+{% if parts[0] == "0000-00-00" and pending_started == false %}
+{% assign pending_started = true %}
+<p class="career-timeline-pending-label">以下批次尚无可确认日期</p>
+{% endif %}
+<article class="career-timeline-entry{% if parts[0] == "0000-00-00" %} career-timeline-entry-pending{% endif %}" id="calendar-{{ batch.id | escape }}">
+<div class="career-timeline-date">
+{% if batch.application_start %}
+<span class="career-timeline-date-kind">网申{% if batch.application_deadline %}起止{% else %}开始{% endif %}</span>
+<time datetime="{{ batch.application_start | escape }}">{{ batch.application_start | escape }}</time>{% if batch.application_deadline %}<span class="career-timeline-date-separator">至</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>{% endif %}
+{% elsif batch.publication_date %}
+<span class="career-timeline-date-kind">公告发布</span><time datetime="{{ batch.publication_date | escape }}">{{ batch.publication_date | escape }}</time>
+{% elsif batch.event_date %}
+<span class="career-timeline-date-kind">宣讲日期</span><time datetime="{{ batch.event_date | escape }}">{{ batch.event_date | escape }}</time>
+{% elsif batch.application_deadline %}
+<span class="career-timeline-date-kind">网申截止</span><time datetime="{{ batch.application_deadline | escape }}">{{ batch.application_deadline | escape }}</time>
+{% else %}
+<span class="career-timeline-date-kind">日期待核实</span>
+{% endif %}
+</div>
+<div class="career-timeline-card">
+<h4{% if first_company %} id="calendar-{{ company.id | escape }}"{% endif %}>{{ company.name | escape }}</h4>
+<p class="career-timeline-batch">{{ batch.cohort }}届 · {{ batch.batch | escape }}</p>
+{% if batch.application_start or batch.application_deadline %}
+<p class="career-timeline-window"><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
+{% else %}
+<p class="career-jobs-meta">网申开始及截止：待核实</p>
+{% endif %}
+{% if batch.publication_date and batch.application_start %}<p class="career-jobs-meta">公告发布：{{ batch.publication_date | escape }}</p>{% endif %}
 {% if batch.event_date %}<p class="career-jobs-meta">宣讲：{{ batch.event_date | escape }}（非网申日期）</p>{% endif %}
-<details class="career-more"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
+{% if company.prepare_mmdd.size > 0 and first_company %}
+<p class="career-timeline-prepare"><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>
+{% endif %}
+<details class="career-more career-timeline-evidence"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
+{% if first_company %}
+<p class="career-timeline-monitor"><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
+<p class="career-jobs-meta">{{ company.basis | escape }}</p>
+{% endif %}
+</div>
+</article>
+{% endif %}
+{% else %}
+<p class="career-jobs-meta">暂无已收录招聘时间。</p>
+{% endfor %}
 </div>
 {% endfor %}
+{% assign pending_count = 0 %}
+{% for company in calendar_companies %}
+{% if company.history.size == 0 %}{% assign pending_count = pending_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if pending_count > 0 %}
+<details class="career-source-fold career-timeline-pending">
+<summary>日期待核实的企业（{{ pending_count }} 家）</summary>
+{% for company in calendar_companies %}
+{% if company.history.size == 0 %}
+<article class="career-timeline-unknown" id="calendar-{{ company.id | escape }}">
+<h4>{{ company.name | escape }}</h4>
+{% if company.prepare_mmdd.size > 0 %}<p><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>{% endif %}
+<p class="career-jobs-meta">历年网申开始及截止：待核实</p>
+{% if company.parent_calendar_id %}<p><a href="#calendar-{{ company.parent_calendar_id | escape }}">参考集团历年时间</a>（非本单位报名期）</p>{% endif %}
 <p><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
 <p class="career-jobs-meta">{{ company.basis | escape }}</p>
 </article>
+{% endif %}
 {% endfor %}
+</details>
+{% endif %}
 <details class="career-source-fold"><summary>其余已收录企业的时间待核实</summary>
 {% assign calendar_plan_ids = calendar.companies | map: "plan_ids" | join: "," | split: "," %}
 {% for plan in site.data.career_recruitment_plans.records %}
