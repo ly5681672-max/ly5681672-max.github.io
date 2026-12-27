@@ -4,12 +4,12 @@
 
 ## 一、四个数据文件的职责（不得越界）
 
-| 文件 / 字段                                                                       | 职责                                                           | 谁写                                                          |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
-| `_data/career_target_units.json` → `units`                                        | 意向企业库，单位级长期档案                                     | 周度调研（`scripts/units_sync.py` 或等价写入）                |
-| `_data/career_recruitment_plans.json` → `position_evidence`                       | 岗位证据库，长期保存岗位调研成果（含已截止、待核实、历史线索） | 周度调研（`scripts/career_weekly_ingest.py`）                 |
-| `_data/career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 本周调研摘要，滚动保留历史                                     | 周度调研（同上，自动轮转）                                    |
-| `_data/career_job_updates.json` → `jobs`                                          | 当前「已核实在招」，每日官方公告核验后生成                     | 每日监测（`scripts/update_career_jobs.py`），禁止周更直接写入 |
+| 文件 / 字段 | 职责 | 谁写 |
+| --- | --- | --- |
+| `_data/career_target_units.json` → `units` | 意向企业库，单位级长期档案 | 周度调研（`scripts/units_sync.py` 或等价写入） |
+| `_data/career_recruitment_plans.json` → `position_evidence` | 岗位证据库，长期保存岗位调研成果（含已截止、待核实、历史线索） | 周度调研（`scripts/career_weekly_ingest.py`） |
+| `_data/career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 本周调研摘要，滚动保留历史 | 周度调研（同上，自动轮转） |
+| `_data/career_job_updates.json` → `jobs` | 当前「已核实在招」，每日官方公告核验后生成 | 每日监测（`scripts/update_career_jobs.py`），禁止周更直接写入 |
 
 **结论：周度调研绝不直接写 `career_job_updates.json`。** 该文件每天被重新生成，写进去也会被覆盖；它要求 24 小时内的核验，周更无法满足。
 
@@ -27,8 +27,8 @@
   "week_of": "YYYY-MM-DD",
   "source": "doubao-weekly-research | chatgpt-weekly-research",
   "backfill_unit_id": true,
-  "position_evidence": [{ "...": "一条完整岗位证据" }],
-  "position_evidence_update": [{ "id": "既有 id", "字段": "新值" }],
+  "position_evidence": [ { "...": "一条完整岗位证据" } ],
+  "position_evidence_update": [ { "id": "既有 id", "字段": "新值" } ],
   "weekly_review": { "reviewed_on": "", "summary": "", "new_leads": "", "reclassified": "", "unresolved": "" }
 }
 ```
@@ -47,14 +47,14 @@
 
 ## 四、状态判定与展示（专业匹配、在招状态、个人资格三者独立）
 
-| 判定结果     | 展示位置                                             |
-| ------------ | ---------------------------------------------------- |
-| 已核实在招   | 今日决策、岗位决策中心、企业卡片（仅由每日核验写入） |
-| 待核实       | 岗位决策中心、企业卡片、证据档案                     |
-| 正式研发线索 | 企业卡片、岗位证据                                   |
-| 博士后备选   | 对应筛选视图、企业卡片                               |
-| 已截止       | 历史岗位档案、投递日历                               |
-| 低匹配       | 观察档案，不作优先推荐                               |
+| 判定结果 | 展示位置 |
+| --- | --- |
+| 已核实在招 | 今日决策、岗位决策中心、企业卡片（仅由每日核验写入） |
+| 待核实 | 岗位决策中心、企业卡片、证据档案 |
+| 正式研发线索 | 企业卡片、岗位证据 |
+| 博士后备选 | 对应筛选视图、企业卡片 |
+| 已截止 | 历史岗位档案、投递日历 |
+| 低匹配 | 观察档案，不作优先推荐 |
 
 ## 五、每日复核（不依赖搜索引擎重新发现）
 
@@ -63,6 +63,24 @@
 - 页面不可读 / 出现截止或拟录用公示字样 / 不在报名期内 / 公告身份不符 → 不发布为在招，仅在 `evidence_notice_checks` 记录判定与时间；
 - 严格门槛全部通过 → 才向 `career_job_updates.json` 追加 `ANNOUNCED_OPEN` 记录；
 - 已有调研成果因此不会因公告下架或搜索不再命中而消失，仍以证据身份保留。
+
+### 复核记录字段（`_data/career_job_updates.json` → `evidence_notice_checks`）
+
+```json
+{
+ "<岗位证据 id>": {
+  "verdict": "READABLE | UNREADABLE | CLOSED_MARKER",
+  "gate": "announced_open | <失败原因，如 official_notice_unreadable、application_period_unverified>",
+  "reason": "不可读或关闭的具象原因",
+  "checked_on": "北京时间日期",
+  "checked_at": "UTC 时间戳",
+  "url": "被复核的公告链接",
+  "promoted_job_id": "若升级为在招，对应 job id"
+ }
+}
+```
+
+`verdict` 只描述页面本身能不能读、有没有截止或拟录用字样；`gate` 才是「能否发布为在招」的严格判定结果，两者不得混用。
 
 ## 六、验收
 
