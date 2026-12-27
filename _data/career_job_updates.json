@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T13:38:13+00:00",
+  "generated_at": "2026-12-27T14:31:25+00:00",
   "location_priority": "广州、深圳及周边（佛山、东莞、惠州、中山、珠海）",
   "selection_standard_version": "2026-12-03-v4",
   "review_scope": "公告级核验，非个人适配确认",
@@ -30,247 +30,247 @@
     "postdoc-sysu-shi": {
       "state": "SOURCE_UNREADABLE",
       "error": "UnicodeDecodeError",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-scut": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "bcc7bb4ff91115a05be48b53c62f6a3dc23d176a71d50f41767636621816d292",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-giec": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "838d5ba49ef42063f064674d9706b2f59e4f8417d03116ab34240c7b93a08a60",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-gic": {
       "state": "SOURCE_UNREADABLE",
       "error": "URLError",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-lushan": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "0e953ac251da9dd9a64d52faa94e5fdbaf60e70002d6159bef260160b62146b9",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-gzhu-catalysis": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "9e6ce01135ff02332871e6e832cd880e722318113d7df94c4e40b41538fa2dec",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-sysu-he": {
       "state": "SOURCE_UNREADABLE",
       "error": "UnicodeDecodeError",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-sysu-jiang": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "e682680a2d6ca1cb3e4b19a64425e4d0dee5f3d76566312593da06fd357fa65f",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-scut-li": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "adcd9b6690dfc37dad6b6c2a9fc7a9ccc0e349ea21458b89552b0b37d0b0c72b",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-lpec": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "65aaa88dacc7f4aa03f8bf7af62aba1f5990416941a2ac43368375cd70dfba9f",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-sustech-li": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "dc704b460618636efec4172cdfb3e8ac1ff3abf2399970e989d73632cc9a1971",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     },
     "postdoc-sustech-gao": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "bbc79b774a99a442b9d7a0e3d87c056110a97c1933ddc1cd9173a3400c60d102",
-      "checked_at": "2026-12-27T13:39:26+00:00"
+      "checked_at": "2026-12-27T14:32:53+00:00"
     }
   },
   "position_evidence_checks": {
     "kingfa-process-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "8cac092976136802cb7b28665fcd1f9503b774a847c975a3fe7a8916611d2cb0",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "tinci-doctor-2027": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "ae0b7a2be69e3eb454e0d2c4f302e78e1769196869f528da54268fa985f137dc",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "content_sha256": "7aa6a4839024a8622eef0af5b79597510e3e680fe69ee81ac16e9a3359ab95cc",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": true
     },
     "kingfa-finechem-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "8cac092976136802cb7b28665fcd1f9503b774a847c975a3fe7a8916611d2cb0",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "huasuan-dft-middle": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "huasuan-dft-senior": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "huasuan-md": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "gig-xi-mineral-catalysis": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "81aefecf9a8833a69e8f9b064ecbe6f9c43f799e2a6712ef021f35287ded216d",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "lpec-process-a-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "c4ab250743d89443432023e875910124dea885418c24656f9c413f756f943800",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "lpec-postdoc-kinetics": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "65aaa88dacc7f4aa03f8bf7af62aba1f5990416941a2ac43368375cd70dfba9f",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "gde-chemical-process": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "43ca08bb6b9db2e0b5e2b7fd7ef912bca808b11393b8c24c67f6b92ccd46774a",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "sustech-li-ai-catalysis-2026": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "253f0bee7f57aafd8c6fecaa951d24c312829a8b790b06b156d80cf09e7eb145",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "content_sha256": "4608dbf97a135609c64accd6de2bff7a355e3b9980d6eadc6b80e88278ffafae",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": true
     },
     "sustech-gao-thermal-2026": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "af4797b6a5761acd1f3910cb0ac7cd863c137ffb2c37bfe847ed2da4332d6695",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "giec-olefin-hydrogenation-2026": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "a5a365d96fb7c8e4e990496b0bf470eb0e7fab6931f85a1d22e472d31bdfa062",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "scut-chen-thermal-postdoc-2026": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "2f489469e01ada1177a116e60f6c7a7e9c72305d850fa03989168c68074f4eb6",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     },
     "huasuan-dft-junior": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-27T13:39:47+00:00",
+      "checked_at": "2026-12-27T14:33:18+00:00",
       "changed": false
     }
   },
   "plan_channel_checks": {
     "sinopec-guangzhou-2027": {
-      "state": "SOURCE_VISIBLE",
-      "content_sha256": "2324c74c7e734fccb8804b1a3decc2f9228cc5a2cc23977f79123da340e4ad58",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "state": "SOURCE_UNREADABLE",
+      "error": "URLError",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "sinopec-engineering-2027": {
-      "state": "SOURCE_VISIBLE",
-      "content_sha256": "2324c74c7e734fccb8804b1a3decc2f9228cc5a2cc23977f79123da340e4ad58",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "state": "SOURCE_UNREADABLE",
+      "error": "URLError",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "sinochem-gct-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "e4003de2b5448067a289d1ed64c84077a0dcc03e185fb539546eb72b36c0cff3",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "basf-grow": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "e29f9fdda6184cbe3bd7ff493c7e60e444d73e957c079517430644c7c0bd9e46",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "evonik-early-career": {
-      "state": "SOURCE_UNREADABLE",
-      "error": "TimeoutError",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "state": "SOURCE_VISIBLE",
+      "content_sha256": "7f108b53c432cb2a0f0f4600b281a184a6fe9d2d3c25bd81773b28e27de53413",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "clariant-early-career": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "322615382ce98f434b2c4253137b4083af3d078dc024d1744222a8c9045320a8",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "tinci-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "e4003de2b5448067a289d1ed64c84077a0dcc03e185fb539546eb72b36c0cff3",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "lushan-2027": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "0e953ac251da9dd9a64d52faa94e5fdbaf60e70002d6159bef260160b62146b9",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "cei-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "96c3037fe78fc38c3dd30567d3196e476c0b566e8976feed28686343740fe54d",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "pg-2027": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "1880779fbed0d129c367a5f12bd2e11a205369d92407af9ec2412e4477e0c732",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "content_sha256": "37cf5266318c99316d8b73861efffb8cf15f4f597ab7767932374d26027e1091",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": true
     },
     "bluemoon-2027": {
       "state": "SOURCE_UNREADABLE",
       "error": "HTTPError",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "humanchem-2027": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "af16b0d2cc2462d021493066ea3b66ed6520e25064958d2825e6696d61c71339",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     },
     "wanhua-2027-phd-rd": {
       "state": "MANUAL_REVIEW_REQUIRED",
       "content_sha256": "7df12931c8b32fb590a6f420e30d8dfcd0ab4f978b407065a374999f7926a691",
-      "checked_at": "2026-12-27T13:38:47+00:00",
+      "checked_at": "2026-12-27T14:32:22+00:00",
       "changed": false
     }
   },
   "public_source_checks": {
     "wechat-sinochem": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "0297792652bf87e3b3b24544f1a75ba0218a78d547b3c0a832584e497f09af4a",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "content_sha256": "7610561ec52a53229191c4aa69ed67e555f2953d7d1429210a303f90b28d13b0",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "changed": true
     },
     "wechat-cei": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "96c3037fe78fc38c3dd30567d3196e476c0b566e8976feed28686343740fe54d",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "article_count": 2,
       "changed": false,
       "article_hashes": [
@@ -282,25 +282,25 @@
     "wechat-basf": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "2629165f59f2b1019c46ea2a363d375dbfd97b1f60030f182c64366beea663ac",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "changed": false
     },
     "wechat-pg": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "432aaf13052970309ff160170e8628527ec14aa3c487b54d4ed36e2c19b40ed2",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "changed": false
     },
     "wechat-tinci": {
       "state": "SOURCE_VISIBLE",
-      "content_sha256": "85cfe6ed63566afe506f490be608f8ce8829e3390b87658edd6fc2edcfca8468",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "content_sha256": "8c01b6063815a8577dd2f2ea4ea523e83fb1e4fa7777072915e733aa663d28db",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "changed": true
     },
     "wechat-bluemoon": {
       "state": "SOURCE_VISIBLE",
       "content_sha256": "1a1d64406a94c0c1aeecd10a44abc23575aef7fd5abc38740e8fa634dc8f336b",
-      "checked_at": "2026-12-27T13:40:38+00:00",
+      "checked_at": "2026-12-27T14:34:00+00:00",
       "changed": false
     }
   },
@@ -309,7 +309,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
       "promoted_job_id": ""
     },
@@ -317,7 +317,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html",
       "promoted_job_id": ""
     },
@@ -325,7 +325,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://pjcareer.dlut.edu.cn/info/1051/45022.htm",
       "promoted_job_id": ""
     },
@@ -333,7 +333,7 @@
       "verdict": "UNREADABLE",
       "reason": "HTTPError",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
       "promoted_job_id": ""
     },
@@ -341,7 +341,7 @@
       "verdict": "UNREADABLE",
       "reason": "HTTPError",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
       "promoted_job_id": ""
     },
@@ -349,7 +349,7 @@
       "verdict": "UNREADABLE",
       "reason": "HTTPError",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
       "promoted_job_id": ""
     },
@@ -357,7 +357,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://gig.cas.cn/yjdw/rczp/202603/t20260315_8159479.html",
       "promoted_job_id": ""
     },
@@ -365,7 +365,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://hera-webapp.fenbi.com/api/article/detail?app=web&id=469936530285568",
       "promoted_job_id": ""
     },
@@ -373,7 +373,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "notice_identity_unverified",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://lpec.sinopec.com/lpec/careers/bshgzz/A098006008Gone1.shtml",
       "promoted_job_id": ""
     },
@@ -381,7 +381,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "notice_identity_unverified",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.gdecn.com/index.php/Recruitment/index",
       "promoted_job_id": ""
     },
@@ -389,7 +389,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.gaoxiaojob.com/announcement/detail/434825.html",
       "promoted_job_id": ""
     },
@@ -397,7 +397,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.cailiaoren.com/m_zp_3196.html",
       "promoted_job_id": ""
     },
@@ -405,7 +405,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://m.gaoxiaojob.com/announcement/detail/392044.html",
       "promoted_job_id": ""
     },
@@ -413,7 +413,7 @@
       "verdict": "VERIFIED_FAILED",
       "reason": "official_notice_unreadable",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://c10514029.github.io/Guangxu-Chen-s-Lab/index-cn.html",
       "promoted_job_id": ""
     },
@@ -421,32 +421,8 @@
       "verdict": "UNREADABLE",
       "reason": "HTTPError",
       "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
+      "checked_at": "2026-12-27T14:34:34+00:00",
       "url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
-      "promoted_job_id": ""
-    },
-    "yuxin-catalyst-rd-2026": {
-      "verdict": "UNREADABLE",
-      "reason": "HTTPError",
-      "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
-      "url": "https://www.zhupinhr.com/zhaopin/info-1557629050401570816.html",
-      "promoted_job_id": ""
-    },
-    "kingfa-catalyst-rd-2026": {
-      "verdict": "UNREADABLE",
-      "reason": "HTTPError",
-      "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
-      "url": "https://www.gzhzrc.com/job2341548007.shtml",
-      "promoted_job_id": ""
-    },
-    "gbu-chem-ap-2026": {
-      "verdict": "VERIFIED_FAILED",
-      "reason": "official_notice_unreadable",
-      "checked_on": "2026-12-27",
-      "checked_at": "2026-12-27T14:32:27+00:00",
-      "url": "https://www.gaoxiaojob.com/announcement/detail/424484.html",
       "promoted_job_id": ""
     }
   }
