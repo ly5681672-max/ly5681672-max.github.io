@@ -1,7 +1,6 @@
-{% assign wb_card_match_class = "career-wb-badge-gray" %}
-{% if include.match_style == "green" %}{% assign wb_card_match_class = "career-wb-badge-green" %}{% endif %}
-{% assign wb_card_status_class = "career-wb-badge-orange" %}
-{% if include.status == "active" %}{% assign wb_card_status_class = "career-wb-badge-green" %}{% endif %}
+{% assign wb_card_match_class = "career-wb-badge-gray" %} {% if include.match_style == "green" %}{% assign wb_card_match_class =
+"career-wb-badge-green" %}{% endif %} {% assign wb_card_status_class = "career-wb-badge-orange" %} {% if include.status == "active" %}{% assign
+wb_card_status_class = "career-wb-badge-green" %}{% endif %}
 <article
   class="career-wb-card"
   data-wb-card
@@ -18,12 +17,22 @@
 >
   <h3 class="career-wb-company">{{ include.title | default: "招聘主体待核实" | escape }}</h3>
   <p class="career-wb-position">{{ include.position | default: "岗位待核实" | escape }}</p>
-  <p class="career-wb-card-meta"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ include.location | default: "地点待核实" | escape }} · {% if include.ownership contains "中外合资" %}中外合资{% else %}{% case include.group %}{% when "soe" %}央国企关注组{% when "foreign" %}外企{% when "listed" %}上市企业{% when "research" %}科研机构{% when "enterprise" %}企业{% else %}{% case include.type %}{% when "postdoc" %}博士后{% when "parttime" %}兼职{% else %}性质待核实{% endcase %}{% endcase %}{% endif %}</p>
+  <p class="career-wb-card-meta">
+    <i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ include.location | default: "地点待核实" | escape }} · {% if include.ownership
+    contains "中外合资" %}中外合资{% else %}{% case include.group %}{% when "soe" %}央国企关注组{% when "foreign" %}外企{% when "listed" %}上市企业{%
+    when "research" %}科研机构{% when "enterprise" %}企业{% else %}{% case include.type %}{% when "postdoc" %}博士后{% when "parttime" %}兼职{% else
+    %}性质待核实{% endcase %}{% endcase %}{% endif %}
+  </p>
   <div class="career-wb-badges">
     <span class="career-wb-badge {{ wb_card_match_class }}">{{ include.match_label | escape }}</span>
-    <span class="career-wb-badge {{ wb_card_status_class }}" data-wb-status-label>{% if include.status == "active" %}已核实在招{% else %}待核实{% endif %}</span>
+    <span class="career-wb-badge {{ wb_card_status_class }}" data-wb-status-label
+      >{% if include.status == "active" %}已核实在招{% else %}待核实{% endif %}</span
+    >
   </div>
-  {% if include.fit %}<p class="career-wb-fit">{{ include.fit | strip_html | truncate: 100 | escape }}</p>{% endif %}
-  {% if include.kind == "active" %}<p class="career-wb-card-meta">截止 <strong class="career-wb-key-date">{{ include.deadline | escape }}</strong> · 个人资格及届别仍须复核</p>{% endif %}
+  {% if include.fit %}
+  <p class="career-wb-fit">{{ include.fit | strip_html | truncate: 100 | escape }}</p>
+  {% endif %} {% if include.kind == "active" %}
+  <p class="career-wb-card-meta">截止 <strong class="career-wb-key-date">{{ include.deadline | escape }}</strong> · 个人资格及届别仍须复核</p>
+  {% endif %}
   <a class="career-wb-link career-wb-evidence-link" href="#{{ include.anchor | escape }}">查看证据档案 →</a>
 </article>

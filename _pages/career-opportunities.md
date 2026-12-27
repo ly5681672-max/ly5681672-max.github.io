@@ -204,7 +204,6 @@ nav_order: 4.5
 </details>
 </section>
 
-
 </details>
 
 <details class="career-source-fold career-wb-archive-fold"><summary>企业分类、招聘渠道与当前公告</summary>
@@ -322,7 +321,6 @@ nav_order: 4.5
 </section>
 {% endfor %}
 
-
 </details>
 
 <details class="career-source-fold">
@@ -363,7 +361,6 @@ nav_order: 4.5
 <p class="career-jobs-meta">每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。</p>
 </details>
 </section>
-
 
 <details class="career-source-fold career-wb-archive-fold"><summary>岗位决策依据、校友去向与高价值岗位完整档案</summary>
 <section class="career-employer-section" id="career-alumni-destinations">
@@ -557,7 +554,6 @@ nav_order: 4.5
 </details>
 </section>
 
-
 </details>
 
 <details class="career-source-fold career-wb-archive-fold"><summary>专业匹配优先与 AI for Catalysis 专项</summary>
@@ -630,7 +626,6 @@ nav_order: 4.5
 {% endfor %}
 <p class="career-jobs-meta">关注关键词：AI for Science、AI for Catalysis、催化剂高通量筛选、构效关系与性能预测、符号回归、主动学习、机器学习势、DFT 与微观动力学数据融合。岗位所需的新技能须独立核实，不将学习目标当作已掌握能力。</p>
 </section>
-
 
 </details>
 
@@ -705,7 +700,6 @@ nav_order: 4.5
 
 <p class="career-jobs-note">兼职前核实学校及课题组规定、软件商业授权、数据保密、项目验收和报酬结算。遵守科研诚信，不承接代写、伪造数据或未经授权使用课题组资源的任务。</p>
 </section>
-
 
 </details>
 

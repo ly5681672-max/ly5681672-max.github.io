@@ -84,12 +84,14 @@
     let shown = 0;
     cards.forEach(function (card) {
       const eligible = card.dataset.kind !== "active" || card.dataset.available === "yes";
-      const passes = eligible && filters.every(function (select) {
-        const value = select.value;
-        const key = select.dataset.wbFilter;
-        const actual = card.dataset[key] || "";
-        return !value || (key === "location" ? actual.includes(value) : actual === value);
-      });
+      const passes =
+        eligible &&
+        filters.every(function (select) {
+          const value = select.value;
+          const key = select.dataset.wbFilter;
+          const actual = card.dataset[key] || "";
+          return !value || (key === "location" ? actual.includes(value) : actual === value);
+        });
       if (passes) matched++;
       const visible = passes && (expanded || shown < 2);
       card.hidden = !visible;
@@ -103,7 +105,11 @@
   }
 
   function selectSection(target) {
-    const id = target && target.closest("#career-workbench-today, #career-workbench-jobs, #career-workbench-enterprises, #career-application-calendar, #career-workbench-archive");
+    const id =
+      target &&
+      target.closest(
+        "#career-workbench-today, #career-workbench-jobs, #career-workbench-enterprises, #career-application-calendar, #career-workbench-archive"
+      );
     const href = "#" + (id ? id.id : "career-workbench-today");
     navLinks.forEach(function (link) {
       if (link.getAttribute("href") === href) link.setAttribute("aria-current", "location");
@@ -136,7 +142,10 @@
     if (!target || !root.contains(target)) return;
     const changed = revealAncestors(target);
     selectSection(target);
-    if (changed) requestAnimationFrame(function () { target.scrollIntoView({ block: "start" }); });
+    if (changed)
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ block: "start" });
+      });
   }
 
   filters.forEach(function (filter) {
@@ -151,7 +160,9 @@
   });
   root.querySelector("[data-wb-stat-filter]").addEventListener("click", function () {
     const status = root.querySelector('[data-wb-filter="status"]');
-    filters.forEach(function (filter) { filter.value = ""; });
+    filters.forEach(function (filter) {
+      filter.value = "";
+    });
     status.value = "active";
     expanded = true;
     renderCards();
