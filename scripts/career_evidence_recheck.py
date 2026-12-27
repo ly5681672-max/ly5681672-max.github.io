@@ -7,6 +7,7 @@ directly, re-uses the *same* active-notice gate as the daily discovery pipeline
 (`update_career_jobs.verify_active_notice`, fail-closed), and:
 
 * records a page-level verdict per evidence row (READABLE / UNREADABLE / CLOSED_MARKER),
+* records the strict gate result separately (`gate`: announced_open or a fail reason),
 * only when the strict gate passes does it append an `ANNOUNCED_OPEN` job to
   `_data/career_job_updates.json` (never inventing a status by itself).
 
@@ -75,7 +76,7 @@ def main(argv=None) -> int:
             "publication_date": row.get("reviewed_on", ""),
             "summary": row.get("demand", ""),
         }
-        verdict, reason, verified = "UNKNOWN", "", None
+        verdict, reason, verified, gate = "UNKNOWN", "", None, ""
         try:
             _, heading, body = ucj.fetch_official_notice(url, {"official_domains": [host]})
             norm_body = ucj.re.sub(r"\s+", "", (heading + " " + body)).casefold()
@@ -91,7 +92,9 @@ def main(argv=None) -> int:
                 verified, reason = ucj.verify_active_notice(record, config, now)
             except Exception as exc:
                 verified, reason = None, type(exc).__name__
+            gate = reason
             if verified:
+                gate = "announced_open"
                 job = dict(verified)
                 job.update(
                     id="ev-" + row["id"],
@@ -106,11 +109,10 @@ def main(argv=None) -> int:
                 if job["id"] not in existing_ids:
                     promoted.append(job)
                     existing_ids.add(job["id"])
-            else:
-                verdict = "VERIFIED_FAILED"
 
         checks[row["id"]] = {
             "verdict": verdict,
+            "gate": gate or "not_evaluated",
             "reason": reason,
             "checked_on": today,
             "checked_at": now.isoformat(timespec="seconds"),
@@ -120,7 +122,8 @@ def main(argv=None) -> int:
 
     summary = {
         "checked": len(rows),
-        "readable": sum(1 for c in checks.values() if c["verdict"] in {"READABLE", "VERIFIED_FAILED"}),
+        "readable": sum(1 for c in checks.values() if c["verdict"] == "READABLE"),
+        "gate_announced_open": sum(1 for c in checks.values() if c["gate"] == "announced_open"),
         "unreadable": sum(1 for c in checks.values() if c["verdict"] == "UNREADABLE"),
         "closed_marker": sum(1 for c in checks.values() if c["verdict"] == "CLOSED_MARKER"),
         "promoted": [job["id"] for job in promoted],
