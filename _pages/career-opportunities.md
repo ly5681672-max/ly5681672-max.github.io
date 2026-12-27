@@ -9,7 +9,7 @@ nav_order: 4.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-application-timeline-20261227-v1">
 
-<link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v1">
+<link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v2">
 
 <div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
