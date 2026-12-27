@@ -24,13 +24,17 @@
     ["priority", "优先核实", "重点关注和价值较高的研发岗位线索"],
     ["research", "博后 / 科研备选", "科研备选，非正式研发岗优先路径"],
     ["parttime", "兼职与能力储备", "核实在读兼职、交付与远程条件"],
-    ["watch", "观察或相邻方向", "暂不作为核心行动"]
+    ["watch", "观察或相邻方向", "暂不作为核心行动"],
   ];
   let quick = "all";
   let stat = "";
   let mode = "jobs";
   let lastStatusSignature = null;
-  const order = new Map(cards.map(function (card, index) { return [card, index]; }));
+  const order = new Map(
+    cards.map(function (card, index) {
+      return [card, index];
+    })
+  );
 
   // Nature and action priority are separate. Original ownership wording is retained as a tooltip.
   function organization(card) {
@@ -47,7 +51,8 @@
     }
     if (group === "soe") {
       if (/待复核|另行核验|待核实/.test(ownership)) return ["unknown", "性质待核实"];
-      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(ownership)) return ["soe", "央企/国企"];
+      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(ownership))
+        return ["soe", "央企/国企"];
       return ["unknown", "性质待核实"];
     }
     if (group === "enterprise" || /企业|公司/.test(ownership)) return ["enterprise", "其他企业"];
@@ -151,7 +156,11 @@
     deadlineLine.hidden = deadlines.length === 0;
     if (deadlines.length) deadlineLine.textContent = "最早截止：" + deadlines[0] + "（北京时间）";
     updateStats();
-    const signature = cards.map(function (card) { return card.dataset.available + ':' + card.dataset.status; }).join('|');
+    const signature = cards
+      .map(function (card) {
+        return card.dataset.available + ":" + card.dataset.status;
+      })
+      .join("|");
     if (signature !== lastStatusSignature) {
       lastStatusSignature = signature;
       renderCards();
@@ -170,7 +179,12 @@
     if (quick === "formal" && (card.dataset.type !== "nonpostdoc" || card.dataset.match === "low")) return false;
     if (quick === "historical" && card.dataset.historical !== "yes") return false;
     const query = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (!query.every(function (term) { return (card.dataset.searchText + " " + card.dataset.status).includes(term); })) return false;
+    if (
+      !query.every(function (term) {
+        return (card.dataset.searchText + " " + card.dataset.status).includes(term);
+      })
+    )
+      return false;
     return filters.every(function (select) {
       const value = select.value;
       if (!value) return true;
@@ -230,7 +244,9 @@
       more.setAttribute("aria-expanded", "false");
       more.addEventListener("click", function () {
         const expanded = more.getAttribute("aria-expanded") !== "true";
-        entries.forEach(function (card, i) { card.hidden = !expanded && i >= 2; });
+        entries.forEach(function (card, i) {
+          card.hidden = !expanded && i >= 2;
+        });
         more.textContent = expanded ? "收起" : "查看其余 " + (entries.length - 2) + " 条";
         more.setAttribute("aria-expanded", String(expanded));
       });
@@ -239,9 +255,15 @@
     result.append(details);
   }
   function renderCards() {
-    quickButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbQuick === quick)); });
-    statButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbStatFilter === stat)); });
-    modeButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbMode === mode)); });
+    quickButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.wbQuick === quick));
+    });
+    statButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.wbStatFilter === stat));
+    });
+    modeButtons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.dataset.wbMode === mode));
+    });
     const matched = cards.filter(passes).sort(compare);
     const employers = new Map();
     matched.forEach(function (card) {
@@ -251,16 +273,31 @@
     });
     filterMeta.textContent = matched.length + " 条岗位线索 · " + employers.size + " 家单位";
     empty.hidden = matched.length !== 0;
-    const filtered = Boolean(stat || quick !== "all" || search.value.trim() || filters.some(function (select) { return Boolean(select.value); }));
+    const filtered = Boolean(
+      stat ||
+      quick !== "all" ||
+      search.value.trim() ||
+      filters.some(function (select) {
+        return Boolean(select.value);
+      })
+    );
     // Move, rather than clone, the server-rendered cards. Original evidence hash anchors remain unchanged.
     result.replaceChildren();
     if (mode === "companies") {
       Array.from(employers.entries()).forEach(function (entry, index) {
         const name = entry[0];
         const entries = entry[1];
-        const recent = entries.map(function (c) { return (c.dataset.reviewed || "").slice(0, 10); }).filter(Boolean).sort().reverse()[0];
+        const recent = entries
+          .map(function (c) {
+            return (c.dataset.reviewed || "").slice(0, 10);
+          })
+          .filter(Boolean)
+          .sort()
+          .reverse()[0];
         const cities = ["广州", "深圳", "惠州", "东莞", "佛山", "中山", "珠海"].filter(function (city) {
-          return entries.some(function (c) { return c.dataset.location.includes(city); });
+          return entries.some(function (c) {
+            return c.dataset.location.includes(city);
+          });
         });
         const org = entries[0].querySelector("[data-wb-org-label]").textContent;
         const description = [cities.join(" / "), org, recent ? "核查 " + recent : "核查日期待补充"].filter(Boolean).join(" · ");
@@ -268,8 +305,17 @@
       });
     } else {
       groupInfo.forEach(function (g) {
-        const entries = matched.filter(function (card) { return action(card) === g[0]; });
-        appendGroup(entries, g[0], g[1], g[2], filtered || g[0] === "active" || g[0] === "priority", !filtered && g[0] === "priority" && sort.value === "priority");
+        const entries = matched.filter(function (card) {
+          return action(card) === g[0];
+        });
+        appendGroup(
+          entries,
+          g[0],
+          g[1],
+          g[2],
+          filtered || g[0] === "active" || g[0] === "priority",
+          !filtered && g[0] === "priority" && sort.value === "priority"
+        );
       });
     }
   }
@@ -277,29 +323,43 @@
     quick = "all";
     stat = "";
     search.value = "";
-    filters.forEach(function (select) { select.value = ""; });
+    filters.forEach(function (select) {
+      select.value = "";
+    });
     sort.value = "priority";
   }
   quickButtons.forEach(function (button) {
-    button.addEventListener("click", function () { quick = button.dataset.wbQuick; stat = ""; renderCards(); });
+    button.addEventListener("click", function () {
+      quick = button.dataset.wbQuick;
+      stat = "";
+      renderCards();
+    });
   });
   statButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       clearFilters();
       stat = button.dataset.wbStatFilter;
       renderCards();
-      const section = document.getElementById('career-workbench-jobs');
+      const section = document.getElementById("career-workbench-jobs");
       selectSection(section);
-      section.scrollIntoView({ block: 'start' });
+      section.scrollIntoView({ block: "start" });
     });
   });
   modeButtons.forEach(function (button) {
-    button.addEventListener("click", function () { mode = button.dataset.wbMode; renderCards(); });
+    button.addEventListener("click", function () {
+      mode = button.dataset.wbMode;
+      renderCards();
+    });
   });
-  filters.forEach(function (select) { select.addEventListener("change", renderCards); });
+  filters.forEach(function (select) {
+    select.addEventListener("change", renderCards);
+  });
   search.addEventListener("input", renderCards);
   sort.addEventListener("change", renderCards);
-  reset.addEventListener("click", function () { clearFilters(); renderCards(); });
+  reset.addEventListener("click", function () {
+    clearFilters();
+    renderCards();
+  });
   function selectSection(target) {
     const id =
       target &&
