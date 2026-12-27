@@ -417,3 +417,7 @@ html[data-theme="dark"] #career-workbench .career-wb-card-meta { color: #cbd5e1;
 html[data-theme="dark"] #career-workbench .career-wb-nav a i { color: #cbd5e1; }
 html[data-theme="dark"] #career-workbench .career-wb-nav a[aria-current="location"],
 html[data-theme="dark"] #career-workbench .career-wb-nav a:hover { color: #e5f0ff; background: #233b52; }
+
+#career-workbench .career-wb-card[data-kind="active"][data-available="no"] {
+  display: none !important;
+}
