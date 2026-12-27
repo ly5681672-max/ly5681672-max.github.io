@@ -1,11 +1,17 @@
-/* Career workbench: reuse the existing live-notice rule and filter rendered evidence. */
+/* Career workbench: render evidence-derived decisions without changing the live-notice gate or source records. */
 (function () {
   "use strict";
   const root = document.getElementById("career-workbench");
   if (!root) return;
   const cards = Array.from(root.querySelectorAll("[data-wb-card]"));
   const filters = Array.from(root.querySelectorAll("[data-wb-filter]"));
-  const showAll = root.querySelector("[data-wb-show-all]");
+  const quickButtons = Array.from(root.querySelectorAll("[data-wb-quick]"));
+  const statButtons = Array.from(root.querySelectorAll("[data-wb-stat-filter]"));
+  const modeButtons = Array.from(root.querySelectorAll("[data-wb-mode]"));
+  const search = root.querySelector("[data-wb-search]");
+  const sort = root.querySelector("[data-wb-sort]");
+  const reset = root.querySelector("[data-wb-reset]");
+  const result = root.querySelector("[data-wb-cards]");
   const activeCount = root.querySelector("[data-wb-active-count]");
   const alert = root.querySelector("[data-wb-alert]");
   const alertText = root.querySelector("[data-wb-alert-text]");
@@ -13,7 +19,75 @@
   const filterMeta = root.querySelector("[data-wb-filter-meta]");
   const empty = root.querySelector("[data-wb-empty]");
   const navLinks = Array.from(root.querySelectorAll(".career-wb-nav a"));
-  let expanded = false;
+  const groupInfo = [
+    ["active", "已核实在招", "公告有效期内，个人资格仍须复核"],
+    ["priority", "优先核实", "重点关注和价值较高的研发岗位线索"],
+    ["research", "博后 / 科研备选", "科研备选，非正式研发岗优先路径"],
+    ["parttime", "兼职与能力储备", "核实在读兼职、交付与远程条件"],
+    ["watch", "观察或相邻方向", "暂不作为核心行动"]
+  ];
+  let quick = "all";
+  let stat = "";
+  let mode = "jobs";
+  let lastStatusSignature = null;
+  const order = new Map(cards.map(function (card, index) { return [card, index]; }));
+
+  // Nature and action priority are separate. Original ownership wording is retained as a tooltip.
+  function organization(card) {
+    const ownership = card.dataset.ownership || "";
+    const group = card.dataset.group || "";
+    const name = card.dataset.employer || "";
+    if (/中外合资|合资炼化/.test(ownership)) return ["joint", "中外合资"];
+    if (/高校|大学/.test(ownership) || /大学$/.test(name)) return ["university", "高校"];
+    if (group === "research" || /科学院.*研究所$/.test(name)) return ["research", "科研机构"];
+    if (group === "foreign" || /外资/.test(ownership)) return ["foreign", "外企"];
+    if (/上市/.test(ownership) || (!ownership && group === "listed")) {
+      // A listed state-controlled firm remains discoverable by both predicates.
+      return /国有控股|国资控股/.test(ownership) ? ["listed soe", "国有控股上市企业"] : ["listed", "上市企业"];
+    }
+    if (group === "soe") {
+      if (/待复核|另行核验|待核实/.test(ownership)) return ["unknown", "性质待核实"];
+      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(ownership)) return ["soe", "央企/国企"];
+      return ["unknown", "性质待核实"];
+    }
+    if (group === "enterprise" || /企业|公司/.test(ownership)) return ["enterprise", "其他企业"];
+    return ["unknown", "性质待核实"];
+  }
+  function directions(card) {
+    const title = card.querySelector(".career-wb-position").textContent;
+    const source = card.dataset.directionSource || "";
+    const tags = [];
+    if (source === "catalysis_direct" || /催化|加氢|脱氢|环氧化|碳一化学/.test(title)) tags.push("thermal");
+    if (source === "computation_direct" || /计算|模拟|仿真|DFT|第一性原理|分子动力学/.test(title)) tags.push("computation");
+    if (/AI|智能设计|智能催化剂|数据驱动|材料数据|机器学习|数据中心/i.test(title)) tags.push("ai");
+    if (/反应动力学|反应工程|化工工艺|工艺设计|工艺研究|反应机理/.test(title)) tags.push("engineering");
+    return tags.length ? tags.join(" ") : "other";
+  }
+  cards.forEach(function (card) {
+    const org = organization(card);
+    card.dataset.organization = org[0];
+    const label = card.querySelector("[data-wb-org-label]");
+    label.textContent = org[1];
+    if (card.dataset.ownership) label.title = card.dataset.ownership;
+    card.dataset.direction = directions(card);
+    card.dataset.searchText = (card.textContent + " " + card.dataset.ownership + " " + card.dataset.employer).toLowerCase();
+  });
+  function eligible(card) {
+    return card.dataset.kind !== "active" || card.dataset.available === "yes";
+  }
+  function action(card) {
+    return card.dataset.action === "priority" && card.dataset.status === "closed" ? "watch" : card.dataset.action;
+  }
+  function updateStats() {
+    const totals = { priority: 0, research: 0, parttime: 0, watch: 0 };
+    cards.filter(eligible).forEach(function (card) {
+      const key = action(card);
+      if (Object.prototype.hasOwnProperty.call(totals, key)) totals[key]++;
+    });
+    root.querySelector("[data-wb-priority-count]").textContent = String(totals.priority);
+    root.querySelector("[data-wb-backup-count]").textContent = String(totals.research + totals.parttime);
+    root.querySelector("[data-wb-watch-count]").textContent = String(totals.watch);
+  }
 
   function chinaDateAt(now) {
     return new Date(now + 8 * 3600000).toISOString().slice(0, 10);
@@ -76,34 +150,156 @@
     deadlines.sort();
     deadlineLine.hidden = deadlines.length === 0;
     if (deadlines.length) deadlineLine.textContent = "最早截止：" + deadlines[0] + "（北京时间）";
-    renderCards();
+    updateStats();
+    const signature = cards.map(function (card) { return card.dataset.available + ':' + card.dataset.status; }).join('|');
+    if (signature !== lastStatusSignature) {
+      lastStatusSignature = signature;
+      renderCards();
+    }
   }
 
-  function renderCards() {
-    let matched = 0;
-    let shown = 0;
-    cards.forEach(function (card) {
-      const eligible = card.dataset.kind !== "active" || card.dataset.available === "yes";
-      const passes =
-        eligible &&
-        filters.every(function (select) {
-          const value = select.value;
-          const key = select.dataset.wbFilter;
-          const actual = card.dataset[key] || "";
-          return !value || (key === "location" ? actual.includes(value) : actual === value);
-        });
-      if (passes) matched++;
-      const visible = passes && (expanded || shown < 2);
-      card.hidden = !visible;
-      if (visible) shown++;
+  function passes(card) {
+    if (!eligible(card)) return false;
+    const group = action(card);
+    if (stat === "active" && group !== "active") return false;
+    if (stat === "backup" && group !== "research" && group !== "parttime") return false;
+    if ((stat === "priority" || stat === "watch") && group !== stat) return false;
+    if ((quick === "priority" || quick === "watch") && group !== quick) return false;
+    if ((quick === "postdoc" || quick === "parttime") && card.dataset.type !== quick) return false;
+    // "Formal/research leads" is intentionally not a verification of employment type.
+    if (quick === "formal" && (card.dataset.type !== "nonpostdoc" || card.dataset.match === "low")) return false;
+    if (quick === "historical" && card.dataset.historical !== "yes") return false;
+    const query = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!query.every(function (term) { return (card.dataset.searchText + " " + card.dataset.status).includes(term); })) return false;
+    return filters.every(function (select) {
+      const value = select.value;
+      if (!value) return true;
+      const key = select.dataset.wbFilter;
+      const actual = card.dataset[key] || "";
+      if (key === "status" && value === "historical") return card.dataset.historical === "yes";
+      if (key === "location") return actual.includes(value);
+      if (key === "direction" || key === "organization") return actual.split(" ").includes(value);
+      return actual === value;
     });
-    empty.hidden = matched !== 0;
-    filterMeta.textContent = matched ? "显示 " + shown + " / " + matched + " 条岗位线索" : "";
-    showAll.hidden = matched <= 2;
-    showAll.textContent = expanded ? "收起" : "查看全部";
-    showAll.setAttribute("aria-expanded", String(expanded));
   }
-
+  function compare(a, b) {
+    const key = sort.value;
+    const date = function (card, field) {
+      const raw = card.dataset[field] || "";
+      return /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : "";
+    };
+    if (key === "deadline" || key === "reviewed") {
+      const field = key === "deadline" ? "wbDeadlineDate" : "reviewed";
+      const av = date(a, field);
+      const bv = date(b, field);
+      if (av !== bv) return !av ? 1 : !bv ? -1 : key === "deadline" ? av.localeCompare(bv) : bv.localeCompare(av);
+    }
+    if (key === "company") {
+      const cmp = a.dataset.employer.localeCompare(b.dataset.employer, "zh-CN");
+      if (cmp) return cmp;
+    }
+    // The source order preserves curated featured rank and evidence priority.
+    return order.get(a) - order.get(b);
+  }
+  function node(tag, cls, content) {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (content !== undefined) n.textContent = content;
+    return n;
+  }
+  function appendGroup(entries, key, label, description, initiallyOpen, preview) {
+    if (!entries.length) return;
+    const details = node("details", "career-wb-result-group");
+    details.dataset.wbGroup = key;
+    details.open = initiallyOpen;
+    const summary = node("summary", "career-wb-group-summary");
+    const dot = node("span", "career-wb-group-dot");
+    dot.setAttribute("aria-hidden", "true");
+    summary.append(dot, node("span", "career-wb-group-name", label), node("span", "career-wb-group-count", String(entries.length)));
+    if (description) summary.append(node("span", "career-wb-group-description", description));
+    details.append(summary);
+    const grid = node("div", "career-wb-cards");
+    entries.forEach(function (card, i) {
+      card.hidden = preview && i >= 2;
+      grid.append(card);
+    });
+    details.append(grid);
+    if (preview && entries.length > 2) {
+      const more = node("button", "career-wb-group-more career-wb-link", "查看其余 " + (entries.length - 2) + " 条");
+      more.type = "button";
+      more.setAttribute("aria-expanded", "false");
+      more.addEventListener("click", function () {
+        const expanded = more.getAttribute("aria-expanded") !== "true";
+        entries.forEach(function (card, i) { card.hidden = !expanded && i >= 2; });
+        more.textContent = expanded ? "收起" : "查看其余 " + (entries.length - 2) + " 条";
+        more.setAttribute("aria-expanded", String(expanded));
+      });
+      details.append(more);
+    }
+    result.append(details);
+  }
+  function renderCards() {
+    quickButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbQuick === quick)); });
+    statButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbStatFilter === stat)); });
+    modeButtons.forEach(function (button) { button.setAttribute("aria-pressed", String(button.dataset.wbMode === mode)); });
+    const matched = cards.filter(passes).sort(compare);
+    const employers = new Map();
+    matched.forEach(function (card) {
+      const key = card.dataset.employer.trim() || card.querySelector(".career-wb-company").textContent.trim();
+      if (!employers.has(key)) employers.set(key, []);
+      employers.get(key).push(card);
+    });
+    filterMeta.textContent = matched.length + " 条岗位线索 · " + employers.size + " 家单位";
+    empty.hidden = matched.length !== 0;
+    const filtered = Boolean(stat || quick !== "all" || search.value.trim() || filters.some(function (select) { return Boolean(select.value); }));
+    // Move, rather than clone, the server-rendered cards. Original evidence hash anchors remain unchanged.
+    result.replaceChildren();
+    if (mode === "companies") {
+      Array.from(employers.entries()).forEach(function (entry, index) {
+        const name = entry[0];
+        const entries = entry[1];
+        const recent = entries.map(function (c) { return (c.dataset.reviewed || "").slice(0, 10); }).filter(Boolean).sort().reverse()[0];
+        const cities = ["广州", "深圳", "惠州", "东莞", "佛山", "中山", "珠海"].filter(function (city) {
+          return entries.some(function (c) { return c.dataset.location.includes(city); });
+        });
+        const org = entries[0].querySelector("[data-wb-org-label]").textContent;
+        const description = [cities.join(" / "), org, recent ? "核查 " + recent : "核查日期待补充"].filter(Boolean).join(" · ");
+        appendGroup(entries, "company", name, description, filtered || index === 0 || entries.length > 1, false);
+      });
+    } else {
+      groupInfo.forEach(function (g) {
+        const entries = matched.filter(function (card) { return action(card) === g[0]; });
+        appendGroup(entries, g[0], g[1], g[2], filtered || g[0] === "active" || g[0] === "priority", !filtered && g[0] === "priority" && sort.value === "priority");
+      });
+    }
+  }
+  function clearFilters() {
+    quick = "all";
+    stat = "";
+    search.value = "";
+    filters.forEach(function (select) { select.value = ""; });
+    sort.value = "priority";
+  }
+  quickButtons.forEach(function (button) {
+    button.addEventListener("click", function () { quick = button.dataset.wbQuick; stat = ""; renderCards(); });
+  });
+  statButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      clearFilters();
+      stat = button.dataset.wbStatFilter;
+      renderCards();
+      const section = document.getElementById('career-workbench-jobs');
+      selectSection(section);
+      section.scrollIntoView({ block: 'start' });
+    });
+  });
+  modeButtons.forEach(function (button) {
+    button.addEventListener("click", function () { mode = button.dataset.wbMode; renderCards(); });
+  });
+  filters.forEach(function (select) { select.addEventListener("change", renderCards); });
+  search.addEventListener("input", renderCards);
+  sort.addEventListener("change", renderCards);
+  reset.addEventListener("click", function () { clearFilters(); renderCards(); });
   function selectSection(target) {
     const id =
       target &&
@@ -148,25 +344,6 @@
       });
   }
 
-  filters.forEach(function (filter) {
-    filter.addEventListener("change", function () {
-      expanded = true;
-      renderCards();
-    });
-  });
-  showAll.addEventListener("click", function () {
-    expanded = !expanded;
-    renderCards();
-  });
-  root.querySelector("[data-wb-stat-filter]").addEventListener("click", function () {
-    const status = root.querySelector('[data-wb-filter="status"]');
-    filters.forEach(function (filter) {
-      filter.value = "";
-    });
-    status.value = "active";
-    expanded = true;
-    renderCards();
-  });
   root.addEventListener("click", function (event) {
     const link = event.target.closest("a[href^='#']");
     if (!link) return;
