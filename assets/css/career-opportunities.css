@@ -1877,6 +1877,9 @@
   color: var(--global-text-color-light);
   font-size: 0.82rem;
 }
+.career-tracking-status[data-state="error"] {
+  color: #b45309;
+}
 .career-tracking-actions {
   display: flex;
   flex-wrap: wrap;
