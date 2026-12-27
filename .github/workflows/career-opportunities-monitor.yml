@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "scripts/update_career_jobs.py"
+      - "scripts/career_evidence_recheck.py"
       - "scripts/discover_wechat_career_leads.py"
       - "scripts/career_api_budget.py"
       - "tests/test_career_api_budget.py"
@@ -65,6 +66,9 @@ jobs:
         run: python -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
+      - name: Re-check curated evidence notices (no paid search)
+        continue-on-error: true
+        run: python scripts/career_evidence_recheck.py --apply
       - name: Restore public-source response cache
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
         uses: actions/cache/restore@v4
