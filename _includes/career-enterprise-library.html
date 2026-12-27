@@ -1,9 +1,18 @@
 <div id="career-enterprise-library" data-source="{{ '/assets/data/career-enterprise-library.json' | relative_url }}?v={{ site.time | date: '%s' }}">
   <div class="career-el-stats" aria-label="目标单位统计">
-    <button type="button" class="career-el-stat" data-el-stat="all" aria-pressed="true"><strong class="career-el-blue" data-el-count="all">{{ site.data.career_target_units.units.size }}</strong><span>目标单位</span><small>现有企业跟踪库</small></button>
-    <button type="button" class="career-el-stat" data-el-stat="linked" aria-pressed="false"><strong class="career-el-amber" data-el-count="linked">—</strong><span>已有岗位线索</span><small>已关联目标单位</small></button>
-    <button type="button" class="career-el-stat" data-el-stat="monitor" aria-pressed="false"><strong class="career-el-gray" data-el-count="monitor">—</strong><span>仅监测单位</span><small>暂无具体岗位记录</small></button>
-    <button type="button" class="career-el-stat" data-el-stat="active" aria-pressed="false"><strong class="career-el-green" data-el-count="active">—</strong><span>有已核实在招岗位</span><small>沿用在招严格判据</small></button>
+    <button type="button" class="career-el-stat" data-el-stat="all" aria-pressed="true">
+      <strong class="career-el-blue" data-el-count="all">{{ site.data.career_target_units.units.size }}</strong><span>目标单位</span
+      ><small>现有企业跟踪库</small>
+    </button>
+    <button type="button" class="career-el-stat" data-el-stat="linked" aria-pressed="false">
+      <strong class="career-el-amber" data-el-count="linked">—</strong><span>已有岗位线索</span><small>已关联目标单位</small>
+    </button>
+    <button type="button" class="career-el-stat" data-el-stat="monitor" aria-pressed="false">
+      <strong class="career-el-gray" data-el-count="monitor">—</strong><span>仅监测单位</span><small>暂无具体岗位记录</small>
+    </button>
+    <button type="button" class="career-el-stat" data-el-stat="active" aria-pressed="false">
+      <strong class="career-el-green" data-el-count="active">—</strong><span>有已核实在招岗位</span><small>沿用在招严格判据</small>
+    </button>
   </div>
   <div class="career-el-unlinked" id="career-enterprise-unlinked" hidden>
     <span><strong>待关联：</strong><span data-el-unlinked-count></span></span>
@@ -19,22 +28,98 @@
       <button type="button" data-el-quick="monitor" aria-pressed="false">仅监测</button>
     </div>
     <div class="career-el-search-row">
-      <label class="career-el-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" data-el-search aria-label="搜索企业、岗位或关键词" placeholder="搜索企业、岗位或关键词，例如 中石化、DFT…"></label>
-      <label class="career-el-sort">排序 <select data-el-sort aria-label="企业排序"><option value="priority">优先程度</option><option value="reviewed">最近核查</option><option value="city">城市</option><option value="count">岗位线索数</option></select></label>
+      <label class="career-el-search"
+        ><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i
+        ><input type="search" data-el-search aria-label="搜索企业、岗位或关键词" placeholder="搜索企业、岗位或关键词，例如 中石化、DFT…"
+      /></label>
+      <label class="career-el-sort"
+        >排序
+        <select data-el-sort aria-label="企业排序">
+          <option value="priority">优先程度</option>
+          <option value="reviewed">最近核查</option>
+          <option value="city">城市</option>
+          <option value="count">岗位线索数</option>
+        </select></label
+      >
     </div>
     <div class="career-el-filters" aria-label="企业高级筛选">
-      <label>城市<select data-el-filter="city"><option value="">全部</option><option>广州</option><option>深圳</option><option>惠州</option><option>东莞</option><option>佛山</option><option>中山</option><option>珠海</option></select></label>
-      <label>单位性质<select data-el-filter="organization"><option value="">全部</option><option value="soe">央企/国企</option><option value="joint">中外合资</option><option value="research">科研机构</option><option value="university">高校</option><option value="foreign">外企</option><option value="listed">上市企业</option><option value="private">民营企业</option><option value="enterprise">其他企业</option><option value="unknown">性质待核实</option></select></label>
-      <label>跟踪方向<select data-el-filter="direction"><option value="">全部</option><option value="thermal">催化/热催化</option><option value="compute">计算模拟</option><option value="ai">AI/材料数据</option><option value="engineering">反应/化工工程</option><option value="other">相邻/待核实</option></select></label>
-      <label>岗位类型<select data-el-filter="type"><option value="">全部</option><option value="formal">正式岗线索</option><option value="postdoc">博士后</option><option value="parttime">兼职</option><option value="mixed">全职/兼职</option><option value="nonpostdoc">非博后线索</option></select></label>
-      <label>招聘状态<select data-el-filter="status"><option value="">全部</option><option value="active">已核实在招</option><option value="pending">待核实</option><option value="closed">已截止</option><option value="historical">往届线索</option></select></label>
-      <label>专业匹配<select data-el-filter="match"><option value="">全部</option><option value="verified">专业匹配已核验</option><option value="direct">方向相关</option><option value="method">方法匹配</option><option value="conditional">条件性考虑</option><option value="backup">非核心备选</option><option value="low">低匹配/观察</option></select></label>
+      <label
+        >城市<select data-el-filter="city">
+          <option value="">全部</option>
+          <option>广州</option>
+          <option>深圳</option>
+          <option>惠州</option>
+          <option>东莞</option>
+          <option>佛山</option>
+          <option>中山</option>
+          <option>珠海</option>
+        </select></label
+      >
+      <label
+        >单位性质<select data-el-filter="organization">
+          <option value="">全部</option>
+          <option value="soe">央企/国企</option>
+          <option value="joint">中外合资</option>
+          <option value="research">科研机构</option>
+          <option value="university">高校</option>
+          <option value="foreign">外企</option>
+          <option value="listed">上市企业</option>
+          <option value="private">民营企业</option>
+          <option value="enterprise">其他企业</option>
+          <option value="unknown">性质待核实</option>
+        </select></label
+      >
+      <label
+        >跟踪方向<select data-el-filter="direction">
+          <option value="">全部</option>
+          <option value="thermal">催化/热催化</option>
+          <option value="compute">计算模拟</option>
+          <option value="ai">AI/材料数据</option>
+          <option value="engineering">反应/化工工程</option>
+          <option value="other">相邻/待核实</option>
+        </select></label
+      >
+      <label
+        >岗位类型<select data-el-filter="type">
+          <option value="">全部</option>
+          <option value="formal">正式岗线索</option>
+          <option value="postdoc">博士后</option>
+          <option value="parttime">兼职</option>
+          <option value="mixed">全职/兼职</option>
+          <option value="nonpostdoc">非博后线索</option>
+        </select></label
+      >
+      <label
+        >招聘状态<select data-el-filter="status">
+          <option value="">全部</option>
+          <option value="active">已核实在招</option>
+          <option value="pending">待核实</option>
+          <option value="closed">已截止</option>
+          <option value="historical">往届线索</option>
+        </select></label
+      >
+      <label
+        >专业匹配<select data-el-filter="match">
+          <option value="">全部</option>
+          <option value="verified">专业匹配已核验</option>
+          <option value="direct">方向相关</option>
+          <option value="method">方法匹配</option>
+          <option value="conditional">条件性考虑</option>
+          <option value="backup">非核心备选</option>
+          <option value="low">低匹配/观察</option>
+        </select></label
+      >
     </div>
   </div>
-  <div class="career-el-results"><span data-el-results role="status" aria-live="polite">正在加载企业档案…</span><button type="button" class="career-el-link" data-el-reset>重置筛选</button></div>
+  <div class="career-el-results">
+    <span data-el-results role="status" aria-live="polite">正在加载企业档案…</span
+    ><button type="button" class="career-el-link" data-el-reset>重置筛选</button>
+  </div>
   <div class="career-el-result-wrap" data-el-result-wrap>
     <div class="career-el-gallery" id="career-enterprise-gallery" data-el-gallery></div>
     <aside class="career-el-detail" id="career-enterprise-detail" data-el-detail aria-label="企业详情" hidden></aside>
   </div>
-  <p class="career-el-boundary">岗位线索记录不等于独立招聘名额；企业跟踪方向不等于岗位需求。重点核实依据现有 S/A 关注等级和明确需重点调查的证据；往届线索不推断截止日期。</p>
+  <p class="career-el-boundary">
+    岗位线索记录不等于独立招聘名额；企业跟踪方向不等于岗位需求。重点核实依据现有 S/A 关注等级和明确需重点调查的证据；往届线索不推断截止日期。
+  </p>
 </div>
