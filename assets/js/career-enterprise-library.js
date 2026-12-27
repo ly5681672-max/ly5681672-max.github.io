@@ -217,11 +217,14 @@
       entry.directions = directionKeys(entry, entry.roles);
       // Specialty watch: explicit role flag or a single focus phrase linking AI with catalysis.
       // Do not combine unrelated material-AI and catalysis keywords from different research lines.
-      entry.aiCatalysisWatch = entry.roles.some((role) => role.aiCatalysisFocus) || entry.focus.some((focus) =>
-        /催化|环氧化|加氢|脱氢/.test(str(focus)) &&
-        /AI|机器学习|智能|数据驱动|信息学/i.test(str(focus)) &&
-        !/电催化|电化学|恒电势/.test(str(focus))
-      );
+      entry.aiCatalysisWatch =
+        entry.roles.some((role) => role.aiCatalysisFocus) ||
+        entry.focus.some(
+          (focus) =>
+            /催化|环氧化|加氢|脱氢/.test(str(focus)) &&
+            /AI|机器学习|智能|数据驱动|信息学/i.test(str(focus)) &&
+            !/电催化|电化学|恒电势/.test(str(focus))
+        );
       entry.recent =
         entry.roles
           .map((r) => r.date)
