@@ -1061,11 +1061,7 @@
   "active_research_review": {
     "reviewed_on": "2026-12-21",
     "method": "ChatGPT多轮任务反向检索→官方或可信原文→研究任务/个人技术优势/热催化边界/地点/资格/招聘状态逐岗核验→Crawl4AI持续回读。",
-    "new_local_candidates": [
-      "giec-olefin-hydrogenation-2026",
-      "scut-chen-thermal-postdoc-2026",
-      "huasuan-dft-junior"
-    ],
+    "new_local_candidates": ["giec-olefin-hydrogenation-2026", "scut-chen-thermal-postdoc-2026", "huasuan-dft-junior"],
     "rejected_or_conditional": [
       {
         "unit": "中国科学院深圳先进技术研究院",
