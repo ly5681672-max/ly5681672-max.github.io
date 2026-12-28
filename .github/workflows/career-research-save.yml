@@ -1,0 +1,117 @@
+name: Save personal career research archive
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "save or delete one personal research record"
+        required: true
+        type: choice
+        options:
+          - save
+          - delete
+      record_json:
+        description: "JSON record for save operation"
+        required: false
+        type: string
+      record_id:
+        description: "Stable record ID for delete operation"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: career-personal-research
+  cancel-in-progress: false
+
+jobs:
+  save:
+    if: github.repository == 'ly5681672-max/ly5681672-max.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Validate and update personal research JSON
+        env:
+          OPERATION: ${{ inputs.operation }}
+          RECORD_JSON: ${{ inputs.record_json }}
+          RECORD_ID: ${{ inputs.record_id }}
+        run: |
+          python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+
+          path = Path("_data/career_my_research.json")
+          data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"companies": []}
+          companies = data.get("companies", [])
+          if not isinstance(companies, list):
+              raise SystemExit("Invalid archive schema: companies must be a list.")
+
+          operation = os.environ["OPERATION"]
+          if operation == "save":
+              raw = os.environ.get("RECORD_JSON", "")
+              if not raw:
+                  raise SystemExit("Missing record_json.")
+              record = json.loads(raw)
+              if not isinstance(record, dict):
+                  raise SystemExit("Record must be a JSON object.")
+              record_id = str(record.get("id", ""))
+              if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", record_id):
+                  raise SystemExit("Invalid stable record id.")
+              if not str(record.get("unit", "")).strip():
+                  raise SystemExit("Company name is required.")
+              if not str(record.get("location", "")).strip():
+                  raise SystemExit("Location is required.")
+              if record.get("group") not in {"soe", "foreign", "listed", "research", "postdoc", "parttime"}:
+                  raise SystemExit("Invalid group.")
+              if record.get("grade") not in {"", None, "A", "B", "C", "D"}:
+                  raise SystemExit("Invalid match grade.")
+              labels = {"原文", "待核实", "面谈", "估算", "UGC信号", "已知"}
+              for dimension in (record.get("dimensions") or {}).values():
+                  for item in dimension or []:
+                      if item.get("label") not in labels:
+                          raise SystemExit("Invalid evidence label.")
+                      if item.get("label") == "原文" and not all(item.get(k) for k in ("quote", "source_url", "captured_on")):
+                          raise SystemExit("Original evidence requires quote, source_url and captured_on.")
+              record["status"] = "待核实"
+              index = next((i for i, old in enumerate(companies) if old.get("id") == record_id), None)
+              if index is None:
+                  companies.append(record)
+              else:
+                  companies[index] = record
+          elif operation == "delete":
+              record_id = os.environ.get("RECORD_ID", "")
+              if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", record_id):
+                  raise SystemExit("Invalid record_id.")
+              companies = [item for item in companies if item.get("id") != record_id]
+          else:
+              raise SystemExit("Unsupported operation.")
+
+          companies.sort(key=lambda item: (item.get("reviewed_on", ""), item.get("unit", "")), reverse=True)
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps({"companies": companies}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit personal research archive
+        id: commit
+        run: |
+          set -euo pipefail
+          git add -- _data/career_my_research.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "career-research-bot"
+          git config user.email "career-research-bot@users.noreply.github.com"
+          git commit -m "career: update personal company research archive"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --ref main
