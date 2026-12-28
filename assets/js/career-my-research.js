@@ -51,18 +51,54 @@
     ["source_kind","来源类型","text",false],["reviewed_on","调研日期","date",true],
     ["verify_date","核验日期","date",false],["record_by","记录人","text",false]
   ];
+  function addEvidenceRow(dimension, item = {}) {
+    const section = root.querySelector('[data-evidence-dimension="' + dimension + '"] [data-evidence-list]');
+    const card = el("div", undefined, "career-research-evidence-row");
+    const grid = el("div", undefined, "career-research-fields");
+    const make = (name, label, value = "", type = "text", required = false) => {
+      const field = makeField(name, label, value, type, required);
+      field.querySelector("input,textarea").dataset.evidenceField = name;
+      return field;
+    };
+    const tag = makeSelect("label", "证据等级", ["原文","待核实","面谈","估算","UGC信号","已知"], item.label || "待核实");
+    tag.querySelector("select").dataset.evidenceField = "label";
+    grid.append(tag, make("item","评估项目",item.item || "", "text", true), make("value","调研内容 / 结论",item.value || "", "textarea", true));
+    const source = el("div", undefined, "career-research-evidence-source");
+    source.append(make("quote","原文引文（仅原文必填）",item.quote || "", "textarea"),make("source_url","来源 HTTPS 链接（仅原文必填）",item.source_url || "", "url"),make("captured_on","抓取日期（仅原文必填）",item.captured_on || "", "date"));
+    const remove = el("button","删除这条证据","career-research-danger"); remove.type="button"; remove.addEventListener("click",()=>card.remove());
+    card.append(grid,source,remove);
+    const labelSelect = tag.querySelector("select");
+    const sync = () => { source.hidden = labelSelect.value !== "原文"; };
+    labelSelect.addEventListener("change",sync); sync();
+    section.append(card);
+  }
   function renderForm(record = {}) {
     const holder = root.querySelector("[data-research-fields]"); holder.replaceChildren();
     fields.forEach(([name,label,type,required]) => {
       if (type === "select") holder.append(makeSelect(name,label,name==="group"?["",...allowedGroups]:allowedGrades,record[name] || (name==="group"?"soe":"")));
       else holder.append(makeField(name,label,record[name] ?? (name==="reviewed_on"?new Date().toISOString().slice(0,10):""),type,required));
     });
+    root.querySelectorAll("[data-evidence-list]").forEach((node)=>node.replaceChildren());
     ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key) => {
-      form.elements[key].value = JSON.stringify(record.dimensions?.[key] || [], null, 2);
+      const rows = record.dimensions?.[key] || [];
+      (rows.length ? rows : [{}]).forEach((item)=>addEvidenceRow(key,item));
+      root.querySelector('[data-evidence-dimension="' + key + '"] [data-evidence-add]').onclick=()=>addEvidenceRow(key);
     });
     editingId = record.id || "";
     root.querySelector("[data-research-editor-title]").textContent = editingId ? "编辑企业调研档案" : "新增企业调研档案";
     editor.hidden = false; editor.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function collectEvidence() {
+    const dimensions = {};
+    ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key)=>{
+      const section=root.querySelector('[data-evidence-dimension="' + key + '"]');
+      dimensions[key]=Array.from(section.querySelectorAll(".career-research-evidence-row")).map((card)=>{
+        const item={};
+        card.querySelectorAll("[data-evidence-field]").forEach((field)=>{item[field.dataset.evidenceField]=field.value.trim();});
+        return item;
+      }).filter((item)=>item.item || item.value || item.quote || item.source_url);
+    });
+    return dimensions;
   }
   function renderCards() {
     list.replaceChildren();
@@ -110,8 +146,7 @@
     event.preventDefault();
     const record={}; fields.forEach(([name])=>{const v=form.elements[name]?.value?.trim();if(v)record[name]=v;});
     record.id=editingId || ("company-"+Date.now().toString(36)+"-"+crypto.randomUUID().slice(0,8));
-    record.status="待核实";record.record_by=record.record_by||"本人";record.dimensions={};
-    ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key)=>{try{record.dimensions[key]=JSON.parse(form.elements[key].value||"[]");if(!Array.isArray(record.dimensions[key]))throw new Error();}catch{throw new Error("四维证据必须填写合法 JSON 数组："+key);}});
+    record.status="待核实";record.record_by=record.record_by||"本人";record.dimensions=collectEvidence();
     const invalid=Object.values(record.dimensions).flat().some(item=>!labels.includes(item.label)||(item.label==="原文"&&(!item.quote||!item.source_url||!item.captured_on)));
     if(invalid){say("证据标签不合法，或原文证据缺少引文、HTTPS 来源和抓取日期。");return;}
     const button=form.querySelector('[type="submit"]');button.disabled=true;
