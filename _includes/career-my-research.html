@@ -19,13 +19,13 @@
     </div>
     <form data-research-form>
       <div class="career-research-fields" data-research-fields></div>
-      <h4>四维证据记录</h4>
-      <p class="career-research-hint">每条证据单独填写 JSON 数组。标签仅允许：原文、待核实、面谈、估算、UGC信号、已知。原文必须包含 quote、source_url、captured_on。</p>
-      <div class="career-research-fields">
-        <label class="career-research-field">一、钱与保障（JSON 数组）<textarea name="money_and_security" rows="5">[]</textarea></label>
-        <label class="career-research-field">二、成长与前景（JSON 数组）<textarea name="growth_and_prospects" rows="5">[]</textarea></label>
-        <label class="career-research-field">三、环境与人（JSON 数组）<textarea name="environment_and_people" rows="5">[]</textarea></label>
-        <label class="career-research-field">四、身心状态（JSON 数组）<textarea name="wellbeing" rows="5">[]</textarea></label>
+      <h4>四维调研证据</h4>
+      <p class="career-research-hint">逐条添加证据，无需填写 JSON。每条证据单独标注来源等级；原文证据必须填写引文、HTTPS 来源和抓取日期。</p>
+      <div class="career-research-evidence-dimensions">
+        <section class="career-research-dimension" data-evidence-dimension="money_and_security"><h5>一、钱与保障</h5><div data-evidence-list></div><button type="button" class="career-research-secondary" data-evidence-add>＋ 添加一条证据</button></section>
+        <section class="career-research-dimension" data-evidence-dimension="growth_and_prospects"><h5>二、成长与前景</h5><div data-evidence-list></div><button type="button" class="career-research-secondary" data-evidence-add>＋ 添加一条证据</button></section>
+        <section class="career-research-dimension" data-evidence-dimension="environment_and_people"><h5>三、环境与人</h5><div data-evidence-list></div><button type="button" class="career-research-secondary" data-evidence-add>＋ 添加一条证据</button></section>
+        <section class="career-research-dimension" data-evidence-dimension="wellbeing"><h5>四、身心状态</h5><div data-evidence-list></div><button type="button" class="career-research-secondary" data-evidence-add>＋ 添加一条证据</button></section>
       </div>
       <button type="submit" class="career-research-primary">保存私人档案</button>
     </form>
