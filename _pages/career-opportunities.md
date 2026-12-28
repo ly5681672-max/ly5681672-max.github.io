@@ -36,7 +36,7 @@ nav_order: 4.5
 
 <section class="career-employer-section" id="career-application-calendar">
 <h2>年度招聘投递日历</h2>
-<p class="career-jobs-meta">央国企正式就业优先 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
+<p class="career-jobs-meta">央国企正式就业优先 · 全年覆盖春招、秋招、补录、提前批和科研专项 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
 {% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
 {% assign calendar_soe = calendar.companies | where: "group", "soe" %}
 {% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
@@ -94,7 +94,7 @@ nav_order: 4.5
 </div>
 <div class="career-timeline-card">
 <h4{% if first_company %} id="calendar-{{ company.id | escape }}"{% endif %}>{{ company.name | escape }}</h4>
-<p class="career-timeline-batch">{{ batch.cohort }}届 · {{ batch.batch | escape }}</p>
+<p class="career-timeline-batch">{% if batch.cohort %}{{ batch.cohort }}届 · {% endif %}{{ batch.batch | escape }}</p>
 {% if batch.application_start or batch.application_deadline %}
 <p class="career-timeline-window"><strong>网申：</strong>{{ batch.application_start | default: "待核实" | escape }} 至 <strong>{{ batch.application_deadline | default: "待核实" | escape }}{% if batch.deadline_time %} {{ batch.deadline_time | escape }}{% endif %}</strong></p>
 {% else %}
@@ -105,7 +105,7 @@ nav_order: 4.5
 {% if company.prepare_mmdd.size > 0 and first_company %}
 <p class="career-timeline-prepare"><strong>每年建议关注：</strong>{{ company.prepare_mmdd | join: "、" | escape }}</p>
 {% endif %}
-<details class="career-more career-timeline-evidence"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}</p></details>
+<details class="career-more career-timeline-evidence"><summary>日期依据</summary><p>{{ batch.note | escape }}</p><p><a href="{{ batch.source_url | escape }}">原始日期来源</a>{% if batch.publication_source_url %} · <a href="{{ batch.publication_source_url | escape }}">公告发布日期来源</a>{% endif %}{% if batch.deadline_time_source_url %} · <a href="{{ batch.deadline_time_source_url | escape }}">截止时刻来源</a>{% endif %}{% if batch.event_source_url %} · <a href="{{ batch.event_source_url | escape }}">宣讲日期来源</a>{% endif %}{% if batch.position_source_url %} · <a href="{{ batch.position_source_url | escape }}">岗位线索来源</a>{% endif %}</p></details>
 {% if first_company %}
 <p class="career-timeline-monitor"><a href="{{ company.monitor_url | escape }}">招聘查询或单位信息来源</a></p>
 <p class="career-jobs-meta">{{ company.basis | escape }}</p>
