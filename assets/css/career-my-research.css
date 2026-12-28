@@ -1,0 +1,149 @@
+.career-my-research-panel {
+  margin-top: 1.5rem;
+}
+.career-my-research-heading,
+.career-research-toolbar,
+.career-research-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.career-research-status {
+  font-size: 0.9rem;
+  color: var(--global-text-color-light);
+}
+.career-research-editor {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.65rem;
+}
+.career-research-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+.career-research-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.career-research-field input,
+.career-research-field select,
+.career-research-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
+  background: var(--global-card-bg);
+  color: var(--global-text-color);
+  font: inherit;
+  font-weight: 400;
+}
+.career-research-field textarea {
+  resize: vertical;
+}
+.career-research-primary,
+.career-research-secondary,
+.career-research-danger {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.35rem;
+  background: var(--global-card-bg);
+  color: var(--global-text-color);
+  cursor: pointer;
+}
+.career-research-primary {
+  background: var(--global-theme-color);
+  border-color: var(--global-theme-color);
+  color: #fff;
+}
+.career-research-danger {
+  color: #b42318;
+}
+.career-research-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.career-research-hint,
+.career-research-status {
+  font-size: 0.88rem;
+}
+.career-research-card-actions {
+  justify-content: flex-start;
+  margin: 0.8rem 0;
+}
+.career-my-research-card {
+  margin: 0.8rem 0;
+}
+.career-my-research-card details > summary,
+.career-research-list details > summary {
+  cursor: pointer;
+}
+.career-research-list blockquote {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid var(--global-theme-color);
+}
+@media (max-width: 700px) {
+  .career-research-fields {
+    grid-template-columns: 1fr;
+  }
+  .career-research-editor {
+    padding: 0.75rem;
+  }
+  .career-my-research-heading {
+    align-items: flex-start;
+  }
+}
+.career-research-evidence-dimensions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.career-research-dimension {
+  padding: 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 0.5rem;
+  min-width: 0;
+}
+.career-research-dimension h5 {
+  margin-top: 0;
+}
+.career-research-evidence-row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+.career-research-evidence-row:last-child {
+  border-bottom: 0;
+}
+.career-research-evidence-source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+.career-research-evidence-source[hidden] {
+  display: none;
+}
+.career-research-evidence-source label:first-child {
+  grid-column: 1/-1;
+}
+@media (max-width: 700px) {
+  .career-research-evidence-dimensions {
+    grid-template-columns: 1fr;
+  }
+  .career-research-evidence-source {
+    grid-template-columns: 1fr;
+  }
+  .career-research-evidence-source label:first-child {
+    grid-column: auto;
+  }
+}

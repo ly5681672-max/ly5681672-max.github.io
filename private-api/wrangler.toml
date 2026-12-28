@@ -1,0 +1,17 @@
+name = "career-private-research"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://ly5681672-max.github.io"
+SITE_RETURN_URL = "https://ly5681672-max.github.io/career-opportunities/"
+WORKER_ORIGIN = "https://career-private-research.ly5681672.workers.dev"
+ALLOWED_GITHUB_LOGIN = "ly5681672-max"
+ALLOWED_GITHUB_ID = "240878860"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "career-private-research"
+database_id = "7f5dd45b-b055-4e2a-a5ea-85e15bdca4a0"
+migrations_dir = "migrations"
