@@ -301,8 +301,5 @@
       }
     }
   });
-  root.querySelector("[data-research-auth-help]").addEventListener("click", () => {
-    window.open("https://github.com/settings/personal-access-tokens/new", "_blank", "noopener");
-  });
   say("个人档案支持网页新增与编辑；连接 GitHub 后可跨设备保存。", "info");
 })();
