@@ -2195,3 +2195,121 @@
     flex-basis: 100%;
   }
 }
+
+
+/* Personal company research editor: reuses the career workbench's neutral visual language. */
+#career-my-research { scroll-margin-top: 5.5rem; }
+#career-my-research .career-my-research-heading,
+#career-my-research .career-research-dimension-heading,
+#career-my-research .career-research-toolbar,
+#career-my-research .career-research-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.8rem;
+}
+#career-my-research .career-my-research-heading h3 { margin: 0; }
+#career-my-research .career-research-primary,
+#career-my-research .career-research-secondary,
+#career-my-research .career-research-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--global-theme-color);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+#career-my-research .career-research-primary {
+  color: #fff;
+  background: #173b5e;
+  border-color: #173b5e;
+}
+#career-my-research .career-research-danger { color: #b42318; }
+#career-my-research .career-research-primary:disabled { opacity: 0.55; cursor: wait; }
+#career-my-research .career-research-status { color: var(--global-text-color-light); font-size: 0.82rem; }
+#career-my-research .career-research-status[data-state="error"] { color: #b42318; }
+#career-my-research .career-research-status[data-state="success"] { color: #087443; }
+#career-my-research .career-research-auth,
+#career-my-research .career-research-editor {
+  margin: 0.9rem 0;
+  padding: 1rem;
+  border: 1px solid var(--global-divider-color);
+  background: #fff;
+}
+#career-my-research .career-research-auth p,
+#career-my-research .career-research-hint { font-size: 0.86rem; line-height: 1.6; }
+#career-my-research .career-research-auth label,
+#career-my-research .career-research-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+  color: var(--global-text-color);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+#career-my-research .career-research-auth input,
+#career-my-research .career-research-field input,
+#career-my-research .career-research-field textarea,
+#career-my-research .career-research-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--global-text-color);
+  font: inherit;
+  font-weight: 400;
+}
+#career-my-research .career-research-field textarea { min-height: 76px; resize: vertical; }
+#career-my-research .career-research-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0.8rem 0 1rem;
+}
+#career-my-research .career-research-dimension {
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--global-divider-color);
+}
+#career-my-research .career-research-dimension h4,
+#career-my-research .career-research-editor h4 { margin: 0; font-size: 1rem; }
+#career-my-research .career-research-evidence-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 0.9rem;
+  margin: 0.75rem 0;
+  padding: 0.8rem;
+  border: 1px solid var(--global-divider-color);
+  background: #fafbfc;
+}
+#career-my-research .career-research-evidence-row .career-research-field:nth-child(3),
+#career-my-research .career-research-evidence-row .career-research-field:nth-child(4),
+#career-my-research .career-research-evidence-row .career-research-field:nth-child(7) { grid-column: 1 / -1; }
+#career-my-research .career-research-remove {
+  justify-self: start;
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.82rem;
+}
+#career-my-research .career-research-card-actions { justify-content: flex-start; margin: 0.5rem 0; }
+#career-my-research .career-my-research-fold > summary { padding: 0.35rem 0; }
+#career-my-research .career-my-research-fold[open] { padding-left: 0.8rem; border-left: 2px solid var(--global-divider-color); }
+@media (max-width: 650px) {
+  #career-my-research .career-research-fields,
+  #career-my-research .career-research-evidence-row { grid-template-columns: minmax(0, 1fr); }
+  #career-my-research .career-research-evidence-row .career-research-field { grid-column: 1 / -1; }
+}
