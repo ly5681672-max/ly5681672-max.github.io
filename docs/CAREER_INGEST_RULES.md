@@ -4,13 +4,13 @@
 
 ## 一、数据职责
 
-| 文件 / 字段 | 职责 |
-| --- | --- |
-| `_data/career_target_units.json` → `units` | 持久目标单位；先核实单位、去重并增量写入，使用稳定 ID |
-| `_data/career_weekly_ingest_queues/*.json` | 各调研来源独立、不可覆盖的提交批次 |
-| `_data/career_recruitment_plans.json` → `position_evidence` | 持久岗位证据，包括待核实、过期和历史线索；仅由入库脚本合并 |
-| `career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 最新实际调研摘要及历史报告（同日不同报告也保留） |
-| `_data/career_job_updates.json` → `jobs` | 官方核验产生的当前在招公告派生数据；周度调研代理禁止直接写入 |
+| 文件 / 字段                                                                 | 职责                                                         |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `_data/career_target_units.json` → `units`                                  | 持久目标单位；先核实单位、去重并增量写入，使用稳定 ID        |
+| `_data/career_weekly_ingest_queues/*.json`                                  | 各调研来源独立、不可覆盖的提交批次                           |
+| `_data/career_recruitment_plans.json` → `position_evidence`                 | 持久岗位证据，包括待核实、过期和历史线索；仅由入库脚本合并   |
+| `career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 最新实际调研摘要及历史报告（同日不同报告也保留）             |
+| `_data/career_job_updates.json` → `jobs`                                    | 官方核验产生的当前在招公告派生数据；周度调研代理禁止直接写入 |
 
 ## 二、独立提交
 
