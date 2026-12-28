@@ -8,7 +8,7 @@ SITE_ORIGIN = "https://ly5681672-max.github.io"
 SITE_RETURN_URL = "https://ly5681672-max.github.io/career-opportunities/"
 WORKER_ORIGIN = "https://career-private-research.REPLACE_WITH_SUBDOMAIN.workers.dev"
 ALLOWED_GITHUB_LOGIN = "ly5681672-max"
-# Set ALLOWED_GITHUB_ID after confirming the GitHub numeric account ID.
+ALLOWED_GITHUB_ID = "240878860"
 
 [[d1_databases]]
 binding = "DB"
