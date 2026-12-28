@@ -1,0 +1,36 @@
+<section class="career-wb-panel career-my-research-panel" id="career-my-research" data-career-research-editor aria-labelledby="career-my-research-title">
+  <div class="career-my-research-heading">
+    <div>
+      <h2 class="career-wb-panel-title" id="career-my-research-title">我的调研公司</h2>
+      <span class="career-jobs-meta">私人档案 · 仅授权 GitHub 账号可见</span>
+    </div>
+    <button type="button" class="career-research-primary" data-research-add disabled>＋ 新增调研企业</button>
+  </div>
+  <p class="career-wb-boundary">档案保存在独立私有数据库，不进入公开网站数据。招聘状态始终为「待核实」，是否在招由官方公告复核模块独立判断。</p>
+  <div class="career-research-toolbar">
+    <button type="button" class="career-research-primary" data-research-login>使用 GitHub 登录</button>
+    <button type="button" class="career-research-secondary" data-research-logout hidden>退出登录</button>
+    <span class="career-research-status" data-research-status role="status" aria-live="polite">尚未登录。登录后读取私人档案。</span>
+  </div>
+  <div class="career-research-editor" data-research-editor hidden>
+    <div class="career-my-research-heading">
+      <h3 data-research-editor-title>新增企业调研档案</h3>
+      <button type="button" class="career-research-secondary" data-research-cancel>取消</button>
+    </div>
+    <form data-research-form>
+      <div class="career-research-fields" data-research-fields></div>
+      <h4>四维证据记录</h4>
+      <p class="career-research-hint">每条证据单独填写 JSON 数组。标签仅允许：原文、待核实、面谈、估算、UGC信号、已知。原文必须包含 quote、source_url、captured_on。</p>
+      <div class="career-research-fields">
+        <label class="career-research-field">一、钱与保障（JSON 数组）<textarea name="money_and_security" rows="5">[]</textarea></label>
+        <label class="career-research-field">二、成长与前景（JSON 数组）<textarea name="growth_and_prospects" rows="5">[]</textarea></label>
+        <label class="career-research-field">三、环境与人（JSON 数组）<textarea name="environment_and_people" rows="5">[]</textarea></label>
+        <label class="career-research-field">四、身心状态（JSON 数组）<textarea name="wellbeing" rows="5">[]</textarea></label>
+      </div>
+      <button type="submit" class="career-research-primary">保存私人档案</button>
+    </form>
+  </div>
+  <div class="career-research-list" data-research-list>
+    <p class="career-no-active">登录后加载私人企业调研档案。</p>
+  </div>
+</section>
