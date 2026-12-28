@@ -48,6 +48,9 @@
         <p><strong>企业性质：</strong>{{ company.ownership | default: "待核实" | escape }}　<strong>单位分组：</strong>{{ company.group | default: "待核实" | escape }}</p>
         <p><strong>调研岗位/线索：</strong>{{ company.position | default: "单位线索·无具体岗位" | escape }}</p>
         <p><strong>匹配判断：</strong>{{ company.fit_summary | default: "待填写" | escape }}</p>
+        <p><strong>方向匹配：</strong>{{ company.reaction_fit | default: "待核实" | escape }}</p>
+        <p><strong>方法匹配：</strong>{{ company.method_fit | default: "待核实" | escape }}</p>
+        <p><strong>成长与前景：</strong>{{ company.growth | default: "待核实" | escape }}</p>
         <p><strong>个人可投性：</strong>{{ company.eligibility | default: "待核实" | escape }}</p>
         {% if company.score %}<p><strong>综合评分：</strong>{{ company.score | escape }} / 100（仅用于同批候选横向比较）</p>{% endif %}
         <p><strong>招聘状态边界：</strong>企业调研档案；招聘状态待官方渠道独立核实。</p>
