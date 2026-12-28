@@ -1196,7 +1196,7 @@
   },
   "annual_application_calendar": {
     "schema": 1,
-    "reviewed_on": "2026-12-04",
+    "reviewed_on": "2026-12-28",
     "policy": "保存每个招聘年度及届别、秋招/春招/专项、原文发布日期、网申开始及截止（北京时间，时刻仅有证据时填）、宣讲日、直接来源。集团与具体单位区分，缺失日期填 null，不将页面过期日、宣讲日或发布时间当报名日。准备日期为建议关注日，不是未来官方时间。历年记录保留，每年新公告追加，不覆盖历史；已知具体单位独立报名期优先。 新增意向单位、招聘计划或明确企业监测对象时，同步建立日历档案；暂无日级证据保留空历史，显示待核实。集团与本地单位通过关联字段区分。",
     "companies": [
       {
@@ -1205,9 +1205,33 @@
         "group": "soe",
         "plan_ids": ["sinopec-guangzhou-2027", "sinopec-engineering-2027"],
         "monitor_url": "https://job.sinopec.com/",
-        "prepare_mmdd": ["09-01"],
-        "basis": "集团统一校招时间；广州具体单位、岗位和资格另核。建议每年9月1日开始关注，不是官方报名日。",
+        "prepare_mmdd": ["04-01", "09-01"],
+        "basis": "集团统一校招时间；2025年4月、2026年5月均有春招。建议4月1日、9月1日起重点关注，非官方报名日；广州具体单位、岗位和资格另核。",
         "history": [
+          {
+            "id": "sinopec-2026-spring",
+            "cohort": 2026,
+            "batch": "春招",
+            "application_start": "2026-05-21",
+            "application_deadline": "2026-05-31",
+            "publication_date": null,
+            "event_date": null,
+            "source_url": "https://pjcareer.dlut.edu.cn/info/1051/43402.htm",
+            "note": "大连理工大学盘锦校区就业网发布集团春招公告，明确网申起止及17:00截止；不代表广州石化或广州工程有适合博士岗位。",
+            "deadline_time": "17:00"
+          },
+          {
+            "id": "sinopec-2025-spring",
+            "cohort": 2025,
+            "batch": "春招",
+            "application_start": "2025-04-22",
+            "application_deadline": "2025-05-07",
+            "publication_date": null,
+            "event_date": null,
+            "source_url": "https://www.ahua.edu.cn/jyw/2025/0429/c254a37313/page.htm",
+            "note": "高校就业网发布集团春招公告，明确报名窗口；仅作历史准备依据。",
+            "deadline_time": "24:00"
+          },
           {
             "id": "sinopec-2027-autumn",
             "cohort": 2027,
@@ -1563,9 +1587,23 @@
         "name": "广东省科学院化工研究所",
         "group": "research",
         "monitor_url": "https://www.gdas.gd.cn/xxgk/zpgg_117602/",
-        "prepare_mmdd": [],
-        "basis": "已纳入意向单位；历年实际投递日期待核实。",
-        "history": [],
+        "prepare_mmdd": ["01-15"],
+        "basis": "2026年参加全省事业单位集中公开招聘，建议1月15日起关注省级集中招聘，同时全年留意研究所专项公告。",
+        "history": [
+          {
+            "id": "gdcri-finechem-2026-public",
+            "cohort": 2026,
+            "batch": "事业单位集中招聘",
+            "application_start": "2026-02-02",
+            "application_deadline": "2026-02-06",
+            "publication_date": "2026-01-27",
+            "event_date": null,
+            "source_url": "https://www.gz.gov.cn/zt/gzrczcfw/rcfxb/content/post_10664777.html",
+            "note": "市政府门户明确全省公告发布日期及报名窗口（2月2日09:00至2月6日16:00）；高校人才网整理的该所职位表列有化工/环境博士专技岗。具体岗位原始附件尚未独立回读，仅记录历史窗口，非在招。",
+            "deadline_time": "16:00",
+            "position_source_url": "https://www.gaoxiaojob.com/announcement/job-list?id=375948"
+          }
+        ],
         "plan_ids": [],
         "unit_ids": ["gdcri-finechem"],
         "employer_names": []
@@ -1634,10 +1672,23 @@
         "id": "ceec-gedi-guangdong",
         "name": "中国能源建设集团广东省电力设计研究院有限公司（广东院）",
         "group": "soe",
-        "monitor_url": "https://job.hitwh.edu.cn/zhxy-whxszyfzpt/zpxx/zpxxxq?id=NTM5MWVlNDAzYTk2NDY3Njk4QTYzOGY4YTZjMTQ3Y2Q=",
-        "prepare_mmdd": [],
-        "basis": "已纳入意向单位；历年网申起止日期尚待核实，不代表在招。",
-        "history": [],
+        "monitor_url": "https://gedi.ceec.net.cn/",
+        "prepare_mmdd": ["03-01", "09-01"],
+        "basis": "2026届春招4月1日发布；建议3月1日开始关注，秋招亦保留常规准备提醒。工程研发与博士后分开核查。",
+        "history": [
+          {
+            "id": "ceec-gedi-2026-spring",
+            "cohort": 2026,
+            "batch": "春招",
+            "application_start": null,
+            "application_deadline": null,
+            "publication_date": "2026-04-01",
+            "event_date": null,
+            "source_url": "https://jdjyw.jlu.edu.cn/portal/jyzp/recruit/details?id=300e1f77d9dc4d5e968686491dc4f287",
+            "note": "吉林大学就业平台发布广州广东院硕博春招；本部岗位以电气、自动化、网络信息为主，另有博士后；无已核实的热催化正式岗或网申截止日。",
+            "deadline_time": null
+          }
+        ],
         "unit_ids": ["ceec-gedi-guangdong"],
         "plan_ids": [],
         "employer_names": []
@@ -1694,10 +1745,23 @@
         "id": "cas-giec-guangzhou",
         "name": "中国科学院广州能源研究所",
         "group": "research",
-        "monitor_url": "https://www.gaoxiaojob.com/announcement/detail/392044.html",
+        "monitor_url": "https://giec.cas.cn/rlzy2016/rczp2016/",
         "prepare_mmdd": [],
-        "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
-        "history": [],
+        "basis": "全年追踪官方人事公告及科研团队招聘；高层次人才、正式科研岗位与博士后分别核实。",
+        "history": [
+          {
+            "id": "cas-giec-2026-talent",
+            "cohort": null,
+            "batch": "高层次人才招聘",
+            "application_start": null,
+            "application_deadline": null,
+            "publication_date": "2026-03-27",
+            "event_date": null,
+            "source_url": "https://giec.cas.cn/rlzy2016/rczp2016/202603/t20260327_8178475.html",
+            "note": "官网3月27日发布年度高层次人才公告，化工、材料等专业，副高以上岗位；不等于应届博士岗位，不推断报名期限或当前开放状态。",
+            "deadline_time": null
+          }
+        ],
         "unit_ids": ["cas-giec-guangzhou"],
         "plan_ids": [],
         "employer_names": []
@@ -1718,10 +1782,23 @@
         "id": "cas-dimst-dongguan",
         "name": "中国科学院东莞材料科学与技术研究所",
         "group": "research",
-        "monitor_url": "https://career.cic.tsinghua.edu.cn/xsglxt/f/jyxt/anony/showZwxx?zpxxid=587803003",
+        "monitor_url": "https://dimst.cas.cn/rcdw/rczp/",
         "prepare_mmdd": [],
-        "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
-        "history": [],
+        "basis": "科研技术人才按需发布，全年关注官方人才招聘栏目；研究员、副研究员、工程师分别核实资历与研究方向。",
+        "history": [
+          {
+            "id": "cas-dimst-2026-research",
+            "cohort": null,
+            "batch": "科研技术人才招聘",
+            "application_start": null,
+            "application_deadline": null,
+            "publication_date": "2026-08-18",
+            "event_date": null,
+            "source_url": "https://dimst.cas.cn/rcdw/rczp/202605/t20260514_8201248.html",
+            "note": "官网正文显示8月18日发布各研究部人才招聘，涉及研究员、副研究员及工程师；未给统一截止日期，具体岗位和2029届资格另核。正文显示日期优先于URL路径。",
+            "deadline_time": null
+          }
+        ],
         "unit_ids": ["cas-dimst-dongguan"],
         "plan_ids": [],
         "employer_names": []
@@ -1864,9 +1941,22 @@
         "group": "listed",
         "plan_ids": ["wanhua-2027-phd-rd"],
         "monitor_url": "https://www.whchem.com/",
-        "prepare_mmdd": ["09-01"],
-        "basis": "2027届招聘公告于2026-09-15发布，建议每年9月1日起关注秋招；该准备日期是建议提醒，不是官方报名日。优先核查深圳研发中心博士研发岗位。",
+        "prepare_mmdd": ["02-15", "09-01"],
+        "basis": "2026届春招3月发布，2027届秋招9月发布。建议2月15日、9月1日起关注，非官宣报名日。优先核查深圳研发中心博士岗位。",
         "history": [
+          {
+            "id": "wanhua-2026-spring",
+            "cohort": 2026,
+            "batch": "春招",
+            "application_start": null,
+            "application_deadline": null,
+            "publication_date": "2026-03-04",
+            "event_date": "2026-03-13",
+            "source_url": "https://jdjywpt.jlu.edu.cn/portal/recruit/details?id=bb75e945826f4b418e1af9da5d8a235c",
+            "note": "吉林大学就业网3月4日发布，河北工业大学3月13日宣讲；研发工程师面向硕博，但已见岗位在烟台、眉山，不能作为深圳在招证据；网申期未核实。",
+            "deadline_time": null,
+            "event_source_url": "https://career.hebut.edu.cn/home/recruitment/content/type/2/id/5015.html"
+          },
           {
             "id": "wanhua-2027-phd-rd",
             "cohort": 2027,
