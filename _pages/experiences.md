@@ -2,7 +2,7 @@
 layout: page
 permalink: /experiences/
 title: 学术经历
-description: Work, education, and research funding.
+description: Work, education, innovation and competition awards, and research funding.
 nav: false
 nav_order: 3
 ---
@@ -10,6 +10,7 @@ nav_order: 3
 {% assign work_items = site.data.experiences.work %}
 {% assign education_items = site.data.experiences.education %}
 {% assign funding_items = site.data.experiences.funding %}
+{% assign award_items = site.data.experiences.awards | sort: 'year' | reverse %}
 
 <div class="experience-page">
   {% if work_items.size > 0 %}
@@ -111,6 +112,57 @@ nav_order: 3
       {% endfor %}
     </div>
   </section>
+
+{% if award_items.size > 0 %}
+  <section class="experience-section" id="innovation-awards" aria-labelledby="experience-awards-title">
+    <h2 class="experience-section-title" id="experience-awards-title">创新创业与竞赛获奖 · Innovation &amp; Competition Awards</h2>
+    <div class="experience-list">
+      {% for item in award_items %}
+        <article class="experience-entry">
+          <div class="experience-logo">
+            <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+          </div>
+          <div class="experience-content">
+            <div class="experience-header">
+              <h3>{{ item.project | default: item.competition | escape }}</h3>
+              <span class="experience-date">{{ item.year | escape }}</span>
+            </div>
+            {% if item.project %}
+              <p class="experience-detail">{{ item.competition | escape }}</p>
+            {% endif %}
+            <p class="experience-role"><strong>{{ item.award | escape }}</strong>{% if item.track %} · {{ item.track | escape }}{% endif %}{% if item.role %} · {{ item.role | escape }}{% endif %}</p>
+            <p class="experience-location">{{ item.institution | escape }}</p>
+            {% if item.direction %}<p class="experience-detail">技术方向：{{ item.direction | escape }}</p>{% endif %}
+            {% if item.detail %}<p class="experience-detail">{{ item.detail | escape }}</p>{% endif %}
+            {% if item.contribution and item.contribution != empty %}<p class="experience-detail">个人贡献：{{ item.contribution | escape }}</p>{% endif %}
+            {% if item.sources.size > 0 %}
+              <p class="experience-detail">
+                {% for link in item.sources %}
+                  {% assign award_link_url = link.url %}
+                  {% unless award_link_url contains "://" %}
+                    {% assign award_link_url = award_link_url | relative_url %}
+                  {% endunless %}
+                  <a href="{{ award_link_url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a>{% unless forloop.last %} · {% endunless %}
+                {% endfor %}
+              </p>
+            {% endif %}
+            {% if item.certificates.size > 0 %}
+              <p class="experience-detail">
+                {% for link in item.certificates %}
+                  {% assign award_link_url = link.url %}
+                  {% unless award_link_url contains "://" %}
+                    {% assign award_link_url = award_link_url | relative_url %}
+                  {% endunless %}
+                  <a href="{{ award_link_url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }}</a>{% unless forloop.last %} · {% endunless %}
+                {% endfor %}
+              </p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 
 {% if funding_items.size > 0 %}
     <section class="experience-section experience-funding-section" aria-labelledby="experience-funding-title">
