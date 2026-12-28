@@ -106,7 +106,7 @@
     add.className = "career-research-secondary";
     add.textContent = "＋ 添加评估项";
     const rows = document.createElement("div");
-    rows.dataset-evidence = key;
+    rows.dataset.evidence = key;
     rows.className = "career-research-evidence-list";
     (items.length ? items : [{ label: "待核实" }]).forEach((item) => addEvidence(rows, item));
     add.addEventListener("click", () => addEvidence(rows, { label: "待核实" }));
@@ -185,7 +185,7 @@
   }
   function collect() {
     const result = {};
-    form.querySelectorAll("[data-field]").forEach((input) => {
+    form.querySelectorAll(".career-research-fields [data-field]").forEach((input) => {
       const key = input.dataset.field;
       if (input.value.trim()) result[key] = input.value.trim();
     });
