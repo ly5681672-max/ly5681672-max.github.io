@@ -180,7 +180,11 @@
     const intro = document.createElement("p");
     intro.className = "career-research-hint";
     intro.textContent = "填写规则：原文必须提供引文、来源链接和抓取日期；没有公开证据写“待核实”；面谈信息不得写成事实；UGC 仅作为面谈前信号。招聘状态由每日官方复核独立判断。";
-    form.append(basic, options, fit, evidence, todo, intro);
+    const submit = document.createElement("button");
+    submit.type = "submit";
+    submit.className = "career-research-primary";
+    submit.textContent = "保存档案";
+    form.append(basic, options, fit, evidence, todo, intro, submit);
     form.dataset.editId = record.id || "";
   }
   function collect() {
