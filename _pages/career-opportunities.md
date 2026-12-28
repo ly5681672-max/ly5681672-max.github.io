@@ -22,6 +22,7 @@ nav_order: 4.5
   <nav class="career-wb-nav">
     <a href="#career-workbench-today" aria-current="location"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>今日决策</span></a>
     <a href="#career-workbench-jobs"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>岗位决策中心</span></a>
+    <a href="#career-my-research"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i><span>我的调研公司</span></a>
     <a href="#career-workbench-enterprises"><i class="fa-solid fa-building" aria-hidden="true"></i><span>意向企业库</span></a>
     <a href="#career-application-calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>年度投递日历</span></a>
     <a href="#career-workbench-archive"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>调研与证据档案</span></a>
