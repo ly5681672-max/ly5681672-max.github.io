@@ -1,10 +1,37 @@
 {% assign my_research = site.data.career_my_research.companies | sort: "reviewed_on" | reverse %}
-<section class="career-wb-panel career-my-research-panel" id="career-my-research" aria-labelledby="career-my-research-title">
+<section class="career-wb-panel career-my-research-panel" id="career-my-research" aria-labelledby="career-my-research-title" data-career-research-editor>
   <div class="career-my-research-heading">
-    <h2 class="career-wb-panel-title" id="career-my-research-title">我的调研公司</h2>
-    <span class="career-jobs-meta">个人维护 · {{ my_research.size }} 家档案</span>
+    <div>
+      <h2 class="career-wb-panel-title" id="career-my-research-title">我的调研公司</h2>
+      <span class="career-jobs-meta">个人维护 · {{ my_research.size }} 家档案</span>
+    </div>
+    <button type="button" class="career-research-primary" data-research-add>＋ 新增调研企业</button>
   </div>
-  <p class="career-wb-boundary">这里仅展示你本人调研并填写的企业档案。点击企业名称展开四维评估；企业入档不代表存在招聘岗位或当前在招。</p>
+  <p class="career-wb-boundary">仅展示你本人调研并填写的企业档案。新增后自动生成四维档案；招聘状态仍由每日官方公告复核独立判断。</p>
+  <div class="career-research-toolbar">
+    <button type="button" class="career-research-secondary" data-research-auth-toggle>连接 GitHub 以云端保存</button>
+    <button type="button" class="career-research-secondary" data-research-disconnect>断开授权</button>
+    <span class="career-research-status" data-research-status role="status" aria-live="polite">尚未连接 GitHub。</span>
+  </div>
+  <div class="career-research-auth" data-research-auth hidden>
+    <h3>安全连接 GitHub</h3>
+    <p>创建仅限本仓库的 Fine-grained Personal Access Token，Repository access 选择本仓库，Repository permissions 仅授予 <strong>Actions: Read and write</strong>。不要授予 Contents 权限。令牌只保存在当前页面内存，关闭或刷新页面后自动清除。</p>
+    <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" data-research-auth-help>打开 GitHub 令牌创建页面 ↗</a></p>
+    <label>GitHub Token（github_pat_ 开头）<input type="password" autocomplete="off" spellcheck="false" data-research-token></label>
+    <button type="button" class="career-research-primary" data-research-connect>连接 GitHub</button>
+  </div>
+  <div class="career-research-editor" data-research-editor hidden>
+    <div class="career-my-research-heading">
+      <h3 data-research-editor-title>新增企业调研档案</h3>
+      <button type="button" class="career-research-secondary" data-research-cancel>取消</button>
+    </div>
+    <form data-research-form>
+      <h4>企业基本信息</h4>
+      <div class="career-research-fields" data-research-fields></div>
+      <button type="submit" class="career-research-primary">保存档案</button>
+    </form>
+  </div>
+  <script type="application/json" id="career-my-research-data">{{ my_research | jsonify }}</script>
   {% if my_research.size > 0 %}
     {% for company in my_research %}
     <article class="career-job-card career-my-research-card" id="research-company-{{ company.id | escape }}">
@@ -14,30 +41,31 @@
           <span> · {{ company.location | escape }}</span>
           {% if company.grade %}<span> · 匹配档位 {{ company.grade | escape }}</span>{% endif %}
         </summary>
+        <div class="career-research-card-actions">
+          <button type="button" class="career-research-secondary" data-research-edit="{{ company.id | escape }}">编辑档案</button>
+          <button type="button" class="career-research-danger" data-research-delete="{{ company.id | escape }}">删除档案</button>
+        </div>
         <p><strong>企业性质：</strong>{{ company.ownership | default: "待核实" | escape }}　<strong>单位分组：</strong>{{ company.group | default: "待核实" | escape }}</p>
         <p><strong>调研岗位/线索：</strong>{{ company.position | default: "单位线索·无具体岗位" | escape }}</p>
         <p><strong>匹配判断：</strong>{{ company.fit_summary | default: "待填写" | escape }}</p>
         <p><strong>个人可投性：</strong>{{ company.eligibility | default: "待核实" | escape }}</p>
         {% if company.score %}<p><strong>综合评分：</strong>{{ company.score | escape }} / 100（仅用于同批候选横向比较）</p>{% endif %}
         <p><strong>招聘状态边界：</strong>企业调研档案；招聘状态待官方渠道独立核实。</p>
-
         <details class="career-more career-role-fold">
           <summary>一、钱与保障</summary>
+          <p><strong>薪资：</strong>{{ company.salary | default: "待核实" | escape }}　<strong>合同：</strong>{{ company.contract_type | default: "待核实" | escape }}</p>
           {% for item in company.dimensions.money_and_security %}
           <p><strong>{{ item.item | default: "评估项" | escape }}：</strong><strong>【{{ item.label | default: "待核实" | escape }}】</strong>{{ item.value | default: "待核实" | escape }}</p>
           {% if item.quote %}<blockquote>{{ item.quote | escape }}</blockquote>{% endif %}
           {% if item.source_url %}<p class="career-jobs-meta">来源：<a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">查看原始资料</a>{% if item.captured_on %} · 抓取日期 {{ item.captured_on | escape }}{% endif %}</p>{% endif %}
           {% if item.question %}<p><strong>面谈提问：</strong>{{ item.question | escape }}</p>{% endif %}
           {% endfor %}
-          <p><strong>薪资原文口径：</strong>{{ company.salary | default: "待核实" | escape }}</p>
-          <p><strong>合同性质：</strong>{{ company.contract_type | default: "待核实" | escape }}　<strong>服务期：</strong>{{ company.service_term | default: "待核实" | escape }}</p>
+          <p><strong>服务期：</strong>{{ company.service_term | default: "待核实" | escape }}</p>
         </details>
-
         <details class="career-more career-role-fold">
           <summary>二、成长与前景</summary>
           <p><strong>实际工作内容：</strong>{{ company.actual_work | default: "待核实：需确认是否涉及催化机理、DFT、微观动力学，还是以工艺设计和工程计算为主。" | escape }}</p>
-          <p><strong>晋升与职称：</strong>{{ company.promotion | default: "待核实" | escape }}</p>
-          <p><strong>团队与导师：</strong>{{ company.team_note | default: "面谈确认" | escape }}</p>
+          <p><strong>晋升与职称：</strong>{{ company.promotion | default: "待核实" | escape }}　<strong>团队：</strong>{{ company.team_note | default: "面谈确认" | escape }}</p>
           {% for item in company.dimensions.growth_and_prospects %}
           <p><strong>{{ item.item | default: "评估项" | escape }}：</strong><strong>【{{ item.label | default: "待核实" | escape }}】</strong>{{ item.value | default: "待核实" | escape }}</p>
           {% if item.quote %}<blockquote>{{ item.quote | escape }}</blockquote>{% endif %}
@@ -45,11 +73,9 @@
           {% if item.question %}<p><strong>面谈提问：</strong>{{ item.question | escape }}</p>{% endif %}
           {% endfor %}
         </details>
-
         <details class="career-more career-role-fold">
           <summary>三、环境与人</summary>
-          <p><strong>办公地点：</strong>{{ company.location | default: "待核实" | escape }}</p>
-          <p><strong>通勤与租房：</strong>{{ company.commute | default: "面谈确认" | escape }}</p>
+          <p><strong>办公地点：</strong>{{ company.location | default: "待核实" | escape }}　<strong>通勤：</strong>{{ company.commute | default: "面谈确认" | escape }}</p>
           {% for item in company.dimensions.environment_and_people %}
           <p><strong>{{ item.item | default: "评估项" | escape }}：</strong><strong>【{{ item.label | default: "待核实" | escape }}】</strong>{{ item.value | default: "待核实" | escape }}</p>
           {% if item.quote %}<blockquote>{{ item.quote | escape }}</blockquote>{% endif %}
@@ -57,7 +83,6 @@
           {% if item.question %}<p><strong>面谈提问：</strong>{{ item.question | escape }}</p>{% endif %}
           {% endfor %}
         </details>
-
         <details class="career-more career-role-fold">
           <summary>四、身心状态</summary>
           <p><strong>工作压力：</strong>{{ company.pressure | default: "面谈确认" | escape }}</p>
@@ -68,30 +93,23 @@
           {% if item.question %}<p><strong>面谈提问：</strong>{{ item.question | escape }}</p>{% endif %}
           {% endfor %}
         </details>
-
         <details class="career-more career-role-fold">
           <summary>资格条件与风险</summary>
-          <p><strong>年龄/届别：</strong>{{ company.age_limit | default: "待核实" | escape }}</p>
-          <p><strong>政审/涉密/竞业：</strong>{{ company.clearance | default: "待核实" | escape }}</p>
+          <p><strong>年龄/届别：</strong>{{ company.age_limit | default: "待核实" | escape }}　<strong>政审/涉密/竞业：</strong>{{ company.clearance | default: "待核实" | escape }}</p>
           <p><strong>主要风险：</strong>{{ company.risk_note | default: "待填写" | escape }}</p>
           <p><strong>下一步行动：</strong>{{ company.next_action | default: "待填写" | escape }}</p>
-          {% if company.todo.size > 0 %}
-          <p><strong>待核实清单：</strong></p>
-          <ol>{% for todo in company.todo limit: 6 %}<li>{{ todo.item | escape }}（确认渠道：{{ todo.channel | default: "待指定" | escape }}）</li>{% endfor %}</ol>
-          {% endif %}
+          {% if company.todo.size > 0 %}<ol>{% for todo in company.todo limit: 6 %}<li>{{ todo.item | escape }}（确认渠道：{{ todo.channel | default: "待指定" | escape }}）</li>{% endfor %}</ol>{% endif %}
         </details>
-
         <details class="career-more career-source-fold">
           <summary>证据来源与调研记录</summary>
           <p><strong>调研日期：</strong>{{ company.reviewed_on | default: "未填写" | escape }}　<strong>记录人：</strong>{{ company.record_by | default: "本人" | escape }}</p>
           <p><strong>来源类型：</strong>{{ company.source_kind | default: "待填写" | escape }}</p>
           {% if company.source_url %}<p><a href="{{ company.source_url | escape }}" target="_blank" rel="noopener noreferrer">企业/招聘原始来源 ↗</a></p>{% endif %}
-          <p class="career-jobs-meta">证据标签：原文必须附引文、来源链接和抓取日期；估算与 UGC 信号不得作为事实结论。</p>
         </details>
       </details>
     </article>
     {% endfor %}
   {% else %}
-    <p class="career-no-active">目前还没有个人调研档案。完成企业调研后，在 VS Code Web 编辑 <code>_data/career_my_research.yml</code>，按文件顶部模板新增企业记录并提交即可。此处不会自动混入豆包招聘线索。</p>
+    <p class="career-no-active">尚无个人调研档案。点击上方「新增调研企业」，即可在网页直接创建和填写。</p>
   {% endif %}
 </section>
