@@ -125,8 +125,7 @@
     const holder = root.querySelector("[data-research-fields]");
     holder.replaceChildren();
     fields.forEach(([name, label, type, required]) => {
-      if (type === "select")
-        holder.append(makeSelect(name, label, name === "group" ? ["", ...allowedGroups] : allowedGrades, record[name] || ""));
+      if (type === "select") holder.append(makeSelect(name, label, name === "group" ? ["", ...allowedGroups] : allowedGrades, record[name] || ""));
       else
         holder.append(makeField(name, label, record[name] ?? (name === "reviewed_on" ? new Date().toISOString().slice(0, 10) : ""), type, required));
     });
