@@ -1,0 +1,17 @@
+name = "career-private-research"
+main = "src/index.js"
+compatibility_date = "2026-12-28"
+workers_dev = true
+
+[vars]
+SITE_ORIGIN = "https://ly5681672-max.github.io"
+SITE_RETURN_URL = "https://ly5681672-max.github.io/career-opportunities/"
+WORKER_ORIGIN = "https://career-private-research.REPLACE_WITH_SUBDOMAIN.workers.dev"
+ALLOWED_GITHUB_LOGIN = "ly5681672-max"
+# Set ALLOWED_GITHUB_ID after confirming the GitHub numeric account ID.
+
+[[d1_databases]]
+binding = "DB"
+database_name = "career-private-research"
+database_id = "REPLACE_WITH_CLOUDFLARE_D1_DATABASE_ID"
+migrations_dir = "migrations"
