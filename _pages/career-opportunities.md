@@ -7,7 +7,7 @@ nav: false
 nav_order: 4.5
 ---
 
-<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-application-timeline-20261227-v1">
+<link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-research-editor-20261228-v1">
 
 <link rel="stylesheet" href="{{ '/assets/css/career-workbench.css' | relative_url }}?v=20261227-v3">
 
@@ -176,3 +176,4 @@ nav_order: 4.5
 
 <script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v3" defer></script>
 <script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>
+<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=20261228-v1" defer></script>
