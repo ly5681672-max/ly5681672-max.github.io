@@ -182,11 +182,19 @@
     const intro = document.createElement("p");
     intro.className = "career-research-hint";
     intro.textContent = "填写规则：原文必须提供引文、来源链接和抓取日期；没有公开证据写“待核实”；面谈信息不得写成事实；UGC 仅作为面谈前信号。招聘状态由每日官方复核独立判断。";
+    const basicTitle = document.createElement("h4");
+    basicTitle.textContent = "企业基本信息与保障";
+    const matchTitle = document.createElement("h4");
+    matchTitle.textContent = "研究方向与个人匹配";
+    const evidenceTitle = document.createElement("h4");
+    evidenceTitle.textContent = "四维证据记录";
+    const todoTitle = document.createElement("h4");
+    todoTitle.textContent = "待核实清单";
     const submit = document.createElement("button");
     submit.type = "submit";
     submit.className = "career-research-primary";
     submit.textContent = "保存档案";
-    form.append(basic, options, fit, evidence, todo, intro, submit);
+    form.append(basicTitle, basic, matchTitle, options, fit, evidenceTitle, evidence, todoTitle, todo, intro, submit);
     form.dataset.editId = record.id || "";
   }
   function collect() {
