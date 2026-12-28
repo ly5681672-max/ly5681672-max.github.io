@@ -5,7 +5,7 @@
 ## 安全设计
 
 - GitHub OAuth 登录；同时校验账号名 `ly5681672-max` 和已核验的不可变 GitHub 数字 ID `240878860`。
-- OAuth state 存储在 D1，10 分钟过期；回调生成一次性授权码，2 分钟内兑换。
+- OAuth state 存储在 D1，10 分钟过期，并使用 Secure、HttpOnly、SameSite=Lax Cookie 绑定发起登录的浏览器；回调生成一次性授权码，2 分钟内兑换。
 - API 使用短期 bearer session；数据库仅保存 session token 的 SHA-256 摘要，明文令牌只返回给已通过 OAuth 的浏览器会话。
 - 档案按 GitHub 数字用户 ID 隔离；所有读写均带 user_id 条件。
 - CORS 仅允许指定 GitHub Pages 源；服务端仍独立校验身份，CORS 不是访问控制边界。
@@ -26,8 +26,10 @@
 6. 在 GitHub Actions 仓库 Secrets 中设置：
    - `CLOUDFLARE_API_TOKEN`（仅限目标账号部署 Worker / D1 所需权限）
    - `CLOUDFLARE_ACCOUNT_ID`
+   - `GH_OAUTH_CLIENT_ID`
+   - `GH_OAUTH_CLIENT_SECRET`
 7. 先运行 D1 migrations，再部署 Worker。不要把任何 secret 写入仓库。
 
 ## 当前边界
 
-此仓库没有可用的 Cloudflare 账号凭据或 D1 实例，因此本代码目前是待配置的后端实现，不能宣称已部署或已通过真实登录验收。未配置完成前，前端不应开放企业档案保存入口。
+运行 `node --test private-api/test.mjs` 可使用模拟 GitHub 身份服务和 SQLite 验证访问控制及档案 CRUD。部署工作流另外检查实际 Worker 健康、D1 表及未授权访问；真实 GitHub 登录与独立设备读取仍需线上验证。

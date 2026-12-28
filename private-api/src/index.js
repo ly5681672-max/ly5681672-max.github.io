@@ -36,6 +36,19 @@ function safeReturnUrl(env) {
 function validOrigin(request, env) {
   return request.headers.get("Origin") === env.SITE_ORIGIN;
 }
+function validSource(value, httpsOnly = false) {
+  if (!value) return true;
+  if (typeof value !== "string") return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || (!httpsOnly && url.protocol === "http:");
+  } catch {
+    return false;
+  }
+}
+function isOwner(userId, env) {
+  return /^[0-9]+$/.test(String(env.ALLOWED_GITHUB_ID || "")) && String(userId) === String(env.ALLOWED_GITHUB_ID);
+}
 function validateRecord(record) {
   if (!record || typeof record !== "object" || Array.isArray(record)) return "档案格式错误。";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(record.id || ""))) return "企业档案 ID 格式错误。";
@@ -44,12 +57,17 @@ function validateRecord(record) {
   if (!ALLOWED_GRADES.has(record.grade || "")) return "匹配档位不合法。";
   if (record.score !== undefined && (!Number.isFinite(Number(record.score)) || Number(record.score) < 0 || Number(record.score) > 100))
     return "评分必须在 0–100 之间。";
+  if (!validSource(record.source_url)) return "主要来源链接格式错误。";
   const dimensions = record.dimensions || {};
+  if (typeof dimensions !== "object" || Array.isArray(dimensions)) return "四维证据记录格式错误。";
   for (const key of ["money_and_security", "growth_and_prospects", "environment_and_people", "wellbeing"]) {
     const rows = dimensions[key] || [];
     if (!Array.isArray(rows)) return "四维证据记录格式错误。";
     for (const item of rows) {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return "证据记录格式错误。";
       if (!ALLOWED_LABELS.has(item.label)) return "发现不允许的证据标签。";
+      if (!String(item.item || "").trim() || !String(item.value || "").trim()) return "证据项目和调研内容不能为空。";
+      if (!validSource(item.source_url, item.label === "原文")) return "证据来源链接格式错误。";
       if (item.label === "原文") {
         if (!item.quote || !item.source_url || !item.captured_on) return "原文证据必须包含引文、来源链接和抓取日期。";
         try {
@@ -75,7 +93,7 @@ async function getSession(request, env) {
   const row = await env.DB.prepare("SELECT user_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ?")
     .bind(tokenHash, Math.floor(Date.now() / 1000))
     .first();
-  return row || null;
+  return row && isOwner(row.user_id, env) ? row : null;
 }
 async function exchangeCode(request, env, origin) {
   const body = await request.json().catch(() => ({}));
@@ -85,6 +103,7 @@ async function exchangeCode(request, env, origin) {
   const now = Math.floor(Date.now() / 1000);
   const row = await env.DB.prepare("DELETE FROM oauth_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id").bind(codeHash, now).first();
   if (!row) return json({ error: "授权码已使用或已过期，请重新登录。" }, 401, origin);
+  if (!isOwner(row.user_id, env)) return json({ error: "当前账号没有权限。" }, 403, origin);
   const sessionToken = randomToken(40);
   const sessionHash = await digest(sessionToken);
   await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
@@ -106,16 +125,27 @@ async function handleLogin(request, env) {
   authorize.searchParams.set("scope", "read:user");
   authorize.searchParams.set("state", state);
   authorize.searchParams.set("allow_signup", "false");
-  return Response.redirect(authorize.toString(), 302);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: authorize.toString(),
+      "cache-control": "no-store",
+      "set-cookie": "__Host-career_oauth_state=" + state + "; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax",
+    },
+  });
 }
 async function handleCallback(request, env) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code") || "";
   const state = url.searchParams.get("state") || "";
   if (!code || !state) return new Response("GitHub OAuth 参数缺失。", { status: 400 });
+  const browserState = (request.headers.get("Cookie") || "").match(/(?:^|;\s*)__Host-career_oauth_state=([A-Za-z0-9_-]+)/)?.[1];
+  if (!browserState || browserState !== state) return new Response("登录状态与发起浏览器不匹配，请重新登录。", { status: 401 });
   const now = Math.floor(Date.now() / 1000);
   const stateHash = await digest(state);
-  const stateRow = await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ? AND expires_at > ? RETURNING state_hash").bind(stateHash, now).first();
+  const stateRow = await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ? AND expires_at > ? RETURNING state_hash")
+    .bind(stateHash, now)
+    .first();
   if (!stateRow) return new Response("登录状态已失效，请返回网站重新登录。", { status: 401 });
 
   const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
@@ -132,7 +162,7 @@ async function handleCallback(request, env) {
   if (!userResponse.ok || user.login?.toLowerCase() !== env.ALLOWED_GITHUB_LOGIN.toLowerCase()) {
     return new Response("当前 GitHub 账号没有访问个人调研档案的权限。", { status: 403 });
   }
-  if (env.ALLOWED_GITHUB_ID && String(user.id) !== String(env.ALLOWED_GITHUB_ID)) {
+  if (!isOwner(user.id, env)) {
     return new Response("GitHub 账号身份 ID 不匹配，拒绝访问。", { status: 403 });
   }
   const oneTimeCode = randomToken(32);
@@ -141,7 +171,14 @@ async function handleCallback(request, env) {
     .run();
   const returnUrl = new URL(safeReturnUrl(env));
   returnUrl.hash = "research_auth_code=" + oneTimeCode;
-  return Response.redirect(returnUrl.toString(), 302);
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: returnUrl.toString(),
+      "cache-control": "no-store",
+      "set-cookie": "__Host-career_oauth_state=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+    },
+  });
 }
 async function api(request, env, origin, url) {
   if (url.pathname === "/auth/exchange" && request.method === "POST") return exchangeCode(request, env, origin);
@@ -193,9 +230,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     try {
-      if (url.pathname === "/health") return json({ ok: true, service: "career-private-research" });
-      if (url.pathname === "/auth/login" && request.method === "GET") return handleLogin(request, env);
-      if (url.pathname === "/auth/callback" && request.method === "GET") return handleCallback(request, env);
+      if (url.pathname === "/health") {
+        const configured = Boolean(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET && isOwner(env.ALLOWED_GITHUB_ID, env));
+        const schema = await env.DB.prepare(
+          "SELECT COUNT(*) AS count FROM sqlite_master WHERE type = 'table' AND name IN ('companies', 'sessions', 'oauth_states', 'oauth_codes')"
+        ).first();
+        const ok = configured && Number(schema?.count) === 4;
+        return json({ ok, service: "career-private-research" }, ok ? 200 : 503);
+      }
+      if (url.pathname === "/auth/login" && request.method === "GET") return await handleLogin(request, env);
+      if (url.pathname === "/auth/callback" && request.method === "GET") return await handleCallback(request, env);
       const origin = request.headers.get("Origin");
       if (origin && origin !== env.SITE_ORIGIN) return json({ error: "Origin not allowed" }, 403);
       if (request.method === "OPTIONS") {
