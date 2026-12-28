@@ -12,6 +12,45 @@
   const logoutButton = root.querySelector("[data-research-logout]");
   const allowedGroups = ["soe", "foreign", "listed", "research", "postdoc", "parttime"];
   const allowedGrades = ["", "A", "B", "C", "D"];
+  const groupNames = {
+    soe: "央企 / 国企",
+    foreign: "外企 / 中外合资",
+    listed: "上市企业",
+    research: "科研院所 / 高校",
+    postdoc: "博士后",
+    parttime: "兼职",
+  };
+  const choiceValues = {
+    location: ["广州", "深圳", "惠州", "东莞", "佛山", "中山", "珠海", "江门", "肇庆", "香港", "澳门"],
+    ownership: ["中央企业", "地方国企", "事业单位", "科研院所", "高校", "中外合资", "外商独资", "民营企业", "上市公司", "其他性质待核实", "待核实"],
+    degree: [
+      "博士（2027届应届）",
+      "博士（2028届应届）",
+      "博士（2029届应届）",
+      "博士（2030届应届）",
+      "博士（应届，届别待核实）",
+      "博士（往届）",
+      "博士（应往届不限）",
+      "博士后",
+      "硕士及以上",
+      "本科及以上",
+      "学历不限（原文明确）",
+      "待核实",
+    ],
+    contract_type: ["正式劳动合同", "固定期限劳动合同", "无固定期限劳动合同", "事业编制", "事业单位聘用合同", "劳务派遣", "博士后协议", "实习 / 兼职协议", "待核实"],
+    age_limit: ["年龄不限（原文明确）", "30周岁及以下", "35周岁及以下", "40周岁及以下", "45周岁及以下", "仅应届", "届别待核实", "待核实"],
+    clearance: ["需政审", "需涉密审查", "需签订竞业限制协议", "无特殊要求（已核实）", "待核实"],
+    reaction_fit: ["热催化 / 烯烃环氧化", "热催化（其他反应）", "化工反应与工艺", "材料计算 / AI for Catalysis", "相邻方向", "不匹配", "待核实"],
+    method_fit: ["DFT", "微观动力学 / MKM", "DFT + MKM", "机器学习 / AI for Catalysis", "分子动力学 / MD", "工艺模拟与工程", "实验表征与合成", "待核实"],
+    eligibility: ["符合条件（已核实）", "条件性考虑", "暂不符合", "届别待核实", "学历 / 专业待核实", "待核实"],
+    source_kind: ["企业官网 / 招聘公告", "官方招聘公众号", "高校就业平台", "校园宣讲会", "第三方招聘平台", "企业年报 / 官方资料", "员工面谈 / 内部推荐", "媒体报道", "UGC / 社区讨论", "待核实"],
+  };
+  const evidenceChoices = {
+    money_and_security: ["薪资待遇", "年终奖与绩效", "五险一金", "补贴与福利", "合同性质", "服务期与违约金", "岗位稳定性"],
+    growth_and_prospects: ["实际工作内容", "方向匹配", "方法匹配", "科研资源", "晋升与职称", "培训与发展", "行业前景"],
+    environment_and_people: ["工作地点", "团队构成", "领导与管理", "团队氛围", "办公环境", "协作方式"],
+    wellbeing: ["工作时间", "加班频率", "出差频率", "通勤", "住宿与租房", "工作压力", "休假制度"],
+  };
   const labels = ["原文", "待核实", "面谈", "估算", "UGC信号", "已知"];
   let token = sessionStorage.getItem("career_private_session") || "";
   let records = [];
@@ -33,6 +72,11 @@
     input.name = name;
     input.value = value ?? "";
     if (required) input.required = true;
+    if (name === "score") {
+      input.min = "0";
+      input.max = "100";
+      input.step = "any";
+    }
     wrap.append(input);
     return wrap;
   }
@@ -43,7 +87,7 @@
     select.name = name;
     if (name === "group") select.required = true;
     values.forEach((v) => {
-      const o = el("option", v || "请选择");
+      const o = el("option", (name === "group" ? groupNames[v] : v) || "请选择");
       o.value = v;
       o.selected = v === value;
       select.append(o);
@@ -51,27 +95,64 @@
     wrap.append(select);
     return wrap;
   }
+  function makeChoice(name, label, values, value = "", required = false) {
+    const wrap = el("div", undefined, "career-research-field");
+    const customOption = "__career_custom__";
+    const current = String(value ?? "");
+    const isCustom = Boolean(current && !values.includes(current));
+    const selector = document.createElement("select");
+    selector.setAttribute("aria-label", label);
+    selector.required = required;
+    ["", ...values, customOption].forEach((v) => {
+      const option = el("option", v === customOption ? "自定义 / 其他（手动填写）" : v || "请选择");
+      option.value = v;
+      selector.append(option);
+    });
+    selector.value = isCustom ? customOption : current;
+    const multiline = ["reaction_fit", "method_fit", "eligibility"].includes(name);
+    const custom = document.createElement(multiline ? "textarea" : "input");
+    if (multiline) custom.rows = 2;
+    else custom.type = "text";
+    custom.value = isCustom ? current : "";
+    custom.placeholder = name === "location" ? "例如：广州 · 黄埔区 / 开发区" : "请输入具体内容";
+    custom.setAttribute("aria-label", label + "（自定义）");
+    const stored = document.createElement("input");
+    stored.type = "hidden";
+    stored.name = name;
+    const sync = () => {
+      const active = selector.value === customOption;
+      custom.hidden = !active;
+      custom.disabled = !active;
+      custom.required = active;
+      stored.value = active ? custom.value : selector.value;
+    };
+    selector.addEventListener("change", sync);
+    custom.addEventListener("input", sync);
+    sync();
+    wrap.append(el("span", label), selector, custom, stored);
+    return wrap;
+  }
   const fields = [
     ["unit", "企业全称", "text", true],
-    ["location", "城市 + 区/园区", "text", true],
+    ["location", "城市 + 区/园区", "choice", true],
     ["position", "岗位 / 单位线索", "text", false],
     ["unit_id", "企业库 ID", "text", false],
-    ["ownership", "企业性质", "text", false],
+    ["ownership", "企业性质", "choice", false],
     ["group", "单位分组", "select", false],
     ["grade", "匹配档位", "select", false],
     ["score", "综合评分（0–100）", "number", false],
-    ["degree", "学历 / 应届届别", "text", false],
+    ["degree", "学历 / 应届届别", "choice", false],
     ["salary", "薪资原文口径", "textarea", false],
     ["salary_components", "薪资构成（月薪×月数+年终+补贴）", "textarea", false],
-    ["contract_type", "合同性质", "text", false],
-    ["age_limit", "年龄 / 届别门槛", "text", false],
+    ["contract_type", "合同性质", "choice", false],
+    ["age_limit", "年龄 / 届别门槛", "choice", false],
     ["service_term", "服务期与违约金", "textarea", false],
-    ["clearance", "政审 / 涉密 / 竞业", "text", false],
+    ["clearance", "政审 / 涉密 / 竞业", "choice", false],
     ["actual_work", "实际工作内容：催化机理 / DFT / MKM 或工艺工程", "textarea", false],
-    ["reaction_fit", "方向匹配", "textarea", false],
-    ["method_fit", "方法匹配", "textarea", false],
+    ["reaction_fit", "方向匹配", "choice", false],
+    ["method_fit", "方法匹配", "choice", false],
     ["fit_summary", "匹配结论", "textarea", false],
-    ["eligibility", "个人可投性", "textarea", false],
+    ["eligibility", "个人可投性", "choice", false],
     ["growth", "成长与前景", "textarea", false],
     ["promotion", "晋升通道与职称", "textarea", false],
     ["team_note", "团队构成（面谈确认）", "textarea", false],
@@ -81,7 +162,7 @@
     ["question", "待核实问题 / 面谈提问", "textarea", false],
     ["next_action", "下一步可执行动作", "textarea", false],
     ["source_url", "主要来源链接", "url", false],
-    ["source_kind", "来源类型", "text", false],
+    ["source_kind", "来源类型", "choice", false],
     ["reviewed_on", "调研日期", "date", true],
     ["verify_date", "核验日期", "date", false],
     ["record_by", "记录人", "text", false],
@@ -100,7 +181,11 @@
     const tag = makeSelect("label", "证据等级", ["原文", "待核实", "面谈", "估算", "UGC信号", "已知"], item.label || "待核实");
     tag.querySelector("select").dataset.evidenceField = "label";
     tag.querySelector("select").removeAttribute("name");
-    grid.append(tag, make("item", "评估项目", item.item || "", "text", true), make("value", "调研内容 / 结论", item.value || "", "textarea", true));
+    const itemField = makeChoice("item", "评估项目", evidenceChoices[dimension], item.item || "", true);
+    const itemValue = itemField.querySelector('input[type="hidden"]');
+    itemValue.dataset.evidenceField = "item";
+    itemValue.removeAttribute("name");
+    grid.append(tag, itemField, make("value", "调研内容 / 结论", item.value || "", "textarea", true));
     const source = el("div", undefined, "career-research-evidence-source");
     source.append(
       make("quote", "原文引文（仅原文必填）", item.quote || "", "textarea"),
@@ -126,6 +211,7 @@
     holder.replaceChildren();
     fields.forEach(([name, label, type, required]) => {
       if (type === "select") holder.append(makeSelect(name, label, name === "group" ? ["", ...allowedGroups] : allowedGrades, record[name] || ""));
+      else if (type === "choice") holder.append(makeChoice(name, label, choiceValues[name], record[name], required));
       else
         holder.append(makeField(name, label, record[name] ?? (name === "reviewed_on" ? new Date().toISOString().slice(0, 10) : ""), type, required));
     });
@@ -197,7 +283,7 @@
         const p = el("p");
         p.append(el("strong", label + "："));
         if (name === "source_url") appendSource(p, record[name]);
-        else p.append(document.createTextNode(record[name]));
+        else p.append(document.createTextNode(name === "group" ? groupNames[record[name]] || record[name] : record[name]));
         details.append(p);
       });
       ["money_and_security", "growth_and_prospects", "environment_and_people", "wellbeing"].forEach((key, i) => {
