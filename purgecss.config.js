@@ -26,8 +26,6 @@ module.exports = {
       "medium-zoom-image--opened",
       // Enterprise cards and status badges are created by JavaScript after rendering.
       /^career-el-/,
-      // Reading-line navigation is created at runtime on all long pages.
-      /^section-progress/,
     ],
     // MathJax adds this element at runtime, including its jax/display attributes.
     greedy: [/mjx-container/],
