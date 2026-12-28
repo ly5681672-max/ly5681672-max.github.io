@@ -137,7 +137,7 @@
       ["unit_id", "企业库 ID（如有）", record.unit_id || ""],
       ["location", "城市 + 区/园区", record.location || "", "text", true],
       ["ownership", "企业性质", record.ownership || ""],
-      ["position", "岗位 / 单位线索", record.position || "单位线索·无具体岗位"],
+      ["position", "岗位 / 单位线索", record.position || "单位线索·无具体岗位"],\n      ["degree", "学历 / 应届届别要求", record.degree || record.education_requirement || "待核实"],\n      ["salary_components", "薪资构成（月薪 × 月数 + 年终 + 补贴）", record.salary_components || "待核实", "textarea"],
       ["reviewed_on", "调研日期", record.reviewed_on || new Date().toISOString().slice(0, 10), "date"],
       ["record_by", "记录人", record.record_by || "本人"],
       ["source_url", "主要来源链接", record.source_url || "", "url"],
@@ -189,7 +189,7 @@
       const key = input.dataset.field;
       if (input.value.trim()) result[key] = input.value.trim();
     });
-    result.id = form.dataset.editId || slug(result.unit);
+    result.id = form.dataset.editId || slug(result.unit) || ("company-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 8));
     result.unit = result.unit || "";
     result.reviewed_on = result.reviewed_on || new Date().toISOString().slice(0, 10);
     result.record_by = result.record_by || "本人";
