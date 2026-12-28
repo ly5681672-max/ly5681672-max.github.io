@@ -109,7 +109,7 @@
   async function saveRecord(event) {
     event.preventDefault();
     const record={}; fields.forEach(([name])=>{const v=form.elements[name]?.value?.trim();if(v)record[name]=v;});
-    record.id=editingId || (String(record.unit||"company").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36));
+    record.id=editingId || ("company-"+Date.now().toString(36)+"-"+crypto.randomUUID().slice(0,8));
     record.status="待核实";record.record_by=record.record_by||"本人";record.dimensions={};
     ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key)=>{try{record.dimensions[key]=JSON.parse(form.elements[key].value||"[]");if(!Array.isArray(record.dimensions[key]))throw new Error();}catch{throw new Error("四维证据必须填写合法 JSON 数组："+key);}});
     const invalid=Object.values(record.dimensions).flat().some(item=>!labels.includes(item.label)||(item.label==="原文"&&(!item.quote||!item.source_url||!item.captured_on)));
