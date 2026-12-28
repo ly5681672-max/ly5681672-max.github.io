@@ -4,7 +4,7 @@
 
 ## 安全设计
 
-- GitHub OAuth 登录；只接受 `ALLOWED_GITHUB_LOGIN` 对应账号，可进一步用 `ALLOWED_GITHUB_ID` 锁定不可变数字 ID。
+- GitHub OAuth 登录；同时校验账号名 `ly5681672-max` 和已核验的不可变 GitHub 数字 ID `240878860`。
 - OAuth state 存储在 D1，10 分钟过期；回调生成一次性授权码，2 分钟内兑换。
 - API 使用短期 bearer session；数据库仅保存 session token 的 SHA-256 摘要，明文令牌只返回给已通过 OAuth 的浏览器会话。
 - 档案按 GitHub 数字用户 ID 隔离；所有读写均带 user_id 条件。
