@@ -15,6 +15,8 @@ nav_order: 4.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-archive.css' | relative_url }}?v=20261227-v1">
 
+<link rel="stylesheet" href="{{ '/assets/css/career-my-research.css' | relative_url }}?v=private-20261228-v1">
+
 <div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
 <aside class="career-wb-sidebar" aria-label="职业规划导航">
@@ -175,3 +177,4 @@ nav_order: 4.5
 
 <script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v3" defer></script>
 <script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>
+<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=private-20261228-v1" defer></script>
