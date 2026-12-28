@@ -77,10 +77,9 @@ async function exchangeCode(request, env, origin) {
   const codeHash = await digest(code);
   const now = Math.floor(Date.now() / 1000);
   const row = await env.DB.prepare(
-    "SELECT user_id, expires_at FROM oauth_codes WHERE code_hash = ? AND expires_at > ?"
+    "DELETE FROM oauth_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id"
   ).bind(codeHash, now).first();
   if (!row) return json({ error: "授权码已使用或已过期，请重新登录。" }, 401, origin);
-  await env.DB.prepare("DELETE FROM oauth_codes WHERE code_hash = ?").bind(codeHash).run();
   const sessionToken = randomToken(40);
   const sessionHash = await digest(sessionToken);
   await env.DB.prepare(
