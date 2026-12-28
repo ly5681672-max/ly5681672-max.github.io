@@ -688,6 +688,21 @@
         <p class="career-jobs-meta">
           每周一深度更新：实际岗位需求、个人能力与缺口、资格及资源渠道、薪资福利和发展证据；完成后才登记记录，变化同步至站内通知。
         </p>
+        {% assign history = site.data.career_recruitment_plans.weekly_review_history | sort: "reviewed_on" | reverse %}
+        {% if history.size > 0 %}
+        <details class="career-source-fold" id="career-weekly-history">
+          <summary>历史调研记录（{{ history.size }} 份）</summary>
+          {% for record in history %}
+          <article class="career-job-card" id="career-weekly-history-{{ forloop.index }}">
+            <h4>{{ record.reviewed_on | escape }}{% if record.source %} · {{ record.source | escape }}{% endif %}</h4>
+            <p>{{ record.summary | escape }}</p>
+            <p><strong>新增机会：</strong>{{ record.new_leads | escape }}</p>
+            <p><strong>复评与调整：</strong>{{ record.reclassified | escape }}</p>
+            <p><strong>仍待核实：</strong>{{ record.unresolved | escape }}</p>
+          </article>
+          {% endfor %}
+        </details>
+        {% endif %}
       </section>
     </div>
   </details>

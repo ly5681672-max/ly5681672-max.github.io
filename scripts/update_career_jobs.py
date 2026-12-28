@@ -351,7 +351,7 @@ def match_reviewed_role(record: dict, body: str, config: dict) -> dict:
                 and role.get("review_track") == "investigate"
                 and role.get("position") and role.get("personal_advantage")
                 and quote.strip()
-                and role.get("source_url") == record.get("official_notice_url")
+                and (role.get("official_notice_url") or role.get("source_url")) == record.get("official_notice_url")
                 and role.get("notice_title") == record.get("title")
                 and norm(quote) in norm(body)):
             matches.append(role)

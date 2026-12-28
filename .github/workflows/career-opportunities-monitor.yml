@@ -16,6 +16,9 @@ on:
     paths:
       - "scripts/update_career_jobs.py"
       - "scripts/career_evidence_recheck.py"
+      - "scripts/career_weekly_ingest.py"
+      - "tests/test_career_weekly_ingest.py"
+      - "tests/test_career_evidence_recheck.py"
       - "scripts/discover_wechat_career_leads.py"
       - "scripts/career_api_budget.py"
       - "tests/test_career_api_budget.py"
@@ -62,13 +65,16 @@ jobs:
           python -m unittest discover -s tests -p "test_update_career*.py" -v
           python -m unittest discover -s tests -p "test_discover_wechat*.py" -v
           python -m unittest discover -s tests -p "test_career_api_budget.py" -v
+      - name: Run shared career intake and reconciliation regression tests
+        run: |
+          python -m unittest discover -s tests -p "test_career_weekly_ingest.py" -v
+          python -m unittest discover -s tests -p "test_career_evidence_recheck.py" -v
+      - name: Apply any pending weekly research batches
+        run: python scripts/career_weekly_ingest.py --apply
       - name: Run calendar regression tests
         run: python -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
-      - name: Re-check curated evidence notices (no paid search)
-        continue-on-error: true
-        run: python scripts/career_evidence_recheck.py --apply
       - name: Restore public-source response cache
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
         uses: actions/cache/restore@v4
@@ -98,6 +104,8 @@ jobs:
         with:
           path: .career-api-cache
           key: career-public-api-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Reconcile curated evidence notices after all discovery (no paid search)
+        run: python scripts/career_evidence_recheck.py --apply
       - name: Generate site-only recruitment notifications
         run: python scripts/update_career_notifications.py
       - name: Preserve discovery report
@@ -116,7 +124,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- _data/career_job_updates.json _data/career_notifications.json
+          git add -- _data/career_job_updates.json _data/career_notifications.json _data/career_recruitment_plans.json
           if [[ -f _data/career_api_usage.json ]]; then git add -- _data/career_api_usage.json; fi
           if git diff --cached --quiet; then
             echo "No change in the daily career feed."
@@ -125,7 +133,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "career: update regional job leads and notifications"
-          git pull --rebase -X theirs origin main
+          git pull --rebase origin main
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Persist missing calendar archives from latest main

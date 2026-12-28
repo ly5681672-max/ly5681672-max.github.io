@@ -5,9 +5,14 @@ name: Career weekly ingest
 # 本工作流同时对新入库的官方公告做一次即时复核，然后重建页面。
 on:
   push:
+    branches: [main]
     paths:
       - "scripts/career_weekly_ingest.py"
+      - "scripts/career_evidence_recheck.py"
+      - "tests/test_career_weekly_ingest.py"
+      - "tests/test_career_evidence_recheck.py"
       - "_data/career_weekly_ingest_queue.json"
+      - "_data/career_weekly_ingest_queues/*.json"
       - ".github/workflows/career-weekly-ingest.yml"
   workflow_dispatch:
 
@@ -16,7 +21,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: career-weekly-ingest
+  group: career-paid-api
   cancel-in-progress: false
 
 jobs:
@@ -32,17 +37,24 @@ jobs:
           python-version: "3.12"
       - name: Compile check
         run: python -m py_compile scripts/career_weekly_ingest.py scripts/career_evidence_recheck.py
+      - name: Run shared career intake and reconciliation regression tests
+        run: |
+          python -m unittest discover -s tests -p "test_career_weekly_ingest.py" -v
+          python -m unittest discover -s tests -p "test_career_evidence_recheck.py" -v
       - name: Merge weekly queue into position evidence
         run: python scripts/career_weekly_ingest.py --apply
-      - name: Re-check newly ingested notices (no paid search)
-        continue-on-error: true
+      - name: Reconcile evidence notices (no paid search)
         run: python scripts/career_evidence_recheck.py --apply
+      - name: Synchronize calendar archives
+        run: python scripts/sync_career_calendar.py
+      - name: Generate site-only recruitment notifications
+        run: python scripts/update_career_notifications.py
       - name: Commit merged evidence assets
         id: commit
         shell: bash
         run: |
           set -euo pipefail
-          git add -- _data/career_recruitment_plans.json _data/career_job_updates.json
+          git add -- _data/career_recruitment_plans.json _data/career_job_updates.json _data/career_notifications.json
           if git diff --cached --quiet; then
             echo "No change in weekly evidence assets."
             echo "changed=false" >> "$GITHUB_OUTPUT"
@@ -51,12 +63,9 @@ jobs:
           git config user.name "career-weekly-bot"
           git config user.email "career-weekly-bot@users.noreply.github.com"
           git commit -m "career: ingest weekly position evidence and weekly review"
-          for attempt in 1 2 3; do
-            git pull --rebase origin main && git push origin HEAD:main && echo "changed=true" >> "$GITHUB_OUTPUT" && exit 0
-            sleep 5
-          done
-          echo "Weekly ingest could not be pushed without overwriting concurrent changes" >&2
-          exit 1
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Rebuild GitHub Pages
         if: steps.commit.outputs.changed == 'true'
         env:

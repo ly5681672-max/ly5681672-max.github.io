@@ -160,6 +160,13 @@ def main():
             assert role.get("source_url") and role.get("overlap_basis") and role.get("overlap_level") in ("A", "B", "C"), "missing overlap evidence"
 
     assert "career-policy" in page.ids and "career-weekly-review" in page.ids
+    history = plans.get("weekly_review_history", [])
+    if history:
+        assert "career-weekly-history" in page.ids, "missing weekly history entry"
+        for index in range(1, len(history) + 1):
+            assert f"career-weekly-history-{index}" in page.ids, "missing archived weekly review"
+        for row in history:
+            assert " ".join(row["summary"].split()) in " ".join(text.split()), "missing historical weekly review content"
     standard = config["selection_standard"]
     assert len(standard["sections"]) == 7
     assert standard["primary_cities"] == ["广州", "深圳"]

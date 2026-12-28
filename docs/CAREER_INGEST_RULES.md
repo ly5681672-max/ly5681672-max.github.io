@@ -1,93 +1,61 @@
 # 职业岗位数据统一入库规则（ChatGPT / 豆包 / 每日自动监测共用）
 
-目的：让三套调研成果进入同一套数据资产：周更不覆盖每日核验结果，每日重生不丢掉调研成果。
+目标：各调研来源独立提交，统一校验、长期证据存储、严格官方公告复核和现有页面展示。禁止跨来源覆盖、编造日期或削弱既有专业匹配条件。
 
-## 一、四个数据文件的职责（不得越界）
+## 一、数据职责
 
-| 文件 / 字段                                                                       | 职责                                                           | 谁写                                                          |
-| --------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------- |
-| `_data/career_target_units.json` → `units`                                        | 意向企业库，单位级长期档案                                     | 周度调研（`scripts/units_sync.py` 或等价写入）                |
-| `_data/career_recruitment_plans.json` → `position_evidence`                       | 岗位证据库，长期保存岗位调研成果（含已截止、待核实、历史线索） | 周度调研（`scripts/career_weekly_ingest.py`）                 |
-| `_data/career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 本周调研摘要，滚动保留历史                                     | 周度调研（同上，自动轮转）                                    |
-| `_data/career_job_updates.json` → `jobs`                                          | 当前「已核实在招」，每日官方公告核验后生成                     | 每日监测（`scripts/update_career_jobs.py`），禁止周更直接写入 |
+| 文件 / 字段 | 职责 |
+| --- | --- |
+| `_data/career_target_units.json` → `units` | 持久目标单位；先核实单位、去重并增量写入，使用稳定 ID |
+| `_data/career_weekly_ingest_queues/*.json` | 各调研来源独立、不可覆盖的提交批次 |
+| `_data/career_recruitment_plans.json` → `position_evidence` | 持久岗位证据，包括待核实、过期和历史线索；仅由入库脚本合并 |
+| `career_recruitment_plans.json` → `weekly_review` / `weekly_review_history` | 最新实际调研摘要及历史报告（同日不同报告也保留） |
+| `_data/career_job_updates.json` → `jobs` | 官方核验产生的当前在招公告派生数据；周度调研代理禁止直接写入 |
 
-**结论：周度调研绝不直接写 `career_job_updates.json`。** 该文件每天被重新生成，写进去也会被覆盖；它要求 24 小时内的核验，周更无法满足。
+## 二、独立提交
 
-## 二、周度写入流程
+1. 先读取本文件和 AGENTS.md；核实并增量更新目标单位，已有单位复用 ID。
+2. ChatGPT 使用 `_data/career_weekly_ingest_queues/chatgpt-weekly-research-YYYY-MM-DD-r1.json`，豆包使用 `_data/career_weekly_ingest_queues/doubao-weekly-research-YYYY-MM-DD-r1.json`。日期使用实际调研批次日期。同一来源同一周可提交 r2、r3；已经入库的文件不覆盖或删除。不再使用共同的旧队列文件；旧文件仅兼容历史数据。
+3. 按下方结构填入完整证据，新增走 `position_evidence`，修订走 `position_evidence_update`。允许多个来源同周同版本，唯一批次键为 `source + week_of + revision`。内容哈希验证已处理批次；重复运行直接跳过，改动已处理批次需另建新版本。队列校验错误会明确失败；修正未成功入库的错误文件后再重跑。
+4. 提交 main 后，`career-weekly-ingest.yml` 自动测试、合并、复核、同步日历/通知并部署。每日监测也检查尚未处理的队列；两类工作流共享串行并发组，禁止冲突时强制覆盖。若提交或复核失败，查看 Actions 日志后重试，不能宣称成功。
+5. 通过部署验收后验证新增记录的岗位卡、企业关联、日历条目及证据锚点。历史调研在「调研与证据档案 → 每周调研与更新记录 → 历史调研记录」中按需展开。
 
-1. 把本周成果写成 `_data/career_weekly_ingest_queue.json`；
-2. 提交推送后 `career-weekly-ingest.yml` 自动执行 `career_weekly_ingest.py --apply`，合并进 `position_evidence`、轮转 `weekly_review`；
-3. 同一工作流紧接着跑 `career_evidence_recheck.py --apply`，对新入库公告做一次即时复核；
-4. 提交数据后触发 `deploy.yml` 重建页面；新增单位若缺日历条目，由 `sync_career_calendar.py` 在每日工作流补建。
-
-### 队列文件结构
+### 队列结构（字段示意，不是真实岗位）
 
 ```json
 {
+  "source": "chatgpt-weekly-research",
   "week_of": "YYYY-MM-DD",
-  "source": "doubao-weekly-research | chatgpt-weekly-research",
+  "revision": 1,
   "backfill_unit_id": true,
-  "position_evidence": [{ "...": "一条完整岗位证据" }],
-  "position_evidence_update": [{ "id": "既有 id", "字段": "新值" }],
-  "weekly_review": { "reviewed_on": "", "summary": "", "new_leads": "", "reclassified": "", "unresolved": "" }
-}
-```
-
-同一 `week_of` 重复推送是幂等的（`ingest_log` 去重，`--force` 仅供调试）。
-
-## 三、硬性校验（脚本拒绝写入的情形）
-
-- `id` 必须全局唯一（含 `excluded_position_evidence`）；新增只能走 `position_evidence`，更新走 `position_evidence_update`；
-- 必填：`id`、`unit`、`unit_id`、`position`、`location`、`degree`、`source_url`、`reviewed_on`；
-- 所有 URL 必须是 `https://` 绕对链接，且真实可溯；
-- `unit_id` 必须存在于 `career_target_units.json`；未给 `unit_id` 时按单位名唯一匹配，匹配不到或多个匹配则拒写；
-- 同一 `(source_url, position)` 视为重复；
-- `professional_fit_verified: true` 必须同时提供 `fit_evidence_quote`、`notice_title`、`personal_advantage`，且 `review_track: investigate`；否则拒绝——专业匹配不得凭空声明；
-- `review_track` ∈ {investigate, backup, low, pending_scope, parttime}；`group` ∈ {soe, listed, joint, enterprise, research, university, postdoc, parttime, foreign}。
-
-## 四、状态判定与展示（专业匹配、在招状态、个人资格三者独立）
-
-| 判定结果     | 展示位置                                             |
-| ------------ | ---------------------------------------------------- |
-| 已核实在招   | 今日决策、岗位决策中心、企业卡片（仅由每日核验写入） |
-| 待核实       | 岗位决策中心、企业卡片、证据档案                     |
-| 正式研发线索 | 企业卡片、岗位证据                                   |
-| 博士后备选   | 对应筛选视图、企业卡片                               |
-| 已截止       | 历史岗位档案、投递日历                               |
-| 低匹配       | 观察档案，不作优先推荐                               |
-
-## 五、每日复核（不依赖搜索引擎重新发现）
-
-`scripts/update_career_jobs.py` 继续用搜索引擎发现新公告；`scripts/career_evidence_recheck.py` 每天按 `position_evidence[*].source_url` 主动抓取全部已入库公告，复用同一套失败即关闭的核验门槛（`verify_active_notice`）：
-
-- 页面不可读 / 出现截止或拟录用公示字样 / 不在报名期内 / 公告身份不符 → 不发布为在招，仅在 `evidence_notice_checks` 记录判定与时间；
-- 严格门槛全部通过 → 才向 `career_job_updates.json` 追加 `ANNOUNCED_OPEN` 记录；
-- 已有调研成果因此不会因公告下架或搜索不再命中而消失，仍以证据身份保留。
-
-### 复核记录字段（`_data/career_job_updates.json` → `evidence_notice_checks`）
-
-```json
-{
-  "<岗位证据 id>": {
-    "verdict": "READABLE | UNREADABLE | CLOSED_MARKER",
-    "gate": "announced_open | <失败原因，如 official_notice_unreadable、application_period_unverified>",
-    "reason": "不可读或关闭的具象原因",
-    "checked_on": "北京时间日期",
-    "checked_at": "UTC 时间戳",
-    "url": "被复核的公告链接",
-    "promoted_job_id": "若升级为在招，对应 job id"
+  "position_evidence": [],
+  "position_evidence_update": [],
+  "weekly_review": {
+    "reviewed_on": "YYYY-MM-DD",
+    "summary": "",
+    "new_leads": "",
+    "reclassified": "",
+    "unresolved": ""
   }
 }
 ```
 
-`verdict` 只描述页面本身能不能读、有没有截止或拟录用字样；`gate` 才是「能否发布为在招」的严格判定结果，两者不得混用。
+新增岗位以现有 `position_evidence` 的完整记录为模板。硬性必填 id、unit、unit_id、position、location、degree、source_url、reviewed_on、demand、match、gap、status、grade、source_kind、reaction_fit、method_fit、fit_summary、eligibility、education_requirement、salary、growth。未披露的信息如实写「未公开」或「待核实」；不能虚构。可选 `official_notice_url` 是确切的官方招聘公告，不能用官网首页代替；`publication_date`、`application_start`、`application_deadline`、`recruitment_batch` 只记录有证据的真实日期/批次。更新必须通过与新增相同的完整校验（合并后检查），且不修改其他岗位 ID 或错误关联企业。
 
-## 六、验收
+## 三、身份与状态
 
-1. `python scripts/career_weekly_ingest.py --dry-run` 输出 added / updated / errors；
-2. 写入后检查 `ingest_log` 与 `weekly_review_history` 长度；
-3. 提交后确认 `deploy.yml` 已重建，并核对 `career-opportunities` 页实际渲染（拉 `gh-pages` 快照 grep 计数，不用带缓存的线上 URL 判断）。
+- `unit_id` 必须存在且与单位名称一致。明确的机构父名称可以匹配其课题组；歧义拒绝入库，不进行模糊匹配。岗位 ID 必须唯一且不得与已排除岗位冲突。
+- 以单位 ID、规范化岗位名称、真实招聘批次识别重叠岗位。相同岗位、不同渠道、无法证明不同批次时不重复新增；入库日志记录 incoming/existing ID 和来源，原始独立队列保留，明确补充信息用已有 ID 更新。已核实不同批次可以分别入库。不得将同一公告不同岗位直接合并。
+- `review_track` ∈ {investigate, backup, low, pending_scope, parttime}；`group` ∈ {soe, foreign, listed, research, postdoc, parttime}，与网页可渲染分组一致。专业匹配与公告状态、个人投递资格独立。
+- `professional_fit_verified: true` 仅允许 investigate，且必须同时提供 fit_evidence_quote、notice_title、personal_advantage。最终在招仍要经过官方公告原文（角色引文、公告身份、报名期、关闭信号、官方来源、地域和专业）复核，缺失任何证据均不升格。
+- 每日搜索和补充搜索后，`career_evidence_recheck.py` 主动访问已入库岗位的明确公告，沿用原核验门槛。严格通过且专业匹配才生成稳定的 `ev-<岗位ID>` 活跃岗位；匹配岗位旧记录被替换，关闭/过期/不可读/不再通过时移除派生在招记录（保留长期证据）。不同来源的同一岗位合并，重新计算分组/博后统计。公告可读不是在招证明。24 小时核验时效与北京时间边界不变。
 
-## 七、不变的部分
+## 四、验收
 
-卡片、筛选器、状态颜色、年度日历模板及专属 CSS 不因入库方式改变；新增内容自动继承现有视觉规范。
+- `python scripts/career_weekly_ingest.py --dry-run`：检查 added / updated / duplicates / errors，不写数据。
+- `python -m unittest discover -s tests -p 'test_career_weekly_ingest.py' -v`。
+- `python -m unittest discover -s tests -p 'test_career_evidence_recheck.py' -v`。
+- 每日与周度工作流均自动运行回归测试；模拟数据仅供隔离测试，不能写入生产数据。
+- 检查 Actions 入库、官方复核与部署实际结果，再检查线上卡片、锚点与历史摘要。人工调研发现的待核实岗位不得因网站需要显示数量而标注在招。
+
+既有 Jekyll 框架、统计/卡片、筛选、年度日历及专属 CSS、DeepSeek 调用预算和专业筛选标准保持不变。

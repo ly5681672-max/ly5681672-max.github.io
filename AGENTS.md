@@ -41,6 +41,8 @@ This site is a customized personal academic site, not the upstream starter. Its 
 
 ### 招聘专项长期执行规则
 
+- ChatGPT、豆包及其他调研代理统一遵守 [职业岗位入库规则](docs/CAREER_INGEST_RULES.md)：先更新有效目标单位，再分别新增不可变的 `_data/career_weekly_ingest_queues/<source>-<week_of>-r<revision>.json`，同批修订增加 revision；不得共用覆盖式队列、直接编辑每日在招 feed、直接绕过证据核验或改写对方的调研文件。入库、重复处理、官方复核、日历和通知均由工作流完成并按实际部署验收。
+
 - 企业发现优先于当前岗位发现：持续追踪中国石油大学（华东）历年宣讲会、双选会、博士招聘会全部可核实参会企业，先建立潜在企业池，再按既定专业、城市、正式研发岗位标准深挖；没有当前在招岗位不构成排除企业的理由。
 - 官网和原有检索每日优先，Crawl4AI 仅作为 robots-aware 公共页面读取补充，DeepSeek 仅用于必要的发现和抓取；渠道按周轮换，学校历史招聘会按月分批增量，不重复全量历史搜索；新增意向企业同步投递日历。
 - DeepSeek 以北京时间统计，全部职业规划 Search/Fetch（含失败、重试、手动 benchmark）共享持久化额度账本：每日绝对上限 250、每月上限 450；普通日默认 8 Search + 4 Fetch，周一 20 + 10；手动 deep 可使用更高额度但仍受两个硬上限约束。每次真实 HTTP 发送前必须原子持久化预占，账本不可用则禁止请求；401/402/403 当日熔断，429/5xx 至多重试一次。禁止代码提交自动消耗额度，只有显式 [career-live] 验收提交、调度或人工触发可执行付费发现。
