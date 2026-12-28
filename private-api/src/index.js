@@ -115,9 +115,8 @@ async function handleCallback(request, env) {
   if (!code || !state) return new Response("GitHub OAuth 参数缺失。", { status: 400 });
   const now = Math.floor(Date.now() / 1000);
   const stateHash = await digest(state);
-  const stateRow = await env.DB.prepare("SELECT state_hash FROM oauth_states WHERE state_hash = ? AND expires_at > ?").bind(stateHash, now).first();
+  const stateRow = await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ? AND expires_at > ? RETURNING state_hash").bind(stateHash, now).first();
   if (!stateRow) return new Response("登录状态已失效，请返回网站重新登录。", { status: 401 });
-  await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ?").bind(stateHash).run();
 
   const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
     method: "POST",
