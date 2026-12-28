@@ -178,4 +178,4 @@ nav_order: 4.5
 
 <script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v3" defer></script>
 <script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>
-<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=private-20261228-v2" defer></script>
+<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=private-20261228-v3" defer></script>
