@@ -17,7 +17,10 @@ function json(data, status = 200, origin = null) {
 function randomToken(bytes = 32) {
   const data = new Uint8Array(bytes);
   crypto.getRandomValues(data);
-  return btoa(String.fromCharCode(...data)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  return btoa(String.fromCharCode(...data))
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
 }
 async function digest(value) {
   const hash = await crypto.subtle.digest("SHA-256", encoder.encode(value));
@@ -39,7 +42,8 @@ function validateRecord(record) {
   if (!String(record.unit || "").trim() || !String(record.location || "").trim()) return "企业全称和工作地点必填。";
   if (!ALLOWED_GROUPS.has(record.group)) return "企业分组不合法。";
   if (!ALLOWED_GRADES.has(record.grade || "")) return "匹配档位不合法。";
-  if (record.score !== undefined && (!Number.isFinite(Number(record.score)) || Number(record.score) < 0 || Number(record.score) > 100)) return "评分必须在 0–100 之间。";
+  if (record.score !== undefined && (!Number.isFinite(Number(record.score)) || Number(record.score) < 0 || Number(record.score) > 100))
+    return "评分必须在 0–100 之间。";
   const dimensions = record.dimensions || {};
   for (const key of ["money_and_security", "growth_and_prospects", "environment_and_people", "wellbeing"]) {
     const rows = dimensions[key] || [];
@@ -48,8 +52,11 @@ function validateRecord(record) {
       if (!ALLOWED_LABELS.has(item.label)) return "发现不允许的证据标签。";
       if (item.label === "原文") {
         if (!item.quote || !item.source_url || !item.captured_on) return "原文证据必须包含引文、来源链接和抓取日期。";
-        try { if (new URL(item.source_url).protocol !== "https:") return "原文来源必须使用 HTTPS 链接。"; }
-        catch { return "原文来源链接格式错误。"; }
+        try {
+          if (new URL(item.source_url).protocol !== "https:") return "原文来源必须使用 HTTPS 链接。";
+        } catch {
+          return "原文来源链接格式错误。";
+        }
       }
       if (item.label === "UGC信号" && /公司.{0,8}(加班严重|氛围差|管理混乱)/.test(item.value || "")) {
         return "UGC 信号不得直接写成公司事实断言。";
@@ -65,9 +72,9 @@ async function getSession(request, env) {
   const token = header.startsWith("Bearer ") ? header.slice(7) : "";
   if (!token || token.length < 30) return null;
   const tokenHash = await digest(token);
-  const row = await env.DB.prepare(
-    "SELECT user_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ?"
-  ).bind(tokenHash, Math.floor(Date.now() / 1000)).first();
+  const row = await env.DB.prepare("SELECT user_id, expires_at FROM sessions WHERE token_hash = ? AND expires_at > ?")
+    .bind(tokenHash, Math.floor(Date.now() / 1000))
+    .first();
   return row || null;
 }
 async function exchangeCode(request, env, origin) {
@@ -76,15 +83,13 @@ async function exchangeCode(request, env, origin) {
   if (!/^[A-Za-z0-9_-]{30,100}$/.test(code)) return json({ error: "授权码无效或已过期。" }, 400, origin);
   const codeHash = await digest(code);
   const now = Math.floor(Date.now() / 1000);
-  const row = await env.DB.prepare(
-    "DELETE FROM oauth_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id"
-  ).bind(codeHash, now).first();
+  const row = await env.DB.prepare("DELETE FROM oauth_codes WHERE code_hash = ? AND expires_at > ? RETURNING user_id").bind(codeHash, now).first();
   if (!row) return json({ error: "授权码已使用或已过期，请重新登录。" }, 401, origin);
   const sessionToken = randomToken(40);
   const sessionHash = await digest(sessionToken);
-  await env.DB.prepare(
-    "INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)"
-  ).bind(sessionHash, row.user_id, now + 8 * 60 * 60, now).run();
+  await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, expires_at, created_at) VALUES (?, ?, ?, ?)")
+    .bind(sessionHash, row.user_id, now + 8 * 60 * 60, now)
+    .run();
   return json({ token: sessionToken, expires_in: 28800 }, 200, origin);
 }
 async function handleLogin(request, env) {
@@ -92,7 +97,8 @@ async function handleLogin(request, env) {
   const now = Math.floor(Date.now() / 1000);
   await env.DB.prepare("DELETE FROM oauth_states WHERE expires_at < ?").bind(now).run();
   await env.DB.prepare("INSERT INTO oauth_states (state_hash, expires_at) VALUES (?, ?)")
-    .bind(await digest(state), now + 600).run();
+    .bind(await digest(state), now + 600)
+    .run();
   const callback = new URL("/auth/callback", env.WORKER_ORIGIN).toString();
   const authorize = new URL("https://github.com/login/oauth/authorize");
   authorize.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
@@ -109,9 +115,7 @@ async function handleCallback(request, env) {
   if (!code || !state) return new Response("GitHub OAuth 参数缺失。", { status: 400 });
   const now = Math.floor(Date.now() / 1000);
   const stateHash = await digest(state);
-  const stateRow = await env.DB.prepare(
-    "SELECT state_hash FROM oauth_states WHERE state_hash = ? AND expires_at > ?"
-  ).bind(stateHash, now).first();
+  const stateRow = await env.DB.prepare("SELECT state_hash FROM oauth_states WHERE state_hash = ? AND expires_at > ?").bind(stateHash, now).first();
   if (!stateRow) return new Response("登录状态已失效，请返回网站重新登录。", { status: 401 });
   await env.DB.prepare("DELETE FROM oauth_states WHERE state_hash = ?").bind(stateHash).run();
 
@@ -134,7 +138,8 @@ async function handleCallback(request, env) {
   }
   const oneTimeCode = randomToken(32);
   await env.DB.prepare("INSERT INTO oauth_codes (code_hash, user_id, expires_at) VALUES (?, ?, ?)")
-    .bind(await digest(oneTimeCode), String(user.id), now + 120).run();
+    .bind(await digest(oneTimeCode), String(user.id), now + 120)
+    .run();
   const returnUrl = new URL(safeReturnUrl(env));
   returnUrl.hash = "research_auth_code=" + oneTimeCode;
   return Response.redirect(returnUrl.toString(), 302);
@@ -145,29 +150,37 @@ async function api(request, env, origin, url) {
     const session = await getSession(request, env);
     if (session) {
       const token = (request.headers.get("Authorization") || "").slice(7);
-      await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await digest(token)).run();
+      await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?")
+        .bind(await digest(token))
+        .run();
     }
     return json({ ok: true }, 200, origin);
   }
   const session = await getSession(request, env);
   if (!session) return json({ error: "未登录或登录已过期，请重新登录。" }, 401, origin);
   if (url.pathname === "/api/companies" && request.method === "GET") {
-    const result = await env.DB.prepare(
-      "SELECT record_json FROM companies WHERE user_id = ? ORDER BY reviewed_on DESC, updated_at DESC"
-    ).bind(session.user_id).all();
+    const result = await env.DB.prepare("SELECT record_json FROM companies WHERE user_id = ? ORDER BY reviewed_on DESC, updated_at DESC")
+      .bind(session.user_id)
+      .all();
     return json({ companies: (result.results || []).map((row) => JSON.parse(row.record_json)) }, 200, origin);
   }
   if (url.pathname === "/api/companies" && request.method === "POST") {
     const raw = await request.text();
     if (raw.length > 300000) return json({ error: "单份档案超过 300 KB 限制。" }, 413, origin);
     let record;
-    try { record = JSON.parse(raw); } catch { return json({ error: "档案 JSON 格式错误。" }, 400, origin); }
+    try {
+      record = JSON.parse(raw);
+    } catch {
+      return json({ error: "档案 JSON 格式错误。" }, 400, origin);
+    }
     const error = validateRecord(record);
     if (error) return json({ error }, 400, origin);
     const now = Math.floor(Date.now() / 1000);
     await env.DB.prepare(
       "INSERT INTO companies (id, user_id, record_json, reviewed_on, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id, user_id) DO UPDATE SET record_json = excluded.record_json, reviewed_on = excluded.reviewed_on, updated_at = excluded.updated_at"
-    ).bind(record.id, session.user_id, JSON.stringify(record), record.reviewed_on, now, now).run();
+    )
+      .bind(record.id, session.user_id, JSON.stringify(record), record.reviewed_on, now, now)
+      .run();
     return json({ ok: true, id: record.id }, 200, origin);
   }
   const match = url.pathname.match(/^\/api\/companies\/([a-z0-9-]+)$/);
@@ -188,13 +201,16 @@ export default {
       if (origin && origin !== env.SITE_ORIGIN) return json({ error: "Origin not allowed" }, 403);
       if (request.method === "OPTIONS") {
         if (!validOrigin(request, env)) return json({ error: "Origin not allowed" }, 403);
-        return new Response(null, { status: 204, headers: {
-          "access-control-allow-origin": env.SITE_ORIGIN,
-          "access-control-allow-headers": "Authorization, Content-Type",
-          "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
-          "access-control-max-age": "86400",
-          "vary": "Origin",
-        }});
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "access-control-allow-origin": env.SITE_ORIGIN,
+            "access-control-allow-headers": "Authorization, Content-Type",
+            "access-control-allow-methods": "GET, POST, DELETE, OPTIONS",
+            "access-control-max-age": "86400",
+            vary: "Origin",
+          },
+        });
       }
       if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/auth/")) {
         if (!validOrigin(request, env)) return json({ error: "Origin not allowed" }, 403);
