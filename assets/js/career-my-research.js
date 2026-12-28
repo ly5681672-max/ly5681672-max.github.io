@@ -1,0 +1,129 @@
+(() => {
+  "use strict";
+  const root = document.querySelector("[data-career-research-editor]");
+  if (!root) return;
+  const API = "https://career-private-research.ly5681672.workers.dev";
+  const status = root.querySelector("[data-research-status]");
+  const list = root.querySelector("[data-research-list]");
+  const editor = root.querySelector("[data-research-editor]");
+  const form = root.querySelector("[data-research-form]");
+  const addButton = root.querySelector("[data-research-add]");
+  const loginButton = root.querySelector("[data-research-login]");
+  const logoutButton = root.querySelector("[data-research-logout]");
+  const allowedGroups = ["soe","foreign","listed","research","postdoc","parttime"];
+  const allowedGrades = ["","A","B","C","D"];
+  const labels = ["原文","待核实","面谈","估算","UGC信号","已知"];
+  let token = sessionStorage.getItem("career_private_session") || "";
+  let records = [];
+  let editingId = "";
+  const say = (message) => { status.textContent = message; };
+  const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+  function makeField(name, label, value = "", type = "text", required = false) {
+    const wrap = el("label", undefined, "career-research-field");
+    wrap.append(el("span", label));
+    const input = type === "textarea" ? document.createElement("textarea") : document.createElement("input");
+    if (type !== "textarea") input.type = type;
+    input.name = name; input.value = value ?? ""; if (required) input.required = true;
+    wrap.append(input); return wrap;
+  }
+  function makeSelect(name, label, values, value) {
+    const wrap = el("label", undefined, "career-research-field"); wrap.append(el("span", label));
+    const select = document.createElement("select"); select.name = name;
+    values.forEach((v) => { const o = el("option", v || "请选择"); o.value = v; o.selected = v === value; select.append(o); });
+    wrap.append(select); return wrap;
+  }
+  const fields = [
+    ["unit","企业全称","text",true],["location","城市 + 区/园区","text",true],
+    ["position","岗位 / 单位线索","text",false],["unit_id","企业库 ID","text",false],
+    ["ownership","企业性质","text",false],["group","单位分组","select",false],
+    ["grade","匹配档位","select",false],["score","综合评分（0–100）","number",false],
+    ["degree","学历 / 应届届别","text",false],["salary","薪资原文口径","textarea",false],
+    ["salary_components","薪资构成（月薪×月数+年终+补贴）","textarea",false],
+    ["contract_type","合同性质","text",false],["age_limit","年龄 / 届别门槛","text",false],
+    ["service_term","服务期与违约金","textarea",false],["clearance","政审 / 涉密 / 竞业","text",false],
+    ["actual_work","实际工作内容：催化机理 / DFT / MKM 或工艺工程","textarea",false],
+    ["reaction_fit","方向匹配","textarea",false],["method_fit","方法匹配","textarea",false],
+    ["fit_summary","匹配结论","textarea",false],["eligibility","个人可投性","textarea",false],
+    ["growth","成长与前景","textarea",false],["promotion","晋升通道与职称","textarea",false],
+    ["team_note","团队构成（面谈确认）","textarea",false],["pressure","加班 / 出差 / 项目节奏","textarea",false],
+    ["commute","通勤与租房成本（估算注明依据）","textarea",false],["risk_note","最大误判点 / 风险","textarea",false],
+    ["next_action","下一步可执行动作","textarea",false],["source_url","主要来源链接","url",false],
+    ["source_kind","来源类型","text",false],["reviewed_on","调研日期","date",true],
+    ["verify_date","核验日期","date",false],["record_by","记录人","text",false]
+  ];
+  function renderForm(record = {}) {
+    const holder = root.querySelector("[data-research-fields]"); holder.replaceChildren();
+    fields.forEach(([name,label,type,required]) => {
+      if (type === "select") holder.append(makeSelect(name,label,name==="group"?["",...allowedGroups]:allowedGrades,record[name] || (name==="group"?"soe":"")));
+      else holder.append(makeField(name,label,record[name] ?? (name==="reviewed_on"?new Date().toISOString().slice(0,10):""),type,required));
+    });
+    ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key) => {
+      form.elements[key].value = JSON.stringify(record.dimensions?.[key] || [], null, 2);
+    });
+    editingId = record.id || "";
+    root.querySelector("[data-research-editor-title]").textContent = editingId ? "编辑企业调研档案" : "新增企业调研档案";
+    editor.hidden = false; editor.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  function renderCards() {
+    list.replaceChildren();
+    if (!records.length) { list.append(el("p","尚无私人调研档案。点击「新增调研企业」开始填写。","career-no-active")); return; }
+    records.forEach((record) => {
+      const article = el("article",undefined,"career-job-card career-my-research-card");
+      const details = document.createElement("details"); details.className = "career-more";
+      const summary = document.createElement("summary");
+      summary.append(el("strong",record.unit || "未命名企业","career-unit-name"), document.createTextNode(" · "+(record.position || "单位线索")+" · "+(record.location || "")));
+      details.append(summary);
+      const actions = el("div",undefined,"career-research-card-actions");
+      const edit = el("button","编辑档案","career-research-secondary"); edit.type="button"; edit.addEventListener("click",()=>renderForm(record));
+      const del = el("button","删除档案","career-research-danger"); del.type="button"; del.addEventListener("click",()=>removeRecord(record.id));
+      actions.append(edit,del); details.append(actions);
+      [["匹配档位",record.grade],["匹配判断",record.fit_summary],["薪资口径",record.salary],["实际工作内容",record.actual_work],["成长与前景",record.growth],["风险",record.risk_note],["下一步",record.next_action]].forEach(([k,v])=>{const p=el("p");p.append(el("strong",k+"："),document.createTextNode(v||"待核实"));details.append(p);});
+      ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key,i)=>{
+        const fold=document.createElement("details");fold.className="career-more career-role-fold";
+        fold.append(el("summary",["一、钱与保障","二、成长与前景","三、环境与人","四、身心状态"][i]));
+        (record.dimensions?.[key]||[]).forEach((item)=>{const p=el("p");p.append(el("strong",(item.item||"评估项")+"【"+(item.label||"待核实")+"】："),document.createTextNode(item.value||"待核实"));fold.append(p);if(item.quote)fold.append(el("blockquote",item.quote));if(item.source_url){const a=el("a","查看来源");a.href=item.source_url;a.target="_blank";a.rel="noopener noreferrer";fold.append(a);}});
+        details.append(fold);
+      });
+      article.append(details); list.append(article);
+    });
+  }
+  async function api(path, options={}) {
+    const response = await fetch(API+path,{...options,headers:{...(options.headers||{}),...(token?{Authorization:"Bearer "+token}:{}),...(options.body?{"Content-Type":"application/json"}:{})},cache:"no-store"});
+    const data = await response.json().catch(()=>({}));
+    if(!response.ok) throw new Error(data.error || "请求失败（HTTP "+response.status+"）");
+    return data;
+  }
+  async function loadRecords() {
+    if(!token){records=[];renderCards();addButton.disabled=true;logoutButton.hidden=true;loginButton.hidden=false;return;}
+    try { const data=await api("/api/companies"); records=data.companies||[]; renderCards(); addButton.disabled=false;logoutButton.hidden=false;loginButton.hidden=true;say("已通过 GitHub 身份认证，私人档案已加载。"); }
+    catch(e){token="";sessionStorage.removeItem("career_private_session");records=[];renderCards();addButton.disabled=true;logoutButton.hidden=true;loginButton.hidden=false;say(e.message);}
+  }
+  async function finishOAuth() {
+    const hash=new URLSearchParams(location.hash.slice(1)); const code=hash.get("research_auth_code");
+    if(!code)return;
+    history.replaceState(null,"",location.pathname+location.search);
+    say("正在验证 GitHub 登录…");
+    try {const result=await fetch(API+"/auth/exchange",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code})});const data=await result.json();if(!result.ok)throw new Error(data.error||"登录验证失败");token=data.token;sessionStorage.setItem("career_private_session",token);await loadRecords();}
+    catch(e){say(e.message);}
+  }
+  async function saveRecord(event) {
+    event.preventDefault();
+    const record={}; fields.forEach(([name])=>{const v=form.elements[name]?.value?.trim();if(v)record[name]=v;});
+    record.id=editingId || (String(record.unit||"company").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"-"+Date.now().toString(36));
+    record.status="待核实";record.record_by=record.record_by||"本人";record.dimensions={};
+    ["money_and_security","growth_and_prospects","environment_and_people","wellbeing"].forEach((key)=>{try{record.dimensions[key]=JSON.parse(form.elements[key].value||"[]");if(!Array.isArray(record.dimensions[key]))throw new Error();}catch{throw new Error("四维证据必须填写合法 JSON 数组："+key);}});
+    const invalid=Object.values(record.dimensions).flat().some(item=>!labels.includes(item.label)||(item.label==="原文"&&(!item.quote||!item.source_url||!item.captured_on)));
+    if(invalid){say("证据标签不合法，或原文证据缺少引文、HTTPS 来源和抓取日期。");return;}
+    const button=form.querySelector('[type="submit"]');button.disabled=true;
+    try{await api("/api/companies",{method:"POST",body:JSON.stringify(record)});editor.hidden=true;await loadRecords();say("私人档案保存成功。");}
+    catch(e){say(e.message);}
+    finally{button.disabled=false;}
+  }
+  async function removeRecord(id){if(!confirm("确定删除这份私人企业调研档案？"))return;try{await api("/api/companies/"+encodeURIComponent(id),{method:"DELETE"});await loadRecords();say("档案已删除。");}catch(e){say(e.message);}}
+  loginButton.addEventListener("click",()=>{location.href=API+"/auth/login";});
+  logoutButton.addEventListener("click",async()=>{try{await api("/auth/logout",{method:"POST"});}catch{}token="";sessionStorage.removeItem("career_private_session");await loadRecords();say("已退出登录。");});
+  addButton.addEventListener("click",()=>renderForm({}));
+  root.querySelector("[data-research-cancel]").addEventListener("click",()=>{editor.hidden=true;});
+  form.addEventListener("submit",saveRecord);
+  finishOAuth().then(loadRecords);
+})();
