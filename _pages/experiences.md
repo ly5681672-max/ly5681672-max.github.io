@@ -113,8 +113,7 @@ nav_order: 3
     </div>
   </section>
 
-
-  {% if award_items.size > 0 %}
+{% if award_items.size > 0 %}
   <section class="experience-section" id="innovation-awards" aria-labelledby="experience-awards-title">
     <h2 class="experience-section-title" id="experience-awards-title">创新创业与竞赛获奖 · Innovation &amp; Competition Awards</h2>
     <div class="experience-list">
