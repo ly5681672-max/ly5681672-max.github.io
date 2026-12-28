@@ -917,7 +917,6 @@ body {
   }
 }
 
-
 /* Interactive global reading line: preserve its 1px visual stroke. */
 .section-progress {
   position: fixed;
@@ -929,7 +928,9 @@ body {
 }
 .section-progress[hidden],
 .section-progress-toggle[hidden],
-.section-progress-list[hidden] { display: none !important; }
+.section-progress-list[hidden] {
+  display: none !important;
+}
 .section-progress-track {
   position: absolute;
   inset: -4px 0 auto;
@@ -963,7 +964,10 @@ body {
   border-radius: 1px;
 }
 .section-progress-marker:hover::after,
-.section-progress-marker:focus-visible::after { width: 8px; height: 8px; }
+.section-progress-marker:focus-visible::after {
+  width: 8px;
+  height: 8px;
+}
 .section-progress-toggle {
   position: absolute;
   right: 10px;
@@ -987,7 +991,7 @@ body {
   padding: 6px;
   background: var(--global-bg-color);
   border: 1px solid var(--global-divider-color);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .12);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
   border-radius: 4px;
 }
 .section-progress-item {
@@ -1004,8 +1008,14 @@ body {
   cursor: pointer;
 }
 .section-progress-item:hover,
-.section-progress-item:focus-visible { color: var(--global-theme-color); background: var(--global-code-bg-color); }
+.section-progress-item:focus-visible {
+  color: var(--global-theme-color);
+  background: var(--global-code-bg-color);
+}
 .section-progress-track:focus-visible,
 .section-progress-marker:focus-visible,
 .section-progress-toggle:focus-visible,
-.section-progress-item:focus-visible { outline: 2px solid var(--global-theme-color); outline-offset: 1px; }
+.section-progress-item:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 1px;
+}

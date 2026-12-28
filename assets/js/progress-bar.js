@@ -68,7 +68,6 @@ function getWidthPercentage() {
   return (getCurrentScrollPosition() / distanceToScroll) * 100;
 }
 
-
 /* Site enhancement: seek on the reading line; jump to main-content sections.
  * The al-folio progress indicator above remains the source of reading progress.
  */
@@ -111,9 +110,7 @@ function getWidthPercentage() {
     const clamp = (n, low, high) => Math.min(Math.max(n, low), high);
     const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const offset = () => Math.max(0, progress.getBoundingClientRect().top) + 12;
-    const targetY = (heading) => clamp(
-      heading.getBoundingClientRect().top + window.scrollY - offset(), 0, maxScroll()
-    );
+    const targetY = (heading) => clamp(heading.getBoundingClientRect().top + window.scrollY - offset(), 0, maxScroll());
     const visible = (h) => {
       if (!h.getClientRects().length || !h.textContent.trim()) return false;
       for (let p = h; p && p !== main; p = p.parentElement) {
@@ -126,10 +123,11 @@ function getWidthPercentage() {
       return h2.length ? h2 : [...main.querySelectorAll("h3")].filter(visible);
     };
     const labelOf = (heading) => heading.textContent.replace(/\s+/g, " ").trim();
-    const scroll = (y) => window.scrollTo({
-      top: clamp(y, 0, maxScroll()),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
-    });
+    const scroll = (y) =>
+      window.scrollTo({
+        top: clamp(y, 0, maxScroll()),
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+      });
     const setMenu = (open) => {
       menu.hidden = !open;
       toggle.setAttribute("aria-expanded", String(open));
@@ -146,9 +144,7 @@ function getWidthPercentage() {
     }
     function renderHeadings() {
       const headings = getHeadings();
-      if (headings.length === entries.length && headings.every((h, i) =>
-        h === entries[i].heading && labelOf(h) === entries[i].label
-      )) return;
+      if (headings.length === entries.length && headings.every((h, i) => h === entries[i].heading && labelOf(h) === entries[i].label)) return;
       markers.replaceChildren();
       menu.replaceChildren();
       entries = headings.map((heading) => {
@@ -185,7 +181,7 @@ function getWidthPercentage() {
       updateValue();
       renderHeadings();
       for (const { heading, mark } of entries) {
-        mark.style.left = (max ? 100 * targetY(heading) / max : 0) + "%";
+        mark.style.left = (max ? (100 * targetY(heading)) / max : 0) + "%";
       }
     }
     function schedule() {
@@ -193,12 +189,16 @@ function getWidthPercentage() {
     }
     track.addEventListener("click", (event) => {
       const rect = track.getBoundingClientRect();
-      if (rect.width > 0) scroll(maxScroll() * (event.clientX - rect.left) / rect.width);
+      if (rect.width > 0) scroll((maxScroll() * (event.clientX - rect.left)) / rect.width);
     });
     track.addEventListener("keydown", (event) => {
       const steps = {
-        ArrowLeft: -0.05, ArrowDown: -0.05, ArrowRight: 0.05, ArrowUp: 0.05,
-        PageDown: 0.2, PageUp: -0.2
+        ArrowLeft: -0.05,
+        ArrowDown: -0.05,
+        ArrowRight: 0.05,
+        ArrowUp: 0.05,
+        PageDown: 0.2,
+        PageUp: -0.2,
       };
       if (event.key === "Home" || event.key === "End") {
         event.preventDefault();
