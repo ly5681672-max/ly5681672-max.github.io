@@ -53,7 +53,8 @@
         <p><strong>招聘状态边界：</strong>企业调研档案；招聘状态待官方渠道独立核实。</p>
         <details class="career-more career-role-fold">
           <summary>一、钱与保障</summary>
-          <p><strong>薪资：</strong>{{ company.salary | default: "待核实" | escape }}　<strong>构成：</strong>{{ company.salary_components | default: "待核实" | escape }}</p>\n          <p><strong>学历 / 届别：</strong>{{ company.degree | default: company.education_requirement | default: "待核实" | escape }}　<strong>合同：</strong>{{ company.contract_type | default: "待核实" | escape }}</p>
+          <p><strong>薪资：</strong>{{ company.salary | default: "待核实" | escape }}　<strong>构成：</strong>{{ company.salary_components | default: "待核实" | escape }}</p>
+          <p><strong>学历 / 届别：</strong>{{ company.degree | default: company.education_requirement | default: "待核实" | escape }}　<strong>合同：</strong>{{ company.contract_type | default: "待核实" | escape }}</p>
           {% for item in company.dimensions.money_and_security %}
           <p><strong>{{ item.item | default: "评估项" | escape }}：</strong><strong>【{{ item.label | default: "待核实" | escape }}】</strong>{{ item.value | default: "待核实" | escape }}</p>
           {% if item.quote %}<blockquote>{{ item.quote | escape }}</blockquote>{% endif %}
