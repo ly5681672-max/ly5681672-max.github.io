@@ -16,3 +16,5 @@ assets/data/career-enterprise-library.json
 
 # Workflow YAML is maintained separately; the formatter bot cannot push workflow changes.
 .github/workflows/**
+# Generated recruitment feed is maintained by the recruitment pipeline.
+_data/career_job_updates.json
