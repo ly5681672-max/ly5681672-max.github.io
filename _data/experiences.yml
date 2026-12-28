@@ -22,3 +22,49 @@ education:
         detail: "普通全日制"
 
 funding: []
+
+# Innovation and competition awards. Entries are displayed newest first by year.
+# For future certificates, upload approved public files to assets/pdf/awards/
+# (or assets/img/awards/) and append { label: "获奖证书", url: "/assets/pdf/awards/filename.pdf" }
+# under certificates. Fill contribution only with the actual personal contribution.
+awards:
+  - year: 2026
+    competition: "“建行杯”山东省大学生创新大赛（2026）"
+    project: "深蓝护盾-环保异辛酸铸就海上船舶防腐新防线"
+    award: "省级铜奖"
+    track: "高教主赛道"
+    institution: "中国石油大学（华东）· 化学化工学院"
+    role: "团队成员"
+    direction: "绿色化工、船舶防腐、环保材料"
+    contribution: ""
+    sources:
+      - label: "学校官方获奖公告"
+        url: "https://news.upc.edu.cn/info/1432/121319.htm"
+    certificates: []
+
+  - year: 2025
+    competition: "“建行杯”山东省大学生创新大赛（2025）"
+    project: "氢创新程—分布式甲醇制氢发电技术领跑者"
+    award: "省级铜奖"
+    track: "产业赛道 · 企业命题组"
+    institution: "中国石油大学（华东）· 化学化工学院"
+    role: "团队成员"
+    direction: "甲醇制氢、分布式能源、工程技术应用"
+    contribution: ""
+    sources:
+      - label: "学校官方获奖公告（第39项）"
+        url: "https://youth.upc.edu.cn/2025/0716/c10973a489878/page.htm"
+    certificates: []
+
+  - year: 2019
+    competition: "全国大学生数学建模竞赛"
+    award: "省级二等奖"
+    institution: "河南科技大学"
+    role: "团队成员"
+    detail: "团队成员：卜令华、李亚倩、周思伟；指导教师：常志勇。"
+    direction: "数学建模、定量分析"
+    contribution: ""
+    sources:
+      - label: "河南科技大学2019年度学生竞赛奖励决定（第5页）"
+        url: "https://dwzwgk.haust.edu.cn/__local/D/AE/EA/7EF9E7137E0BF2E9945A875FEB1_24879377_E7F72.pdf?e=.pdf#page=5"
+    certificates: []
