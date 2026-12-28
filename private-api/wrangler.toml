@@ -6,7 +6,7 @@ workers_dev = true
 [vars]
 SITE_ORIGIN = "https://ly5681672-max.github.io"
 SITE_RETURN_URL = "https://ly5681672-max.github.io/career-opportunities/"
-WORKER_ORIGIN = "https://career-private-research.REPLACE_WITH_SUBDOMAIN.workers.dev"
+WORKER_ORIGIN = "https://career-private-research.ly5681672.workers.dev"
 ALLOWED_GITHUB_LOGIN = "ly5681672-max"
 ALLOWED_GITHUB_ID = "240878860"
 
