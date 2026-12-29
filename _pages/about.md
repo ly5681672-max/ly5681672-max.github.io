@@ -55,6 +55,38 @@ latest_posts:
 
 [查看全部论文成果 →](/publications/)
 
+## 待投成果
+
+<div class="publications pending-publications">
+{% assign pending_papers = site.data.pending_publications | sort: "updated_on" | reverse %}
+{% if pending_papers.size > 0 %}
+  <ol class="bibliography">
+  {% for paper in pending_papers %}
+    <li>
+      <div class="row">
+        <div class="col-sm-2 abbr"><abbr class="badge" title="{{ paper.journal | escape }}">{{ paper.abbr | default: paper.journal | escape }}</abbr></div>
+        <div class="col-sm-10">
+          <div class="title">{{ paper.title | escape }}</div>
+          <div class="author">{% for author in paper.authors %}{% if author == "Yaqian Li" %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+          <div class="periodical">
+            <em>{{ paper.journal | escape }}</em> ·
+            {% case paper.status %}
+              {% when "submitted" %}已投稿
+              {% when "under_review" %}审稿中
+              {% when "revision" %}返修中
+              {% when "accepted" %}已接收（未正式发表）
+            {% endcase %}
+          </div>
+        </div>
+      </div>
+    </li>
+  {% endfor %}
+  </ol>
+{% else %}
+  <p>暂无经核验可展示的待投成果。</p>
+{% endif %}
+</div>
+
 ## 研究方向
 
 **博士主线｜烯烃环氧化：** 含钛分子筛及异核活性位的构效关系、过氧中间体转化、催化反应机理与动力学。
