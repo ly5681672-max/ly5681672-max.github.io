@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-29",
   "location_priority": "广东省广州市",
   "note": "按本人博士、硕士研究方向及实际工作地点广州建立的目标单位观察名单；集团技术匹配与广州真实岗位分开核验。首选央国企研究院、设计院和技术中心。入库口径：方向对口（热催化／烯烃环氧化／聚烯烃催化剂等）与方法对口（DFT／微观动力学／计算主导）为『或』关系，满足其一即可入库；电催化、膜电极除外；且须为正式岗位（非博士后），仅设博后岗位的单位只作观察（博后作为保底选项保留）。单位跟踪顺序并非岗位匹配等级或录用概率。",
   "units": [
@@ -934,6 +934,115 @@
       "group": "research",
       "institute_type": "公办高校（新型研究型大学）",
       "watch_rank": 32
+    },
+    {
+      "id": "tinci-materials-guangzhou",
+      "name": "天赐材料（002709）",
+      "ownership": "上市企业",
+      "location": "广州（研发部门及区县待核实）",
+      "focus": ["化工研发", "材料研发"],
+      "watch_roles": ["研发工程师（博士）"],
+      "fit": "归并已有岗位线索；广州博士研发计划明确，计算催化团队未确认。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "已有岗位证据：研发工程师（博士）",
+          "url": "https://job.tju.edu.cn/recruitment/content/type/2/id/6484.html"
+        }
+      ],
+      "evidence_note": "由既有岗位证据关联建立主体档案，不新增在招结论。岗位证据最近核查：2026-12-03；现有团队及实际聘用条件以原始证据为准。",
+      "research_priority": 1,
+      "group": "listed",
+      "institute_type": "上市企业",
+      "watch_rank": 33
+    },
+    {
+      "id": "cas-gig-guangzhou",
+      "name": "中国科学院广州地球化学研究所",
+      "ownership": "中国科学院科研院所",
+      "location": "广州",
+      "focus": ["矿物基功能材料", "催化"],
+      "watch_roles": ["博士后（矿物基环境功能材料与催化）"],
+      "fit": "归并已有岗位线索；机器学习背景为加分项；须确认热催化具体职责。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "已有岗位证据：博士后（矿物基环境功能材料与催化）",
+          "url": "https://gig.cas.cn/yjdw/rczp/202603/t20260315_8159479.html"
+        }
+      ],
+      "evidence_note": "由既有岗位证据关联建立主体档案，不新增在招结论。岗位证据最近核查：2026-12-03；现有团队及实际聘用条件以原始证据为准。",
+      "research_priority": 1,
+      "group": "research",
+      "institute_type": "中国科学院科研院所",
+      "watch_rank": 34
+    },
+    {
+      "id": "sustech-chemistry-parent",
+      "name": "南方科技大学",
+      "ownership": "高校",
+      "location": "深圳",
+      "focus": ["理论计算与动态催化机理", "多相热催化"],
+      "watch_roles": ["理论计算与动态催化机理／智能催化剂设计博士后", "多相热催化博士后（加氢脱氢／碳一化学）"],
+      "fit": "归并已有岗位线索；优先咨询计算主导热催化项目；若明确课题符合，可作为上海院AI催化对标岗位的区域替代。；优先争取与实验数据协同的理论动力学课题，不把实验岗认定为AI催化岗。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "已有岗位证据：理论计算与动态催化机理／智能催化剂设计博士后",
+          "url": "https://www.gaoxiaojob.com/announcement/detail/434825.html"
+        },
+        {
+          "label": "已有岗位证据：多相热催化博士后（加氢脱氢／碳一化学）",
+          "url": "https://www.cailiaoren.com/m_zp_3196.html"
+        }
+      ],
+      "evidence_note": "由既有岗位证据关联建立主体档案，不新增在招结论。岗位证据最近核查：2026-12-03；现有团队及实际聘用条件以原始证据为准。",
+      "research_priority": 1,
+      "group": "research",
+      "institute_type": "高校",
+      "watch_rank": 35
+    },
+    {
+      "id": "scut-chemistry",
+      "name": "华南理工大学",
+      "ownership": "高校",
+      "location": "广州",
+      "focus": ["热催化", "计算催化"],
+      "watch_roles": ["热催化方向博士后"],
+      "fit": "归并已有岗位线索；可询问独立热催化计算课题；不推荐为已证实的AI热催化岗位。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "已有岗位证据：热催化方向博士后",
+          "url": "https://c10514029.github.io/Guangxu-Chen-s-Lab/index-cn.html"
+        }
+      ],
+      "evidence_note": "由既有岗位证据关联建立主体档案，不新增在招结论。岗位证据最近核查：2026-12-03；现有团队及实际聘用条件以原始证据为准。",
+      "research_priority": 1,
+      "group": "research",
+      "institute_type": "高校",
+      "watch_rank": 36
+    },
+    {
+      "id": "szpu-carbon-neutral",
+      "name": "深圳职业技术大学",
+      "ownership": "高校",
+      "location": "深圳（实际进站地点待核实）",
+      "focus": ["烯烃转化", "流动化学"],
+      "watch_roles": ["博士后（烯烃转化与流动化学）"],
+      "fit": "归并已有岗位线索；环氧化方向明确，具体催化体系与计算职责待核实。",
+      "status": "TARGET_WATCH",
+      "sources": [
+        {
+          "label": "已有岗位证据：博士后（烯烃转化与流动化学）",
+          "url": "https://www.szpu.edu.cn/__local/6/E0/B9/5D529DFD18110824458E639E41F_FCEF0D17_4A0D7.pdf#page=9"
+        }
+      ],
+      "evidence_note": "由既有岗位证据关联建立主体档案，不新增在招结论。岗位证据最近核查：2026-12-28；现有团队及实际聘用条件以原始证据为准。",
+      "research_priority": 1,
+      "group": "research",
+      "institute_type": "高校",
+      "watch_rank": 37
     }
   ]
 }

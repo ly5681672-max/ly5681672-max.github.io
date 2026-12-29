@@ -8,6 +8,7 @@ wb_card_status_class = "career-wb-badge-green" %}{% endif %}
   data-group="{{ include.group | default: 'unknown' | escape }}"
   data-ownership="{{ include.ownership | escape }}"
   data-employer="{{ include.employer | default: include.title | escape }}"
+  data-unit-id="{{ include.unit_id | escape }}"
   data-location="{{ include.location | default: '待核实' | escape }}"
   data-type="{{ include.type | escape }}"
   data-status="{{ include.status | escape }}"
@@ -29,7 +30,7 @@ wb_card_status_class = "career-wb-badge-green" %}{% endif %}
   <p class="career-wb-card-meta">
     <i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ include.location | default: "地点待核实" | escape }} ·
     <span data-wb-org-label>{{ include.ownership | default: "性质待核实" | escape }}</span> · {% case include.type %}{% when "postdoc" %}博士后{% when
-    "parttime" %}兼职线索{% else %}非博后岗位线索{% endcase %}
+    "parttime" %}兼职线索{% when "mixed" %}全职/兼职{% when "formal" %}明确正式岗线索{% else %}非博后岗位线索{% endcase %}
   </p>
   <div class="career-wb-badges">
     <span class="career-wb-badge {{ wb_card_match_class }}">{{ include.match_label | escape }}</span>
@@ -37,7 +38,7 @@ wb_card_status_class = "career-wb-badge-green" %}{% endif %}
       >{% if include.status == "active" %}已核实在招{% else %}待核实{% endif %}</span
     >
     {% if include.kind == "featured" %}<span class="career-wb-badge career-wb-badge-rank">{{ include.priority | escape }}级关注</span>{% endif %} {%
-    if include.historical == "yes" %}<span class="career-wb-badge career-wb-badge-gray">往届线索</span>{% endif %}
+    if include.historical == "yes" %}<span class="career-wb-badge career-wb-badge-gray">早于2029届批次</span>{% endif %}
   </div>
   <p class="career-wb-fit">{{ include.fit | default: "匹配依据待补充，详见证据档案。" | strip_html | truncate: 100 | escape }}</p>
   <p class="career-wb-risk">

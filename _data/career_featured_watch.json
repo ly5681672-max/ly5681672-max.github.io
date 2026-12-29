@@ -2,15 +2,17 @@
   "entries": [
     {
       "unit_id": "cnooc-shell-huizhou-epoxidation",
+      "job_type": "formal",
       "rank": 1,
       "position": "产品开发工程师—聚烯烃催化剂研究／聚合机理与工艺",
       "fit": "方向高度相关；聚合与环氧化不同，DFT及动力学可迁移；环氧化装置仅为未来观察",
-      "verification": "仓库记录有2026/2027届校招简章；本轮原PDF未能读取，当前报名状态待核实，不计在招",
-      "reviewed_on": "2026-12-04",
+      "verification": "2026-12-29已读取兰州大学发布的2026/2027届校招PDF：惠州产品开发工程师，博士及优秀对口硕士，研究聚烯烃催化剂及聚合机理；未注明网申截止日期，2029届不适用该批次，不计在招。",
+      "reviewed_on": "2026-12-29",
       "source_url": "https://chem.lzu.edu.cn/ueditor/php/upload/file/20261019/1792394272479934.pdf",
       "match_type": "catalysis_direct",
       "group_title": "催化与反应工程",
-      "priority": "S"
+      "priority": "S",
+      "recruitment_cohort": 2027
     },
     {
       "unit_id": "atl-shenzhen-material-simulation",
@@ -22,10 +24,12 @@
       "source_url": "https://www.liepin.com/job/1970319299.shtml",
       "match_type": "computation_direct",
       "group_title": "计算材料与AI模拟",
-      "priority": "S"
+      "priority": "S",
+      "job_type": "formal"
     },
     {
       "unit_id": "cas-dimst-dongguan",
+      "job_type": "formal",
       "rank": 2,
       "position": "材料数据中心副研究员",
       "fit": "方法高度相关；科研机构优先",
@@ -70,10 +74,12 @@
       "source_url": "https://www.huasuankeji.com/index.php/home/OtherePage/invite_job.html",
       "match_type": "computation_direct",
       "group_title": "计算材料与AI模拟",
-      "priority": "A"
+      "priority": "A",
+      "job_type": "mixed"
     },
     {
       "unit_id": "huajucaizhi-shenzhen-ai-materials",
+      "job_type": "formal",
       "rank": 6,
       "position": "AI材料高级工程师",
       "fit": "方法相关；高分子材料及机器学习力场",
@@ -106,7 +112,8 @@
       "source_url": "https://m.liepin.com/city-zhaoqing/zphxchyjy4m3k/pn1/",
       "match_type": "catalysis_direct",
       "group_title": "催化与反应工程",
-      "priority": "A"
+      "priority": "A",
+      "job_type": "formal"
     },
     {
       "unit_id": "tcl-csot-computational-chemistry",
@@ -130,7 +137,8 @@
       "source_url": "https://www.iguopin.com/company?id=141489501628273393",
       "match_type": "computation_direct",
       "group_title": "计算材料与AI模拟",
-      "priority": "B"
+      "priority": "B",
+      "job_type": "formal"
     }
   ]
 }

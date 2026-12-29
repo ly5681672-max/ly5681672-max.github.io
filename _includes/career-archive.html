@@ -83,7 +83,7 @@
         <summary>企业分类、招聘渠道与当前公告</summary>
         {% for employer_group in site.data.career_job_sources.employer_groups %}
         <section class="career-employer-section" data-career-section>
-          <h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | escape }}</h2>
+          <h2 id="career-{{ employer_group.id | escape }}">{{ employer_group.title | remove: "每日" | replace: "动态", "证据与监测" | escape }}</h2>
           {% assign groups = "campus,other" | split: "," %} {% for group in groups %}
           <div class="career-active-group" hidden>
             {% case group %} {% when "campus" %}
@@ -290,14 +290,15 @@
             先区分“当前可投”与“有专业交集的招聘线索”。只有公告报名期、具体岗位、招聘主体及专业资格均核验通过的岗位才计入已核实在招；其他岗位明确显示待核实，不把历史招聘计划当作当前投递机会。
           </p>
           <div class="career-decision-summary">
-            <div><strong>{{ feed.jobs.size }}</strong><span>已核实在招</span><small>报名期及专业匹配已核验</small></div>
+            <div><strong data-wb-active-mirror>—</strong><span>已核实在招</span><small>与工作台实时口径一致</small></div>
             <div>
               <strong>{{ site.data.career_recruitment_plans.position_evidence.size }}</strong><span>岗位证据档案</span
               ><small>包含待核实、备选及历史线索</small>
             </div>
             <div>
-              <strong>{{ site.data.career_recruitment_plans.reviewed_on | escape }}</strong><span>最近逐岗复核</span
-              ><small>以单条岗位核查日期为准</small>
+              {% assign latest_role_review = site.data.career_recruitment_plans.position_evidence | map: "reviewed_on" | sort | last %}
+              <strong>{{ latest_role_review | default: "待核实" | escape }}</strong><span>最新单条证据核查</span
+              ><small>不代表全部岗位均于此日复核</small>
             </div>
           </div>
 
@@ -359,7 +360,10 @@
             </p>
           </article>
           {% else %}
-          <p>当前没有通过条件性考虑门槛的央国企正式岗位线索。继续保留单位监测，不以企业业务代替具体岗位。</p>
+          <p>
+            {% assign soe_evidence = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %} 已有 {{ soe_evidence.size }}
+            条央国企非博后岗位证据，但尚无通过条件性考虑门槛的正式岗位；企业博士后单列。<a href="#career-workbench-jobs">查看全部央国企线索</a>。
+          </p>
           {% endfor %}
 
           <h3>二、其他企业研发 · 作为补充</h3>
@@ -490,7 +494,7 @@
           {% assign direct = site.data.career_recruitment_plans.position_evidence | where: "priority", 4 %} {% if direct.size == 0 %}
           <p><strong>A · 烯烃环氧化：</strong>尚未取得目标城市具体岗位直接需求证据。</p>
           {% endif %} {% assign tracks = "enterprise,postdoc" | split: "," %} {% for track in tracks %} {% if track == "enterprise" %}
-          <h3>企业研发 · 匹配度排序</h3>
+          <h3>企业研发 · 已核验专业匹配</h3>
           <p class="career-jobs-meta">仅列有明确相关科研任务依据的重点联系线索；专业可报、课题不明及低匹配岗位在各分组详情保留，不在此推荐。</p>
           {% assign soe_roles = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %} {% if soe_roles.size == 0 %}
           <p class="career-jobs-meta">
@@ -500,8 +504,8 @@
           "r", "r.group != 'parttime'" | where_exp: "r", "r.review_track != 'backup'" | where_exp: "r", "r.review_track != 'low'" | where:
           "review_track", "investigate" | where: "professional_fit_verified", true | sort: "priority" | reverse %} {% else %}
           <details class="career-source-fold">
-            <summary>博士后备选 · 匹配度排序</summary>
-            <h3>博士后 · 匹配度排序</h3>
+            <summary>博士后备选 · 已核验专业匹配</summary>
+            <h3>博士后 · 已核验专业匹配</h3>
             <p class="career-jobs-meta">独立热催化尚未确认的混合团队，仅列条件性观察，不进入本排序。</p>
             {% assign shortlist = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" | where: "review_track",
             "investigate" | where: "professional_fit_verified", true | sort: "priority" | reverse %} {% endif %} {% for role in shortlist %}
@@ -512,7 +516,10 @@
               <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
             </article>
             {% else %}
-            <p>暂无岗位级证据。</p>
+            <p>
+              暂无达到专业匹配核验门槛的岗位；已有证据可在<a href="#career-workbench-jobs">岗位决策中心</a
+              >查看，按条件性考虑、备选或观察分类，不等于没有岗位线索。
+            </p>
             {% endfor %} {% if track == "postdoc" %}
           </details>
           {% endif %} {% endfor %}
@@ -568,7 +575,12 @@
       <details class="career-source-fold career-wb-archive-fold">
         <summary>博士后备选与兼职线索</summary>
         <section class="career-employer-section" data-career-section>
-          <h2 id="career-postdoc">每日博士后招聘</h2>
+          <h2 id="career-postdoc">博士后招聘证据与监测</h2>
+          {% assign archived_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" %}
+          <p class="career-jobs-meta">
+            已有 {{ archived_postdocs.size }} 条博士后岗位证据；<a href="#career-workbench-jobs">在岗位决策中心筛选博士后</a
+            >。原始公告、来源及核验记录在下方归档。
+          </p>
           <p class="career-jobs-meta">广州、深圳及周边 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
           <div class="career-active-group" hidden>
             <h3>已核验在招博士后</h3>
@@ -612,7 +624,7 @@
             </article>
             {% endfor %}
           </div>
-          <p class="career-no-active">当前暂无通过在招核验的博士后公告。</p>
+          <p class="career-no-active">当前暂无通过在招核验的博士后公告；不代表没有待核实的博士后线索。</p>
 
           <details class="career-source-fold">
             <summary>历史岗位与待核实线索（不代表推荐）</summary>

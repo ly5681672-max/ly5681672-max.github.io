@@ -36,7 +36,7 @@
     </div>
     <div class="career-el-filters" aria-label="企业高级筛选">
       <label
-        >城市<select data-el-filter="city">
+        >涉及城市（关键词）<select data-el-filter="city">
           <option value="">全部</option>
           <option>广州</option>
           <option>深圳</option>
@@ -87,7 +87,6 @@
           <option value="active">已核实在招</option>
           <option value="pending">待核实</option>
           <option value="closed">已截止</option>
-          <option value="historical">往届线索</option>
         </select></label
       >
       <label
@@ -99,6 +98,7 @@
           <option value="conditional">条件性考虑</option>
           <option value="backup">非核心备选</option>
           <option value="low">低匹配/观察</option>
+          <option value="unverified">匹配待核实</option>
         </select></label
       >
     </div>
@@ -111,6 +111,7 @@
       <button type="button" data-el-quick="formal" aria-pressed="false">正式岗线索</button>
       <button type="button" data-el-quick="postdoc" aria-pressed="false">博后备选</button>
       <button type="button" data-el-quick="parttime" aria-pressed="false">兼职</button>
+      <button type="button" data-el-quick="historical" aria-pressed="false">早于2029届批次</button>
       <button type="button" data-el-quick="monitor" aria-pressed="false">仅监测</button>
     </div>
     <p class="career-el-specialty-note" data-el-ai-note hidden>
@@ -129,6 +130,6 @@
     <aside class="career-el-detail" id="career-enterprise-detail" data-el-detail aria-label="企业详情" hidden></aside>
   </div>
   <p class="career-el-boundary">
-    岗位线索记录不等于独立招聘名额；企业跟踪方向不等于岗位需求。重点核实依据现有 S/A 关注等级和明确需重点调查的证据；往届线索不推断截止日期。
+    岗位线索记录不等于独立招聘名额；企业跟踪方向不等于岗位需求。重点核实依据现有 S/A 关注等级和明确需重点调查的证据；早于2029届批次不推断截止日期。
   </p>
 </div>

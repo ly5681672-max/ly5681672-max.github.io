@@ -4,14 +4,8 @@
   const CITIES = ["广州", "深圳", "惠州", "东莞", "佛山", "中山", "珠海"];
   const TYPES = { formal: "正式岗线索", postdoc: "博士后", parttime: "兼职", mixed: "全职/兼职", nonpostdoc: "非博后线索" };
   const STATES = { active: "已核实在招", pending: "待核实", closed: "已截止" };
-  const MATCH = {
-    verified: "专业匹配已核验",
-    direct: "方向相关",
-    method: "方法匹配",
-    conditional: "条件性考虑",
-    backup: "非核心备选",
-    low: "低匹配/观察",
-  };
+  const classification = typeof module !== "undefined" && module.exports ? require("./career-classification.js") : window.CareerClassification;
+  const MATCH = classification.matches;
   const arr = (value) => (Array.isArray(value) ? value : []);
   const str = (value) => (value == null ? "" : String(value));
   const cleanName = (value) => str(value).trim();
@@ -26,29 +20,7 @@
       .trim();
   const dateOnly = (value) => (/^\d{4}-\d{2}-\d{2}/.test(str(value)) ? str(value).slice(0, 10) : "");
   const knownDeadline = (value, today) => /^\d{4}-\d{2}-\d{2}$/.test(str(value)) && value < today;
-  function organization(unit) {
-    const o = str(unit.ownership),
-      name = str(unit.name),
-      g = str(unit.group);
-    if (/中外合资|合资炼化/.test(o)) return { keys: ["joint"], label: "中外合资" };
-    if (/高校|大学/.test(o) || /大学$/.test(name)) return { keys: ["university"], label: "高校" };
-    if (g === "research") return { keys: ["research"], label: "科研机构" };
-    if (g === "foreign" || /外资/.test(o)) return { keys: ["foreign"], label: "外企" };
-    if (/上市/.test(o)) {
-      const keys = ["listed"];
-      if (/国有控股|国资控股/.test(o)) keys.push("soe");
-      if (/民营/.test(o)) keys.push("private");
-      return { keys, label: keys.includes("soe") ? "国有控股上市企业" : keys.includes("private") ? "民营上市企业" : "上市企业" };
-    }
-    if (g === "soe")
-      return /待复核|另行核验|待核实/.test(o) ||
-        !/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(o)
-        ? { keys: ["unknown"], label: "性质待核实" }
-        : { keys: ["soe"], label: "央企/国企" };
-    if (/民营/.test(o)) return { keys: ["private"], label: "民营企业" };
-    if (g === "enterprise" || /企业|公司/.test(o)) return { keys: ["enterprise"], label: "其他企业" };
-    return { keys: ["unknown"], label: "性质待核实" };
-  }
+  const organization = classification.organization;
   function typeOf(row, unit, kind) {
     const explicit = str(row.job_type || row.employment_type);
     if (["formal", "postdoc", "parttime", "mixed"].includes(explicit)) return explicit;
@@ -80,14 +52,7 @@
       });
     return explicitFormal || sameRoleFormal ? "formal" : "nonpostdoc";
   }
-  function roleMatch(row, kind) {
-    if (row.professional_fit_verified === true || kind === "active") return "verified";
-    if (kind === "featured") return row.match_type === "computation_direct" ? "method" : "direct";
-    if (row.review_track === "low") return "low";
-    if (row.review_track === "backup") return "backup";
-    if (row.consideration_eligible === true) return "conditional";
-    return "low";
-  }
+  const roleMatch = classification.roleMatch;
   function directionKeys(unit, roles) {
     const focus = arr(unit.focus).join(" ");
     const title = roles.map((r) => r.title).join(" ");
@@ -119,7 +84,7 @@
       type: typeOf(row, unit, kind),
       match: roleMatch(row, kind),
       status,
-      historical: kind === "evidence" && /2027/.test(str(row.id)),
+      historical: classification.earlierCohort(row),
       date,
       deadline: dateOnly(row.application_deadline),
       track: str(kind === "featured" ? row.priority : row.review_track),
@@ -288,6 +253,7 @@
     const roleFilters = ["type", "status", "match"].filter((key) => filters[key]).map((key) => [key, filters[key]]);
     if (["formal", "postdoc", "parttime"].includes(quick)) roleFilters.push(["type", quick]);
     if (stat === "active") roleFilters.push(["status", "active"]);
+    if (quick === "historical") roleFilters.push(["status", "historical"]);
     return !roleFilters.length || unit.roles.some((role) => roleFilters.every(([key, value]) => jobMatches(role, key, value)));
   }
   function compare(a, b, sort) {
@@ -300,6 +266,8 @@
   if (typeof document === "undefined") return;
   const root = document.getElementById("career-enterprise-library");
   if (!root) return;
+  classification.fillOptions(root.querySelector('[data-el-filter="organization"]'), classification.organizations);
+  classification.fillOptions(root.querySelector('[data-el-filter="match"]'), classification.matches);
   const q = (selector) => root.querySelector(selector),
     qa = (selector) => Array.from(root.querySelectorAll(selector));
   const gallery = q("[data-el-gallery]"),
@@ -409,7 +377,7 @@
         { verified: "active", method: "priority", direct: "priority", conditional: "pending", backup: "observe", low: "observe" }[role.match] ||
           "observe"
       ) +
-      (role.historical ? badge("往届线索", "observe") : "") +
+      (role.historical ? badge("早于2029届批次", "observe") : "") +
       '</div><p class="career-el-date">' +
       esc(role.sourceLabel) +
       " · 资料核查：" +
@@ -498,6 +466,12 @@
     Object.entries(model.totals).forEach(([key, count]) => {
       const el = q('[data-el-count="' + key + '"]');
       if (el) el.textContent = key === "active" && !live ? "—" : String(count);
+    });
+    const statusFilter = q('[data-el-filter="status"]');
+    Array.from(statusFilter.options).forEach((option) => {
+      if (!Object.prototype.hasOwnProperty.call(STATES, option.value)) return;
+      const count = model.companies.filter((unit) => unit.roles.some((role) => role.status === option.value)).length;
+      option.textContent = STATES[option.value] + "（" + count + "家）";
     });
     const unlinked = q("#career-enterprise-unlinked");
     unlinked.hidden = !model.totals.unlinked;
