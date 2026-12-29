@@ -97,7 +97,7 @@ def main():
     for plan in plans["records"]:
         title = plan["name"] + " · " + plan["kind"]
         assert ("h4", title) in page.headings, "missing rendered plan: " + title
-    assert ("h2", "每日博士后招聘") in page.headings
+    assert ("h2", "博士后招聘证据与监测") in page.headings
     assert ("h3", "已核验在招博士后") in page.headings
     assert "博士后站及团队观察渠道（未证实具体课题，不推荐）" in " ".join(page.text)
     for source in config.get("postdoc_sources", []):
@@ -105,6 +105,19 @@ def main():
     text = " ".join(page.text)
     assert text.count("历史岗位与待核实线索（不代表推荐）") == len(employer_ids) + 1
     assert "career-match" in page.ids, "missing fit shortlist"
+    # Unit identity is independent of job type and must reference the existing library.
+    unit_ids = {row["id"] for row in json.loads((ROOT / "_data/career_target_units.json").read_text(encoding="utf-8"))["units"]}
+    for role in plans["position_evidence"]:
+        if role.get("unit_id"):
+            assert role["unit_id"] in unit_ids, "invalid role employer ID: " + role["id"]
+    assert "career-classification.js" in html, "shared organization taxonomy missing"
+    assert "data-wb-active-mirror" in html, "archive cannot mirror current live status"
+    assert "最新单条证据核查" in text, "archive review timestamp unclear"
+    assert "早于2029届批次" in text, "cohort and recruitment status conflated"
+    navigation = ["career-workbench-today", "career-workbench-jobs", "career-my-research", "career-application-calendar", "career-workbench-enterprises", "career-workbench-archive"]
+    nav_html = html.split('class="career-wb-sidebar"', 1)[1].split("</aside>", 1)[0]
+    assert [nav_html.index('href="#' + target + '"') for target in navigation] == sorted(nav_html.index('href="#' + target + '"') for target in navigation), "sidebar order differs from page order"
+
     assert "career-application-calendar" in page.ids, "missing annual recruitment calendar"
     calendar = plans["annual_application_calendar"]
     calendar_ids = set()

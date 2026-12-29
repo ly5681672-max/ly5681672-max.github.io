@@ -22,7 +22,7 @@
   };
   const choiceValues = {
     location: ["广州", "深圳", "惠州", "东莞", "佛山", "中山", "珠海", "江门", "肇庆", "香港", "澳门"],
-    ownership: ["中央企业", "地方国企", "事业单位", "科研院所", "高校", "中外合资", "外商独资", "民营企业", "上市公司", "其他性质待核实", "待核实"],
+    ownership: [...Object.values(window.CareerClassification.organizations), "国有控股上市企业", "民营上市企业"],
     degree: [
       "博士（2027届应届）",
       "博士（2028届应届）",
@@ -167,8 +167,8 @@
     ["location", "城市 + 区/园区", "choice", true],
     ["position", "岗位 / 单位线索", "text", false],
     ["unit_id", "企业库 ID", "text", false],
-    ["ownership", "企业性质", "choice", false],
-    ["group", "单位分组", "select", false],
+    ["ownership", "单位性质", "choice", false],
+    ["group", "档案分组（原存储分类，非单位性质）", "select", false],
     ["grade", "匹配档位", "select", false],
     ["score", "综合评分（0–100）", "number", false],
     ["degree", "学历 / 应届届别", "choice", false],

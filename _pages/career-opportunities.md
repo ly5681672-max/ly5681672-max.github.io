@@ -24,9 +24,9 @@ nav_order: 4.5
   <nav class="career-wb-nav">
     <a href="#career-workbench-today" aria-current="location"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>今日决策</span></a>
     <a href="#career-workbench-jobs"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>岗位决策中心</span></a>
-    <a href="#career-workbench-enterprises"><i class="fa-solid fa-building" aria-hidden="true"></i><span>意向企业库</span></a>
-    <a href="#career-application-calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>年度投递日历</span></a>
     <a href="#career-my-research"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>我的调研公司</span></a>
+    <a href="#career-application-calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>年度投递日历</span></a>
+    <a href="#career-workbench-enterprises"><i class="fa-solid fa-building" aria-hidden="true"></i><span>意向企业库</span></a>
     <a href="#career-workbench-archive"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>调研与证据档案</span></a>
   </nav>
   <p class="career-wb-profile"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 2029届博士 · 广州优先</p>
@@ -176,6 +176,7 @@ nav_order: 4.5
 </div>
 </div>
 
-<script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261227-v3" defer></script>
-<script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261227-v4" defer></script>
-<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=private-20261228-v3" defer></script>
+<script src="{{ '/assets/js/career-classification.js' | relative_url }}?v=20261229-v1" defer></script>
+<script src="{{ '/assets/js/career-enterprise-library.js' | relative_url }}?v=20261229-v1" defer></script>
+<script src="{{ '/assets/js/career-workbench.js' | relative_url }}?v=20261229-v1" defer></script>
+<script src="{{ '/assets/js/career-my-research.js' | relative_url }}?v=private-20261229-v1" defer></script>

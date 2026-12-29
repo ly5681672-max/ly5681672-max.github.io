@@ -36,27 +36,13 @@
     })
   );
 
-  // Nature and action priority are separate. Original ownership wording is retained as a tooltip.
+  const classification = window.CareerClassification;
+  classification.fillOptions(root.querySelector('[data-wb-filter="organization"]'), classification.organizations);
+  classification.fillOptions(root.querySelector('[data-wb-filter="match"]'), classification.matches);
+  // Organization comes from the linked unit, never from job type.
   function organization(card) {
-    const ownership = card.dataset.ownership || "";
-    const group = card.dataset.group || "";
-    const name = card.dataset.employer || "";
-    if (/中外合资|合资炼化/.test(ownership)) return ["joint", "中外合资"];
-    if (/高校|大学/.test(ownership) || /大学$/.test(name)) return ["university", "高校"];
-    if (group === "research" || /科学院.*研究所$/.test(name)) return ["research", "科研机构"];
-    if (group === "foreign" || /外资/.test(ownership)) return ["foreign", "外企"];
-    if (/上市/.test(ownership) || (!ownership && group === "listed")) {
-      // A listed state-controlled firm remains discoverable by both predicates.
-      return /国有控股|国资控股/.test(ownership) ? ["listed soe", "国有控股上市企业"] : ["listed", "上市企业"];
-    }
-    if (group === "soe") {
-      if (/待复核|另行核验|待核实/.test(ownership)) return ["unknown", "性质待核实"];
-      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(ownership))
-        return ["soe", "央企/国企"];
-      return ["unknown", "性质待核实"];
-    }
-    if (group === "enterprise" || /企业|公司/.test(ownership)) return ["enterprise", "其他企业"];
-    return ["unknown", "性质待核实"];
+    const result = classification.organization({ ownership: card.dataset.ownership, group: card.dataset.group, name: card.dataset.employer });
+    return [result.keys.join(" "), result.label];
   }
   function directions(card) {
     const title = card.querySelector(".career-wb-position").textContent;
@@ -132,8 +118,9 @@
     const legacyTotal = document.getElementById("career-total-active");
     if (legacyTotal) legacyTotal.textContent = String(total);
     activeCount.textContent = String(total);
+    root.querySelectorAll("[data-wb-active-mirror]").forEach((element) => (element.textContent = String(total)));
     alert.dataset.state = total ? "open" : "empty";
-    alertText.textContent = total ? "已核实在招 " + total + " 条 · 投前复核个人资格" : "暂无已核实可投岗位";
+    alertText.textContent = total ? "已核实在招 " + total + " 条 · 投前复核个人资格" : "暂无已核实在招岗位";
     const deadlines = [];
     cards.forEach(function (card) {
       const anchor = card.querySelector(".career-wb-evidence-link").getAttribute("href").slice(1);
@@ -156,6 +143,15 @@
     deadlineLine.hidden = deadlines.length === 0;
     if (deadlines.length) deadlineLine.textContent = "最早截止：" + deadlines[0] + "（北京时间）";
     updateStats();
+    const statusFilter = root.querySelector('[data-wb-filter="status"]');
+    Array.from(statusFilter.options).forEach((option) => {
+      if (!option.value) return;
+      const count = cards.filter((card) => eligible(card) && card.dataset.status === option.value).length;
+      const label = { active: "已核实在招", pending: "待核实", closed: "已截止" }[option.value];
+      if (label) option.textContent = label + "（" + count + "）";
+    });
+    const deadlineOption = sort.querySelector('option[value="deadline"]');
+    if (deadlineOption) deadlineOption.textContent = cards.some((card) => eligible(card) && card.dataset.wbDeadlineDate) ? "截止日期" : "截止日期（暂无已确认日期）";
     // Share the existing strict live-notice decision with the enterprise view; do not reclassify notices there.
     document.dispatchEvent(new CustomEvent("career:active-state", { detail: { ids: Array.from(activeIds), chinaDate } }));
     const signature = cards
@@ -176,9 +172,10 @@
     if (stat === "backup" && group !== "research" && group !== "parttime") return false;
     if ((stat === "priority" || stat === "watch") && group !== stat) return false;
     if ((quick === "priority" || quick === "watch") && group !== quick) return false;
-    if ((quick === "postdoc" || quick === "parttime") && card.dataset.type !== quick) return false;
+    if (quick === "postdoc" && card.dataset.type !== "postdoc") return false;
+    if (quick === "parttime" && !["parttime", "mixed"].includes(card.dataset.type)) return false;
     // "Formal/research leads" is intentionally not a verification of employment type.
-    if (quick === "formal" && (card.dataset.type !== "nonpostdoc" || card.dataset.match === "low")) return false;
+    if (quick === "formal" && (!["nonpostdoc", "formal", "mixed"].includes(card.dataset.type) || card.dataset.match === "low")) return false;
     if (quick === "historical" && card.dataset.historical !== "yes") return false;
     const query = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (
@@ -194,6 +191,7 @@
       const actual = card.dataset[key] || "";
       if (key === "status" && value === "historical") return card.dataset.historical === "yes";
       if (key === "location") return actual.includes(value);
+      if (key === "type" && value === "parttime") return ["parttime", "mixed"].includes(actual);
       if (key === "direction" || key === "organization") return actual.split(" ").includes(value);
       return actual === value;
     });
@@ -269,12 +267,15 @@
     const matched = cards.filter(passes).sort(compare);
     const employers = new Map();
     matched.forEach(function (card) {
-      const key = card.dataset.employer.trim() || card.querySelector(".career-wb-company").textContent.trim();
+      const key = card.dataset.unitId || card.dataset.employer.trim() || card.querySelector(".career-wb-company").textContent.trim();
       if (!employers.has(key)) employers.set(key, []);
       employers.get(key).push(card);
     });
     filterMeta.textContent = matched.length + " 条岗位线索 · " + employers.size + " 家单位";
     empty.hidden = matched.length !== 0;
+    empty.textContent = stat === "active" || filters.some((s) => s.dataset.wbFilter === "status" && s.value === "active")
+      ? "暂无已核实在招岗位；待核实线索仍可通过全部或优先核实查看。"
+      : "没有符合当前筛选条件的岗位线索。";
     const filtered = Boolean(
       stat ||
       quick !== "all" ||
@@ -287,8 +288,8 @@
     result.replaceChildren();
     if (mode === "companies") {
       Array.from(employers.entries()).forEach(function (entry, index) {
-        const name = entry[0];
         const entries = entry[1];
+        const name = entries[0].dataset.employer || entry[0];
         const recent = entries
           .map(function (c) {
             return (c.dataset.reviewed || "").slice(0, 10);
@@ -303,7 +304,7 @@
         });
         const org = entries[0].querySelector("[data-wb-org-label]").textContent;
         const description = [cities.join(" / "), org, recent ? "核查 " + recent : "核查日期待补充"].filter(Boolean).join(" · ");
-        appendGroup(entries, "company", name, description, filtered || index === 0 || entries.length > 1, false);
+        appendGroup(entries, "company", name, description, filtered || index === 0, false);
       });
     } else {
       groupInfo.forEach(function (g) {

@@ -324,7 +324,8 @@
       "consideration_eligible": true,
       "overlap_level": "C",
       "overlap_basis": "工业催化、化工工艺研发",
-      "unit_id": "kingfa-catalyst"
+      "unit_id": "kingfa-catalyst",
+      "recruitment_cohort": 2027
     },
     {
       "id": "tinci-doctor-2027",
@@ -358,7 +359,9 @@
       "scope_verdict": "具体研发方向待核实",
       "next_question": "广州是否有非电催化的计算化学或反应工艺研究岗位？",
       "review_track": "backup",
-      "review_class": "备选 · 博士专业相符，实际计算任务未证实"
+      "review_class": "备选 · 博士专业相符，实际计算任务未证实",
+      "unit_id": "tinci-materials-guangzhou",
+      "recruitment_cohort": 2027
     },
     {
       "id": "kingfa-finechem-2027",
@@ -396,7 +399,8 @@
       "consideration_eligible": true,
       "overlap_level": "C",
       "overlap_basis": "精细化工、选择性氧化研究可迁移",
-      "unit_id": "kingfa-catalyst"
+      "unit_id": "kingfa-catalyst",
+      "recruitment_cohort": 2027
     },
     {
       "group": "parttime",
@@ -540,7 +544,8 @@
       "review_class": "待核实 · 独立热催化课题未确认",
       "consideration_eligible": true,
       "overlap_level": "C",
-      "overlap_basis": "催化材料、数据分析、机器学习（热催化边界待确认）"
+      "overlap_basis": "催化材料、数据分析、机器学习（热催化边界待确认）",
+      "unit_id": "cas-gig-guangzhou"
     },
     {
       "id": "lpec-process-a-2027",
@@ -580,7 +585,9 @@
       "deliverable": "可能交付的是工程工艺包、流程模拟或设计计算，但本岗位未公布职责；以上仅是待确认的工艺设计工作场景，不是招聘原文。",
       "compensation_check": "无本岗年薪与福利证据；比较博士专项固定薪酬、绩效、年金、住房、差旅及驻场补助、技术序列。",
       "application_route": "2027届公开岗位表与四川大学就业网校招说明相互印证；当前网申状态未核实，只跟踪中国石化官方招聘入口。",
-      "unit_id": "sinopec-guangzhou-engineering"
+      "unit_id": "sinopec-guangzhou-engineering",
+      "recruitment_cohort": 2027,
+      "job_type": "formal"
     },
     {
       "id": "lpec-postdoc-kinetics",
@@ -622,7 +629,8 @@
       "application_route": "官网提供博士后申请表、工作站咨询方式及面试流程；当前受理和广州实际进站地点须先咨询。官网联系人：李老师；办公电话020-22193271；邮箱 lidl.lpec@sinopec.com 。",
       "consideration_eligible": true,
       "overlap_level": "B",
-      "overlap_basis": "反应动力学、反应工程"
+      "overlap_basis": "反应动力学、反应工程",
+      "unit_id": "sinopec-guangzhou-engineering"
     },
     {
       "id": "gde-chemical-process",
@@ -706,7 +714,8 @@
       "ai_fit": "AI与计算催化需求明确，但热催化具体课题未核实，暂不计入已明确热催化专项。",
       "consideration_eligible": true,
       "overlap_level": "B",
-      "overlap_basis": "DFT、机器学习、反应网络（独立热催化待确认）"
+      "overlap_basis": "DFT、机器学习、反应网络（独立热催化待确认）",
+      "unit_id": "sustech-chemistry-parent"
     },
     {
       "id": "sustech-gao-thermal-2026",
@@ -749,7 +758,8 @@
       "ai_catalysis_focus": false,
       "consideration_eligible": true,
       "overlap_level": "B",
-      "overlap_basis": "多相热催化、反应动力学"
+      "overlap_basis": "多相热催化、反应动力学",
+      "unit_id": "sustech-chemistry-parent"
     },
     {
       "id": "giec-olefin-hydrogenation-2026",
@@ -786,7 +796,8 @@
       "ai_catalysis_focus": false,
       "consideration_eligible": true,
       "overlap_level": "B",
-      "overlap_basis": "烯烃、多相催化剂、反应机理"
+      "overlap_basis": "烯烃、多相催化剂、反应机理",
+      "unit_id": "cas-giec-guangzhou"
     },
     {
       "id": "scut-chen-thermal-postdoc-2026",
@@ -823,7 +834,8 @@
       "ai_catalysis_focus": false,
       "consideration_eligible": true,
       "overlap_level": "B",
-      "overlap_basis": "独立热催化、催化剂研发"
+      "overlap_basis": "独立热催化、催化剂研发",
+      "unit_id": "scut-chemistry"
     },
     {
       "id": "huasuan-dft-junior",
@@ -978,7 +990,8 @@
       "overlap_level": "C",
       "overlap_basis": "DFT／微观动力学／机器学习方法对口",
       "consolidated_standard": "D-待核实",
-      "ingested_by": "weekly-ingest"
+      "ingested_by": "weekly-ingest",
+      "job_type": "formal"
     },
     {
       "id": "szpu-olefin-flow-postdoc",
@@ -1018,7 +1031,8 @@
       "application_route": "研究院官方招聘公告，当前名额待核实",
       "reviewed_on": "2026-12-28",
       "grade": "A · 直接反应方向",
-      "priority": 2
+      "priority": 2,
+      "unit_id": "szpu-carbon-neutral"
     }
   ],
   "position_evidence_policy": "逐岗记录公告明确的研究需求、实际地点范围、学历、匹配分析与缺口；仅作招聘计划/线索，不进入已核验在招清单。集团业务、论文及关键词不是岗位职责。来源URL保存在仓库；公开页面仅列招聘监测渠道，非已核验投递链接。 匹配分级：A=岗位明确需要烯烃环氧化/对应催化剂；B=明确相关氧化或相邻反应（须说明差异）；C=催化计算方法或工业催化专业需求有明确依据；D=仅化工相邻专业。不同求职路径分别比较；分级非录用概率，不根据企业集团业务给岗位评级。 先审资格（本科院校硬性条件、博士毕业届别、专业及实际目标城市地点），再看反应与方法匹配，最后比较有证据的薪酬和成长路径。公告未写本科限制不代表一定接受；未知保留待核实。薪资区分岗位、批次、资助及固定/浮动收入，科研经费不计个人收入。 计算模拟兼职单列，不纳入目标城市全职在招数量；兼职远程、在读资格、收入与项目来源须独立核实，遵守学校规定、科研诚信、软件商业授权与数据保密。 AI for Catalysis专项标记独立于反应分级；只有具体公告明确AI/机器学习与催化相关需求才可标记，不把通用算法岗或仅有集团AI业务当作高匹配。 热催化为明确边界；电催化、电化学催化、HER/OER/ORR等岗位直接排除，即使包含DFT、醇氧化或AI也不提高等级。混合团队只在核实独立热催化岗位后纳入推荐。排除记录归档，不删除既有证据。 以岗位真实科研问题为起点，单独记录个人技术优势、专业边界核查与关键追问；计算技能适配不代替反应体系证据，未知项不包装为高匹配。 央国企研究院、设计院、技术中心为首选单位类型，优先展示；工程设计岗位仍按博士资格、真实职责和技术利用率评价，不因单位属性提升专业等级。企业博士后单独归入博士后，避免重复统计。 重点推荐须有具体反应、材料或科学计算任务的岗位原文依据；分开写岗位事实、单位技术背景和个人可迁移方案。无科研职责证据的专业可报岗位归备选；常规制图与施工协调列低匹配，不在首选科研岗位中混排。薪资未知必须明确不具备评价依据。 地域扩大为广州、深圳及周边（佛山、东莞、惠州、中山、珠海）；外地对标仍独立。混合课题须先明确热催化任务，不将计算方法相似视为确认热催化岗位。 最高标准以 career_job_sources.json 的 selection_standard 为准；明确区分S/A/B路径优先与A–D反应/方法匹配，未证实的岗位不混入优先研究清单。",
@@ -1406,7 +1420,7 @@
             "deadline_time": null
           }
         ],
-        "unit_ids": [],
+        "unit_ids": ["tinci-materials-guangzhou"],
         "employer_names": ["广州天赐高新材料股份有限公司"]
       },
       {
@@ -2029,6 +2043,54 @@
         "basis": "已纳入关注；历年网申起止日期待核实，不代表在招。",
         "history": [],
         "unit_ids": ["gbu-dongguan-computational-chemistry"],
+        "plan_ids": [],
+        "employer_names": []
+      },
+      {
+        "id": "cas-gig-guangzhou",
+        "name": "中国科学院广州地球化学研究所",
+        "group": "research",
+        "monitor_url": "https://gig.cas.cn/yjdw/rczp/202603/t20260315_8159479.html",
+        "prepare_mmdd": [],
+        "basis": "已有岗位证据；未取得明确年度网申起止日期，持续关注原公告，不代表在招。",
+        "history": [],
+        "unit_ids": ["cas-gig-guangzhou"],
+        "plan_ids": [],
+        "employer_names": []
+      },
+      {
+        "id": "sustech-chemistry-parent",
+        "name": "南方科技大学",
+        "group": "research",
+        "monitor_url": "https://www.gaoxiaojob.com/announcement/detail/434825.html",
+        "prepare_mmdd": [],
+        "basis": "已有岗位证据；未取得明确年度网申起止日期，持续关注原公告，不代表在招。",
+        "history": [],
+        "unit_ids": ["sustech-chemistry-parent"],
+        "plan_ids": [],
+        "employer_names": []
+      },
+      {
+        "id": "scut-chemistry",
+        "name": "华南理工大学",
+        "group": "research",
+        "monitor_url": "https://c10514029.github.io/Guangxu-Chen-s-Lab/index-cn.html",
+        "prepare_mmdd": [],
+        "basis": "已有岗位证据；未取得明确年度网申起止日期，持续关注原公告，不代表在招。",
+        "history": [],
+        "unit_ids": ["scut-chemistry"],
+        "plan_ids": [],
+        "employer_names": []
+      },
+      {
+        "id": "szpu-carbon-neutral",
+        "name": "深圳职业技术大学",
+        "group": "research",
+        "monitor_url": "https://www.szpu.edu.cn/__local/6/E0/B9/5D529DFD18110824458E639E41F_FCEF0D17_4A0D7.pdf#page=9",
+        "prepare_mmdd": [],
+        "basis": "已有岗位证据；未取得明确年度网申起止日期，持续关注原公告，不代表在招。",
+        "history": [],
+        "unit_ids": ["szpu-carbon-neutral"],
         "plan_ids": [],
         "employer_names": []
       }
