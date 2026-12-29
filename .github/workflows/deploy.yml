@@ -183,6 +183,10 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p "test_sync_career_calendar.py" -v
           python3 scripts/sync_career_calendar.py
+      - name: Validate pending manuscript public metadata
+        run: |
+          python3 -m unittest discover -s tests -p "test_pending_publications.py" -v
+          python3 scripts/pending_publications.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
