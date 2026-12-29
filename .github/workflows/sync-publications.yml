@@ -48,6 +48,18 @@ jobs:
           else
             python3 scripts/sync_publications.py --dry-run
           fi
+      - name: Validate and reconcile pending public manuscripts
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED_MODE: ${{ inputs.mode }}
+        run: |
+          python3 -m unittest discover -s tests -p "test_pending_publications.py" -v
+          if [[ "$EVENT_NAME" == "schedule" || ( "$EVENT_NAME" == "workflow_dispatch" && "$SELECTED_MODE" == "apply" ) ]]; then
+            python3 scripts/pending_publications.py --retire-published
+          else
+            python3 scripts/pending_publications.py
+          fi
       - name: Save evidence and pending items
         if: always()
         uses: actions/upload-artifact@v4
@@ -56,20 +68,20 @@ jobs:
           path: publication-sync-report.json
           if-no-files-found: ignore
           retention-days: 30
-      - name: Commit only newly verified journal DOIs
+      - name: Commit verified journal DOIs and exact pending matches
         id: commit
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'apply')
         shell: bash
         run: |
           set -euo pipefail
-          git add _bibliography/papers.bib _data/publication_stats.yml _news/
+          git add _bibliography/papers.bib _data/publication_stats.yml _data/pending_publications.yml _news/
           if git diff --cached --quiet; then
-            echo "No new verified DOI; nothing to commit."
+            echo "No publication changes; nothing to commit."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "publications: append verified new journal papers"
+          git commit -m "publications: reconcile verified journal papers and pending manuscripts"
           git push origin HEAD:main
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Trigger Pages rebuild after action bot commit
