@@ -245,8 +245,8 @@ def main():
     assert ("h2", "计算模拟与科研技术服务兼职") in page.headings
     assert ("h3", "计算技能匹配 · 岗位线索") in page.headings
     assert ("h2", "专业匹配优先看") in page.headings
-    assert ("h3", "企业研发 · 匹配度排序") in page.headings
-    assert ("h3", "博士后 · 匹配度排序") in page.headings
+    assert ("h3", "企业研发 · 已核验专业匹配") in page.headings
+    assert ("h3", "博士后 · 已核验专业匹配") in page.headings
     for role in plans.get("position_evidence", []):
         assert "position-" + role["id"] in page.ids, "missing role evidence: " + role["id"]
         for field in ("unit", "position", "location", "degree", "demand", "match", "gap", "status", "grade", "source_kind", "reaction_fit", "method_fit", "fit_summary", "eligibility", "education_requirement", "salary", "growth"):
