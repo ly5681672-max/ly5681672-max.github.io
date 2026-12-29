@@ -296,8 +296,8 @@
               ><small>包含待核实、备选及历史线索</small>
             </div>
             <div>
-              <strong>{{ site.data.career_recruitment_plans.reviewed_on | escape }}</strong><span>最近逐岗复核</span
-              ><small>以单条岗位核查日期为准</small>
+              {% assign latest_role_review = site.data.career_recruitment_plans.position_evidence | map: "reviewed_on" | sort | last %}
+              <strong>{{ latest_role_review | default: "待核实" | escape }}</strong><span>最新单条证据核查</span><small>不代表全部岗位均于此日复核</small>
             </div>
           </div>
 
