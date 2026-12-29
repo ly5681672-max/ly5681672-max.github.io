@@ -168,39 +168,48 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
     {% for job in wb_active %} {% assign wb_type = "nonpostdoc" %} {% if job.display_group == "postdoc" %}{% assign wb_type = "postdoc" %}{% elsif
     job.recruitment_type contains "兼职" %}{% assign wb_type = "parttime" %}{% endif %} {% assign wb_title = job.employer_name | default:
     job.publisher %} {% assign wb_position = job.matched_position | default: job.title %} {% assign wb_anchor = job.id | prepend: "job-" %} {% assign
-    unit = site.data.career_target_units.units | where: "id", job.unit_id | first %} {% unless unit %}{% assign unit = site.data.career_target_units.units | where: "name", wb_title | first %}{% endunless %} {% assign wb_active_group = unit.group | default: job.employer_group %}{% assign wb_employer = unit.name | default: wb_title %} {% include career-workbench-card.html kind="active" title=wb_title
-    position=wb_position location=job.location group=wb_active_group ownership=unit.ownership employer=wb_employer unit_id=unit.id type=wb_type status="active"
-    fit=job.personal_advantage match_label="专业匹配已核验" match_key="verified" match_style="green" anchor=wb_anchor
+    unit = site.data.career_target_units.units | where: "id", job.unit_id | first %} {% unless unit %}{% assign unit =
+    site.data.career_target_units.units | where: "name", wb_title | first %}{% endunless %} {% assign wb_active_group = unit.group | default:
+    job.employer_group %}{% assign wb_employer = unit.name | default: wb_title %} {% include career-workbench-card.html kind="active" title=wb_title
+    position=wb_position location=job.location group=wb_active_group ownership=unit.ownership employer=wb_employer unit_id=unit.id type=wb_type
+    status="active" fit=job.personal_advantage match_label="专业匹配已核验" match_key="verified" match_style="green" anchor=wb_anchor
     deadline=job.application_deadline start=job.application_start verified_at=job.verified_at reviewed=job.verified_at
     risk="个人资格、届别、待遇及最终投递决定仍须复核。" next="复核个人资格及原公告" action_group="active" priority=job.research_priority %} {% endfor
     %} {% assign wb_featured = site.data.career_featured_watch.entries | sort: "rank" %} {% for item in wb_featured %} {% assign unit =
     site.data.career_target_units.units | where: "id", item.unit_id | first %} {% assign wb_title = unit.name | default: item.unit_id %} {% assign
     wb_anchor = item.unit_id | prepend: "featured-" %} {% assign wb_match = "方向相关" %} {% assign wb_match_key = "direct" %} {% if item.match_type
     == "computation_direct" %}{% assign wb_match = "方法匹配" %}{% assign wb_match_key = "method" %}{% endif %} {% assign wb_action = "watch" %} {% if
-    item.priority == "S" or item.priority == "A" %}{% assign wb_action = "priority" %}{% endif %} {% assign wb_feature_type = item.job_type | default: "nonpostdoc" %} {% assign wb_feature_history = "" %} {% if item.recruitment_cohort and item.recruitment_cohort < 2029 %}{% assign wb_feature_history = "yes" %}{% endif %} {% include career-workbench-card.html
-    kind="featured" title=wb_title position=item.position location=unit.location group=unit.group ownership=unit.ownership employer=wb_title unit_id=unit.id
-    type=wb_feature_type status="pending" fit=item.fit match_label=wb_match match_key=wb_match_key match_style="green" anchor=wb_anchor
-    reviewed=item.reviewed_on risk=item.verification next="核实招聘状态、届别及岗位职责" action_group=wb_action priority=item.priority rank=item.rank
-    direction_source=item.match_type historical=wb_feature_history %} {% endfor %} {% assign wb_roles = wb_plans.position_evidence | sort: "priority" | reverse %} {% for role in
-    wb_roles %} {% assign wb_group = role.group %} {% assign wb_type = role.job_type | default: "nonpostdoc" %} {% assign wb_action = "watch" %} {% if role.group == "postdoc"
-    %}{% assign wb_type = "postdoc" %}{% assign wb_action = "research" %} {% elsif role.group == "parttime" %}{%
-    assign wb_type = "parttime" %}{% assign wb_action = "parttime" %} {% elsif role.review_track == "investigate" or
-    role.professional_fit_verified == true %}{% assign wb_action = "priority" %}{% endif %} {% assign wb_employer = role.unit | split: " · " | first
-    %} {% assign unit = site.data.career_target_units.units | where: "id", role.unit_id | first %} {% unless unit %}{% assign unit = site.data.career_target_units.units | where: "name", wb_employer | first %}{% endunless %} {% if unit.group %}{% assign wb_group = unit.group %}{% assign wb_employer = unit.name %}{% endif %} {% assign wb_match = "匹配待核实" %} {% assign wb_match_key = "unverified" %} {% assign wb_style = "neutral" %} {% if
+    item.priority == "S" or item.priority == "A" %}{% assign wb_action = "priority" %}{% endif %} {% assign wb_feature_type = item.job_type | default:
+    "nonpostdoc" %} {% assign wb_feature_history = "" %} {% if item.recruitment_cohort and item.recruitment_cohort < 2029 %}{% assign
+    wb_feature_history = "yes" %}{% endif %} {% include career-workbench-card.html kind="featured" title=wb_title position=item.position
+    location=unit.location group=unit.group ownership=unit.ownership employer=wb_title unit_id=unit.id type=wb_feature_type status="pending"
+    fit=item.fit match_label=wb_match match_key=wb_match_key match_style="green" anchor=wb_anchor reviewed=item.reviewed_on risk=item.verification
+    next="核实招聘状态、届别及岗位职责" action_group=wb_action priority=item.priority rank=item.rank direction_source=item.match_type
+    historical=wb_feature_history %} {% endfor %} {% assign wb_roles = wb_plans.position_evidence | sort: "priority" | reverse %} {% for role in
+    wb_roles %} {% assign wb_group = role.group %} {% assign wb_type = role.job_type | default: "nonpostdoc" %} {% assign wb_action = "watch" %} {% if
+    role.group == "postdoc" %}{% assign wb_type = "postdoc" %}{% assign wb_action = "research" %} {% elsif role.group == "parttime" %}{% assign
+    wb_type = "parttime" %}{% assign wb_action = "parttime" %} {% elsif role.review_track == "investigate" or role.professional_fit_verified == true
+    %}{% assign wb_action = "priority" %}{% endif %} {% assign wb_employer = role.unit | split: " · " | first %} {% assign unit =
+    site.data.career_target_units.units | where: "id", role.unit_id | first %} {% unless unit %}{% assign unit = site.data.career_target_units.units |
+    where: "name", wb_employer | first %}{% endunless %} {% if unit.group %}{% assign wb_group = unit.group %}{% assign wb_employer = unit.name %}{%
+    endif %} {% assign wb_match = "匹配待核实" %} {% assign wb_match_key = "unverified" %} {% assign wb_style = "neutral" %} {% if
     role.professional_fit_verified == true %}{% assign wb_match = "专业匹配已核验" %}{% assign wb_match_key = "verified" %}{% assign wb_style =
-    "green" %} {% elsif role.review_track == "backup" %}{% assign wb_match = "非核心备选" %}{% assign wb_match_key = "backup" %} {% elsif role.consideration_eligible == true %}{% assign wb_match = "条件性考虑" %}{% assign wb_match_key = "conditional" %}{% endif %}
-    {% if role.review_track == "low" %}{% assign wb_match = "低匹配" %}{% assign wb_match_key = "low" %}{% assign wb_style = "neutral" %}{% if wb_type
-    == "nonpostdoc" %}{% assign wb_action = "watch" %}{% endif %}{% endif %} {% assign wb_anchor = role.id | prepend: "position-" %} {% assign wb_fit
-    = role.fit_summary | default: role.match %} {% assign wb_risk = role.gap | default: role.eligibility | default: role.status %} {% assign wb_next =
-    role.next_question | default: "核实公告、岗位职责及个人资格" %} {% assign wb_history = "" %} {% if role.recruitment_cohort and role.recruitment_cohort < 2029 %}{% assign wb_history
-    = "yes" %}{% endif %} {% include career-workbench-card.html kind="evidence" title=role.unit position=role.position location=role.location
-    group=wb_group ownership=unit.ownership employer=wb_employer unit_id=unit.id type=wb_type status="pending" fit=wb_fit match_label=wb_match match_key=wb_match_key
-    match_style=wb_style anchor=wb_anchor deadline=role.application_deadline reviewed=role.reviewed_on risk=wb_risk next=wb_next
-    action_group=wb_action priority=role.priority direction_source=role.position historical=wb_history %} {% endfor %}
+    "green" %} {% elsif role.review_track == "backup" %}{% assign wb_match = "非核心备选" %}{% assign wb_match_key = "backup" %} {% elsif
+    role.consideration_eligible == true %}{% assign wb_match = "条件性考虑" %}{% assign wb_match_key = "conditional" %}{% endif %} {% if
+    role.review_track == "low" %}{% assign wb_match = "低匹配" %}{% assign wb_match_key = "low" %}{% assign wb_style = "neutral" %}{% if wb_type ==
+    "nonpostdoc" %}{% assign wb_action = "watch" %}{% endif %}{% endif %} {% assign wb_anchor = role.id | prepend: "position-" %} {% assign wb_fit =
+    role.fit_summary | default: role.match %} {% assign wb_risk = role.gap | default: role.eligibility | default: role.status %} {% assign wb_next =
+    role.next_question | default: "核实公告、岗位职责及个人资格" %} {% assign wb_history = "" %} {% if role.recruitment_cohort and
+    role.recruitment_cohort < 2029 %}{% assign wb_history = "yes" %}{% endif %} {% include career-workbench-card.html kind="evidence" title=role.unit
+    position=role.position location=role.location group=wb_group ownership=unit.ownership employer=wb_employer unit_id=unit.id type=wb_type
+    status="pending" fit=wb_fit match_label=wb_match match_key=wb_match_key match_style=wb_style anchor=wb_anchor deadline=role.application_deadline
+    reviewed=role.reviewed_on risk=wb_risk next=wb_next action_group=wb_action priority=role.priority direction_source=role.position
+    historical=wb_history %} {% endfor %}
   </div>
   <p class="career-wb-empty" data-wb-empty hidden>没有符合当前筛选条件的岗位线索。</p>
   <p class="career-wb-boundary">
-    方向与匹配程度是线索分类，不等同于招聘状态；早于2029届批次按原公告届别标记，不等于已截止。优先核实依据现有 S/A 重点关注及证据分类，个人资格以原公告为准。
+    方向与匹配程度是线索分类，不等同于招聘状态；早于2029届批次按原公告届别标记，不等于已截止。优先核实依据现有 S/A
+    重点关注及证据分类，个人资格以原公告为准。
   </p>
 </section>
 

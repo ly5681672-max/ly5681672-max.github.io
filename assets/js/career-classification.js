@@ -36,8 +36,7 @@
     }
     if (g === "soe") {
       if (/待复核|另行核验|待核实/.test(o)) return result("unknown");
-      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(o))
-        return result("soe");
+      if (/央企|国企|国有|国资|全资|中国石化所属|中国海洋石油集团所属|中国石油集团所属|中国中化|中国保利/.test(o)) return result("soe");
       return result("unknown");
     }
     if (g === "research" || /科学院.*研究所$/.test(name) || /科研院所|科研机构/.test(o)) return result("research");

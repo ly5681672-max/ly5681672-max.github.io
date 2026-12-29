@@ -359,7 +359,10 @@
             </p>
           </article>
           {% else %}
-          <p>{% assign soe_evidence = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %} 已有 {{ soe_evidence.size }} 条央国企非博后岗位证据，但尚无通过条件性考虑门槛的正式岗位；企业博士后单列。<a href="#career-workbench-jobs">查看全部央国企线索</a>。</p>
+          <p>
+            {% assign soe_evidence = site.data.career_recruitment_plans.position_evidence | where: "group", "soe" %} 已有 {{ soe_evidence.size }}
+            条央国企非博后岗位证据，但尚无通过条件性考虑门槛的正式岗位；企业博士后单列。<a href="#career-workbench-jobs">查看全部央国企线索</a>。
+          </p>
           {% endfor %}
 
           <h3>二、其他企业研发 · 作为补充</h3>
@@ -512,7 +515,10 @@
               <p><strong>薪酬：</strong>{{ role.salary | default: "未披露" | escape }}</p>
             </article>
             {% else %}
-            <p>暂无达到专业匹配核验门槛的岗位；已有证据可在<a href="#career-workbench-jobs">岗位决策中心</a>查看，按条件性考虑、备选或观察分类，不等于没有岗位线索。</p>
+            <p>
+              暂无达到专业匹配核验门槛的岗位；已有证据可在<a href="#career-workbench-jobs">岗位决策中心</a
+              >查看，按条件性考虑、备选或观察分类，不等于没有岗位线索。
+            </p>
             {% endfor %} {% if track == "postdoc" %}
           </details>
           {% endif %} {% endfor %}
@@ -570,7 +576,10 @@
         <section class="career-employer-section" data-career-section>
           <h2 id="career-postdoc">博士后招聘证据与监测</h2>
           {% assign archived_postdocs = site.data.career_recruitment_plans.position_evidence | where: "group", "postdoc" %}
-          <p class="career-jobs-meta">已有 {{ archived_postdocs.size }} 条博士后岗位证据；<a href="#career-workbench-jobs">在岗位决策中心筛选博士后</a>。原始公告、来源及核验记录在下方归档。</p>
+          <p class="career-jobs-meta">
+            已有 {{ archived_postdocs.size }} 条博士后岗位证据；<a href="#career-workbench-jobs">在岗位决策中心筛选博士后</a
+            >。原始公告、来源及核验记录在下方归档。
+          </p>
           <p class="career-jobs-meta">广州、深圳及周边 · 高校流动站、科研院所及企业工作站 · 催化化工与计算研究</p>
           <div class="career-active-group" hidden>
             <h3>已核验在招博士后</h3>

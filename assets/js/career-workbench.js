@@ -151,7 +151,8 @@
       if (label) option.textContent = label + "（" + count + "）";
     });
     const deadlineOption = sort.querySelector('option[value="deadline"]');
-    if (deadlineOption) deadlineOption.textContent = cards.some((card) => eligible(card) && card.dataset.wbDeadlineDate) ? "截止日期" : "截止日期（暂无已确认日期）";
+    if (deadlineOption)
+      deadlineOption.textContent = cards.some((card) => eligible(card) && card.dataset.wbDeadlineDate) ? "截止日期" : "截止日期（暂无已确认日期）";
     // Share the existing strict live-notice decision with the enterprise view; do not reclassify notices there.
     document.dispatchEvent(new CustomEvent("career:active-state", { detail: { ids: Array.from(activeIds), chinaDate } }));
     const signature = cards
@@ -273,9 +274,10 @@
     });
     filterMeta.textContent = matched.length + " 条岗位线索 · " + employers.size + " 家单位";
     empty.hidden = matched.length !== 0;
-    empty.textContent = stat === "active" || filters.some((s) => s.dataset.wbFilter === "status" && s.value === "active")
-      ? "暂无已核实在招岗位；待核实线索仍可通过全部或优先核实查看。"
-      : "没有符合当前筛选条件的岗位线索。";
+    empty.textContent =
+      stat === "active" || filters.some((s) => s.dataset.wbFilter === "status" && s.value === "active")
+        ? "暂无已核实在招岗位；待核实线索仍可通过全部或优先核实查看。"
+        : "没有符合当前筛选条件的岗位线索。";
     const filtered = Boolean(
       stat ||
       quick !== "all" ||
