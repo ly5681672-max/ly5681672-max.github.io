@@ -18,6 +18,18 @@ def datum(status="待核实", reviewed="2026-12-25", deadline=None):
     "career_counselor_jobs": {"jobs": []}, "tracking": "公开跟进记录"}
 
 class TestCareerChanges(unittest.TestCase):
+    def test_alumni_public_destination_changes(self):
+        before = {"career_alumni_watch": {"checked_on": "2026-12-30", "destinations": [
+            {"id": "alumni1", "employer": "研究院", "city": "广州", "role": "待核实",
+             "source_url": "https://example.org/alumni"}]}}
+        after = json.loads(json.dumps(before))
+        after["career_alumni_watch"]["checked_on"] = "2026-12-31"
+        self.assertEqual(diff(rows(before), rows(after), "b", "t"), [])
+        after["career_alumni_watch"]["destinations"][0]["role"] = "研究员"
+        changes = diff(rows(before), rows(after), "b", "t")
+        self.assertEqual(len(changes), 1)
+        self.assertEqual(changes[0]["modules"], ["alumni"])
+        self.assertEqual(changes[0]["url"], "/career-planning/#alumni-alumni1")
     def test_timestamp_only(self):
         self.assertEqual(diff(rows(datum()), rows(datum(reviewed="2026-12-26")), "a", "t"), [])
     def test_status_and_date(self):
