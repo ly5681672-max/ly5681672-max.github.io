@@ -55,7 +55,7 @@
       href="{% if include.scope == 'planning' %}#career-selection-standard{% else %}/career-planning/#career-selection-standard{% endif %}"
       ><span>职业定位与规则</span></a
     >
-    <a href="/career-notifications/"><span>招聘通知</span></a>
+    <a href="/career-notifications/" data-career-update-view="notices"><span>招聘通知</span></a>
   </nav>
 </aside>
 <style>
@@ -240,6 +240,43 @@
       font-size: 14px;
     }
   }
+
+  /* Career change alerts use the existing workbench palette. */
+  .career-wb-nav .cu-update-count {
+    min-width: 22px; padding: 2px 6px; border-radius: 999px;
+    color: #fff; background: #2463a0; font-size: 11px; font-weight: 700;
+    text-align: center; flex: none; line-height: 1.4;
+  }
+  .career-wb-nav .cu-update-count[hidden], .cu-update-panel [hidden] { display: none !important; }
+  #career-dashboard .cu-update-panel { background: #fff; padding: 16px 18px; border: 1px solid #dbe5ef; border-radius: 10px; margin-bottom: 18px; }
+  #career-dashboard .cu-update-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 10px; }
+  #career-dashboard .cu-update-toolbar h3 { font-size: 17px; margin: 0; color: #172033; }
+  #career-dashboard .cu-update-summary { font-size: 12px; color: #2463a0; font-weight: 650; }
+  #career-dashboard .cu-update-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+  #career-dashboard .cu-update-action { background: #fff; border: 1px solid #d6e1ec; color: #225780; border-radius: 5px; padding: 4px 9px; font-size: 12px; cursor: pointer; }
+  #career-dashboard .cu-update-action[aria-pressed="true"] { background: #e7f1fc; border-color: #a9c9e5; font-weight: 700; }
+  #career-dashboard .cu-update-action:disabled { color: #8795a5; cursor: default; }
+  #career-dashboard .cu-update-row { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid #edf1f5; padding: 11px 0; min-width: 0; }
+  #career-dashboard .cu-update-unread { border-left: 3px solid #2463a0; padding-left: 10px; }
+  #career-dashboard .cu-update-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  #career-dashboard .cu-update-meta { display: flex; gap: 6px 10px; flex-wrap: wrap; align-items: center; color: #667789; font-size: 12px; }
+  #career-dashboard .cu-update-kind, .cu-update-mark { color: #1f5f93; border: 1px solid #b9d7ee; background: #eaf5ff; border-radius: 4px; font-size: 11px; padding: 1px 6px; font-weight: 650; white-space: nowrap; }
+  #career-dashboard .cu-update-kind[data-kind="new"] { color: #166534; border-color: #bbdfc5; background: #e8f7ec; }
+  #career-dashboard .cu-update-kind[data-kind="removed"], #career-dashboard .cu-update-kind[data-kind="deadline"] { color: #92400e; border-color: #f0d69b; background: #fff7df; }
+  .cu-update-mark { margin-left: 8px; cursor: pointer; vertical-align: middle; }
+  #career-dashboard .cu-update-title { color: #172033; font-size: 14px; font-weight: 650; display: inline-block; margin: 3px 0; }
+  #career-dashboard .cu-update-detail { margin: 0; font-size: 12px; color: #536273; line-height: 1.6; }
+  #career-dashboard .cu-update-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; flex-shrink: 0; font-size: 12px; }
+  #career-dashboard .cu-update-note, #career-dashboard .cu-update-empty { color: #64748b; font-size: 12px; margin: 8px 0 0; line-height: 1.55; }
+  #career-dashboard .cu-update-empty { margin: 8px 0 13px; }
+  .cu-update-mark:focus-visible, #career-dashboard .cu-update-action:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+  @media (max-width: 680px) {
+    #career-dashboard .cu-update-panel { padding: 12px; }
+    #career-dashboard .cu-update-actions { margin-left: 0; width: 100%; }
+    #career-dashboard .cu-update-row { display: block; }
+    #career-dashboard .cu-update-controls { margin-top: 8px; }
+  }
+
 </style>
 <script>
   (function () {
@@ -379,3 +416,5 @@
     else initCareerNavigation();
   })();
 </script>
+
+<script src="{{ '/assets/js/career-update-feed.js' | relative_url }}?v=1" defer></script>
