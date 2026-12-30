@@ -23,7 +23,7 @@
   let events = [],
     read = new Set(),
     onlyUnread = true,
-    limit = 5,
+    limit = 3,
     days = 30,
     partial = false,
     ready = false,
@@ -102,12 +102,12 @@
     else dash.prepend(block);
     filterUnread.addEventListener("click", () => {
       onlyUnread = true;
-      limit = 5;
+      limit = 3;
       render();
     });
     filterAll.addEventListener("click", () => {
       onlyUnread = false;
-      limit = 5;
+      limit = 3;
       render();
     });
     allRead.addEventListener("click", () => mark(events.map((e) => e.id)));
@@ -151,7 +151,7 @@
       "近 " +
       days +
       " 天已提交的实际内容变化 · 北京时间 · 同一条更新只计一次。" +
-      (partial ? " 历史记录达到上限，仅显示最近部分。" : "") +
+      (partial ? " 当前构建的 Git 历史不完整，仅显示可核验部分。" : "") +
       (local ? " 已读仅保存在本浏览器。" : " 浏览器禁止保存，已读仅本次有效。") +
       " 私有调研不进入公开更新记录。";
     const shown = onlyUnread ? events.filter(unread) : events;
