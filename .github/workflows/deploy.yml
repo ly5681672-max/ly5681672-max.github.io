@@ -21,6 +21,11 @@ on:
       - "_data/career_recruitment_plans.json"
       - "_data/career_target_units.json"
       - "_data/career_interview.json"
+      - "_data/career_job_updates.json"
+      - "_data/career_featured_watch.json"
+      - "_data/career_counselor_jobs.json"
+      - "scripts/career_update_feed.py"
+      - "tests/test_career_update_feed.py"
       - "scripts/check_career_interview.py"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
@@ -77,6 +82,11 @@ on:
       - "_data/career_recruitment_plans.json"
       - "_data/career_target_units.json"
       - "_data/career_interview.json"
+      - "_data/career_job_updates.json"
+      - "_data/career_featured_watch.json"
+      - "_data/career_counselor_jobs.json"
+      - "scripts/career_update_feed.py"
+      - "tests/test_career_update_feed.py"
       - "scripts/check_career_interview.py"
       - "scripts/check_domain_expert_introductions.py"
       - "scripts/check_domain_expert_affiliations.py"
@@ -200,6 +210,9 @@ jobs:
           python3 -m unittest discover -s tests -p "test_career_counselor_contacts.py" -v
           python3 -m unittest discover -s tests -p "test_update_career_notifications.py" -v
           node --check assets/js/career-notifications.js
+          python3 -m unittest discover -s tests -p "test_career_update_feed.py" -v
+          python3 scripts/career_update_feed.py
+          node --check assets/js/career-update-feed.js
       - name: Verify built talk posters
         run: python3 scripts/check_talk_posters.py --site _site
       - name: Verify built expert timelines and candidate papers
