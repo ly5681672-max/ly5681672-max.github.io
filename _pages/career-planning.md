@@ -9,6 +9,70 @@ nav_order: 3.5
 
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-hierarchy-20261204-v1">
 
+<style>
+#career-dashboard.career-overview-v2{background:#f7f9fc;color:#172033;padding:24px;border:1px solid #e5eaf2;border-radius:16px;max-width:100%;box-sizing:border-box}
+#career-dashboard .co-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+#career-dashboard .co-heading h2{font-size:30px;line-height:1.35;margin:4px 0 8px;color:#172033}
+#career-dashboard .co-heading p{margin:0;color:#5b6472;line-height:1.6}
+#career-dashboard .co-kicker{font-size:11px;font-weight:700;letter-spacing:.09em;color:#1f5f8b!important}
+#career-dashboard .co-updated{font-size:13px;max-width:220px;text-align:right;overflow-wrap:anywhere}
+#career-dashboard .co-stats,#career-dashboard .co-paths,#career-dashboard .co-actions,#career-dashboard .co-nav{display:grid;gap:16px;min-width:0}
+#career-dashboard .co-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+#career-dashboard .co-paths{grid-template-columns:repeat(2,minmax(0,1fr))}
+#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+#career-dashboard .co-card{background:#fff;border:1px solid #e5eaf2;border-radius:12px;padding:20px;min-width:0;box-sizing:border-box;box-shadow:0 4px 16px rgba(15,23,42,.035);overflow-wrap:anywhere}
+#career-dashboard a{color:#1f5f8b;text-decoration:none}
+#career-dashboard a:hover{text-decoration:underline}
+#career-dashboard a:focus-visible,#career-dashboard summary:focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#career-dashboard .co-stat{display:flex;flex-direction:column;gap:7px;text-decoration:none;color:#172033}
+#career-dashboard .co-stat:hover{border-color:#94b5ce;text-decoration:none}
+#career-dashboard .co-stat span{font-size:14px;font-weight:650}
+#career-dashboard .co-stat strong{font-size:33px;line-height:1.25;color:#1f5f8b}
+#career-dashboard .co-stat.co-amber strong{color:#a65b0a}
+#career-dashboard .co-count-green{color:#15803d!important}
+#career-dashboard .co-stat small{font-size:13px;line-height:1.55;color:#5b6472;flex:1}
+#career-dashboard .co-stat b{font-size:13px;color:#1f5f8b;font-weight:600;margin-top:5px}
+#career-dashboard .co-status{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:20px 0 28px;background:#eef5fa;border:1px solid #dbe9f2;border-radius:10px;padding:16px 20px}
+#career-dashboard .co-status strong{font-size:16px;color:#172033}
+#career-dashboard .co-status p{margin:5px 0 0;color:#465568;font-size:14px;line-height:1.7}
+#career-dashboard .co-section{margin:28px 0 0}
+#career-dashboard .co-section-title{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#career-dashboard .co-section-title h3{font-size:21px;line-height:1.4;margin:0;color:#172033;font-weight:700}
+#career-dashboard .co-section-title span,#career-dashboard .co-section-title>a{font-size:13px;color:#5b6472}
+#career-dashboard .co-path-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+#career-dashboard .co-index{font-size:19px;font-weight:700;color:#1f5f8b}
+#career-dashboard .co-badge{display:inline-block;padding:3px 9px;background:#eef1f5;color:#475569;border-radius:999px;font-size:12px;line-height:1.5;font-weight:600}
+#career-dashboard .co-badge-amber{background:#fef3c7;color:#92400e}
+#career-dashboard .co-badge-green{background:#dcfce7;color:#166534}
+#career-dashboard .co-card h4{font-size:17px;line-height:1.5;color:#172033;font-weight:650;margin:0 0 9px}
+#career-dashboard .co-card p{font-size:15px;line-height:1.7;margin:0 0 9px;color:#465568}
+#career-dashboard .co-links{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+#career-dashboard .co-links a{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #dbe6ef;border-radius:7px;background:white;min-height:36px;line-height:1.35;font-size:13px;font-weight:600;text-align:center}
+#career-dashboard .co-path .co-links{border-top:1px solid #edf1f5;padding-top:12px;margin-top:13px}
+#career-dashboard .co-task{display:flex;flex-direction:column;align-items:flex-start}
+#career-dashboard .co-task h4{margin-top:12px}
+#career-dashboard .co-task p{flex:1}
+#career-dashboard .co-task>a{margin-top:9px;font-size:14px;font-weight:600}
+#career-dashboard .co-empty,#career-dashboard .co-more{font-size:14px;color:#5b6472;line-height:1.7;margin:0}
+#career-dashboard .co-more{margin-top:8px}
+#career-dashboard .co-nav a{display:block;padding:8px 0;border-bottom:1px solid #edf1f5;font-size:14px;line-height:1.5;font-weight:600}
+#career-dashboard .co-nav a:last-child{border-bottom:0}
+#career-dashboard .co-nav a small{display:block;font-size:12px;color:#5b6472;font-weight:400}
+#career-dashboard .co-position{margin-top:28px}
+#career-dashboard .co-position summary{cursor:pointer;color:#172033}
+#career-dashboard .co-position summary span{display:inline-block;max-width:calc(100% - 22px);vertical-align:top}
+#career-dashboard .co-position summary strong{display:block;font-size:17px}
+#career-dashboard .co-position summary small{display:block;font-size:14px;color:#5b6472;line-height:1.6;margin-top:5px}
+#career-dashboard .co-position[open] summary{margin-bottom:14px}
+#career-dashboard .co-update{display:grid;grid-template-columns:90px auto minmax(0,1fr) auto;align-items:start;gap:10px;border-bottom:1px solid #edf1f5;padding:12px 0}
+#career-dashboard .co-update:first-child{padding-top:0}
+#career-dashboard .co-update:last-child{border-bottom:0;padding-bottom:0}
+#career-dashboard .co-update time,#career-dashboard .co-update a{font-size:13px;line-height:1.7;white-space:nowrap}
+#career-dashboard .co-update p{font-size:14px;margin:0}
+@media(max-width:1040px){#career-dashboard .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#career-dashboard .co-update{grid-template-columns:90px auto minmax(0,1fr)}#career-dashboard .co-update a{grid-column:3}}
+@media(max-width:680px){#career-dashboard.career-overview-v2{padding:14px}#career-dashboard .co-heading,#career-dashboard .co-status{display:grid;gap:10px}#career-dashboard .co-heading h2{font-size:27px}#career-dashboard .co-updated{text-align:left;max-width:none}#career-dashboard .co-stats,#career-dashboard .co-paths,#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:minmax(0,1fr)}#career-dashboard .co-card{padding:16px}#career-dashboard .co-stat strong{font-size:29px}#career-dashboard .co-links a{flex:1 1 100%;min-height:44px}#career-dashboard .co-update{grid-template-columns:auto 1fr;gap:6px 10px}#career-dashboard .co-update p,#career-dashboard .co-update a{grid-column:1/-1}#career-dashboard .co-section-title h3{font-size:20px}}
+</style>
+
 <div class="clearfix academic-knowledge career-planning" markdown="1">
 
 {% assign standard = site.data.career_job_sources.selection_standard %}
@@ -20,86 +84,163 @@ nav_order: 3.5
 {% assign evidence = site.data.career_recruitment_plans.position_evidence %}
 {% assign units = site.data.career_target_units.units %}
 {% assign counselor = site.data.career_counselor_jobs %}
-<section class="career-home-dashboard" id="career-dashboard" aria-labelledby="career-dashboard-title">
-  <div class="career-home-heading">
+{% assign overview_counselor = counselor.jobs | where_exp: "j", "j.status == 'OPEN_UNTIL_FILLED' or j.status == 'DEADLINE_UNCONFIRMED'" %}
+{% assign overview_updates = site.data.career_recruitment_plans.weekly_review %}
+{% assign overview_history = site.data.career_recruitment_plans.weekly_review_history | sort: "reviewed_on" | reverse %}
+{% assign overview_active = feed.jobs | where: "recruitment_status", "ANNOUNCED_OPEN" | where: "professional_fit_verified", true %}
+<section class="career-home-dashboard career-overview-v2" id="career-dashboard" aria-labelledby="career-dashboard-title">
+  <header class="co-heading">
     <div>
-      <p class="career-decision-kicker">CAREER INTELLIGENCE CENTER · 2026—2029</p>
-      <h2 id="career-dashboard-title">职业发展总览</h2>
-      <p class="career-home-subtitle">招聘机会、目标单位、投递时间与面试准备集中管理。</p>
+      <p class="co-kicker">CAREER INTELLIGENCE CENTER · 2026—2029</p>
+      <h2 id="career-dashboard-title">职业总览</h2>
+      <p>当前只展示已核验机会、待确认事项和下一步行动。</p>
     </div>
-    <p class="career-home-updated">招聘数据更新：{% if feed.generated_at %}{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC{% else %}等待更新{% endif %}</p>
-  </div>
+    <p class="co-updated">招聘数据更新：{% if feed.generated_at %}<time datetime="{{ feed.generated_at | escape }}">{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC</time>{% else %}等待更新{% endif %}</p>
+  </header>
 
-  <div class="career-home-metrics" aria-label="职业规划关键数据">
-    <a class="career-home-metric" href="/career-opportunities/#career-match">
-      <span class="career-home-metric-label">已核实在招</span>
-      <strong>{{ feed.jobs.size | default: 0 }}</strong>
-      <small>仅统计公告核验后的在招岗位</small>
+  <div class="co-stats" aria-label="职业规划关键数据">
+    <a class="co-card co-stat" href="/career-opportunities/#career-match">
+      <span>已核验在招岗位</span><strong data-co-active>{% if feed.jobs and overview_active.size == 0 %}0{% else %}—{% endif %}</strong>
+      <small>专业匹配及有效公告；个人资格仍需投前复核。</small><b>查看岗位核验 →</b>
     </a>
-    <a class="career-home-metric" href="/career-opportunities/#career-consideration">
-      <span class="career-home-metric-label">岗位证据线索</span>
-      <strong>{{ evidence.size }}</strong>
-      <small>招聘计划或岗位需求线索，不等于在招</small>
+    <a class="co-card co-stat co-amber" href="/career-opportunities/#career-consideration">
+      <span>专业相关线索</span><strong>{{ consideration_leads.size | default: 0 }}</strong>
+      <small>有反应或方法交集，不等于在招。</small><b>查看相关线索 →</b>
     </a>
-    <a class="career-home-metric" href="/career-opportunities/#career-institutes">
-      <span class="career-home-metric-label">目标单位</span>
-      <strong>{{ units.size }}</strong>
-      <small>持续跟踪，不代表当前存在空缺</small>
+    <a class="co-card co-stat co-amber" href="#career-counselor">
+      <span>高校方向待确认</span><strong>{{ overview_counselor.size | default: 0 }}</strong>
+      <small>报名状态和个人资格须逐岗确认。</small><b>查看高校机会 →</b>
     </a>
-    <a class="career-home-metric" href="#career-counselor">
-      <span class="career-home-metric-label">高校跟踪名单</span>
-      <strong>{{ counselor.target_institutions.size }}</strong>
-      <small>辅导员及学生工作岗位目标高校</small>
+    <a class="co-card co-stat" href="/career-opportunities/#career-institutes">
+      <span>目标单位</span><strong>{{ units.size | default: 0 }}</strong>
+      <small>长期跟踪，不代表当前有空缺。</small><b>查看单位详情 →</b>
     </a>
   </div>
 
-  <div class="career-home-section-heading">
-    <h3>两条就业主线</h3>
-    <span>独立筛选、分别评估</span>
-  </div>
-  <div class="career-home-pathways">
-    <a class="career-home-pathway" href="/career-opportunities/#career-match">
-      <span class="career-home-pathway-index">01</span>
-      <span class="career-home-pathway-content">
-        <strong>央国企科研研发</strong>
-        <small>热催化 · 催化剂计算设计 · DFT · 微观动力学 · AI for Catalysis</small>
-      </span>
-      <span class="career-home-pathway-link">查看岗位 →</span>
-    </a>
-    <a class="career-home-pathway" href="#career-counselor">
-      <span class="career-home-pathway-index">02</span>
-      <span class="career-home-pathway-content">
-        <strong>高校辅导员与学生工作</strong>
-        <small>2029届博士 · 中共党员 · 学生干部经历 · 广州/深圳优先</small>
-      </span>
-      <span class="career-home-pathway-link">查看岗位 →</span>
-    </a>
-  </div>
+  <aside class="co-status" aria-label="当前招聘状态">
+    <div><strong>当前招聘状态</strong><p><span data-co-status role="status">{% if feed.jobs and overview_active.size == 0 %}暂无已核实且处于报名期内的严格匹配岗位。{% else %}正在核验在招公告状态；请查看岗位清单。{% endif %}</span> {{ consideration_leads.size | default: 0 }} 条专业相关线索，{{ overview_counselor.size | default: 0 }} 个高校机会需按资格和招聘状态核实。</p></div>
+    <div class="co-links"><a href="/career-opportunities/#career-consideration">核验岗位 →</a><a href="#career-counselor">高校机会 →</a></div>
+  </aside>
 
-  <div class="career-home-section-heading">
-    <h3>功能导航</h3>
-    <span>按求职任务快速进入</span>
-  </div>
-  <nav class="career-home-navigation" aria-label="职业发展功能导航">
-    <a href="/career-opportunities/#career-match"><strong>精准招聘岗位</strong><small>筛选、匹配与官方公告</small></a>
-    <a href="/career-opportunities/#career-featured-watch"><strong>重点岗位与企业动态</strong><small>目标单位及招聘线索</small></a>
-    <a href="/career-opportunities/#career-application-calendar"><strong>年度投递日历</strong><small>历年批次与招聘时间</small></a>
-    <a href="#career-tracking-notes"><strong>岗位追踪注意事项</strong><small>手动维护的岗位跟进记录</small></a>
-    <a href="#career-interview"><strong>面试知识库</strong><small>真实面经、企业专项、专业知识</small></a>
-    <a href="#career-selection-standard"><strong>职业定位与筛选标准</strong><small>个人条件及最高招聘标准</small></a>
-    <a href="/career-opportunities/#career-weekly-review"><strong>招聘调研记录</strong><small>每周调研与更新依据</small></a>
-  </nav>
+  <section class="co-section" aria-labelledby="co-paths">
+    <div class="co-section-title"><h3 id="co-paths">两条就业主线</h3><span>独立筛选 · 分别评估</span></div>
+    <div class="co-paths">
+      <article class="co-card co-path">
+        <div class="co-path-heading"><span class="co-index">01</span><span class="co-badge" data-co-main-badge>{% if feed.jobs and overview_active.size == 0 %}暂无严格匹配{% else %}核验中{% endif %}</span></div>
+        <h4>工业热催化与智能计算研发</h4>
+        <p>机理驱动型催化剂计算设计 · DFT · 微观动力学 · AI for Catalysis</p>
+        <p><b>目标单位：</b>央国企研究院、设计院、技术中心；博士后仅备选。</p>
+        <p><b>目标地区：</b>{{ standard.primary_cities | join: "、" | escape }}优先，{{ standard.additional_cities | join: "、" | escape }}补充。</p>
+        <div class="co-links"><a href="/career-opportunities/#career-match">精准岗位</a><a href="/career-opportunities/#career-workbench-enterprises">意向企业库</a><a href="/career-opportunities/#career-application-calendar">投递日历</a></div>
+      </article>
+      <article class="co-card co-path">
+        <div class="co-path-heading"><span class="co-index">02</span><span class="co-badge{% if overview_counselor.size > 0 %} co-badge-amber{% endif %}">{% if overview_counselor.size > 0 %}{{ overview_counselor.size }} 个待确认{% else %}长期跟踪{% endif %}</span></div>
+        <h4>高校辅导员与学生工作</h4>
+        <p>专职辅导员、研究生辅导员、书院辅导师、学生事务管理岗。</p>
+        <p><b>目标地区：</b>广州、深圳优先，珠三角其他目标城市补充。</p>
+        <p><b>当前：</b>跟踪 {{ counselor.target_institutions.size | default: 0 }} 所高校；博士在读能否应聘、到岗时间与资格逐岗确认。</p>
+        <div class="co-links"><a href="#career-counselor">高校岗位与跟踪名单</a><a href="#career-interview">面试准备</a></div>
+      </article>
+    </div>
+  </section>
 
-  <div class="career-home-action">
-    <strong>当前招聘状态</strong>
-    {% if feed.jobs.size > 0 %}
-    <span>当前有 {{ feed.jobs.size }} 条公告通过招聘状态核验；请进入岗位清单查看资格和截止日期。</span>
-    {% else %}
-    <span>当前没有已核实且报名期内的专业匹配岗位。已有 {{ evidence.size }} 条岗位需求证据线索，仍需逐条核对招聘批次、资格和报名状态；不将线索当作可投岗位。</span>
-    {% endif %}
-    <a href="/career-opportunities/#career-match">查看岗位核验结果 →</a>
+  <section class="co-section" aria-labelledby="co-actions">
+    <div class="co-section-title"><h3 id="co-actions">下一步</h3><span>优先解决真实待确认事项</span></div>
+    <div class="co-actions">
+      {% if consideration_leads.size > 0 %}
+      <article class="co-card co-task">
+        <span class="co-badge co-badge-amber">待核验</span><h4>核验 {{ consideration_leads.size }} 条专业相关线索</h4>
+        <p>检查招聘状态、资格与届别、地点和具体科研任务；确认后再决定是否投递。</p>
+        <a href="/career-opportunities/#career-consideration">相关岗位清单 →</a>
+      </article>
+      {% endif %}
+      {% for job in overview_counselor limit: 2 %}
+      <article class="co-card co-task">
+        <span class="co-badge co-badge-amber">待联系</span><h4>{{ job.employer | escape }} · {{ job.position | escape }}</h4>
+        <p>{{ job.next_action | default: "核实招聘状态及本人资格后再决定。" | truncate: 110 | escape }}</p>
+        <a href="#counselor-{{ job.id | escape }}">查看岗位详情 →</a>
+      </article>
+      {% endfor %}
+      {% if consideration_leads.size == 0 and overview_counselor.size == 0 %}<p class="co-empty">当前没有需要立即处理的核验事项。</p>{% endif %}
+    </div>
+    {% if overview_counselor.size > 2 %}<p class="co-more"><a href="#career-counselor">查看全部 {{ overview_counselor.size }} 条高校待确认事项 →</a></p>{% endif %}
+  </section>
+
+  <section class="co-section" aria-labelledby="co-nav">
+    <div class="co-section-title"><h3 id="co-nav">按任务进入</h3><span>找到对应的详细工作模块</span></div>
+    <nav class="co-nav" aria-label="职业发展功能导航">
+      <div class="co-card"><h4>找机会</h4><a href="/career-opportunities/#career-workbench-jobs">精准招聘岗位<small>岗位决策与筛选</small></a><a href="/career-opportunities/#career-consideration">专业相关线索<small>核实具体岗位证据</small></a><a href="/career-opportunities/#career-workbench-enterprises">意向企业动态<small>目标单位与企业库</small></a><a href="/career-opportunities/#career-application-calendar">年度投递日历<small>历年批次与报名日期</small></a></div>
+      <div class="co-card"><h4>做准备</h4><a href="#career-selection-standard">职业定位与筛选标准<small>查看完整个人求职规则</small></a><a href="#career-interview">面试知识库<small>真实面经与专项准备</small></a><a href="#career-tracking-notes">岗位追踪记录<small>个人跟进注意事项</small></a><a href="/projects/">科研项目</a><a href="/publications/">论文成果</a></div>
+      <div class="co-card"><h4>看进展</h4><a href="/career-opportunities/#career-weekly-review">招聘调研与每周更新<small>查看实际新增、复评及未核项</small></a><a href="/career-opportunities/#career-workbench-archive">历史公告与政策参考<small>用于判断政策，不视作在招</small></a><a href="#career-counselor">高校方向<small>招聘及跟踪记录</small></a></div>
+    </nav>
+  </section>
+
+  <details class="co-position co-card">
+    <summary><span><strong>我的定位摘要</strong><small>工业热催化方向的机理驱动型催化剂计算设计与智能研发</small></span></summary>
+    <p><b>核心能力：</b>VASP / DFT、CatMAP / MKMCXX、SISSO、可解释描述符、科研自动化。</p>
+    <p><b>目标区域：</b>{{ standard.primary_cities | join: "、" | escape }}优先，{{ standard.additional_cities | join: "、" | escape }}补充。</p>
+    <p><b>专业硬边界：</b>排除电催化；常规检测、制图、长期驻场及非相关岗位不优先。</p>
+    <p><a href="#career-selection-standard">查看完整职业定位与筛选标准 →</a></p>
+  </details>
+
+  <section class="co-section" aria-labelledby="co-updates">
+    <div class="co-section-title"><h3 id="co-updates">最近更新</h3><a href="/career-opportunities/#career-weekly-review">完整调研记录 →</a></div>
+    <div class="co-card co-recent">
+      {% if overview_updates.reviewed_on %}
+      <div class="co-update"><time datetime="{{ overview_updates.reviewed_on | escape }}">{{ overview_updates.reviewed_on | escape }}</time><span class="co-badge">周度调研</span><p>{{ overview_updates.new_leads | default: overview_updates.summary | escape }}</p><a href="/career-opportunities/#career-weekly-review">详情 →</a></div>
+      {% endif %}
+      {% assign overview_history_count = 0 %}
+      {% for review in overview_history %}
+      {% if review.reviewed_on and review.reviewed_on != overview_updates.reviewed_on and overview_history_count < 4 %}
+      <div class="co-update"><time datetime="{{ review.reviewed_on | escape }}">{{ review.reviewed_on | escape }}</time><span class="co-badge">历史调研</span><p>{{ review.new_leads | default: review.summary | escape }}</p><a href="/career-opportunities/#career-weekly-history-{{ forloop.index }}">详情 →</a></div>
+      {% assign overview_history_count = overview_history_count | plus: 1 %}
+      {% endif %}
+      {% endfor %}
+      {% unless overview_updates.reviewed_on or overview_history_count > 0 %}<p class="co-empty">暂未登记已完成的调研变化，请查看招聘调研记录。</p>{% endunless %}
+    </div>
+  </section>
+
+  <div hidden aria-hidden="true" data-co-eligible>
+    {% for group in site.data.career_job_sources.employer_groups %}
+    {% assign overview_groups = "campus,other" | split: "," %}
+    {% for display_group in overview_groups %}
+    {% assign overview_group_jobs = overview_active | where: "employer_group", group.id | where: "display_group", display_group %}
+    {% for job in overview_group_jobs %}
+    <span data-co-id="{{ job.id | escape }}" data-co-verified="{{ job.verified_at | escape }}" data-co-start="{{ job.application_start | escape }}" data-co-deadline="{{ job.application_deadline | escape }}"></span>
+    {% endfor %}
+    {% endfor %}
+    {% endfor %}
   </div>
 </section>
+<script>
+(function () {
+  var dashboard = document.getElementById('career-dashboard');
+  if (!dashboard) return;
+  var count = dashboard.querySelector('[data-co-active]');
+  var status = dashboard.querySelector('[data-co-status]');
+  var badge = dashboard.querySelector('[data-co-main-badge]');
+  function refresh() {
+    var now = Date.now();
+    var chinaDate = new Date(now + 8 * 3600000).toISOString().slice(0, 10);
+    var ids = new Set();
+    dashboard.querySelectorAll('[data-co-id]').forEach(function (item) {
+      var checked = Date.parse(item.dataset.coVerified);
+      var start = item.dataset.coStart;
+      var deadline = item.dataset.coDeadline;
+      if (Number.isFinite(checked) && now >= checked && now - checked < 24 * 3600000 &&
+          /^\d{4}-\d{2}-\d{2}$/.test(start) && /^\d{4}-\d{2}-\d{2}$/.test(deadline) &&
+          start < chinaDate && chinaDate < deadline && item.dataset.coId) ids.add(item.dataset.coId);
+    });
+    count.textContent = String(ids.size);
+    status.textContent = ids.size ? '已核验在招 ' + ids.size + ' 条；投前仍须复核个人资格。' : '暂无已核实且处于报名期内的严格匹配岗位。';
+    badge.textContent = ids.size ? '有已核验在招岗位' : '暂无严格匹配';
+    badge.classList.toggle('co-badge-green', ids.size > 0);
+    count.classList.toggle('co-count-green', ids.size > 0);
+  }
+  refresh();
+  window.setInterval(refresh, 60000);
+})();
+</script>
 
 <section class="career-decision" id="career-selection-standard" aria-labelledby="career-decision-title">
   <p class="career-decision-kicker">择业定位</p>
