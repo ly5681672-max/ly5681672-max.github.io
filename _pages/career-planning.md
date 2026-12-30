@@ -10,7 +10,7 @@ nav_order: 3.5
 <link rel="stylesheet" href="{{ '/assets/css/career-opportunities.css' | relative_url }}?v=career-hierarchy-20261204-v1">
 
 <style>
-#career-dashboard.career-overview-v2{background:#f7f9fc;color:#172033;padding:24px;border:1px solid #e5eaf2;border-radius:16px;max-width:100%;box-sizing:border-box}
+#career-dashboard.career-overview-v2{background:#f7f9fc;color:#172033;padding:24px;border:1px solid #e5eaf2;border-radius:16px;max-width:100%;box-sizing:border-box;scroll-margin-top:90px}
 #career-dashboard .co-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
 #career-dashboard .co-heading h2{font-size:30px;line-height:1.35;margin:4px 0 8px;color:#172033}
 #career-dashboard .co-heading p{margin:0;color:#5b6472;line-height:1.6}
@@ -187,12 +187,12 @@ nav_order: 3.5
     <div class="co-section-title"><h3 id="co-updates">最近更新</h3><a href="/career-opportunities/#career-weekly-review">完整调研记录 →</a></div>
     <div class="co-card co-recent">
       {% if overview_updates.reviewed_on %}
-      <div class="co-update"><time datetime="{{ overview_updates.reviewed_on | escape }}">{{ overview_updates.reviewed_on | escape }}</time><span class="co-badge">周度调研</span><p>{{ overview_updates.new_leads | default: overview_updates.summary | escape }}</p><a href="/career-opportunities/#career-weekly-review">详情 →</a></div>
+      <div class="co-update"><time datetime="{{ overview_updates.reviewed_on | escape }}">{{ overview_updates.reviewed_on | escape }}</time><span class="co-badge">周度调研</span><p>{{ overview_updates.new_leads | default: overview_updates.summary | truncate: 140 | escape }}</p><a href="/career-opportunities/#career-weekly-review">详情 →</a></div>
       {% endif %}
       {% assign overview_history_count = 0 %}
       {% for review in overview_history %}
       {% if review.reviewed_on and review.reviewed_on != overview_updates.reviewed_on and overview_history_count < 4 %}
-      <div class="co-update"><time datetime="{{ review.reviewed_on | escape }}">{{ review.reviewed_on | escape }}</time><span class="co-badge">历史调研</span><p>{{ review.new_leads | default: review.summary | escape }}</p><a href="/career-opportunities/#career-weekly-history-{{ forloop.index }}">详情 →</a></div>
+      <div class="co-update"><time datetime="{{ review.reviewed_on | escape }}">{{ review.reviewed_on | escape }}</time><span class="co-badge">历史调研</span><p>{{ review.new_leads | default: review.summary | truncate: 140 | escape }}</p><a href="/career-opportunities/#career-weekly-history-{{ forloop.index }}">详情 →</a></div>
       {% assign overview_history_count = overview_history_count | plus: 1 %}
       {% endif %}
       {% endfor %}
