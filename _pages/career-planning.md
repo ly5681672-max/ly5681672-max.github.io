@@ -892,4 +892,6 @@ nav_order: 3.5
 </section>
 <script src="{{ '/assets/js/career-tracking-notes.js' | relative_url }}?v=20261207-1" defer></script>
 
+{% include career-alumni-watch.html %}
+
 </div>
