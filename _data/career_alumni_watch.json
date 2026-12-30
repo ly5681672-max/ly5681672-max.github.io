@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "checked_on": "2026-12-31",
+  "groups": [
+    {
+      "id": "wang-xilong",
+      "name": "王喜龙",
+      "institution": "中国石油大学（北京）",
+      "focus": "工业热催化、加氢与催化剂设计",
+      "priority": "优先 · 工业催化",
+      "status": "未发现可核实的广东去向",
+      "note": "院校主页披露研究生就业率，但未列出具体广东就业单位；不能据此推定就业质量。",
+      "source_url": "https://www.cup.edu.cn/chem/szdw/jsdw/hxgyx1/jsyjy1/35cbb14fbb0e44ff991ed8a472ed9984.htm"
+    },
+    {
+      "id": "shen-lin",
+      "name": "申林",
+      "institution": "北京师范大学",
+      "focus": "计算化学、机器学习、光化学与功能材料",
+      "priority": "优先 · AI 方法",
+      "status": "未发现可核实的广东去向",
+      "note": "方法交集较强，研究体系不等同于非均相热催化。",
+      "source_url": "https://chem2.bnu.edu.cn/szll/jcrc/qtgccqnrcjh/214536.html"
+    },
+    {
+      "id": "cui-ganglong",
+      "name": "崔刚龙",
+      "institution": "北京师范大学",
+      "focus": "理论计算光化学、非绝热动力学与光催化",
+      "priority": "关注 · 理论方法",
+      "status": "未发现可核实的广东去向",
+      "note": "主要关注理论方法迁移；不将光催化直接等同于热催化。",
+      "source_url": "https://chem2.bnu.edu.cn/szll/jcrc/zjxztpjs/121300.html"
+    },
+    {
+      "id": "zhang-linfeng",
+      "name": "张林峰",
+      "institution": "深势科技 / 北京科学智能研究院",
+      "focus": "AI for Science、机器学习分子模拟",
+      "priority": "优先 · AI 产业",
+      "status": "未发现可核实的广东培养成员去向",
+      "note": "企业及科研团队观察对象；员工、合作伙伴和导师学生须分别核实，不默认存在正式师生关系。",
+      "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/a68c3291c275452ca46e550d2283bf1a.htm"
+    }
+  ],
+  "reference_groups": [
+    {
+      "id": "li-zhenyu",
+      "name": "李震宇",
+      "institution": "中国科学技术大学",
+      "focus": "电子结构、第一性原理、机器学习与反应机理",
+      "source_url": "https://pichem.ustc.edu.cn/2025/0429/c39024a682425/page.htm",
+      "alumni_url": "https://q2chemistry.net/members.html"
+    },
+    {
+      "id": "zhang-tao",
+      "name": "张涛",
+      "institution": "中国科学院大连化学物理研究所",
+      "focus": "催化剂与新材料",
+      "source_url": "https://taozhang.dicp.ac.cn/Personnel/Alumni.htm",
+      "alumni_url": "https://taozhang.dicp.ac.cn/Personnel/Alumni.htm"
+    }
+  ],
+  "destinations": [
+    {
+      "id": "waygreen-dicp-2010",
+      "group_id": "zhang-tao",
+      "employer": "WayGreen Technologies（原文名称）",
+      "city": "广州",
+      "year": 2010,
+      "training": "博士毕业",
+      "role": "未公开",
+      "kind": "历史就业",
+      "status": "公开去向已核实；现状待核实",
+      "fit": "工业催化相关。校友页明确列出广州单位；2017年前后论文佐证SCR催化剂业务，当前岗位及企业现状未核实。",
+      "source_url": "https://taozhang.dicp.ac.cn/Personnel/Alumni.htm",
+      "corroboration_url": "https://xbzrb.gdut.edu.cn/article/doi/10.12052/gdutxb.160093"
+    },
+    {
+      "id": "sslab-li-2023",
+      "group_id": "li-zhenyu",
+      "employer": "松山湖材料实验室",
+      "city": "东莞",
+      "year": 2023,
+      "training": "博士后 / 原团队科研成员",
+      "role": "特聘研究员（课题组公开记录）",
+      "kind": "历史去向",
+      "status": "公开去向已核实；当前任职待核实",
+      "fit": "计算与分子模拟方法匹配；实验室新闻佐证同年科研活动。不是博士毕业直接就业，也不代表现在招人；已列入目标单位。",
+      "source_url": "https://q2chemistry.net/members.html",
+      "corroboration_url": "https://sslab.org.cn/news/newsdetail?id=2312281532065801961694B46"
+    },
+    {
+      "id": "transsion-li-2017",
+      "group_id": "li-zhenyu",
+      "employer": "深圳传音控股（课题组原文）",
+      "city": "深圳（实际工作地待核实）",
+      "year": 2017,
+      "training": "硕士毕业",
+      "role": "工程师",
+      "kind": "跨行业历史去向",
+      "status": "公开去向已核实；岗位专业及工作地待核实",
+      "fit": "理论化学转工业工程的旁证；不是热催化研发岗位证据，不优先推荐。",
+      "source_url": "https://q2chemistry.net/members.html"
+    }
+  ]
+}
