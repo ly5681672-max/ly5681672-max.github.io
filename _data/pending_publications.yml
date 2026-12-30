@@ -4,35 +4,27 @@
     "journal": "Journal of Colloid and Interface Science",
     "updated_on": "2026-12-08",
     "status": "submitted",
-    "authors": [
-      "Xianchao Li",
-      "Yaqian Li",
-      "Ruiping Deng",
-      "Xianglong Meng",
-      "Soryong R. Chae",
-      "Hao Yan",
-      "Svetlana Mintova",
-      "Chunzheng Wang"
-    ],
-    "separate_corresponding_author": "Hailing Guo"
+    "authors": ["Xianchao Li", "Yaqian Li", "Ruiping Deng", "Xianglong Meng", "Soryong R. Chae", "Hao Yan", "Svetlana Mintova", "Chunzheng Wang"],
+    "separate_corresponding_author": "Hailing Guo",
   },
   {
     "title": "Engineering the Reaction Microenvironment of Indium–Palladium Intermetallic Catalysts for Highly Selective CO₂ Hydrogenation to Methanol",
-    "authors": [
-      "Jiabao Lv",
-      "Fangzhen Wang",
-      "Yaqian Li",
-      "Guanying Liu",
-      "Haifeng Qi",
-      "Hao Yan",
-      "Youhe Wang",
-      "Wei Xing",
-      "Hongman Sun",
-      "Xin Tu",
-      "Zifeng Yan"
-    ],
+    "authors":
+      [
+        "Jiabao Lv",
+        "Fangzhen Wang",
+        "Yaqian Li",
+        "Guanying Liu",
+        "Haifeng Qi",
+        "Hao Yan",
+        "Youhe Wang",
+        "Wei Xing",
+        "Hongman Sun",
+        "Xin Tu",
+        "Zifeng Yan",
+      ],
     "journal": "ACS Catalysis",
     "updated_on": "2026-10-03",
-    "status": "submitted"
-  }
+    "status": "submitted",
+  },
 ]

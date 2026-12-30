@@ -918,36 +918,69 @@ body {
 }
 
 /* Pending manuscripts on the homepage. */
-.pending-publications { font-size: var(--academic-body-size, 1rem); line-height: 1.5; }
-.pending-publications .pp-count { color: var(--global-theme-color); font-weight: 600; margin-bottom: .7rem; }
+.pending-publications {
+  font-size: var(--academic-body-size, 1rem);
+  line-height: 1.5;
+}
+.pending-publications .pp-count {
+  color: var(--global-theme-color);
+  font-weight: 600;
+  margin-bottom: 0.7rem;
+}
 .pending-publications .pp-line {
   padding: 1.1rem 0;
   border-top: 1px solid var(--global-divider-color);
   overflow-wrap: anywhere;
 }
-.pending-publications .pp-title { font-size: 1.07em; font-weight: 600; margin-bottom: .4rem; }
-.pending-publications .pp-authors, .pending-publications .pp-corresponding { line-height: 1.6; font-weight: 400; }
+.pending-publications .pp-title {
+  font-size: 1.07em;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.pending-publications .pp-authors,
+.pending-publications .pp-corresponding {
+  line-height: 1.6;
+  font-weight: 400;
+}
 .pending-publications .pp-authors strong {
   font-weight: 700;
   text-decoration: underline;
-  text-underline-offset: .15em;
+  text-underline-offset: 0.15em;
   white-space: nowrap;
 }
-.pending-publications .pp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: .65rem; }
-.pending-publications .pp-meta em { color: var(--global-theme-color); }
+.pending-publications .pp-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 0.65rem;
+}
+.pending-publications .pp-meta em {
+  color: var(--global-theme-color);
+}
 .pending-publications .pp-status {
   --ink: #174c9e;
   color: color-mix(in srgb, var(--ink) 85%, var(--global-text-color));
   background: color-mix(in srgb, var(--ink) 9%, var(--global-bg-color));
   display: inline-block;
-  padding: .24rem .55rem;
-  border-radius: .25rem;
+  padding: 0.24rem 0.55rem;
+  border-radius: 0.25rem;
   font-weight: 600;
-  font-size: .9em;
+  font-size: 0.9em;
 }
-.pending-publications .pp-under_review, .pending-publications .pp-required_reviews_completed { --ink: #7140a1; }
-.pending-publications .pp-decision_in_process, .pending-publications .pp-revision, .pending-publications .pp-major_revision { --ink: #925200; }
-.pending-publications .pp-minor_revision, .pending-publications .pp-accepted { --ink: #006b50; }
+.pending-publications .pp-under_review,
+.pending-publications .pp-required_reviews_completed {
+  --ink: #7140a1;
+}
+.pending-publications .pp-decision_in_process,
+.pending-publications .pp-revision,
+.pending-publications .pp-major_revision {
+  --ink: #925200;
+}
+.pending-publications .pp-minor_revision,
+.pending-publications .pp-accepted {
+  --ink: #006b50;
+}
 html[data-theme="dark"] .pending-publications .pp-status {
   color: color-mix(in srgb, var(--ink) 28%, white);
   background: color-mix(in srgb, var(--ink) 35%, var(--global-bg-color));
