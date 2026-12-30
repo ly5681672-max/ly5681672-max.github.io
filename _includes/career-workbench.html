@@ -3,8 +3,8 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
 <section class="career-wb-overview" id="career-workbench-today">
   <div class="career-wb-heading">
     <div>
-      <h1>职业发展工作台</h1>
-      <p>热催化 · 计算催化 · AI for Catalysis</p>
+      <h1>研发岗位与线索</h1>
+      <p>先看已核验在招，再筛选有专业交集的线索。</p>
     </div>
     <p class="career-wb-updated">
       {% if include.feed.generated_at %}最近自动检索
@@ -19,15 +19,15 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
     </button>
     <button type="button" class="career-wb-stat" data-wb-stat-filter="priority" aria-pressed="false">
       <strong class="career-wb-number career-wb-number-orange" data-wb-priority-count>—</strong>
-      <span>优先核实</span><small>重点研发岗位线索</small>
+      <span>优先核实</span><small>对应优先核验线索，非在招</small>
     </button>
     <button type="button" class="career-wb-stat" data-wb-stat-filter="backup" aria-pressed="false">
       <strong class="career-wb-number career-wb-number-purple" data-wb-backup-count>—</strong>
-      <span>博后 / 兼职</span><small>科研与职业备选</small>
+      <span>博士后 / 兼职</span><small>科研与职业备选</small>
     </button>
     <button type="button" class="career-wb-stat" data-wb-stat-filter="watch" aria-pressed="false">
       <strong class="career-wb-number career-wb-number-gray" data-wb-watch-count>—</strong>
-      <span>观察 / 相邻方向</span><small>暂不优先推进</small>
+      <span>其他观察线索</span><small>暂不优先推进</small>
     </button>
   </div>
   <p class="career-wb-baseline">
@@ -37,17 +37,17 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
   </p>
   <div class="career-wb-actions">
     <div class="career-wb-panel">
-      <h2 class="career-wb-panel-title">今日行动</h2>
+      <h2 class="career-wb-panel-title">当前招聘状态</h2>
       <p class="career-wb-alert" data-wb-alert data-state="checking" role="status" aria-live="polite">
         <i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span data-wb-alert-text>正在核验在招公告状态</span>
       </p>
       <ul class="career-wb-action-list">
-        <li>关注央国企正式研发岗位，先核实2029届资格</li>
+        <li>先核实正式研发岗的2029届资格和报名状态。</li>
         <li data-wb-deadline hidden></li>
       </ul>
     </div>
     <div class="career-wb-panel">
-      <h2 class="career-wb-panel-title">投递准备</h2>
+      <h2 class="career-wb-panel-title">招聘节奏</h2>
       <ul class="career-wb-action-list">
         <li>春招、集中招聘 <strong class="career-wb-key-date">1–6月</strong></li>
         <li>提前批、科研专项 <strong class="career-wb-key-date">7–8月</strong>；秋招 <strong class="career-wb-key-date">9–12月</strong></li>
@@ -59,7 +59,7 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
 </section>
 <section class="career-wb-jobs" id="career-workbench-jobs">
   <div class="career-wb-section-heading">
-    <h2 class="career-wb-panel-title">岗位决策中心</h2>
+    <h2 class="career-wb-panel-title">筛选岗位</h2>
     <div class="career-wb-switch" aria-label="结果视图">
       <button type="button" data-wb-mode="jobs" aria-pressed="true">按岗位</button>
       <button type="button" data-wb-mode="companies" aria-pressed="false">按企业</button>
@@ -208,8 +208,7 @@ where: "professional_fit_verified", true | sort: "application_deadline" %}
   </div>
   <p class="career-wb-empty" data-wb-empty hidden>没有符合当前筛选条件的岗位线索。</p>
   <p class="career-wb-boundary">
-    方向与匹配程度是线索分类，不等同于招聘状态；早于2029届批次按原公告届别标记，不等于已截止。优先核实依据现有 S/A
-    重点关注及证据分类，个人资格以原公告为准。
+    专业匹配与招聘状态分开判断。早于2029届的公告仅提供参考；个人资格以原公告为准。
   </p>
 </section>
 
