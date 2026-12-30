@@ -63,7 +63,11 @@ nav_order: 3.5
 #career-dashboard .co-links a{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px;border:1px solid #dbe6ef;border-radius:7px;background:white;min-height:36px;line-height:1.35;font-size:13px;font-weight:600;text-align:center}
 #career-dashboard .co-path .co-links{border-top:1px solid #edf1f5;padding-top:12px;margin-top:13px}
 #career-dashboard .co-task{display:flex;flex-direction:column;align-items:flex-start}
-#career-dashboard .co-task h4{margin-top:12px}
+#career-dashboard .co-task h4{margin-top:12px;font-size:17px}
+#career-dashboard .co-task .co-role{font-size:14px;font-weight:600;line-height:1.55;flex:0;color:#334155}
+#career-dashboard .cu-accounting summary{cursor:pointer;color:#1f5f8b;font-weight:600}
+#career-dashboard .co-status{margin:12px 0 18px}
+#career-dashboard .co-heading{margin-bottom:12px}
 #career-dashboard .co-task p{flex:1}
 #career-dashboard .co-task>a{margin-top:9px;font-size:14px;font-weight:600}
 #career-dashboard .co-empty,#career-dashboard .co-more{font-size:14px;color:#5b6472;line-height:1.7;margin:0}
@@ -86,7 +90,9 @@ nav_order: 3.5
 @media(max-width:680px){#career-dashboard.career-overview-v2{padding:14px}#career-dashboard .co-heading,#career-dashboard .co-status{display:grid;gap:10px}#career-dashboard .co-heading h2{font-size:27px}#career-dashboard .co-updated{text-align:left;max-width:none}#career-dashboard .co-stats,#career-dashboard .co-paths,#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:minmax(0,1fr)}#career-dashboard .co-card{padding:16px}#career-dashboard .co-stat strong{font-size:29px}#career-dashboard .co-links a{flex:1 1 100%;min-height:44px}#career-dashboard .co-update{grid-template-columns:auto 1fr;gap:6px 10px}#career-dashboard .co-update p,#career-dashboard .co-update a{grid-column:1/-1}#career-dashboard .co-section-title h3{font-size:20px}}
 </style>
 
-<div class="clearfix academic-knowledge career-planning" markdown="1">
+<div class="clearfix academic-knowledge career-planning" id="career-unified-planning" markdown="1">
+
+{% include career-unified-navigation.html scope="planning" %}
 
 {% assign standard = site.data.career_job_sources.selection_standard %}
 {% assign leads = site.data.career_recruitment_plans.position_evidence %}
@@ -118,9 +124,9 @@ nav_order: 3.5
 <section class="career-home-dashboard career-overview-v2" id="career-dashboard" aria-labelledby="career-dashboard-title">
   <header class="co-heading">
     <div>
-      <p class="co-kicker">CAREER INTELLIGENCE CENTER · 2026—2029</p>
+      <p class="co-kicker">职业工作台 · 2029 届准备</p>
       <h2 id="career-dashboard-title">职业总览</h2>
-      <p>当前只展示已核验机会、待确认事项和下一步行动。</p>
+      <p>先看招聘状态，再处理需要核验的机会。其他功能从左侧进入。</p>
     </div>
     <div class="co-freshness" aria-label="数据更新时间">
       <div><span>自动检索</span>{% if feed.generated_at %}<time datetime="{{ feed.generated_at | escape }}" data-co-feed-time>{{ feed.generated_at | date: "%Y-%m-%d %H:%M" }} UTC</time>{% else %}<b>等待更新</b>{% endif %}</div>
@@ -130,6 +136,56 @@ nav_order: 3.5
     </div>
   </header>
 
+  <aside class="co-status" aria-label="当前招聘状态">
+    <div><strong>今天的重点</strong><p><span data-co-status role="status">{% if feed.jobs and overview_active.size == 0 %}目前暂无已核验在招的匹配岗位。{% else %}正在核验在招公告状态；请查看岗位清单。{% endif %}</span> 先核验下方待办，确认资格后再决定是否投递。</p></div>
+    <div class="co-links"><a href="/career-opportunities/#career-consideration">核验岗位 →</a><a href="#career-counselor">高校机会 →</a></div>
+  </aside>
+
+  <section class="co-section" aria-labelledby="co-actions">
+    <div class="co-section-title"><h3 id="co-actions">本周先做</h3><span>待核验，不是投递推荐</span></div>
+    <div class="co-actions">
+      {% assign overview_action_count = 0 %}
+      {% for role in overview_action_candidates %}
+      {% assign overview_eligible_action = true %}
+      {% assign overview_role_cohort = role.recruitment_cohort | default: 0 | plus: 0 %}
+      {% if overview_role_cohort > 0 and overview_role_cohort < overview_target_cohort %}{% assign overview_eligible_action = false %}{% endif %}
+      {% if role.application_deadline and role.application_deadline != empty and role.application_deadline < overview_today %}{% assign overview_eligible_action = false %}{% endif %}
+      {% if overview_eligible_action and overview_action_count < 2 %}
+      <article class="co-card co-task" data-co-review-date="{{ role.reviewed_on | escape }}">
+        <div class="co-task-tags"><span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：{{ role.reviewed_on | default: "待核实" | escape }} <span data-co-age></span></small></div>
+        <h4>{{ role.unit | split: "（" | first | escape }}</h4>
+        <p class="co-role">{{ role.position | escape }}</p>
+        <p><b>要核实：</b>{{ role.next_question | default: "核实具体科研任务、资格、实际地点和招聘有效性。" | escape }}</p>
+        <p class="co-completion"><b>完成标准：</b>确认岗位原文与个人资格。</p>
+        <p class="co-task-date">{% if role.application_deadline %}公告截止：{{ role.application_deadline | escape }}{% else %}截止日期待核；本周建议核验（不是官方截止）。{% endif %}</p>
+        <a href="/career-opportunities/#consider-{{ role.id | escape }}">查看岗位证据 →</a>
+      </article>
+      {% assign overview_action_count = overview_action_count | plus: 1 %}
+      {% endif %}
+      {% endfor %}
+      {% if overview_action_count == 0 and overview_other.size > 0 %}
+      <article class="co-card co-task"><span class="co-badge">研发线索 · 待筛选</span><h4>核验 {{ overview_other.size }} 条非博士后/兼职线索</h4><p>当前未发现可优先跟进的独立研发机会；核实专业任务和公告有效性，不把历史批次当成当前可投。</p><a href="/career-opportunities/#career-consideration">相关岗位清单 →</a></article>
+      {% endif %}
+      {% for job in overview_counselor limit: 2 %}
+      <article class="co-card co-task" data-co-review-date="{{ job.reviewed_at | escape }}">
+        <div class="co-task-tags"><span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：{{ job.reviewed_at | default: "待核实" | escape }} <span data-co-age></span></small></div>
+        <h4>{{ job.employer | escape }}</h4>
+        <p class="co-role">{{ job.position | escape }}</p>
+        <p><b>要核实：</b>{{ job.next_action | default: "核实招聘状态及本人资格后再决定。" | escape }}</p>
+        <p class="co-completion"><b>完成标准：</b>确认名额、在读资格、到岗和聘用条件。</p>
+        <p class="co-task-date">{% if job.application_deadline %}公告截止：{{ job.application_deadline | escape }}{% else %}截止日期待核；本周建议确认（不是官方截止）。{% endif %}</p>
+        <a href="#counselor-{{ job.id | escape }}">查看岗位详情 →</a>
+      </article>
+      {% endfor %}
+      {% if overview_other.size == 0 and overview_counselor.size == 0 %}<p class="co-empty">当前没有需优先处理的正式研发或高校核验事项；继续监测。</p>{% endif %}
+    </div>
+    <div class="co-links co-action-more">
+      <a href="/career-opportunities/#career-consideration">全部 {{ consideration_leads.size | default: 0 }} 条专业相关线索（含备选） →</a>
+      <a href="#career-counselor">全部 {{ overview_counselor.size | default: 0 }} 条高校待确认事项 →</a>
+    </div>
+  </section>
+
+  <section class="co-section" aria-label="机会统计"><div class="co-section-title"><h3>机会概览</h3><span>动态数据</span></div>
   <div class="co-stats" aria-label="职业规划关键数据">
     <a class="co-card co-stat" href="/career-opportunities/#career-match">
       <span>已核验在招岗位</span><strong data-co-active>{% if feed.jobs and overview_active.size == 0 %}0{% else %}—{% endif %}</strong>
@@ -149,24 +205,21 @@ nav_order: 3.5
     </a>
   </div>
 
-  <div class="co-accounting" aria-label="统计口径">
+  <details class="co-accounting cu-accounting" aria-label="统计口径"><summary>查看数字口径（避免重复统计）</summary>
     <p><b>{{ evidence.size | default: 0 }} 条岗位证据档案</b> = {{ consideration_leads.size | default: 0 }} 条专业相关线索 + {{ overview_outside }} 条其他线索；其中 {{ overview_scope_pending.size | default: 0 }} 条方向待核实<b>已包含</b>在专业相关线索中，不重复相加。</p>
     <p>其他研发/专业线索中：央国企类 {{ overview_soe.size | default: 0 }} 条（非在招结论）。{{ units.size | default: 0 }} 家目标单位与 {{ counselor.target_institutions.size | default: 0 }} 所高校为两个跟踪范围，不能直接相加。<a href="/career-opportunities/#career-archive-evidence">查看完整证据档案 →</a></p>
-  </div>
+  </details>
 
-  <aside class="co-status" aria-label="当前招聘状态">
-    <div><strong>当前招聘状态</strong><p><span data-co-status role="status">{% if feed.jobs and overview_active.size == 0 %}暂无已核实且处于报名期内的严格匹配岗位。{% else %}正在核验在招公告状态；请查看岗位清单。{% endif %}</span> {{ consideration_leads.size | default: 0 }} 条专业相关线索，{{ overview_counselor.size | default: 0 }} 个高校机会需按资格和招聘状态核实。</p></div>
-    <div class="co-links"><a href="/career-opportunities/#career-consideration">核验岗位 →</a><a href="#career-counselor">高校机会 →</a></div>
-  </aside>
+  </section>
 
   <section class="co-section" aria-labelledby="co-paths">
-    <div class="co-section-title"><h3 id="co-paths">两条就业主线</h3><span>独立筛选 · 分别评估</span></div>
+    <div class="co-section-title"><h3 id="co-paths">就业方向</h3><span>分开核验</span></div>
     <div class="co-paths">
       <article class="co-card co-path">
         <div class="co-path-heading"><span class="co-index">01</span><span class="co-badge" data-co-main-badge>{% if feed.jobs and overview_active.size == 0 %}暂无严格匹配{% else %}核验中{% endif %}</span></div>
         <h4>工业热催化与智能计算研发</h4>
-        <p>机理驱动型催化剂计算设计 · DFT · 微观动力学 · AI for Catalysis</p>
-        <p><b>目标单位：</b>央国企研究院、设计院、技术中心；博士后仅备选。</p>
+        <p>DFT、微观动力学和催化剂智能设计。</p>
+        <p><b>优先：</b>央国企研发正式岗；博士后备选。</p>
         <p><b>目标地区：</b>{{ standard.primary_cities | join: "、" | escape }}优先，{{ standard.additional_cities | join: "、" | escape }}补充。</p>
         <div class="co-links"><a href="/career-opportunities/#career-match">精准岗位</a><a href="/career-opportunities/#career-workbench-enterprises">意向企业库</a><a href="/career-opportunities/#career-application-calendar">投递日历</a></div>
       </article>
@@ -175,70 +228,11 @@ nav_order: 3.5
         <h4>高校辅导员与学生工作</h4>
         <p>专职辅导员、研究生辅导员、书院辅导师、学生事务管理岗。</p>
         <p><b>目标地区：</b>广州、深圳优先，珠三角其他目标城市补充。</p>
-        <p><b>当前：</b>跟踪 {{ counselor.target_institutions.size | default: 0 }} 所高校；博士在读能否应聘、到岗时间与资格逐岗确认。</p>
+        <p><b>本线重点：</b>跟踪 {{ counselor.target_institutions.size | default: 0 }} 所高校；须确认在读资格和到岗条件。</p>
         <div class="co-links"><a href="#career-counselor">高校岗位与跟踪名单</a><a href="#career-interview">面试准备</a></div>
       </article>
     </div>
   </section>
-
-  <section class="co-section" aria-labelledby="co-actions">
-    <div class="co-section-title"><h3 id="co-actions">下一步</h3><span>只列具体核验事项，不等于可投递</span></div>
-    <div class="co-actions">
-      {% assign overview_action_count = 0 %}
-      {% for role in overview_action_candidates %}
-      {% assign overview_eligible_action = true %}
-      {% assign overview_role_cohort = role.recruitment_cohort | default: 0 | plus: 0 %}
-      {% if overview_role_cohort > 0 and overview_role_cohort < overview_target_cohort %}{% assign overview_eligible_action = false %}{% endif %}
-      {% if role.application_deadline and role.application_deadline != empty and role.application_deadline < overview_today %}{% assign overview_eligible_action = false %}{% endif %}
-      {% if overview_eligible_action and overview_action_count < 2 %}
-      <article class="co-card co-task" data-co-review-date="{{ role.reviewed_on | escape }}">
-        <div class="co-task-tags"><span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：{{ role.reviewed_on | default: "待核实" | escape }} <span data-co-age></span></small></div>
-        <h4>{{ role.unit | escape }} · {{ role.position | escape }}</h4>
-        <p><b>需要确认：</b>{{ role.next_question | default: "核实具体科研任务、资格、实际地点和招聘有效性。" | escape }}</p>
-        <p class="co-completion"><b>完成标准：</b>取得官方岗位及资格依据，判断是否值得跟进。</p>
-        <p class="co-task-date">{% if role.application_deadline %}公告截止：{{ role.application_deadline | escape }}{% else %}截止日期待核；建议本周核验（非官方截止）。{% endif %}</p>
-        <a href="/career-opportunities/#consider-{{ role.id | escape }}">查看岗位证据 →</a>
-      </article>
-      {% assign overview_action_count = overview_action_count | plus: 1 %}
-      {% endif %}
-      {% endfor %}
-      {% if overview_action_count == 0 and overview_other.size > 0 %}
-      <article class="co-card co-task"><span class="co-badge">研发线索 · 待筛选</span><h4>核验 {{ overview_other.size }} 条非博士后/兼职线索</h4><p>当前未发现可优先跟进的独立研发机会；核实专业任务和公告有效性，不把历史批次当成当前可投。</p><a href="/career-opportunities/#career-consideration">相关岗位清单 →</a></article>
-      {% endif %}
-      {% for job in overview_counselor limit: 2 %}
-      <article class="co-card co-task" data-co-review-date="{{ job.reviewed_at | escape }}">
-        <div class="co-task-tags"><span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：{{ job.reviewed_at | default: "待核实" | escape }} <span data-co-age></span></small></div>
-        <h4>{{ job.employer | escape }} · {{ job.position | escape }}</h4>
-        <p><b>需要确认：</b>{{ job.next_action | default: "核实招聘状态及本人资格后再决定。" | escape }}</p>
-        <p class="co-completion"><b>完成标准：</b>确认当前受理、在读资格、到岗及聘用条件后再准备材料。</p>
-        <p class="co-task-date">{% if job.application_deadline %}公告截止：{{ job.application_deadline | escape }}{% else %}截止日期待核；建议本周确认（非官方截止）。{% endif %}</p>
-        <a href="#counselor-{{ job.id | escape }}">查看岗位详情 →</a>
-      </article>
-      {% endfor %}
-      {% if overview_other.size == 0 and overview_counselor.size == 0 %}<p class="co-empty">当前没有需优先处理的正式研发或高校核验事项；继续监测。</p>{% endif %}
-    </div>
-    <div class="co-links co-action-more">
-      <a href="/career-opportunities/#career-consideration">全部 {{ consideration_leads.size | default: 0 }} 条专业相关线索（含备选） →</a>
-      <a href="#career-counselor">全部 {{ overview_counselor.size | default: 0 }} 条高校待确认事项 →</a>
-    </div>
-  </section>
-
-  <section class="co-section" aria-labelledby="co-nav">
-    <div class="co-section-title"><h3 id="co-nav">按任务进入</h3><span>找到对应的详细工作模块</span></div>
-    <nav class="co-nav" aria-label="职业发展功能导航">
-      <div class="co-card"><h4>找机会</h4><a href="/career-opportunities/#career-workbench-jobs">精准招聘岗位<small>岗位决策与筛选</small></a><a href="/career-opportunities/#career-consideration">专业相关线索<small>核实具体岗位证据</small></a><a href="/career-opportunities/#career-workbench-enterprises">意向企业动态<small>目标单位与企业库</small></a><a href="/career-opportunities/#career-application-calendar">年度投递日历<small>历年批次与报名日期</small></a></div>
-      <div class="co-card"><h4>做准备</h4><a href="#career-selection-standard">职业定位与筛选标准<small>查看完整个人求职规则</small></a><a href="#career-interview">面试知识库<small>真实面经与专项准备</small></a><a href="#career-tracking-notes">岗位追踪记录<small>个人跟进注意事项</small></a><a href="/projects/">科研项目</a><a href="/publications/">论文成果</a></div>
-      <div class="co-card"><h4>看进展</h4><a href="/career-opportunities/#career-weekly-review">招聘调研与每周更新<small>查看实际新增、复评及未核项</small></a><a href="/career-opportunities/#career-workbench-archive">历史公告与政策参考<small>用于判断政策，不视作在招</small></a><a href="#career-counselor">高校方向<small>招聘及跟踪记录</small></a></div>
-    </nav>
-  </section>
-
-  <details class="co-position co-card">
-    <summary><span><strong>我的定位摘要</strong><small>工业热催化方向的机理驱动型催化剂计算设计与智能研发</small></span></summary>
-    <p><b>核心能力：</b>VASP / DFT、CatMAP / MKMCXX、SISSO、可解释描述符、科研自动化。</p>
-    <p><b>目标区域：</b>{{ standard.primary_cities | join: "、" | escape }}优先，{{ standard.additional_cities | join: "、" | escape }}补充。</p>
-    <p><b>专业硬边界：</b>排除电催化；常规检测、制图、长期驻场及非相关岗位不优先。</p>
-    <p><a href="#career-selection-standard">查看完整职业定位与筛选标准 →</a></p>
-  </details>
 
   <section class="co-section" aria-labelledby="co-updates">
     <div class="co-section-title"><h3 id="co-updates">最近更新</h3><a href="/career-opportunities/#career-weekly-review">完整调研记录 →</a></div>
@@ -256,6 +250,23 @@ nav_order: 3.5
       {% unless overview_updates.reviewed_on or overview_history_count > 0 %}<p class="co-empty">暂未登记已完成的调研变化，请查看招聘调研记录。</p>{% endunless %}
     </div>
   </section>
+
+  <details class="co-position co-card">
+    <summary><span><strong>我的定位摘要</strong><small>工业热催化方向的机理驱动型催化剂计算设计与智能研发</small></span></summary>
+    <p><b>核心能力：</b>VASP / DFT、CatMAP / MKMCXX、SISSO、可解释描述符、科研自动化。</p>
+    <p><b>目标区域：</b>{{ standard.primary_cities | join: "、" | escape }}优先，{{ standard.additional_cities | join: "、" | escape }}补充。</p>
+    <p><b>专业硬边界：</b>排除电催化；常规检测、制图、长期驻场及非相关岗位不优先。</p>
+    <p><a href="#career-selection-standard">查看完整职业定位与筛选标准 →</a></p>
+  </details>
+
+  <details class="co-position co-card" id="co-nav">
+    <summary>更多快捷入口</summary>
+    <nav class="co-nav" aria-label="职业发展功能导航">
+      <div class="co-card"><h4>找机会</h4><a href="/career-opportunities/#career-workbench-jobs">精准招聘岗位<small>岗位决策与筛选</small></a><a href="/career-opportunities/#career-consideration">专业相关线索<small>核实具体岗位证据</small></a><a href="/career-opportunities/#career-workbench-enterprises">意向企业动态<small>目标单位与企业库</small></a><a href="/career-opportunities/#career-application-calendar">年度投递日历<small>历年批次与报名日期</small></a></div>
+      <div class="co-card"><h4>做准备</h4><a href="#career-selection-standard">职业定位与筛选标准<small>查看完整个人求职规则</small></a><a href="#career-interview">面试知识库<small>真实面经与专项准备</small></a><a href="#career-tracking-notes">岗位追踪记录<small>个人跟进注意事项</small></a><a href="/projects/">科研项目</a><a href="/publications/">论文成果</a></div>
+      <div class="co-card"><h4>看进展</h4><a href="/career-opportunities/#career-weekly-review">招聘调研与每周更新<small>查看实际新增、复评及未核项</small></a><a href="/career-opportunities/#career-workbench-archive">历史公告与政策参考<small>用于判断政策，不视作在招</small></a><a href="#career-counselor">高校方向<small>招聘及跟踪记录</small></a></div>
+    </nav>
+  </details>
 
   <div hidden aria-hidden="true" data-co-eligible>
     {% for group in site.data.career_job_sources.employer_groups %}
@@ -307,7 +318,7 @@ nav_order: 3.5
           start < chinaDate && chinaDate < deadline && item.dataset.coId) ids.add(item.dataset.coId);
     });
     count.textContent = String(ids.size);
-    status.textContent = ids.size ? '已核验在招 ' + ids.size + ' 条；投前仍须复核个人资格。' : '暂无已核实且处于报名期内的严格匹配岗位。';
+    status.textContent = ids.size ? '已核验在招 ' + ids.size + ' 条；投前仍须复核个人资格。' : '目前暂无已核验在招的匹配岗位。';
     badge.textContent = ids.size ? '有已核验在招岗位' : '暂无严格匹配';
     badge.classList.toggle('co-badge-green', ids.size > 0);
     count.classList.toggle('co-count-green', ids.size > 0);
@@ -355,7 +366,7 @@ nav_order: 3.5
   <p class="career-counselor-target"><strong>目标岗位：</strong>专职辅导员、研究生辅导员、书院辅导师、学生事务及学生工作管理岗。</p>
 
   <div class="career-decision-heading">
-    <h3>当前可跟进岗位（{{ counselor_current.size }} 条）</h3>
+    <h3>待确认高校岗位（{{ counselor_current.size }} 条）</h3>
     <span class="career-decision-note">状态以最近一次核查为准；不等于当前可投，请先确认在读与到岗资格</span>
   </div>
   {% for job in counselor_current %}
@@ -436,7 +447,7 @@ nav_order: 3.5
 </section>
 
 <section class="career-decision-section" aria-labelledby="career-decision-priority-title">
-  <h2 id="career-decision-priority-title">目标岗位优先级</h2>
+  <h2 id="career-decision-priority-title">择业优先级</h2>
   <details class="career-decision-fold"><summary>展开 S/A/B 路径与兼职优先级</summary>
   <dl class="career-decision-ranks">
     <div><dt>S · 首选</dt><dd><strong>央国企正式核心研发</strong><br>催化剂计算设计、AI for Catalysis、反应动力学与核心工艺技术开发</dd></div>
@@ -512,7 +523,7 @@ nav_order: 3.5
 
 - **首选城市：广州、深圳；补充：佛山、东莞、惠州、中山、珠海**（实际工作地点）。
 - **博士主线：烯烃环氧化与计算热催化。** 硕士方向醇类氧化作为第二选择；重点发挥 DFT、微观动力学、催化剂设计与 AI 辅助研发能力，普通材料岗位仅作拓展。
-- **目标单位：央国企研究院、设计院、技术中心的核心研发及技术开发岗位，高质量博士后为两条主线；** 外企及上市企业中待遇与成长性突出、科研方向匹配的岗位作为补充。
+- **目标单位：央国企研究院、设计院、技术中心的核心研发与技术开发岗位优先，博士后仅作备选；** 外企及上市企业中待遇与成长性突出、科研方向匹配的岗位作为补充。
 - **博士校招优先**，兼顾科研实习、博士后及研发社招。
 
 | 求职路径           | 优先准备岗位                                                                        |
@@ -537,7 +548,7 @@ nav_order: 3.5
 
 资源线索用于发现机会、了解岗位和准备申请，不等同已获得推荐、内推资格或录用承诺；不公开私人联系方式、未公开合作关系及内部招聘资料。
 
-**两条主线分别比较：**
+**正式研发与博士后备选分别比较：**
 
 - 央国企：优先研究院、技术中心和核心研发团队，核查实际劳动合同主体、固定与浮动年薪、五险一金、企业年金（如有）、住房福利、工作强度、技术晋升与研发资源。
 - 博士后：优先课题高度匹配、具备优质科研平台及产业合作潜力的团队，同时核查聘期、可兑现个人收入、补贴条件、住房、科研支持、出站就业与留用要求；博士后不等同正式长期岗位。
@@ -564,7 +575,7 @@ nav_order: 3.5
 
 专业匹配以博士烯烃环氧化为主，硕士醇类氧化为辅，重视 DFT、微观动力学和 AI 辅助催化设计的实际工作需求。薪酬和成长性作为独立评价维度：优先有证据支持的高薪核心研发、技术晋升通道、项目主导权和持续研发投入。比较固定年薪、绩效、股权、住房福利及工作强度，不把科研经费、一次性补贴或条件性最高待遇计入固定年薪。博士后另行核查聘期、出站路径及留用条件。
 
-薪资最低门槛与毕业届别尚未确定，暂不设虚构硬门槛；不公开新增个人教育筛选细节。
+按2029届开展准备，实际届别资格逐岗核实；薪资最低门槛尚未确定，不设置推测门槛。
 
 **毕业前代表性成果建设：** 以已有环氧化研究为基础，整理一套可追溯的催化剂结构与能量数据、DFT—微观动力学流程、描述符模型和独立验证记录，形成可公开且经授权的科研作品。高通量计算、主动学习、机器学习势与实验闭环仅按岗位实际需求补足，不擅自改变博士研究主线。
 
