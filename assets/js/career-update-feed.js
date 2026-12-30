@@ -18,6 +18,7 @@
     archive: "调研与证据",
     rules: "职业定位与规则",
     notices: "招聘通知",
+    alumni: "同方向就业去向",
   };
   const labels = { new: "新增", change: "已更新", removed: "移出清单", deadline: "临近截止" };
   let events = [],
