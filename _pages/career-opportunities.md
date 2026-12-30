@@ -19,24 +19,13 @@ nav_order: 4.5
 
 <div class="career-dashboard career-workbench" id="career-workbench">
 {% assign feed = site.data.career_job_updates %}
-<aside class="career-wb-sidebar" aria-label="职业规划导航">
-  <h2>职业规划</h2>
-  <nav class="career-wb-nav">
-    <a href="#career-workbench-today" aria-current="location"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span>今日决策</span></a>
-    <a href="#career-workbench-jobs"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>岗位决策中心</span></a>
-    <a href="#career-my-research"><i class="fa-solid fa-lock" aria-hidden="true"></i><span>我的调研公司</span></a>
-    <a href="#career-application-calendar"><i class="fa-solid fa-calendar-days" aria-hidden="true"></i><span>年度投递日历</span></a>
-    <a href="#career-workbench-enterprises"><i class="fa-solid fa-building" aria-hidden="true"></i><span>意向企业库</span></a>
-    <a href="#career-workbench-archive"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span>调研与证据档案</span></a>
-  </nav>
-  <p class="career-wb-profile"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> 2029届博士 · 广州优先</p>
-</aside>
+{% include career-unified-navigation.html scope="opportunities" %}
 <div class="career-wb-main">
 {% include career-workbench.html feed=feed %}
 
 <section class="career-employer-section" id="career-application-calendar">
-<h2>年度招聘投递日历</h2>
-<p class="career-jobs-meta">央国企正式就业优先 · 全年覆盖春招、秋招、补录、提前批和科研专项 · 按实际日期倒序排列；建议准备日不是未来官方报名日期。所有日期为北京时间，未公开的日期不推测。</p>
+<h2>投递日历</h2>
+<p class="career-jobs-meta">先看历年真实报名窗口，再规划下一届准备时间。日期使用北京时间；历史批次不代表当前在招。</p>
 {% assign calendar = site.data.career_recruitment_plans.annual_application_calendar %}
 {% assign calendar_soe = calendar.companies | where: "group", "soe" %}
 {% assign calendar_other = calendar.companies | where_exp: "c", "c.group != 'soe'" %}
@@ -151,8 +140,8 @@ nav_order: 4.5
 </section>
 
 <section class="career-wb-archive" id="career-workbench-enterprises">
-<div class="career-archive-enterprise-heading"><h2 class="career-wb-panel-title">意向企业库</h2>{% if site.data.career_target_units.generated_at %}<span>企业库更新 {{ site.data.career_target_units.generated_at | date: "%Y-%m-%d" | escape }}</span>{% endif %}</div>
-<p class="career-wb-boundary">{{ site.data.career_target_units.units.size }} 家目标单位 · 央国企研发优先，单位线索不等于在招岗位。</p>
+<div class="career-archive-enterprise-heading"><h2 class="career-wb-panel-title">目标单位</h2>{% if site.data.career_target_units.generated_at %}<span>企业库更新 {{ site.data.career_target_units.generated_at | date: "%Y-%m-%d" | escape }}</span>{% endif %}</div>
+<p class="career-wb-boundary">{{ site.data.career_target_units.units.size }} 家跟踪单位。优先央国企研发；具体岗位和招聘状态另行核验。</p>
 {% include career-enterprise-library.html %}
 {% assign weekly = site.data.career_recruitment_plans.weekly_review %}
 <section class="career-archive-recent" id="career-enterprise-weekly-summary" aria-labelledby="career-enterprise-weekly-title">
