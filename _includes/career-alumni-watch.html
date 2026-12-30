@@ -4,45 +4,49 @@
     <h2 id="career-alumni-title">同方向就业去向</h2>
   </div>
   <p>通过相关课题组公开的毕业生及离组成员去向，反向发现广东的用人单位。广州优先，其次深圳及周边城市。</p>
-  <p><strong>{{ alumni.groups.size }} 个重点对象</strong> · <strong>{{ alumni.destinations.size }} 条公开去向参考</strong> · 最近核查 {{ alumni.checked_on | escape }}</p>
+  <p>
+    <strong>{{ alumni.groups.size }} 个重点对象</strong> · <strong>{{ alumni.destinations.size }} 条公开去向参考</strong> · 最近核查 {{
+    alumni.checked_on | escape }}
+  </p>
   <p class="career-decision-note">历史就业不等于现在在招；合作、论文署名或企业总部所在地不等于真实就业或实际工作地。仅记录公开单位级信息。</p>
   <h3>广东去向参考</h3>
   {% if alumni.destinations.size == 0 %}
-    <p>尚无可核实的公开去向，持续关注。</p>
-  {% endif %}
-  {% for item in alumni.destinations %} {% assign group = all_groups | where: "id", item.group_id | first %}
-    <article id="alumni-{{ item.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
-      <h4>{{ item.employer | escape }}</h4>
-      <p><strong>{{ item.city | escape }}</strong> · {{ item.year }} · {{ group.name | escape }}团队 · {{ item.training | escape }}</p>
-      <p>{{ item.role | escape }} · {{ item.status | escape }}</p>
-      <p>{{ item.fit | escape }}</p>
-      <p>
-        <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">公开去向原始证据</a>
-        {% if item.corroboration_url %}
-          · <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>
-        {% endif %}
-      </p>
-    </article>
+  <p>尚无可核实的公开去向，持续关注。</p>
+  {% endif %} {% for item in alumni.destinations %} {% assign group = all_groups | where: "id", item.group_id | first %}
+  <article id="alumni-{{ item.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
+    <h4>{{ item.employer | escape }}</h4>
+    <p><strong>{{ item.city | escape }}</strong> · {{ item.year }} · {{ group.name | escape }}团队 · {{ item.training | escape }}</p>
+    <p>{{ item.role | escape }} · {{ item.status | escape }}</p>
+    <p>{{ item.fit | escape }}</p>
+    <p>
+      <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">公开去向原始证据</a>
+      {% if item.corroboration_url %} · <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>
+      {% endif %}
+    </p>
+  </article>
   {% endfor %}
   <h3>重点关注对象</h3>
   {% for group in alumni.groups %}
-    <article id="alumni-group-{{ group.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
-      <h4>{{ group.name | escape }} · {{ group.institution | escape }}</h4>
-      <p><strong>{{ group.priority | escape }}</strong> · {{ group.focus | escape }}</p>
-      <p>{{ group.status | escape }}。{{ group.note | escape }}</p>
-      <p><a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究方向与身份来源</a></p>
-    </article>
+  <article id="alumni-group-{{ group.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
+    <h4>{{ group.name | escape }} · {{ group.institution | escape }}</h4>
+    <p><strong>{{ group.priority | escape }}</strong> · {{ group.focus | escape }}</p>
+    <p>{{ group.status | escape }}。{{ group.note | escape }}</p>
+    <p><a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究方向与身份来源</a></p>
+  </article>
   {% endfor %}
   <details>
     <summary>补充参考课题组与核验规则（{{ alumni.reference_groups.size }} 个）</summary>
     {% for group in alumni.reference_groups %}
-      <p>
-        <strong>{{ group.name | escape }} · {{ group.institution | escape }}</strong> · {{ group.focus | escape }} ·
-        <a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究来源</a> ·
-        <a href="{{ group.alumni_url | escape }}" target="_blank" rel="noopener noreferrer">历届成员去向</a>
-      </p>
+    <p>
+      <strong>{{ group.name | escape }} · {{ group.institution | escape }}</strong> · {{ group.focus | escape }} ·
+      <a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究来源</a> ·
+      <a href="{{ group.alumni_url | escape }}" target="_blank" rel="noopener noreferrer">历届成员去向</a>
+    </p>
     {% endfor %}
-    <p>优先核对博士背景、DFT、微观动力学、工业热催化或 AI 催化剂设计；硕士、博士后及跨行业去向分别标记。仅在真实岗位公告明确岗位、任职要求、工作地点与有效期时，才转入研发岗位核验流程。</p>
+    <p>
+      优先核对博士背景、DFT、微观动力学、工业热催化或 AI
+      催化剂设计；硕士、博士后及跨行业去向分别标记。仅在真实岗位公告明确岗位、任职要求、工作地点与有效期时，才转入研发岗位核验流程。
+    </p>
   </details>
   <p><a href="/career-opportunities/#career-workbench-enterprises">查看长期跟踪的目标单位 →</a></p>
 </section>
