@@ -9,11 +9,25 @@
   const base = new URL("../../", script.src);
   const storageKey = "career-workbench-updates-read-v1";
   const moduleNames = {
-    jobs: "研发岗位", counselor: "高校辅导员", calendar: "投递日历", enterprises: "目标单位",
-    prepare: "面试准备", tracking: "跟进记录", archive: "调研与证据", rules: "职业定位与规则", notices: "招聘通知"
+    jobs: "研发岗位",
+    counselor: "高校辅导员",
+    calendar: "投递日历",
+    enterprises: "目标单位",
+    prepare: "面试准备",
+    tracking: "跟进记录",
+    archive: "调研与证据",
+    rules: "职业定位与规则",
+    notices: "招聘通知",
   };
-  const labels = {new: "新增", change: "已更新", removed: "移出清单", deadline: "临近截止"};
-  let events = [], read = new Set(), onlyUnread = true, limit = 5, days = 30, partial = false, ready = false, local = true;
+  const labels = { new: "新增", change: "已更新", removed: "移出清单", deadline: "临近截止" };
+  let events = [],
+    read = new Set(),
+    onlyUnread = true,
+    limit = 5,
+    days = 30,
+    partial = false,
+    ready = false,
+    local = true;
   function el(tag, cls, content) {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
@@ -28,25 +42,32 @@
   function loadRead() {
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      read = new Set(Array.isArray(saved) ? saved.filter(x => typeof x === "string") : []);
+      read = new Set(Array.isArray(saved) ? saved.filter((x) => typeof x === "string") : []);
       local = true;
-    } catch (_) { local = false; }
+    } catch (_) {
+      local = false;
+    }
   }
   function save() {
     try {
       // Merge another tab's marks; cap historical IDs without dropping the current feed.
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      if (Array.isArray(saved)) saved.forEach(x => { if (typeof x === "string") read.add(x); });
-      const active = events.filter(e => read.has(e.id)).map(e => e.id);
-      const rest = [...read].filter(id => !active.includes(id)).slice(-1000);
+      if (Array.isArray(saved))
+        saved.forEach((x) => {
+          if (typeof x === "string") read.add(x);
+        });
+      const active = events.filter((e) => read.has(e.id)).map((e) => e.id);
+      const rest = [...read].filter((id) => !active.includes(id)).slice(-1000);
       localStorage.setItem(storageKey, JSON.stringify([...rest, ...active]));
-    } catch (_) { local = false; }
+    } catch (_) {
+      local = false;
+    }
   }
   loadRead();
-  const unread = e => !read.has(e.id);
-  const count = module => events.filter(e => unread(e) && (module === "overview" || e.modules.includes(module))).length;
+  const unread = (e) => !read.has(e.id);
+  const count = (module) => events.filter((e) => unread(e) && (module === "overview" || e.modules.includes(module))).length;
   const navLinks = nav ? [...nav.querySelectorAll("a[data-cu-view]:not(.cu-sub),a[data-career-update-view]")] : [];
-  const badges = navLinks.map(a => {
+  const badges = navLinks.map((a) => {
     const span = el("span", "cu-update-count");
     span.hidden = true;
     a.append(span);
@@ -66,7 +87,9 @@
     filterUnread = button("仅未读", "cu-update-action");
     filterAll = button("全部", "cu-update-action");
     allRead = button("全部标为已读", "cu-update-action");
-    [filterUnread, filterAll, allRead].forEach(x => { x.disabled = true; });
+    [filterUnread, filterAll, allRead].forEach((x) => {
+      x.disabled = true;
+    });
     actions.append(filterUnread, filterAll, allRead);
     toolbar.append(actions);
     list = el("div", "cu-update-list");
@@ -77,13 +100,24 @@
     const heading = dash.querySelector(".co-heading");
     if (heading) heading.insertAdjacentElement("afterend", block);
     else dash.prepend(block);
-    filterUnread.addEventListener("click", () => { onlyUnread = true; limit = 5; render(); });
-    filterAll.addEventListener("click", () => { onlyUnread = false; limit = 5; render(); });
-    allRead.addEventListener("click", () => mark(events.map(e => e.id)));
-    more.addEventListener("click", () => { limit += 10; render(); });
+    filterUnread.addEventListener("click", () => {
+      onlyUnread = true;
+      limit = 5;
+      render();
+    });
+    filterAll.addEventListener("click", () => {
+      onlyUnread = false;
+      limit = 5;
+      render();
+    });
+    allRead.addEventListener("click", () => mark(events.map((e) => e.id)));
+    more.addEventListener("click", () => {
+      limit += 10;
+      render();
+    });
   }
   function mark(ids) {
-    ids.forEach(id => read.add(id));
+    ids.forEach((id) => read.add(id));
     save();
     render();
   }
@@ -94,7 +128,14 @@
     } catch (_) {}
     return new URL("career-planning/#career-dashboard", base).href;
   }
-  const fmt = new Intl.DateTimeFormat("zh-CN", {timeZone: "Asia/Shanghai", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false});
+  const fmt = new Intl.DateTimeFormat("zh-CN", {
+    timeZone: "Asia/Shanghai",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
   function timeText(raw) {
     const t = new Date(raw);
     return Number.isFinite(t.getTime()) ? fmt.format(t) : "时间待核实";
@@ -106,31 +147,41 @@
     filterAll.setAttribute("aria-pressed", String(!onlyUnread));
     filterUnread.disabled = filterAll.disabled = false;
     allRead.disabled = count("overview") === 0;
-    note.textContent = "近 " + days + " 天已提交的实际内容变化 · 北京时间 · 同一条更新只计一次。" +
+    note.textContent =
+      "近 " +
+      days +
+      " 天已提交的实际内容变化 · 北京时间 · 同一条更新只计一次。" +
       (partial ? " 历史记录达到上限，仅显示最近部分。" : "") +
-      (local ? " 已读仅保存在本浏览器。" : " 浏览器禁止保存，已读仅本次有效。") + " 私有调研不进入公开更新记录。";
+      (local ? " 已读仅保存在本浏览器。" : " 浏览器禁止保存，已读仅本次有效。") +
+      " 私有调研不进入公开更新记录。";
     const shown = onlyUnread ? events.filter(unread) : events;
     list.replaceChildren();
     if (!shown.length) list.append(el("p", "cu-update-empty", onlyUnread ? "暂无未读更新。" : "近期暂无实质内容变化。"));
-    shown.slice(0, limit).forEach(e => {
+    shown.slice(0, limit).forEach((e) => {
       const row = el("article", "cu-update-row" + (unread(e) ? " cu-update-unread" : ""));
       const meta = el("div", "cu-update-meta");
       const badge = el("span", "cu-update-kind", labels[e.kind] || "已更新");
       badge.dataset.kind = e.kind;
-      const date = el("time", "", timeText(e.at)); date.dateTime = e.at;
+      const date = el("time", "", timeText(e.at));
+      date.dateTime = e.at;
       const module = el("span", "", moduleNames[e.modules[0]] || "职业模块");
       meta.append(badge, module, date);
       const link = el("a", "cu-update-title", e.title);
       link.href = validUrl(e.url);
       const detail = el("p", "cu-update-detail", e.detail);
-      const body = el("div", "cu-update-body"); body.append(meta, link, detail);
+      const body = el("div", "cu-update-body");
+      body.append(meta, link, detail);
       const controls = el("div", "cu-update-controls");
-      const open = el("a", "cu-update-open", "查看详情 →"); open.href = link.href;
+      const open = el("a", "cu-update-open", "查看详情 →");
+      open.href = link.href;
       controls.append(open);
       if (unread(e)) {
-        const b = button("标为已读", "cu-update-action"); b.addEventListener("click", () => mark([e.id])); controls.append(b);
+        const b = button("标为已读", "cu-update-action");
+        b.addEventListener("click", () => mark([e.id]));
+        controls.append(b);
       }
-      row.append(body, controls); list.append(row);
+      row.append(body, controls);
+      list.append(row);
     });
     more.hidden = shown.length <= limit;
     more.textContent = "查看更多（剩余 " + Math.max(0, shown.length - limit) + " 条）";
@@ -151,29 +202,34 @@
     function add(target, event) {
       if (!target) return;
       let bucket = pending.get(target);
-      if (!bucket) { bucket = []; pending.set(target, bucket); }
-      if (!bucket.some(e => e.id === event.id)) bucket.push(event);
+      if (!bucket) {
+        bucket = [];
+        pending.set(target, bucket);
+      }
+      if (!bucket.some((e) => e.id === event.id)) bucket.push(event);
     }
     const cards = [...root.querySelectorAll("[data-wb-card]")];
     const enterpriseButtons = [...root.querySelectorAll("[data-el-open]")];
-    events.filter(unread).forEach(e => {
-      (e.aliases || []).forEach(alias => {
+    events.filter(unread).forEach((e) => {
+      (e.aliases || []).forEach((alias) => {
         if (alias.startsWith("unit:")) {
-          enterpriseButtons.filter(b => b.dataset.elOpen === alias.slice(5)).forEach(b => {
-            const card = b.closest("article, .career-el-card");
-            add(card, e);
-          });
+          enterpriseButtons
+            .filter((b) => b.dataset.elOpen === alias.slice(5))
+            .forEach((b) => {
+              const card = b.closest("article, .career-el-card");
+              add(card, e);
+            });
         } else {
           const target = document.getElementById(alias);
           if (target && root.contains(target)) add(target, e);
-          cards.forEach(c => {
+          cards.forEach((c) => {
             const a = c.querySelector(".career-wb-evidence-link");
             if (a && a.hash === "#" + alias) add(c, e);
           });
         }
       });
     });
-    root.querySelectorAll("[data-cu-update-marker]").forEach(node => {
+    root.querySelectorAll("[data-cu-update-marker]").forEach((node) => {
       const host = node.closest("[data-cu-update-host]");
       if (!pending.has(host)) node.remove();
     });
@@ -181,14 +237,17 @@
       target.setAttribute("data-cu-update-host", "");
       const h = target.matches("h2,h3,h4,summary") ? target : target.querySelector("h2,h3,h4,summary");
       const host = h || target;
-      let marker = [...host.children].find(x => x.hasAttribute("data-cu-update-marker"));
+      let marker = [...host.children].find((x) => x.hasAttribute("data-cu-update-marker"));
       if (!marker) {
         marker = button("", "cu-update-mark");
         marker.setAttribute("data-cu-update-marker", "");
         host.append(marker);
       }
-      const ids = items.map(e => e.id).sort().join(" ");
-      const kind = items.some(e => e.kind === "new") ? "新增" : items.some(e => e.kind === "deadline") ? "临近截止" : "已更新";
+      const ids = items
+        .map((e) => e.id)
+        .sort()
+        .join(" ");
+      const kind = items.some((e) => e.kind === "new") ? "新增" : items.some((e) => e.kind === "deadline") ? "临近截止" : "已更新";
       const text = kind + (items.length > 1 ? " · " + items.length : "");
       if (marker.textContent !== text) marker.textContent = text;
       marker.dataset.ids = ids;
@@ -198,16 +257,26 @@
   }
   function render() {
     if (!ready) return;
-    updateBadges(); updateList(); updateMarkers();
+    updateBadges();
+    updateList();
+    updateMarkers();
   }
-  root.addEventListener("click", event => {
-    const marker = event.target.closest("[data-cu-update-marker]");
-    if (!marker) return;
-    event.preventDefault(); event.stopPropagation();
-    mark((marker.dataset.ids || "").split(" ").filter(Boolean));
-  }, true);
-  window.addEventListener("storage", event => {
-    if (event.key === storageKey) { loadRead(); render(); }
+  root.addEventListener(
+    "click",
+    (event) => {
+      const marker = event.target.closest("[data-cu-update-marker]");
+      if (!marker) return;
+      event.preventDefault();
+      event.stopPropagation();
+      mark((marker.dataset.ids || "").split(" ").filter(Boolean));
+    },
+    true
+  );
+  window.addEventListener("storage", (event) => {
+    if (event.key === storageKey) {
+      loadRead();
+      render();
+    }
   });
   const gallery = root.querySelector("[data-el-gallery]");
   if (gallery) {
@@ -215,20 +284,31 @@
     new MutationObserver(() => {
       if (!ready || scheduled) return;
       scheduled = true;
-      requestAnimationFrame(() => { scheduled = false; updateMarkers(); });
-    }).observe(gallery, {childList: true, subtree: true});
+      requestAnimationFrame(() => {
+        scheduled = false;
+        updateMarkers();
+      });
+    }).observe(gallery, { childList: true, subtree: true });
   }
-  fetch(new URL("assets/data/career-update-feed.json", base), {cache: "no-cache", credentials: "same-origin"})
-    .then(r => { if (!r.ok) throw Error("feed unavailable"); return r.json(); })
-    .then(data => {
+  fetch(new URL("assets/data/career-update-feed.json", base), { cache: "no-cache", credentials: "same-origin" })
+    .then((r) => {
+      if (!r.ok) throw Error("feed unavailable");
+      return r.json();
+    })
+    .then((data) => {
       if (data.schema !== 1 || !Array.isArray(data.events) || !["ok", "partial"].includes(data.status)) throw Error("invalid feed");
       const seen = new Set();
-      events = data.events.filter(e => {
+      events = data.events.filter((e) => {
         if (!e || typeof e.id !== "string" || !Array.isArray(e.modules) || seen.has(e.id)) return false;
-        seen.add(e.id); return true;
+        seen.add(e.id);
+        return true;
       });
-      days = Number(data.days) || 30; partial = data.status === "partial"; ready = true; render();
-    }).catch(() => {
+      days = Number(data.days) || 30;
+      partial = data.status === "partial";
+      ready = true;
+      render();
+    })
+    .catch(() => {
       if (summary) summary.textContent = "更新记录暂不可用";
       if (list) list.replaceChildren(el("p", "cu-update-empty", "未能读取更新记录；不代表没有变化，请稍后刷新。"));
     });
