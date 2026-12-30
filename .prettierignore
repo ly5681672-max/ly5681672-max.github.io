@@ -18,3 +18,5 @@ assets/data/career-enterprise-library.json
 .github/workflows/**
 # Generated recruitment feed is maintained by the recruitment pipeline.
 _data/career_job_updates.json
+# Strict JSON consumed by scripts/pending_publications.py.
+_data/pending_publications.yml
