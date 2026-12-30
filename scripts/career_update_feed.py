@@ -17,7 +17,7 @@ FILES = {
     name: "_data/" + name + ".json"
     for name in ("career_job_updates", "career_recruitment_plans", "career_target_units",
                  "career_counselor_jobs", "career_job_sources", "career_interview",
-                 "career_notifications", "career_featured_watch")
+                 "career_notifications", "career_featured_watch", "career_alumni_watch")
 }
 FILES["tracking"] = "_includes/career-tracking-notes.md"
 FALLBACK = {
@@ -25,7 +25,7 @@ FALLBACK = {
     "enterprises": OP + "career-workbench-enterprises", "calendar": OP + "career-application-calendar",
     "counselor": PL + "career-counselor", "prepare": PL + "career-interview",
     "tracking": PL + "career-tracking-notes", "rules": PL + "career-selection-standard",
-    "notices": "/career-notifications/",
+    "notices": "/career-notifications/", "alumni": PL + "career-alumni-watch",
 }
 FIELDS = {
     "job": {
@@ -182,6 +182,14 @@ def rows(data):
             {"筛选规则": norm({k: v for k, v in policy.items() if k not in ("version", "approved_on")})}, ["career-selection-standard"])
     if counselor.get("selection_rules"):
         add("rules:counselor", "高校方向筛选规则", ["counselor"], FALLBACK["counselor"], {"筛选规则": norm(counselor["selection_rules"])})
+    for row in data.get("career_alumni_watch", {}).get("destinations", []):
+        rid = row.get("id")
+        if rid:
+            add("alumni:" + rid, row.get("employer", rid) + " · 同方向就业去向", ["alumni"],
+                PL + "alumni-" + rid,
+                rowvals(row, {"就业单位": "employer city", "培养来源": "group_id training year",
+                    "历史去向": "kind role status fit", "来源": "source_url corroboration_url"}),
+                ["alumni-" + rid])
     if "tracking" in data:
         # Never copy the notes into the feed; only detect a change in the published file.
         digest = hashlib.sha256(norm(data["tracking"]).encode()).hexdigest()
