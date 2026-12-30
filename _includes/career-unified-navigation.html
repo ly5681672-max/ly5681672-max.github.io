@@ -35,6 +35,9 @@
       href="{% if include.scope == 'opportunities' %}#career-workbench-enterprises{% else %}/career-opportunities/#career-workbench-enterprises{% endif %}"
       ><span>目标单位</span></a
     >
+    <a data-cu-view="alumni" href="{% if include.scope == 'planning' %}#career-alumni-watch{% else %}/career-planning/#career-alumni-watch{% endif %}"
+      ><span>同方向就业去向</span></a
+    >
     <p class="cu-group">做准备</p>
     <a data-cu-view="prepare" href="{% if include.scope == 'planning' %}#career-interview{% else %}/career-planning/#career-interview{% endif %}"
       ><span>面试准备</span></a
@@ -450,6 +453,7 @@
           else if (id === "career-counselor") current = "counselor";
           else if (id === "career-interview" || (node.tagName === "H2" && /^三、择业知识库/.test(node.textContent.trim()))) current = "prepare";
           else if (id === "career-tracking-notes") current = "tracking";
+          else if (id === "career-alumni-watch") current = "alumni";
           else if (node.tagName === "H2" && /^(四、企业与岗位调研|五、详细规则与调研模板)/.test(node.textContent.trim())) current = "rules";
         } else {
           if (id === "career-workbench-today" || id === "career-workbench-jobs") current = "jobs";
@@ -550,4 +554,4 @@
   })();
 </script>
 
-<script src="{{ '/assets/js/career-update-feed.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/career-update-feed.js' | relative_url }}?v=3" defer></script>
