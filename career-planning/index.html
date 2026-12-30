@@ -84,141 +84,312 @@
 @media(max-width:1040px){#career-dashboard .co-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:repeat(2,minmax(0,1fr))}#career-dashboard .co-update{grid-template-columns:90px auto minmax(0,1fr)}#career-dashboard .co-update a{grid-column:3}}
 @media(max-width:680px){#career-dashboard.career-overview-v2{padding:14px}#career-dashboard .co-heading,#career-dashboard .co-status{display:grid;gap:10px}#career-dashboard .co-heading h2{font-size:27px}#career-dashboard .co-updated{text-align:left;max-width:none}#career-dashboard .co-stats,#career-dashboard .co-paths,#career-dashboard .co-actions,#career-dashboard .co-nav{grid-template-columns:minmax(0,1fr)}#career-dashboard .co-card{padding:16px}#career-dashboard .co-stat strong{font-size:29px}#career-dashboard .co-links a{flex:1 1 100%;min-height:44px}#career-dashboard .co-update{grid-template-columns:auto 1fr;gap:6px 10px}#career-dashboard .co-update p,#career-dashboard .co-update a{grid-column:1/-1}#career-dashboard .co-section-title h3{font-size:20px}}
 </style> <div class="clearfix academic-knowledge career-planning" id="career-unified-planning"> <aside class="career-wb-sidebar" aria-label="统一职业导航"> <div class="cu-brand"> <strong>职业工作台</strong><small>2029届博士 · 广州 / 深圳优先</small> </div> <nav class="career-wb-nav" aria-label="职业功能"> <p class="cu-group">开始</p> <a data-cu-view="overview" href="#career-dashboard"><span>职业总览</span></a> <p class="cu-group">找机会</p> <a data-cu-view="jobs" href="/career-opportunities/#career-workbench-today"><span>研发岗位</span></a> <a class="cu-sub" data-cu-view="jobs" href="/career-opportunities/#career-workbench-jobs"><span>筛选岗位</span></a> <a data-cu-view="counselor" href="#career-counselor"><span>高校辅导员</span></a> <a data-cu-view="research" href="/career-opportunities/#career-my-research"><span>我的企业调研</span><small class="cu-private">私有</small></a> <a data-cu-view="calendar" href="/career-opportunities/#career-application-calendar"><span>投递日历</span></a> <a data-cu-view="enterprises" href="/career-opportunities/#career-workbench-enterprises"><span>目标单位</span></a> <p class="cu-group">做准备</p> <a data-cu-view="prepare" href="#career-interview"><span>面试准备</span></a> <a data-cu-view="tracking" href="#career-tracking-notes"><span>跟进记录</span></a> <p class="cu-group">参考资料</p> <a data-cu-view="archive" href="/career-opportunities/#career-workbench-archive"><span>调研与证据</span></a> <a data-cu-view="rules" href="#career-selection-standard"><span>职业定位与规则</span></a> <a href="/career-notifications/"><span>招聘通知</span></a> </nav> </aside> <style>
-.container[role="main"]:has(#career-unified-planning){width:100%;max-width:1480px;padding-inline:clamp(16px,2.2vw,36px)}
-.container[role="main"]:has(#career-unified-planning)>.post>.post-header{display:none}
-body:has(#career-unified-planning) .navbar>.container{width:100%;max-width:1480px}
-#career-unified-planning.cu-ready,#career-workbench.cu-ready{display:grid;grid-template-columns:minmax(180px,214px) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start;width:100%;min-width:0}
-#career-unified-planning .career-u-main,#career-workbench .career-wb-main{min-width:0;width:100%}
-#career-unified-planning .career-wb-sidebar,#career-workbench .career-wb-sidebar{position:sticky;top:4.8rem;max-height:calc(100vh - 6.2rem);overflow:auto;display:flex;flex-direction:column;min-height:0;padding:11px 15px 18px 0;border-right:1px solid #e2e8f0;overscroll-behavior:contain}
-#career-unified-planning .cu-brand,#career-workbench .cu-brand{display:flex;flex-direction:column;gap:5px;padding:4px 9px 10px}
-#career-unified-planning .cu-brand strong,#career-workbench .cu-brand strong{font-size:19px;font-weight:700;color:#173b5e;line-height:1.35}
-#career-unified-planning .cu-brand small,#career-workbench .cu-brand small{font-size:12px;color:#64748b;line-height:1.5}
-#career-unified-planning .career-wb-nav,#career-workbench .career-wb-nav{display:grid;gap:3px}
-#career-unified-planning .cu-group,#career-workbench .cu-group{font-size:12px;color:#64748b;font-weight:650;margin:11px 0 4px;padding:0 10px;line-height:1.5}
-#career-unified-planning .career-wb-nav a,#career-workbench .career-wb-nav a{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 10px;min-height:38px;line-height:1.5;font-size:14px;font-weight:500;color:var(--global-text-color,#263343);border-radius:6px;text-decoration:none}
-#career-unified-planning .career-wb-nav a:hover,#career-workbench .career-wb-nav a:hover,#career-unified-planning .career-wb-nav a[aria-current="location"],#career-workbench .career-wb-nav a[aria-current="location"]{background:#e8f3fc;color:#173b5e;font-weight:700}
-#career-unified-planning .career-wb-nav a.cu-sub,#career-workbench .career-wb-nav a.cu-sub{padding-left:22px;font-size:13px}
-#career-unified-planning .cu-private,#career-workbench .cu-private{font-size:11px;color:#64748b;border:1px solid #dde5ec;border-radius:4px;padding:0 5px;white-space:nowrap}
-#career-unified-planning .career-wb-nav a:focus-visible,#career-workbench .career-wb-nav a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
-#career-unified-planning.cu-ready [data-cu-view][hidden],#career-workbench.cu-ready [data-cu-view][hidden]{display:none!important}
-#career-unified-planning .career-u-main>h2{font-size:24px;line-height:1.45;margin:22px 0 12px}
-#career-unified-planning .career-u-main>h3{font-size:19px;line-height:1.5;margin:18px 0 8px}
-#career-unified-planning .career-u-main>[id],#career-workbench .career-wb-main>[id]{scroll-margin-top:90px}
-#career-unified-planning .career-u-main :is(h2,h3,h4)[id],#career-workbench .career-wb-main :is(h2,h3,h4,article,section,details)[id]{scroll-margin-top:90px}
-@media(max-width:850px){
-  #career-unified-planning.cu-ready,#career-workbench.cu-ready{display:block}
-  #career-unified-planning .career-wb-sidebar,#career-workbench .career-wb-sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid #e2e8f0;padding:6px 0 12px;margin-bottom:16px}
-  #career-unified-planning .career-wb-nav,#career-workbench .career-wb-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
-  #career-unified-planning .cu-group,#career-workbench .cu-group{grid-column:1/-1;margin-top:7px}
-  #career-unified-planning .career-wb-nav a,#career-workbench .career-wb-nav a{min-height:42px;font-size:14px}
-}
-</style> <script>
-(function () {
-  'use strict';
-  function initCareerNavigation() {
-    var root = document.getElementById('career-unified-planning') || document.getElementById('career-workbench');
-    if (!root || root.classList.contains('cu-ready')) return;
-    var planning = root.id === 'career-unified-planning';
-    var nav = root.querySelector('.career-wb-nav');
-    if (!nav) return;
-    var main = planning ? document.createElement('div') : root.querySelector('.career-wb-main');
-    if (!main) return;
-    if (planning) {
-      main.className = 'career-u-main';
-      Array.from(root.children).filter(function(node) {
-        return !node.matches('aside.career-wb-sidebar,style,script');
-      }).forEach(function(node) { main.appendChild(node); });
-      root.appendChild(main);
+  .container[role="main"]:has(#career-unified-planning) {
+    width: 100%;
+    max-width: 1480px;
+    padding-inline: clamp(16px, 2.2vw, 36px);
+  }
+  .container[role="main"]:has(#career-unified-planning) > .post > .post-header {
+    display: none;
+  }
+  body:has(#career-unified-planning) .navbar > .container {
+    width: 100%;
+    max-width: 1480px;
+  }
+  #career-unified-planning.cu-ready,
+  #career-workbench.cu-ready {
+    display: grid;
+    grid-template-columns: minmax(180px, 214px) minmax(0, 1fr);
+    gap: clamp(18px, 2.5vw, 36px);
+    align-items: start;
+    width: 100%;
+    min-width: 0;
+  }
+  #career-unified-planning .career-u-main,
+  #career-workbench .career-wb-main {
+    min-width: 0;
+    width: 100%;
+  }
+  #career-unified-planning .career-wb-sidebar,
+  #career-workbench .career-wb-sidebar {
+    position: sticky;
+    top: 4.8rem;
+    max-height: calc(100vh - 6.2rem);
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 11px 15px 18px 0;
+    border-right: 1px solid #e2e8f0;
+    overscroll-behavior: contain;
+  }
+  #career-unified-planning .cu-brand,
+  #career-workbench .cu-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px 9px 10px;
+  }
+  #career-unified-planning .cu-brand strong,
+  #career-workbench .cu-brand strong {
+    font-size: 19px;
+    font-weight: 700;
+    color: #173b5e;
+    line-height: 1.35;
+  }
+  #career-unified-planning .cu-brand small,
+  #career-workbench .cu-brand small {
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.5;
+  }
+  #career-unified-planning .career-wb-nav,
+  #career-workbench .career-wb-nav {
+    display: grid;
+    gap: 3px;
+  }
+  #career-unified-planning .cu-group,
+  #career-workbench .cu-group {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 650;
+    margin: 11px 0 4px;
+    padding: 0 10px;
+    line-height: 1.5;
+  }
+  #career-unified-planning .career-wb-nav a,
+  #career-workbench .career-wb-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 8px 10px;
+    min-height: 38px;
+    line-height: 1.5;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--global-text-color, #263343);
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  #career-unified-planning .career-wb-nav a:hover,
+  #career-workbench .career-wb-nav a:hover,
+  #career-unified-planning .career-wb-nav a[aria-current="location"],
+  #career-workbench .career-wb-nav a[aria-current="location"] {
+    background: #e8f3fc;
+    color: #173b5e;
+    font-weight: 700;
+  }
+  #career-unified-planning .career-wb-nav a.cu-sub,
+  #career-workbench .career-wb-nav a.cu-sub {
+    padding-left: 22px;
+    font-size: 13px;
+  }
+  #career-unified-planning .cu-private,
+  #career-workbench .cu-private {
+    font-size: 11px;
+    color: #64748b;
+    border: 1px solid #dde5ec;
+    border-radius: 4px;
+    padding: 0 5px;
+    white-space: nowrap;
+  }
+  #career-unified-planning .career-wb-nav a:focus-visible,
+  #career-workbench .career-wb-nav a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+  }
+  #career-unified-planning.cu-ready [data-cu-view][hidden],
+  #career-workbench.cu-ready [data-cu-view][hidden] {
+    display: none !important;
+  }
+  #career-unified-planning .career-u-main > h2 {
+    font-size: 24px;
+    line-height: 1.45;
+    margin: 22px 0 12px;
+  }
+  #career-unified-planning .career-u-main > h3 {
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 18px 0 8px;
+  }
+  #career-unified-planning .career-u-main > [id],
+  #career-workbench .career-wb-main > [id] {
+    scroll-margin-top: 90px;
+  }
+  #career-unified-planning .career-u-main :is(h2, h3, h4)[id],
+  #career-workbench .career-wb-main :is(h2, h3, h4, article, section, details)[id] {
+    scroll-margin-top: 90px;
+  }
+  @media (max-width: 850px) {
+    #career-unified-planning.cu-ready,
+    #career-workbench.cu-ready {
+      display: block;
     }
-    var current = planning ? 'overview' : 'jobs';
-    var panels = [];
-    Array.from(main.children).forEach(function(node) {
-      if (node.matches('script,style')) return;
-      var id = node.id || '';
-      if (planning) {
-        if (id === 'career-dashboard') current = 'overview';
-        else if (id === 'career-selection-standard' || id === 'career-standard-full' || id === 'career-strategy-full' ||
-                 node.querySelector('#career-decision-leads-title,#career-decision-priority-title,#career-decision-strengths-title')) current = 'rules';
-        else if (id === 'career-counselor') current = 'counselor';
-        else if (id === 'career-interview' || (node.tagName === 'H2' && /^三、择业知识库/.test(node.textContent.trim()))) current = 'prepare';
-        else if (id === 'career-tracking-notes') current = 'tracking';
-        else if (node.tagName === 'H2' && /^(四、企业与岗位调研|五、详细规则与调研模板)/.test(node.textContent.trim())) current = 'rules';
-      } else {
-        if (id === 'career-workbench-today' || id === 'career-workbench-jobs') current = 'jobs';
-        else if (id === 'career-my-research') current = 'research';
-        else if (id === 'career-application-calendar') current = 'calendar';
-        else if (id === 'career-workbench-enterprises') current = 'enterprises';
-        else if (id === 'career-workbench-archive') current = 'archive';
-      }
-      node.dataset.cuView = current;
-      panels.push(node);
-    });
-    var links = Array.from(nav.querySelectorAll('a[data-cu-view]'));
-    function anchor(hash) {
-      if (!hash || hash.charAt(0) !== '#') return null;
-      try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) { return null; }
+    #career-unified-planning .career-wb-sidebar,
+    #career-workbench .career-wb-sidebar {
+      position: static;
+      max-height: none;
+      border-right: 0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 6px 0 12px;
+      margin-bottom: 16px;
     }
-    function viewFor(target) {
-      var el = target && target.closest('[data-cu-view]');
-      return el && main.contains(el) ? el.dataset.cuView : null;
+    #career-unified-planning .career-wb-nav,
+    #career-workbench .career-wb-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
     }
-    function reveal(target) {
-      for (var p = target && target.parentElement; p && p !== main; p = p.parentElement) {
-        if (p.tagName === 'DETAILS') p.open = true;
-      }
+    #career-unified-planning .cu-group,
+    #career-workbench .cu-group {
+      grid-column: 1/-1;
+      margin-top: 7px;
     }
-    function show(view, hash) {
-      panels.forEach(function(panel) { panel.hidden = panel.dataset.cuView !== view; });
-      var matching = links.filter(function(link) {
-        var url = new URL(link.href, location.href);
-        return url.pathname === location.pathname && link.dataset.cuView === view;
-      });
-      var chosen = matching.find(function(link) { return new URL(link.href, location.href).hash === hash; }) || matching[0];
-      links.forEach(function(link) {
-        if (link === chosen) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      });
-      root.classList.add('cu-ready');
-    }
-    function followHash(scroll) {
-      var target = anchor(location.hash);
-      var view = viewFor(target) || (planning ? 'overview' : 'jobs');
-      show(view, location.hash);
-      if (viewFor(target)) {
-        reveal(target);
-        if (scroll) requestAnimationFrame(function() { target.scrollIntoView({block:'start'}); });
-      }
-    }
-    root.addEventListener('click', function(event) {
-      var link = event.target.closest('a[href]');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      var url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
-      var target = anchor(url.hash);
-      var view = viewFor(target);
-      if (!view) return;
-      show(view, url.hash);
-      reveal(target);
-    }, true);
-    if (!planning) root.addEventListener('click', function(event) {
-      if (!event.target.closest('[data-wb-stat-filter]')) return;
-      var target = document.getElementById('career-workbench-jobs');
-      if (target) {
-        show('jobs', '#career-workbench-jobs');
-        if (location.hash !== '#career-workbench-jobs') location.hash = 'career-workbench-jobs';
-        else target.scrollIntoView({block:'start'});
-      }
-    });
-    window.addEventListener('hashchange', function() { followHash(true); });
-    followHash(false);
-    if (location.hash && viewFor(anchor(location.hash))) {
-      requestAnimationFrame(function() { var target = anchor(location.hash); if (target) target.scrollIntoView({block:'start'}); });
+    #career-unified-planning .career-wb-nav a,
+    #career-workbench .career-wb-nav a {
+      min-height: 42px;
+      font-size: 14px;
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCareerNavigation);
-  else initCareerNavigation();
-})();
-</script> <section class="career-home-dashboard career-overview-v2" id="career-dashboard" aria-labelledby="career-dashboard-title"> <header class="co-heading"> <div> <p class="co-kicker">职业工作台 · 2029 届准备</p> <h2 id="career-dashboard-title">职业总览</h2> <p>先看招聘状态，再处理需要核验的机会。其他功能从左侧进入。</p> </div> <div class="co-freshness" aria-label="数据更新时间"> <div> <span>自动检索</span><time datetime="2026-12-30T07:15:26+00:00" data-co-feed-time="">2026-12-30 07:15 UTC</time> </div> <div> <span>最新单条岗位核查</span><b>2026-12-28</b> </div> <div data-co-review-date="2026-12-04"> <span>高校待确认最早核查</span><b>2026-12-04</b><small data-co-age=""></small> </div> <p>检索时间不代表每个岗位均已完成核查。</p> </div> </header> <aside class="co-status" aria-label="当前招聘状态"> <div> <strong>今天的重点</strong><p><span data-co-status="" role="status">目前暂无已核验在招的匹配岗位。</span> 先核验下方待办，确认资格后再决定是否投递。</p> </div> <div class="co-links"> <a href="/career-opportunities/#career-consideration">核验岗位 →</a><a href="#career-counselor">高校机会 →</a> </div> </aside> <section class="co-section" aria-labelledby="co-actions"> <div class="co-section-title"> <h3 id="co-actions">本周先做</h3> <span>待核验，不是投递推荐</span> </div> <div class="co-actions"> <article class="co-card co-task" data-co-review-date="2026-12-27"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：2026-12-27 <span data-co-age=""></span></small> </div> <h4>金发科技</h4> <p class="co-role">研发工程师-催化方向（有机金属催化剂/Ziegler-Natta 催化剂）</p> <p><b>要核实：</b>广州黄埔团队是否承担催化剂设计主体；应届博士是否要求已有 Ziegler-Natta 经验</p> <p class="co-completion"><b>完成标准：</b>确认岗位原文与个人资格。</p> <p class="co-task-date">截止日期待核；本周建议核验（不是官方截止）。</p> <a href="/career-opportunities/#consider-kingfa-catalyst-rd-2026">查看岗位证据 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-27"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：2026-12-27 <span data-co-age=""></span></small> </div> <h4>广东宇新能源科技股份有限公司</h4> <p class="co-role">催化剂研发工程师（丁烷氧化制顺酐／顺酐加氢制 1,4-丁二醇）</p> <p><b>要核实：</b>办公地是否在惠州大亚湾；应届博士能否投；是否需要催化剂理论计算或仅实验开发</p> <p class="co-completion"><b>完成标准：</b>确认岗位原文与个人资格。</p> <p class="co-task-date">截止日期待核；本周建议核验（不是官方截止）。</p> <a href="/career-opportunities/#consider-yuxin-catalyst-rd-2026">查看岗位证据 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-04"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：2026-12-04 <span data-co-age=""></span></small> </div> <h4>深圳理工大学</h4> <p class="co-role">书院辅导师（辅导员类学生工作岗位）</p> <p><b>要核实：</b>尽快联系学校确认目前是否仍有名额、在校博士能否应聘、在校学生干部经历能否满足初级辅导师经验条件，以及合同性质和年龄政策。</p> <p class="co-completion"><b>完成标准：</b>确认名额、在读资格、到岗和聘用条件。</p> <p class="co-task-date">公告截止：招满为止</p> <a href="#counselor-suat-college-advisor-open">查看岗位详情 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-04"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：2026-12-04 <span data-co-age=""></span></small> </div> <h4>广东白云学院</h4> <p class="co-role">辅导员</p> <p><b>要核实：</b>联系学校确认是否仍接收简历、是否接受博士在读人员、实际合同性质及年龄要求。</p> <p class="co-completion"><b>完成标准：</b>确认名额、在读资格、到岗和聘用条件。</p> <p class="co-task-date">公告截止：公告未注明</p> <a href="#counselor-baiyun-counselor-2026">查看岗位详情 →</a> </article> </div> <div class="co-links co-action-more"> <a href="/career-opportunities/#career-consideration">全部 13 条专业相关线索（含备选） →</a> <a href="#career-counselor">全部 2 条高校待确认事项 →</a> </div> </section> <section class="co-section" aria-label="机会统计"><div class="co-section-title"> <h3>机会概览</h3> <span>动态数据</span> </div> <div class="co-stats" aria-label="职业规划关键数据"> <a class="co-card co-stat" href="/career-opportunities/#career-match"> <span>已核验在招岗位</span><strong data-co-active="">0</strong> <small>专业匹配及有效公告；个人资格仍需投前复核。</small><b>查看岗位核验 →</b> </a> <a class="co-card co-stat co-amber" href="/career-opportunities/#career-consideration"> <span>专业相关线索</span><strong>13</strong> <small>其他研发/专业线索 5 · 博士后 7 · 兼职 1；均非在招统计。</small><b>查看相关线索 →</b> </a> <a class="co-card co-stat co-amber" href="#career-counselor"> <span>高校方向待确认</span><strong>2</strong> <small>报名状态和个人资格须逐岗确认。</small><b>查看高校机会 →</b> </a> <a class="co-card co-stat" href="/career-opportunities/#career-institutes"> <span>目标单位</span><strong>40</strong> <small>长期跟踪，不代表当前有空缺；与高校名单可能重叠。</small><b>查看单位详情 →</b> </a> </div> <details class="co-accounting cu-accounting" aria-label="统计口径"><summary>查看数字口径（避免重复统计）</summary> <p><b>19 条岗位证据档案</b> = 13 条专业相关线索 + 6 条其他线索；其中 2 条方向待核实<b>已包含</b>在专业相关线索中，不重复相加。</p> <p>其他研发/专业线索中：央国企类 0 条（非在招结论）。40 家目标单位与 14 所高校为两个跟踪范围，不能直接相加。<a href="/career-opportunities/#career-archive-evidence">查看完整证据档案 →</a></p> </details> </section> <section class="co-section" aria-labelledby="co-paths"> <div class="co-section-title"> <h3 id="co-paths">就业方向</h3> <span>分开核验</span> </div> <div class="co-paths"> <article class="co-card co-path"> <div class="co-path-heading"> <span class="co-index">01</span><span class="co-badge" data-co-main-badge="">暂无严格匹配</span> </div> <h4>工业热催化与智能计算研发</h4> <p>DFT、微观动力学和催化剂智能设计。</p> <p><b>优先：</b>央国企研发正式岗；博士后备选。</p> <p><b>目标地区：</b>广州、深圳优先，佛山、东莞、惠州、中山、珠海补充。</p> <div class="co-links"> <a href="/career-opportunities/#career-match">精准岗位</a><a href="/career-opportunities/#career-workbench-enterprises">意向企业库</a><a href="/career-opportunities/#career-application-calendar">投递日历</a> </div> </article> <article class="co-card co-path"> <div class="co-path-heading"> <span class="co-index">02</span><span class="co-badge co-badge-amber">2 个待确认</span> </div> <h4>高校辅导员与学生工作</h4> <p>专职辅导员、研究生辅导员、书院辅导师、学生事务管理岗。</p> <p><b>目标地区：</b>广州、深圳优先，珠三角其他目标城市补充。</p> <p><b>本线重点：</b>跟踪 14 所高校；须确认在读资格和到岗条件。</p> <div class="co-links"> <a href="#career-counselor">高校岗位与跟踪名单</a><a href="#career-interview">面试准备</a> </div> </article> </div> </section> <section class="co-section" aria-labelledby="co-updates"> <div class="co-section-title"> <h3 id="co-updates">最近更新</h3> <a href="/career-opportunities/#career-weekly-review">完整调研记录 →</a> </div> <div class="co-card co-recent"> <div class="co-update"> <time datetime="2026-12-28">2026-12-28</time><span class="co-badge">周度调研</span><p>深圳职业技术大学碳中和技术研究院烯烃环氧化/流动化学博士后备选，官方附件有直接反应交集。</p> <a href="/career-opportunities/#career-weekly-review">详情 →</a> </div> <div class="co-update"> <time datetime="2026-12-27">2026-12-27</time><span class="co-badge">历史调研</span><p>新增广东宇新能源科技（惠州）催化剂研发工程师（博士、20–50K、丁烷氧化制顺酐/顺酐加氢）、大湾区大学（东莞）助理教授-化学计算与量子化学方向；金发科技新出“研发工程师-催化方向”（广州黄埔、应届博士、25–40K、Ziegler-Natta 与有机金属催化剂），使该单位...</p> <a href="/career-opportunities/#career-weekly-history-1">详情 →</a> </div> <div class="co-update"> <time datetime="2026-12-21">2026-12-21</time><span class="co-badge">历史调研</span><p>新增深圳华算科技“初级模拟仿真计算（DFT第一性原理计算）”兼职证据记录：官网页面标注2026-07-30、硕士及以上、全职或兼职、VASP等软件及DFT方案/客户技术沟通职责；未披露截止日期、兼职计酬、远程政策或热催化项目，列parttime待确认，不计入全职在招。官网招...</p> <a href="/career-opportunities/#career-weekly-history-2">详情 →</a> </div> </div> </section> <details class="co-position co-card"> <summary><span><strong>我的定位摘要</strong><small>工业热催化方向的机理驱动型催化剂计算设计与智能研发</small></span></summary> <p><b>核心能力：</b>VASP / DFT、CatMAP / MKMCXX、SISSO、可解释描述符、科研自动化。</p> <p><b>目标区域：</b>广州、深圳优先，佛山、东莞、惠州、中山、珠海补充。</p> <p><b>专业硬边界：</b>排除电催化；常规检测、制图、长期驻场及非相关岗位不优先。</p> <p><a href="#career-selection-standard">查看完整职业定位与筛选标准 →</a></p> </details> <details class="co-position co-card" id="co-nav"> <summary>更多快捷入口</summary> <nav class="co-nav" aria-label="职业发展功能导航"> <div class="co-card"> <h4>找机会</h4> <a href="/career-opportunities/#career-workbench-jobs">精准招聘岗位<small>岗位决策与筛选</small></a><a href="/career-opportunities/#career-consideration">专业相关线索<small>核实具体岗位证据</small></a><a href="/career-opportunities/#career-workbench-enterprises">意向企业动态<small>目标单位与企业库</small></a><a href="/career-opportunities/#career-application-calendar">年度投递日历<small>历年批次与报名日期</small></a> </div> <div class="co-card"> <h4>做准备</h4> <a href="#career-selection-standard">职业定位与筛选标准<small>查看完整个人求职规则</small></a><a href="#career-interview">面试知识库<small>真实面经与专项准备</small></a><a href="#career-tracking-notes">岗位追踪记录<small>个人跟进注意事项</small></a><a href="/projects/">科研项目</a><a href="/publications/">论文成果</a> </div> <div class="co-card"> <h4>看进展</h4> <a href="/career-opportunities/#career-weekly-review">招聘调研与每周更新<small>查看实际新增、复评及未核项</small></a><a href="/career-opportunities/#career-workbench-archive">历史公告与政策参考<small>用于判断政策，不视作在招</small></a><a href="#career-counselor">高校方向<small>招聘及跟踪记录</small></a> </div> </nav> </details> <div hidden="" aria-hidden="true" data-co-eligible=""> </div> </section> <script>
+</style> <script>
+  (function () {
+    "use strict";
+    function initCareerNavigation() {
+      var root = document.getElementById("career-unified-planning") || document.getElementById("career-workbench");
+      if (!root || root.classList.contains("cu-ready")) return;
+      var planning = root.id === "career-unified-planning";
+      var nav = root.querySelector(".career-wb-nav");
+      if (!nav) return;
+      var main = planning ? document.createElement("div") : root.querySelector(".career-wb-main");
+      if (!main) return;
+      if (planning) {
+        main.className = "career-u-main";
+        Array.from(root.children)
+          .filter(function (node) {
+            return !node.matches("aside.career-wb-sidebar,style,script");
+          })
+          .forEach(function (node) {
+            main.appendChild(node);
+          });
+        root.appendChild(main);
+      }
+      var current = planning ? "overview" : "jobs";
+      var panels = [];
+      Array.from(main.children).forEach(function (node) {
+        if (node.matches("script,style")) return;
+        var id = node.id || "";
+        if (planning) {
+          if (id === "career-dashboard") current = "overview";
+          else if (
+            id === "career-selection-standard" ||
+            id === "career-standard-full" ||
+            id === "career-strategy-full" ||
+            node.querySelector("#career-decision-leads-title,#career-decision-priority-title,#career-decision-strengths-title")
+          )
+            current = "rules";
+          else if (id === "career-counselor") current = "counselor";
+          else if (id === "career-interview" || (node.tagName === "H2" && /^三、择业知识库/.test(node.textContent.trim()))) current = "prepare";
+          else if (id === "career-tracking-notes") current = "tracking";
+          else if (node.tagName === "H2" && /^(四、企业与岗位调研|五、详细规则与调研模板)/.test(node.textContent.trim())) current = "rules";
+        } else {
+          if (id === "career-workbench-today" || id === "career-workbench-jobs") current = "jobs";
+          else if (id === "career-my-research") current = "research";
+          else if (id === "career-application-calendar") current = "calendar";
+          else if (id === "career-workbench-enterprises") current = "enterprises";
+          else if (id === "career-workbench-archive") current = "archive";
+        }
+        node.dataset.cuView = current;
+        panels.push(node);
+      });
+      var links = Array.from(nav.querySelectorAll("a[data-cu-view]"));
+      function anchor(hash) {
+        if (!hash || hash.charAt(0) !== "#") return null;
+        try {
+          return document.getElementById(decodeURIComponent(hash.slice(1)));
+        } catch (_) {
+          return null;
+        }
+      }
+      function viewFor(target) {
+        var el = target && target.closest("[data-cu-view]");
+        return el && main.contains(el) ? el.dataset.cuView : null;
+      }
+      function reveal(target) {
+        for (var p = target && target.parentElement; p && p !== main; p = p.parentElement) {
+          if (p.tagName === "DETAILS") p.open = true;
+        }
+      }
+      function show(view, hash) {
+        panels.forEach(function (panel) {
+          panel.hidden = panel.dataset.cuView !== view;
+        });
+        var matching = links.filter(function (link) {
+          var url = new URL(link.href, location.href);
+          return url.pathname === location.pathname && link.dataset.cuView === view;
+        });
+        var chosen =
+          matching.find(function (link) {
+            return new URL(link.href, location.href).hash === hash;
+          }) || matching[0];
+        links.forEach(function (link) {
+          if (link === chosen) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        root.classList.add("cu-ready");
+      }
+      function followHash(scroll) {
+        var target = anchor(location.hash);
+        var view = viewFor(target) || (planning ? "overview" : "jobs");
+        show(view, location.hash);
+        if (viewFor(target)) {
+          reveal(target);
+          if (scroll)
+            requestAnimationFrame(function () {
+              target.scrollIntoView({ block: "start" });
+            });
+        }
+      }
+      root.addEventListener(
+        "click",
+        function (event) {
+          var link = event.target.closest("a[href]");
+          if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          var url = new URL(link.href, location.href);
+          if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+          var target = anchor(url.hash);
+          var view = viewFor(target);
+          if (!view) return;
+          show(view, url.hash);
+          reveal(target);
+        },
+        true
+      );
+      if (!planning)
+        root.addEventListener("click", function (event) {
+          if (!event.target.closest("[data-wb-stat-filter]")) return;
+          var target = document.getElementById("career-workbench-jobs");
+          if (target) {
+            show("jobs", "#career-workbench-jobs");
+            if (location.hash !== "#career-workbench-jobs") location.hash = "career-workbench-jobs";
+            else target.scrollIntoView({ block: "start" });
+          }
+        });
+      window.addEventListener("hashchange", function () {
+        followHash(true);
+      });
+      followHash(false);
+      if (location.hash && viewFor(anchor(location.hash))) {
+        requestAnimationFrame(function () {
+          var target = anchor(location.hash);
+          if (target) target.scrollIntoView({ block: "start" });
+        });
+      }
+    }
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCareerNavigation);
+    else initCareerNavigation();
+  })();
+</script> <section class="career-home-dashboard career-overview-v2" id="career-dashboard" aria-labelledby="career-dashboard-title"> <header class="co-heading"> <div> <p class="co-kicker">职业工作台 · 2029 届准备</p> <h2 id="career-dashboard-title">职业总览</h2> <p>先看招聘状态，再处理需要核验的机会。其他功能从左侧进入。</p> </div> <div class="co-freshness" aria-label="数据更新时间"> <div> <span>自动检索</span><time datetime="2026-12-30T15:19:29+00:00" data-co-feed-time="">2026-12-30 15:19 UTC</time> </div> <div> <span>最新单条岗位核查</span><b>2026-12-28</b> </div> <div data-co-review-date="2026-12-04"> <span>高校待确认最早核查</span><b>2026-12-04</b><small data-co-age=""></small> </div> <p>检索时间不代表每个岗位均已完成核查。</p> </div> </header> <aside class="co-status" aria-label="当前招聘状态"> <div> <strong>今天的重点</strong><p><span data-co-status="" role="status">目前暂无已核验在招的匹配岗位。</span> 先核验下方待办，确认资格后再决定是否投递。</p> </div> <div class="co-links"> <a href="/career-opportunities/#career-consideration">核验岗位 →</a><a href="#career-counselor">高校机会 →</a> </div> </aside> <section class="co-section" aria-labelledby="co-actions"> <div class="co-section-title"> <h3 id="co-actions">本周先做</h3> <span>待核验，不是投递推荐</span> </div> <div class="co-actions"> <article class="co-card co-task" data-co-review-date="2026-12-27"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：2026-12-27 <span data-co-age=""></span></small> </div> <h4>金发科技</h4> <p class="co-role">研发工程师-催化方向（有机金属催化剂/Ziegler-Natta 催化剂）</p> <p><b>要核实：</b>广州黄埔团队是否承担催化剂设计主体；应届博士是否要求已有 Ziegler-Natta 经验</p> <p class="co-completion"><b>完成标准：</b>确认岗位原文与个人资格。</p> <p class="co-task-date">截止日期待核；本周建议核验（不是官方截止）。</p> <a href="/career-opportunities/#consider-kingfa-catalyst-rd-2026">查看岗位证据 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-27"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">研发线索 · 待核验</span><small>最近核查：2026-12-27 <span data-co-age=""></span></small> </div> <h4>广东宇新能源科技股份有限公司</h4> <p class="co-role">催化剂研发工程师（丁烷氧化制顺酐／顺酐加氢制 1,4-丁二醇）</p> <p><b>要核实：</b>办公地是否在惠州大亚湾；应届博士能否投；是否需要催化剂理论计算或仅实验开发</p> <p class="co-completion"><b>完成标准：</b>确认岗位原文与个人资格。</p> <p class="co-task-date">截止日期待核；本周建议核验（不是官方截止）。</p> <a href="/career-opportunities/#consider-yuxin-catalyst-rd-2026">查看岗位证据 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-04"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：2026-12-04 <span data-co-age=""></span></small> </div> <h4>深圳理工大学</h4> <p class="co-role">书院辅导师（辅导员类学生工作岗位）</p> <p><b>要核实：</b>尽快联系学校确认目前是否仍有名额、在校博士能否应聘、在校学生干部经历能否满足初级辅导师经验条件，以及合同性质和年龄政策。</p> <p class="co-completion"><b>完成标准：</b>确认名额、在读资格、到岗和聘用条件。</p> <p class="co-task-date">公告截止：招满为止</p> <a href="#counselor-suat-college-advisor-open">查看岗位详情 →</a> </article> <article class="co-card co-task" data-co-review-date="2026-12-04"> <div class="co-task-tags"> <span class="co-badge co-badge-amber">高校方向 · 待联系</span><small>最近核查：2026-12-04 <span data-co-age=""></span></small> </div> <h4>广东白云学院</h4> <p class="co-role">辅导员</p> <p><b>要核实：</b>联系学校确认是否仍接收简历、是否接受博士在读人员、实际合同性质及年龄要求。</p> <p class="co-completion"><b>完成标准：</b>确认名额、在读资格、到岗和聘用条件。</p> <p class="co-task-date">公告截止：公告未注明</p> <a href="#counselor-baiyun-counselor-2026">查看岗位详情 →</a> </article> </div> <div class="co-links co-action-more"> <a href="/career-opportunities/#career-consideration">全部 13 条专业相关线索（含备选） →</a> <a href="#career-counselor">全部 2 条高校待确认事项 →</a> </div> </section> <section class="co-section" aria-label="机会统计"><div class="co-section-title"> <h3>机会概览</h3> <span>动态数据</span> </div> <div class="co-stats" aria-label="职业规划关键数据"> <a class="co-card co-stat" href="/career-opportunities/#career-match"> <span>已核验在招岗位</span><strong data-co-active="">0</strong> <small>专业匹配及有效公告；个人资格仍需投前复核。</small><b>查看岗位核验 →</b> </a> <a class="co-card co-stat co-amber" href="/career-opportunities/#career-consideration"> <span>专业相关线索</span><strong>13</strong> <small>其他研发/专业线索 5 · 博士后 7 · 兼职 1；均非在招统计。</small><b>查看相关线索 →</b> </a> <a class="co-card co-stat co-amber" href="#career-counselor"> <span>高校方向待确认</span><strong>2</strong> <small>报名状态和个人资格须逐岗确认。</small><b>查看高校机会 →</b> </a> <a class="co-card co-stat" href="/career-opportunities/#career-institutes"> <span>目标单位</span><strong>40</strong> <small>长期跟踪，不代表当前有空缺；与高校名单可能重叠。</small><b>查看单位详情 →</b> </a> </div> <details class="co-accounting cu-accounting" aria-label="统计口径"><summary>查看数字口径（避免重复统计）</summary> <p><b>19 条岗位证据档案</b> = 13 条专业相关线索 + 6 条其他线索；其中 2 条方向待核实<b>已包含</b>在专业相关线索中，不重复相加。</p> <p>其他研发/专业线索中：央国企类 0 条（非在招结论）。40 家目标单位与 14 所高校为两个跟踪范围，不能直接相加。<a href="/career-opportunities/#career-archive-evidence">查看完整证据档案 →</a></p> </details> </section> <section class="co-section" aria-labelledby="co-paths"> <div class="co-section-title"> <h3 id="co-paths">就业方向</h3> <span>分开核验</span> </div> <div class="co-paths"> <article class="co-card co-path"> <div class="co-path-heading"> <span class="co-index">01</span><span class="co-badge" data-co-main-badge="">暂无严格匹配</span> </div> <h4>工业热催化与智能计算研发</h4> <p>DFT、微观动力学和催化剂智能设计。</p> <p><b>优先：</b>央国企研发正式岗；博士后备选。</p> <p><b>目标地区：</b>广州、深圳优先，佛山、东莞、惠州、中山、珠海补充。</p> <div class="co-links"> <a href="/career-opportunities/#career-match">精准岗位</a><a href="/career-opportunities/#career-workbench-enterprises">意向企业库</a><a href="/career-opportunities/#career-application-calendar">投递日历</a> </div> </article> <article class="co-card co-path"> <div class="co-path-heading"> <span class="co-index">02</span><span class="co-badge co-badge-amber">2 个待确认</span> </div> <h4>高校辅导员与学生工作</h4> <p>专职辅导员、研究生辅导员、书院辅导师、学生事务管理岗。</p> <p><b>目标地区：</b>广州、深圳优先，珠三角其他目标城市补充。</p> <p><b>本线重点：</b>跟踪 14 所高校；须确认在读资格和到岗条件。</p> <div class="co-links"> <a href="#career-counselor">高校岗位与跟踪名单</a><a href="#career-interview">面试准备</a> </div> </article> </div> </section> <section class="co-section" aria-labelledby="co-updates"> <div class="co-section-title"> <h3 id="co-updates">最近更新</h3> <a href="/career-opportunities/#career-weekly-review">完整调研记录 →</a> </div> <div class="co-card co-recent"> <div class="co-update"> <time datetime="2026-12-28">2026-12-28</time><span class="co-badge">周度调研</span><p>深圳职业技术大学碳中和技术研究院烯烃环氧化/流动化学博士后备选，官方附件有直接反应交集。</p> <a href="/career-opportunities/#career-weekly-review">详情 →</a> </div> <div class="co-update"> <time datetime="2026-12-27">2026-12-27</time><span class="co-badge">历史调研</span><p>新增广东宇新能源科技（惠州）催化剂研发工程师（博士、20–50K、丁烷氧化制顺酐/顺酐加氢）、大湾区大学（东莞）助理教授-化学计算与量子化学方向；金发科技新出“研发工程师-催化方向”（广州黄埔、应届博士、25–40K、Ziegler-Natta 与有机金属催化剂），使该单位...</p> <a href="/career-opportunities/#career-weekly-history-1">详情 →</a> </div> <div class="co-update"> <time datetime="2026-12-21">2026-12-21</time><span class="co-badge">历史调研</span><p>新增深圳华算科技“初级模拟仿真计算（DFT第一性原理计算）”兼职证据记录：官网页面标注2026-07-30、硕士及以上、全职或兼职、VASP等软件及DFT方案/客户技术沟通职责；未披露截止日期、兼职计酬、远程政策或热催化项目，列parttime待确认，不计入全职在招。官网招...</p> <a href="/career-opportunities/#career-weekly-history-2">详情 →</a> </div> </div> </section> <details class="co-position co-card"> <summary><span><strong>我的定位摘要</strong><small>工业热催化方向的机理驱动型催化剂计算设计与智能研发</small></span></summary> <p><b>核心能力：</b>VASP / DFT、CatMAP / MKMCXX、SISSO、可解释描述符、科研自动化。</p> <p><b>目标区域：</b>广州、深圳优先，佛山、东莞、惠州、中山、珠海补充。</p> <p><b>专业硬边界：</b>排除电催化；常规检测、制图、长期驻场及非相关岗位不优先。</p> <p><a href="#career-selection-standard">查看完整职业定位与筛选标准 →</a></p> </details> <details class="co-position co-card" id="co-nav"> <summary>更多快捷入口</summary> <nav class="co-nav" aria-label="职业发展功能导航"> <div class="co-card"> <h4>找机会</h4> <a href="/career-opportunities/#career-workbench-jobs">精准招聘岗位<small>岗位决策与筛选</small></a><a href="/career-opportunities/#career-consideration">专业相关线索<small>核实具体岗位证据</small></a><a href="/career-opportunities/#career-workbench-enterprises">意向企业动态<small>目标单位与企业库</small></a><a href="/career-opportunities/#career-application-calendar">年度投递日历<small>历年批次与报名日期</small></a> </div> <div class="co-card"> <h4>做准备</h4> <a href="#career-selection-standard">职业定位与筛选标准<small>查看完整个人求职规则</small></a><a href="#career-interview">面试知识库<small>真实面经与专项准备</small></a><a href="#career-tracking-notes">岗位追踪记录<small>个人跟进注意事项</small></a><a href="/projects/">科研项目</a><a href="/publications/">论文成果</a> </div> <div class="co-card"> <h4>看进展</h4> <a href="/career-opportunities/#career-weekly-review">招聘调研与每周更新<small>查看实际新增、复评及未核项</small></a><a href="/career-opportunities/#career-workbench-archive">历史公告与政策参考<small>用于判断政策，不视作在招</small></a><a href="#career-counselor">高校方向<small>招聘及跟踪记录</small></a> </div> </nav> </details> <div hidden="" aria-hidden="true" data-co-eligible=""> </div> </section> <script>
 (function () {
   var dashboard = document.getElementById('career-dashboard');
   if (!dashboard) return;
