@@ -235,35 +235,50 @@ def diff(before, after, sha, stamp):
 def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args], encoding="utf-8", stderr=subprocess.PIPE)
 
-def load_revision(repo, revision):
-    existing = set(git(repo, "ls-tree", "-r", "--name-only", revision, "--", *FILES.values()).splitlines())
+def load_revision(repo, revision, cache=None):
+    # Cache by immutable Git blob, so each unchanged data file is decoded only once even
+    # when automated searches generate many commits over the 30-day history.
+    cache = {} if cache is None else cache
+    listing = git(repo, "ls-tree", "-r", revision, "--", *FILES.values()).splitlines()
+    objects = {}
+    for line in listing:
+        spec, path = line.split("\t", 1)
+        _, kind, oid = spec.split()
+        if kind == "blob":
+            objects[path] = oid
     data = {}
     for name, path in FILES.items():
-        if path in existing:
-            raw = git(repo, "show", revision + ":" + path)
-            data[name] = raw if name == "tracking" else json.loads(raw)
+        oid = objects.get(path)
+        if not oid:
+            continue
+        key = (name, oid)
+        if key not in cache:
+            raw = git(repo, "cat-file", "blob", oid)
+            cache[key] = raw if name == "tracking" else json.loads(raw)
+        data[name] = cache[key]
     return data
 
 def build(repo, now=None, days=30):
     now = now or datetime.now(timezone.utc)
     cutoff = (now - timedelta(days=days)).isoformat()
     commits = git(repo, "log", "--first-parent", "--full-history", "--format=%H%x09%cI", "--since=" + cutoff,
-                  "--max-count=121", "HEAD", "--", *FILES.values()).splitlines()
-    truncated = len(commits) > 120
-    commits = list(reversed(commits[:120]))
+                  "HEAD", "--", *FILES.values()).splitlines()
+    truncated = git(repo, "rev-parse", "--is-shallow-repository").strip() == "true"
+    commits = list(reversed(commits))
+    cache = {}
     history = []
     if commits:
         first = commits[0].split("\t")[0]
         parent = subprocess.run(["git", "-C", str(repo), "rev-parse", first + "^"], capture_output=True, text=True)
         # Initial repo creation is treated as a baseline, not hundreds of newly advertised roles.
-        previous = rows(load_revision(repo, parent.stdout.strip())) if parent.returncode == 0 else None
+        previous = rows(load_revision(repo, parent.stdout.strip(), cache)) if parent.returncode == 0 else None
         for line in commits:
             sha, stamp = line.split("\t", 1)
-            current = rows(load_revision(repo, sha))
+            current = rows(load_revision(repo, sha, cache))
             if previous is not None:
                 history.extend(diff(previous, current, sha, stamp))
             previous = current
-    current = rows(load_revision(repo, "HEAD"))
+    current = rows(load_revision(repo, "HEAD", cache))
     # Historical entries always jump to the current record if it still exists (or its module if removed).
     for event in history:
         active = current.get(event["key"])

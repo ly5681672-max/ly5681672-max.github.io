@@ -80,5 +80,26 @@ class TestCareerChanges(unittest.TestCase):
             self.assertEqual(result, build(repo))
             self.assertEqual(result["events"][0]["kind"], "change")
 
+    def test_more_than_120_commits_preserves_actual_history(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            def git(*args):
+                subprocess.run(["git", "-C", td, *args], check=True, capture_output=True)
+            git("init")
+            git("config", "user.email", "test@example.invalid")
+            git("config", "user.name", "Test")
+            data_path = repo / "_data" / "career_recruitment_plans.json"
+            data_path.parent.mkdir()
+            # One real change early, followed by 123 pure refreshes.
+            for i in range(125):
+                d = datum("待核实" if i == 0 else "已截止", reviewed=f"2026-12-26-{i}")
+                data_path.write_text(json.dumps(d["career_recruitment_plans"], ensure_ascii=False), encoding="utf-8")
+                git("add", ".")
+                git("commit", "-m", str(i))
+            result = build(repo)
+            self.assertEqual(result["status"], "ok")
+            self.assertEqual(len(result["events"]), 1)
+            self.assertEqual(result["events"][0]["kind"], "change")
+
 if __name__ == "__main__":
     unittest.main()
