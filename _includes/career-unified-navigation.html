@@ -1,0 +1,158 @@
+<aside class="career-wb-sidebar" aria-label="统一职业导航">
+  <div class="cu-brand"><strong>职业工作台</strong><small>2029届博士 · 广州 / 深圳优先</small></div>
+  <nav class="career-wb-nav" aria-label="职业功能">
+    <p class="cu-group">开始</p>
+    <a data-cu-view="overview" href="{% if include.scope == 'planning' %}#career-dashboard{% else %}/career-planning/#career-dashboard{% endif %}"><span>职业总览</span></a>
+    <p class="cu-group">找机会</p>
+    <a data-cu-view="jobs" href="{% if include.scope == 'opportunities' %}#career-workbench-today{% else %}/career-opportunities/#career-workbench-today{% endif %}"><span>研发岗位</span></a>
+    <a class="cu-sub" data-cu-view="jobs" href="{% if include.scope == 'opportunities' %}#career-workbench-jobs{% else %}/career-opportunities/#career-workbench-jobs{% endif %}"><span>筛选岗位</span></a>
+    <a data-cu-view="counselor" href="{% if include.scope == 'planning' %}#career-counselor{% else %}/career-planning/#career-counselor{% endif %}"><span>高校辅导员</span></a>
+    <a data-cu-view="research" href="{% if include.scope == 'opportunities' %}#career-my-research{% else %}/career-opportunities/#career-my-research{% endif %}"><span>我的企业调研</span><small class="cu-private">私有</small></a>
+    <a data-cu-view="calendar" href="{% if include.scope == 'opportunities' %}#career-application-calendar{% else %}/career-opportunities/#career-application-calendar{% endif %}"><span>投递日历</span></a>
+    <a data-cu-view="enterprises" href="{% if include.scope == 'opportunities' %}#career-workbench-enterprises{% else %}/career-opportunities/#career-workbench-enterprises{% endif %}"><span>目标单位</span></a>
+    <p class="cu-group">做准备</p>
+    <a data-cu-view="prepare" href="{% if include.scope == 'planning' %}#career-interview{% else %}/career-planning/#career-interview{% endif %}"><span>面试准备</span></a>
+    <a data-cu-view="tracking" href="{% if include.scope == 'planning' %}#career-tracking-notes{% else %}/career-planning/#career-tracking-notes{% endif %}"><span>跟进记录</span></a>
+    <p class="cu-group">参考资料</p>
+    <a data-cu-view="archive" href="{% if include.scope == 'opportunities' %}#career-workbench-archive{% else %}/career-opportunities/#career-workbench-archive{% endif %}"><span>调研与证据</span></a>
+    <a data-cu-view="rules" href="{% if include.scope == 'planning' %}#career-selection-standard{% else %}/career-planning/#career-selection-standard{% endif %}"><span>职业定位与规则</span></a>
+    <a href="/career-notifications/"><span>招聘通知</span></a>
+  </nav>
+</aside>
+<style>
+.container[role="main"]:has(#career-unified-planning){width:100%;max-width:1480px;padding-inline:clamp(16px,2.2vw,36px)}
+.container[role="main"]:has(#career-unified-planning)>.post>.post-header{display:none}
+body:has(#career-unified-planning) .navbar>.container{width:100%;max-width:1480px}
+#career-unified-planning.cu-ready,#career-workbench.cu-ready{display:grid;grid-template-columns:minmax(180px,214px) minmax(0,1fr);gap:clamp(18px,2.5vw,36px);align-items:start;width:100%;min-width:0}
+#career-unified-planning .career-u-main,#career-workbench .career-wb-main{min-width:0;width:100%}
+#career-unified-planning .career-wb-sidebar,#career-workbench .career-wb-sidebar{position:sticky;top:4.8rem;max-height:calc(100vh - 6.2rem);overflow:auto;display:flex;flex-direction:column;min-height:0;padding:11px 15px 18px 0;border-right:1px solid #e2e8f0;overscroll-behavior:contain}
+#career-unified-planning .cu-brand,#career-workbench .cu-brand{display:flex;flex-direction:column;gap:5px;padding:4px 9px 10px}
+#career-unified-planning .cu-brand strong,#career-workbench .cu-brand strong{font-size:19px;font-weight:700;color:#173b5e;line-height:1.35}
+#career-unified-planning .cu-brand small,#career-workbench .cu-brand small{font-size:12px;color:#64748b;line-height:1.5}
+#career-unified-planning .career-wb-nav,#career-workbench .career-wb-nav{display:grid;gap:3px}
+#career-unified-planning .cu-group,#career-workbench .cu-group{font-size:12px;color:#64748b;font-weight:650;margin:11px 0 4px;padding:0 10px;line-height:1.5}
+#career-unified-planning .career-wb-nav a,#career-workbench .career-wb-nav a{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:8px 10px;min-height:38px;line-height:1.5;font-size:14px;font-weight:500;color:var(--global-text-color,#263343);border-radius:6px;text-decoration:none}
+#career-unified-planning .career-wb-nav a:hover,#career-workbench .career-wb-nav a:hover,#career-unified-planning .career-wb-nav a[aria-current="location"],#career-workbench .career-wb-nav a[aria-current="location"]{background:#e8f3fc;color:#173b5e;font-weight:700}
+#career-unified-planning .career-wb-nav a.cu-sub,#career-workbench .career-wb-nav a.cu-sub{padding-left:22px;font-size:13px}
+#career-unified-planning .cu-private,#career-workbench .cu-private{font-size:11px;color:#64748b;border:1px solid #dde5ec;border-radius:4px;padding:0 5px;white-space:nowrap}
+#career-unified-planning .career-wb-nav a:focus-visible,#career-workbench .career-wb-nav a:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
+#career-unified-planning.cu-ready [data-cu-view][hidden],#career-workbench.cu-ready [data-cu-view][hidden]{display:none!important}
+#career-unified-planning .career-u-main>h2{font-size:24px;line-height:1.45;margin:22px 0 12px}
+#career-unified-planning .career-u-main>h3{font-size:19px;line-height:1.5;margin:18px 0 8px}
+#career-unified-planning .career-u-main>[id],#career-workbench .career-wb-main>[id]{scroll-margin-top:90px}
+#career-unified-planning .career-u-main :is(h2,h3,h4)[id],#career-workbench .career-wb-main :is(h2,h3,h4,article,section,details)[id]{scroll-margin-top:90px}
+@media(max-width:850px){
+  #career-unified-planning.cu-ready,#career-workbench.cu-ready{display:block}
+  #career-unified-planning .career-wb-sidebar,#career-workbench .career-wb-sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid #e2e8f0;padding:6px 0 12px;margin-bottom:16px}
+  #career-unified-planning .career-wb-nav,#career-workbench .career-wb-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  #career-unified-planning .cu-group,#career-workbench .cu-group{grid-column:1/-1;margin-top:7px}
+  #career-unified-planning .career-wb-nav a,#career-workbench .career-wb-nav a{min-height:42px;font-size:14px}
+}
+</style>
+<script>
+(function () {
+  'use strict';
+  function initCareerNavigation() {
+    var root = document.getElementById('career-unified-planning') || document.getElementById('career-workbench');
+    if (!root || root.classList.contains('cu-ready')) return;
+    var planning = root.id === 'career-unified-planning';
+    var nav = root.querySelector('.career-wb-nav');
+    if (!nav) return;
+    var main = planning ? document.createElement('div') : root.querySelector('.career-wb-main');
+    if (!main) return;
+    if (planning) {
+      main.className = 'career-u-main';
+      Array.from(root.children).filter(function(node) {
+        return !node.matches('aside.career-wb-sidebar,style,script');
+      }).forEach(function(node) { main.appendChild(node); });
+      root.appendChild(main);
+    }
+    var current = planning ? 'overview' : 'jobs';
+    var panels = [];
+    Array.from(main.children).forEach(function(node) {
+      if (node.matches('script,style')) return;
+      var id = node.id || '';
+      if (planning) {
+        if (id === 'career-dashboard') current = 'overview';
+        else if (id === 'career-selection-standard' || id === 'career-standard-full' || id === 'career-strategy-full' ||
+                 node.querySelector('#career-decision-leads-title,#career-decision-priority-title,#career-decision-strengths-title')) current = 'rules';
+        else if (id === 'career-counselor') current = 'counselor';
+        else if (id === 'career-interview' || (node.tagName === 'H2' && /^三、择业知识库/.test(node.textContent.trim()))) current = 'prepare';
+        else if (id === 'career-tracking-notes') current = 'tracking';
+        else if (node.tagName === 'H2' && /^(四、企业与岗位调研|五、详细规则与调研模板)/.test(node.textContent.trim())) current = 'rules';
+      } else {
+        if (id === 'career-workbench-today' || id === 'career-workbench-jobs') current = 'jobs';
+        else if (id === 'career-my-research') current = 'research';
+        else if (id === 'career-application-calendar') current = 'calendar';
+        else if (id === 'career-workbench-enterprises') current = 'enterprises';
+        else if (id === 'career-workbench-archive') current = 'archive';
+      }
+      node.dataset.cuView = current;
+      panels.push(node);
+    });
+    var links = Array.from(nav.querySelectorAll('a[data-cu-view]'));
+    function anchor(hash) {
+      if (!hash || hash.charAt(0) !== '#') return null;
+      try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (_) { return null; }
+    }
+    function viewFor(target) {
+      var el = target && target.closest('[data-cu-view]');
+      return el && main.contains(el) ? el.dataset.cuView : null;
+    }
+    function reveal(target) {
+      for (var p = target && target.parentElement; p && p !== main; p = p.parentElement) {
+        if (p.tagName === 'DETAILS') p.open = true;
+      }
+    }
+    function show(view, hash) {
+      panels.forEach(function(panel) { panel.hidden = panel.dataset.cuView !== view; });
+      var matching = links.filter(function(link) {
+        var url = new URL(link.href, location.href);
+        return url.pathname === location.pathname && link.dataset.cuView === view;
+      });
+      var chosen = matching.find(function(link) { return new URL(link.href, location.href).hash === hash; }) || matching[0];
+      links.forEach(function(link) {
+        if (link === chosen) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+      root.classList.add('cu-ready');
+    }
+    function followHash(scroll) {
+      var target = anchor(location.hash);
+      var view = viewFor(target) || (planning ? 'overview' : 'jobs');
+      show(view, location.hash);
+      if (viewFor(target)) {
+        reveal(target);
+        if (scroll) requestAnimationFrame(function() { target.scrollIntoView({block:'start'}); });
+      }
+    }
+    root.addEventListener('click', function(event) {
+      var link = event.target.closest('a[href]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      var url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+      var target = anchor(url.hash);
+      var view = viewFor(target);
+      if (!view) return;
+      show(view, url.hash);
+      reveal(target);
+    }, true);
+    if (!planning) root.addEventListener('click', function(event) {
+      if (!event.target.closest('[data-wb-stat-filter]')) return;
+      var target = document.getElementById('career-workbench-jobs');
+      if (target) {
+        show('jobs', '#career-workbench-jobs');
+        if (location.hash !== '#career-workbench-jobs') location.hash = 'career-workbench-jobs';
+        else target.scrollIntoView({block:'start'});
+      }
+    });
+    window.addEventListener('hashchange', function() { followHash(true); });
+    followHash(false);
+    if (location.hash && viewFor(anchor(location.hash))) {
+      requestAnimationFrame(function() { var target = anchor(location.hash); if (target) target.scrollIntoView({block:'start'}); });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initCareerNavigation);
+  else initCareerNavigation();
+})();
+</script>
