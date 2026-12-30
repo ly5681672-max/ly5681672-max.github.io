@@ -12,6 +12,19 @@ def record():
 
 
 class PendingPublicationsTests(unittest.TestCase):
+    def test_separate_corresponding_author(self):
+        validate([dict(record(), separate_corresponding_author="Example Correspondent")])
+        for name in ("yaqian li", "Example Person", None, "<script>", "a@b.com", "unknown"):
+            with self.assertRaises(ValueError):
+                validate([dict(record(), separate_corresponding_author=name)])
+
+    def test_active_statuses(self):
+        for status in ['submitted', 'with_editor', 'under_review', 'required_reviews_completed', 'decision_in_process', 'major_revision', 'minor_revision', 'revision_submitted', 'accepted', 'revision']:
+            validate([dict(record(), status=status)])
+        for status in ("rejected", "published", "unknown"):
+            with self.assertRaises(ValueError):
+                validate([dict(record(), status=status)])
+
     def test_empty_and_valid(self):
         self.assertEqual(validate([]), [])
         self.assertEqual(validate([record()]), [record()])

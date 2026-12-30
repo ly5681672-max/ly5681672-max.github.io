@@ -10,9 +10,20 @@ import unicodedata
 DATA = pathlib.Path("_data/pending_publications.yml")
 BIB = pathlib.Path("_bibliography/papers.bib")
 SELF = "Yaqian Li"
-STATUSES = {"submitted", "under_review", "revision", "accepted"}
+STATUSES = {
+    "submitted",
+    "with_editor",
+    "under_review",
+    "required_reviews_completed",
+    "decision_in_process",
+    "major_revision",
+    "minor_revision",
+    "revision_submitted",
+    "accepted",
+    "revision",
+}
 REQUIRED = {"title", "journal", "authors", "status", "updated_on"}
-OPTIONAL = {"abbr"}
+OPTIONAL = {"abbr", "separate_corresponding_author"}
 
 
 def normalized(value):
@@ -48,6 +59,12 @@ def validate(records):
             or len({normalized(a) for a in authors}) != len(authors)
         ):
             fail()
+        if "separate_corresponding_author" in record:
+            name = record["separate_corresponding_author"]
+            if (not safe_string(name, 120)
+                    or normalized(name) in {"unknown", "others", "et al", "et al.", "and others"}
+                    or normalized(name) in {normalized(a) for a in authors}):
+                fail()
         if not isinstance(record["status"], str) or record["status"] not in STATUSES:
             fail()
         date = record["updated_on"]

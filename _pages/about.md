@@ -57,31 +57,36 @@ latest_posts:
 
 ## 待投成果
 
-<div class="publications pending-publications">
+<div class="pending-publications">
 {% assign pending_papers = site.data.pending_publications | sort: "updated_on" | reverse %}
 {% if pending_papers.size > 0 %}
-  <ol class="bibliography">
+  <div class="pp-count">共 {{ pending_papers.size }} 篇 · 最近一次有记录的投稿进度</div>
   {% for paper in pending_papers %}
-    <li>
-      <div class="row">
-        <div class="col-sm-2 abbr"><abbr class="badge" title="{{ paper.journal | escape }}">{{ paper.abbr | default: paper.journal | escape }}</abbr></div>
-        <div class="col-sm-10">
-          <div class="title">{{ paper.title | escape }}</div>
-          <div class="author">{% for author in paper.authors %}{% if author == "Yaqian Li" %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
-          <div class="periodical">
-            <em>{{ paper.journal | escape }}</em> ·
-            {% case paper.status %}
-              {% when "submitted" %}已投稿
-              {% when "under_review" %}审稿中
-              {% when "revision" %}返修中
-              {% when "accepted" %}已接收（未正式发表）
-            {% endcase %}
-          </div>
-        </div>
+    <div class="pp-line">
+      <div class="pp-title">{{ paper.title | escape }}</div>
+      <div class="pp-authors">
+        {% if paper.separate_corresponding_author %}Co-authors: {% endif %}{% for author in paper.authors %}{% unless forloop.first %}{% if forloop.last %}{% if forloop.length > 2 %},{% endif %} and {% else %}, {% endif %}{% endunless %}{% if author == "Yaqian Li" %}<strong>{{ author | escape }}</strong>{% else %}{{ author | escape }}{% endif %}{% endfor %}
       </div>
-    </li>
+      {% if paper.separate_corresponding_author %}
+        <div class="pp-corresponding">Corresponding author: {{ paper.separate_corresponding_author | escape }}</div>
+      {% endif %}
+      <div class="pp-meta"><em>{{ paper.journal | escape }}</em><span class="pp-status pp-{{ paper.status | escape }}">
+        {% case paper.status %}
+          {% when "submitted" %}Submitted
+          {% when "with_editor" %}With Editor
+          {% when "under_review" %}Under Review
+          {% when "required_reviews_completed" %}Required Reviews Completed
+          {% when "decision_in_process" %}Decision in Process
+          {% when "major_revision" %}Major Revision
+          {% when "minor_revision" %}Minor Revision
+          {% when "revision_submitted" %}Revision Submitted
+          {% when "accepted" %}Accepted
+          {% when "revision" %}Revision
+          {% else %}Unverified
+        {% endcase %}
+      </span></div>
+    </div>
   {% endfor %}
-  </ol>
 {% else %}
   <p>暂无经核验可展示的待投成果。</p>
 {% endif %}
