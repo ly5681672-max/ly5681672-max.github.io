@@ -10,7 +10,8 @@ alumni.destinations | where: "tier", "archive" %}
   <p class="career-decision-note">优先近五年博士毕业后进入广东正式研发岗位，广州、深圳及央国企优先。历史就业不等于当前招聘。</p>
   {% if alumni.automation %}
   <p class="career-decision-note">
-    最近自动检索：{{ alumni.automation.checked_on | escape }} · {{ alumni.automation.groups_checked }} 个团队 · {{ alumni.automation.direct_pages_read }} 个原文回读 · DeepSeek 搜索成功 {{ alumni.automation.search_queries_succeeded }} 次 · 新增 {{ alumni.automation.new_cases }} 条就业记录
+    最近自动检索：{{ alumni.automation.checked_on | escape }} · {{ alumni.automation.groups_checked }} 个团队 · {{ alumni.automation.direct_pages_read
+    }} 个原文回读 · DeepSeek 搜索成功 {{ alumni.automation.search_queries_succeeded }} 次 · 新增 {{ alumni.automation.new_cases }} 条就业记录
   </p>
   {% endif %}
   <h3>广东博士就业案例</h3>
@@ -42,14 +43,15 @@ alumni.destinations | where: "tier", "archive" %}
       </p>
     </details>
   </article>
-  {% assign previous_tier = item.tier %} {% endfor %}
-  {% if alumni.discovery_sources.size > 0 %}
+  {% assign previous_tier = item.tier %} {% endfor %} {% if alumni.discovery_sources.size > 0 %}
   <details>
     <summary>自动发现的待核验来源（{{ alumni.discovery_sources.size }} 条）</summary>
     <p>仅为原文核查入口，不计为博士就业案例或当前招聘。</p>
-    {% for item in alumni.discovery_sources %}
-    {% assign group = all_groups | where: "id", item.group_id | first %}
-    <p><strong>{{ group.name | escape }}</strong> · {{ item.status | escape }} · <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">来源</a></p>
+    {% for item in alumni.discovery_sources %} {% assign group = all_groups | where: "id", item.group_id | first %}
+    <p>
+      <strong>{{ group.name | escape }}</strong> · {{ item.status | escape }} ·
+      <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">来源</a>
+    </p>
     {% endfor %}
   </details>
   {% endif %}
