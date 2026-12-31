@@ -30,7 +30,7 @@
       "priority": "关注 · 理论方法",
       "status": "未发现可核实的广东去向",
       "note": "主要关注理论方法迁移；不将光催化直接等同于热催化。",
-      "source_url": "https://chem2.bnu.edu.cn/szll/jcrc/zjxztpjs/121300.html"
+      "source_url": "https://faculty.bnu.edu.cn/cuiganglong/zh_CN/index.htm"
     },
     {
       "id": "zhang-linfeng",
@@ -69,8 +69,24 @@
       "focus": "多相催化、微观动力学、数据驱动催化",
       "priority": "优先 · 动力学与AI",
       "status": "本轮未核实广东博士就业案例",
-      "note": "团队含电催化，逐人核查独立热催化或非电催化计算方向。",
-      "source_url": "https://www.sklc.dicp.ac.cn/info/1016/4411.htm"
+      "note": "团队含电催化，逐人核查独立热催化或非电催化计算方向；官方前成员名录已有13个公开档案，现有记录未发现符合广东博士直接研发就业门槛的案例。",
+      "source_url": "https://www.sklc.dicp.ac.cn/info/1016/4411.htm",
+      "alumni_url": "https://jpxiao.dicp.ac.cn/sy/dwjs/qcy.htm",
+      "alumni_profile_urls": [
+        "https://jpxiao.dicp.ac.cn/info/1101/1328.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1331.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1327.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1392.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1333.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1335.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1386.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1424.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1283.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1372.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1465.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1524.htm",
+        "https://jpxiao.dicp.ac.cn/info/1101/1543.htm"
+      ]
     },
     {
       "id": "ouyang-runhai",
@@ -80,7 +96,7 @@
       "priority": "优先 · 可解释机器学习",
       "status": "本轮未核实广东博士就业案例",
       "note": "优先追踪有催化材料计算或相关科学建模职责的博士去向。",
-      "source_url": "https://smse.tongji.edu.cn/info/1824/7466.htm"
+      "source_url": "https://smse.tongji.edu.cn/info/2176/7465.htm"
     }
   ],
   "reference_groups": [
@@ -178,6 +194,7 @@
     ],
     "privacy": "公开页面仅保留单位级职业信息及公开来源，不新增毕业生个人姓名或联系方式；不联系个人。",
     "recruitment": "实际岗位、现状、招聘渠道独立核实；符合原有目标单位准入时同步投递日历；未确认招聘不得标为在招。",
-    "exclusions": "排除电催化及无专业交集的岗位；合作署名、企业总部、集团业务均不能证明真实任职。"
+    "exclusions": "排除电催化及无专业交集的岗位；合作署名、企业总部、集团业务均不能证明真实任职。",
+    "automation": "GitHub Actions 每周一执行；官方来源优先，未找到结构化就业证据时轮换调用共享预算 DeepSeek Search / Fetch；非结构化信息单列待核验来源，不自动认定就业或招聘。"
   }
 }
