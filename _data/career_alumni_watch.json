@@ -8,7 +8,7 @@
       "institution": "中国石油大学（北京）",
       "focus": "工业热催化、加氢与催化剂设计",
       "priority": "优先 · 工业催化",
-      "status": "未发现可核实的广东去向",
+      "status": "本轮回读 5 个来源；发现 0 条结构化去向记录",
       "note": "院校主页披露研究生就业率，但未列出具体广东就业单位；不能据此推定就业质量。",
       "source_url": "https://www.cup.edu.cn/chem/szdw/jsdw/hxgyx1/jsyjy1/35cbb14fbb0e44ff991ed8a472ed9984.htm"
     },
@@ -18,7 +18,7 @@
       "institution": "北京师范大学",
       "focus": "计算化学、机器学习、光化学与功能材料",
       "priority": "优先 · AI 方法",
-      "status": "未发现可核实的广东去向",
+      "status": "本轮回读 1 个来源；发现 0 条结构化去向记录",
       "note": "方法交集较强，研究体系不等同于非均相热催化。",
       "source_url": "https://chem2.bnu.edu.cn/szll/jcrc/qtgccqnrcjh/214536.html"
     },
@@ -28,7 +28,7 @@
       "institution": "北京师范大学",
       "focus": "理论计算光化学、非绝热动力学与光催化",
       "priority": "关注 · 理论方法",
-      "status": "未发现可核实的广东去向",
+      "status": "本轮回读 1 个来源；发现 0 条结构化去向记录",
       "note": "主要关注理论方法迁移；不将光催化直接等同于热催化。",
       "source_url": "https://faculty.bnu.edu.cn/cuiganglong/zh_CN/index.htm"
     },
@@ -38,7 +38,7 @@
       "institution": "深势科技 / 北京科学智能研究院",
       "focus": "AI for Science、机器学习分子模拟",
       "priority": "优先 · AI 产业",
-      "status": "未发现可核实的广东培养成员去向",
+      "status": "本轮回读 4 个来源；发现 0 条结构化去向记录",
       "note": "企业及科研团队观察对象；员工、合作伙伴和导师学生须分别核实，不默认存在正式师生关系。",
       "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/a68c3291c275452ca46e550d2283bf1a.htm"
     },
@@ -48,7 +48,7 @@
       "institution": "中国科学技术大学",
       "focus": "理论催化、数据驱动催化、合成气转化",
       "priority": "优先 · 热催化计算",
-      "status": "本轮未核实广东博士就业案例",
+      "status": "本轮回读 1 个来源；发现 0 条结构化去向记录",
       "note": "沿公开博士毕业名录及正式研发任职追踪。",
       "source_url": "https://dcp.ustc.edu.cn/4438/list.htm"
     },
@@ -58,7 +58,7 @@
       "institution": "天津大学",
       "focus": "AI、计算催化、化学工艺",
       "priority": "优先 · 热催化与AI",
-      "status": "本轮未核实广东博士就业案例",
+      "status": "本轮回读 4 个来源；发现 0 条结构化去向记录",
       "note": "优先核查热催化计算方向博士及工业研发去向。",
       "source_url": "https://scet.tju.edu.cn/info/1162/2643.htm"
     },
@@ -68,7 +68,7 @@
       "institution": "中国科学院大连化学物理研究所",
       "focus": "多相催化、微观动力学、数据驱动催化",
       "priority": "优先 · 动力学与AI",
-      "status": "本轮未核实广东博士就业案例",
+      "status": "本轮回读 5 个来源；发现 0 条结构化去向记录",
       "note": "团队含电催化，逐人核查独立热催化或非电催化计算方向；官方前成员名录已有13个公开档案，现有记录未发现符合广东博士直接研发就业门槛的案例。",
       "source_url": "https://www.sklc.dicp.ac.cn/info/1016/4411.htm",
       "alumni_url": "https://jpxiao.dicp.ac.cn/sy/dwjs/qcy.htm",
@@ -94,7 +94,7 @@
       "institution": "同济大学",
       "focus": "SISSO、第一性原理、构效关系建模",
       "priority": "优先 · 可解释机器学习",
-      "status": "本轮未核实广东博士就业案例",
+      "status": "本轮回读 4 个来源；发现 0 条结构化去向记录",
       "note": "优先追踪有催化材料计算或相关科学建模职责的博士去向。",
       "source_url": "https://smse.tongji.edu.cn/info/2176/7465.htm"
     }
@@ -196,5 +196,18 @@
     "recruitment": "实际岗位、现状、招聘渠道独立核实；符合原有目标单位准入时同步投递日历；未确认招聘不得标为在招。",
     "exclusions": "排除电催化及无专业交集的岗位；合作署名、企业总部、集团业务均不能证明真实任职。",
     "automation": "GitHub Actions 每周一执行；官方来源优先，未找到结构化就业证据时轮换调用共享预算 DeepSeek Search / Fetch；非结构化信息单列待核验来源，不自动认定就业或招聘。"
+  },
+  "discovery_sources": [],
+  "automation": {
+    "cursor": 4,
+    "checked_on": "2026-12-31",
+    "status": "EVIDENCE_READ",
+    "groups_checked": 8,
+    "direct_pages_read": 25,
+    "search_queries_succeeded": 4,
+    "new_cases": 0,
+    "new_targets": 0,
+    "api_status": "OK",
+    "api_attempts": 5
   }
 }
