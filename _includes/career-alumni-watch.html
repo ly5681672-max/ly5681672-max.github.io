@@ -1,8 +1,6 @@
-{% assign alumni = site.data.career_alumni_watch %}
-{% assign all_groups = alumni.groups | concat: alumni.reference_groups %}
-{% assign verified = alumni.destinations | where: "tier", "verified" %}
-{% assign leads = alumni.destinations | where: "tier", "lead" %}
-{% assign archived = alumni.destinations | where: "tier", "archive" %}
+{% assign alumni = site.data.career_alumni_watch %} {% assign all_groups = alumni.groups | concat: alumni.reference_groups %} {% assign verified =
+alumni.destinations | where: "tier", "verified" %} {% assign leads = alumni.destinations | where: "tier", "lead" %} {% assign archived =
+alumni.destinations | where: "tier", "archive" %}
 <section id="career-alumni-watch" class="career-decision-section" aria-labelledby="career-alumni-title">
   <div class="career-wb-section-heading">
     <h2 id="career-alumni-title">对口课题组博士就业追踪</h2>
@@ -13,29 +11,33 @@
   <h3>广东博士就业案例</h3>
   {% if verified.size == 0 %}
   <p>目前尚未核实满足培养关系、工作地点及专业研发职责要求的案例，不以低匹配去向填充。</p>
-  {% endif %}
-  {% assign active = verified | concat: leads %}
-  {% for item in active %}
-  {% assign group = all_groups | where: "id", item.group_id | first %}
-  {% if item.tier == "lead" %}
-  {% if forloop.first or previous_tier != "lead" %}
+  {% endif %} {% assign active = verified | concat: leads %} {% for item in active %} {% assign group = all_groups | where: "id", item.group_id |
+  first %} {% if item.tier == "lead" %} {% if forloop.first or previous_tier != "lead" %}
   <h3>待核实就业线索</h3>
-  {% endif %}
-  {% endif %}
+  {% endif %} {% endif %}
   <article id="alumni-{{ item.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
     <h4>{{ item.employer | escape }}</h4>
-    <p><strong>{{ item.city | escape }}</strong> · {{ group.name | escape }}团队 · {{ item.year | default: "毕业年份待核实" | escape }} · {{ item.employment_type | default: "用工性质待核实" | escape }}</p>
+    <p>
+      <strong>{{ item.city | escape }}</strong> · {{ group.name | escape }}团队 · {{ item.year | default: "毕业年份待核实" | escape }} · {{
+      item.employment_type | default: "用工性质待核实" | escape }}
+    </p>
     <p><strong>部门与岗位：</strong>{{ item.department | default: "部门待核实" | escape }} · {{ item.role | default: "岗位待核实" | escape }}</p>
     <p><strong>工作内容：</strong>{{ item.work_content | default: "具体职责待核实" | escape }}</p>
     <p><strong>专业交集：</strong>{{ item.fit | escape }}</p>
-    <p>{% if item.recruitment_url %}<a href="{{ item.recruitment_url | escape }}" target="_blank" rel="noopener noreferrer">招聘渠道</a>{% else %}招聘渠道待核实{% endif %} · {{ item.status | escape }}</p>
+    <p>
+      {% if item.recruitment_url %}<a href="{{ item.recruitment_url | escape }}" target="_blank" rel="noopener noreferrer">招聘渠道</a>{% else
+      %}招聘渠道待核实{% endif %} · {{ item.status | escape }}
+    </p>
     <details>
       <summary>公开证据与核验日期</summary>
-      <p>{{ item.checked_on | default: "待核实" | escape }} · <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">培养及就业来源</a>{% if item.corroboration_url %} · <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>{% endif %}</p>
+      <p>
+        {{ item.checked_on | default: "待核实" | escape }} ·
+        <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">培养及就业来源</a>{% if item.corroboration_url %} ·
+        <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>{% endif %}
+      </p>
     </details>
   </article>
-  {% assign previous_tier = item.tier %}
-  {% endfor %}
+  {% assign previous_tier = item.tier %} {% endfor %}
   <h3>重点追踪导师与团队</h3>
   {% for group in alumni.groups %}
   <details id="alumni-group-{{ group.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
@@ -47,22 +49,28 @@
   {% endfor %}
   <details>
     <summary>历史与低匹配去向归档（{{ archived.size }} 条）</summary>
-    {% for item in archived %}
-    {% assign group = all_groups | where: "id", item.group_id | first %}
+    {% for item in archived %} {% assign group = all_groups | where: "id", item.group_id | first %}
     <article id="alumni-{{ item.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
       <h4>{{ item.employer | escape }}</h4>
       <p>{{ item.city | escape }} · {{ item.year }} · {{ group.name | escape }}团队 · {{ item.training | escape }}</p>
       <p>{{ item.archive_reason | escape }}</p>
       <p>{{ item.role | escape }} · {{ item.status | escape }}</p>
       <p>{{ item.fit | escape }}</p>
-      <p><a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">原始证据</a>{% if item.corroboration_url %} · <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>{% endif %}</p>
+      <p>
+        <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">原始证据</a>{% if item.corroboration_url %} ·
+        <a href="{{ item.corroboration_url | escape }}" target="_blank" rel="noopener noreferrer">补充证据</a>{% endif %}
+      </p>
     </article>
     {% endfor %}
   </details>
   <details>
     <summary>补充参考团队与核验规则（{{ alumni.reference_groups.size }} 个）</summary>
     {% for group in alumni.reference_groups %}
-    <p><strong>{{ group.name | escape }} · {{ group.institution | escape }}</strong> · {{ group.focus | escape }} · <a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究来源</a> · <a href="{{ group.alumni_url | escape }}" target="_blank" rel="noopener noreferrer">历届成员去向</a></p>
+    <p>
+      <strong>{{ group.name | escape }} · {{ group.institution | escape }}</strong> · {{ group.focus | escape }} ·
+      <a href="{{ group.source_url | escape }}" target="_blank" rel="noopener noreferrer">研究来源</a> ·
+      <a href="{{ group.alumni_url | escape }}" target="_blank" rel="noopener noreferrer">历届成员去向</a>
+    </p>
     {% endfor %}
     <p>{{ alumni.tracking_rules.primary | escape }}</p>
     <p>{{ alumni.tracking_rules.exclusions | escape }} {{ alumni.tracking_rules.recruitment | escape }}</p>
