@@ -140,10 +140,12 @@ class Direct:
         self.session.headers["User-Agent"] = UA
         self.robots = {}
 
-    def raw(self, url, limit):
+    def raw(self, url, limit, check_robots=False):
         for _ in range(3):
             if not approved(url, self.domains):
                 raise ValueError("non-allowlisted URL")
+            if check_robots and not self.allowed(url):
+                raise ValueError("robots disallowed")
             with self.session.get(url, timeout=(6, 12), allow_redirects=False, stream=True) as response:
                 if response.is_redirect:
                     url = urljoin(url, response.headers.get("Location", ""))
@@ -174,14 +176,14 @@ class Direct:
     def read(self, url):
         if not self.allowed(url):
             raise ValueError("robots disallowed")
-        final, body, content_type = self.raw(url, 2_000_000)
+        final, body, content_type = self.raw(url, 2_000_000, check_robots=True)
         if not self.allowed(final) or "html" not in content_type.lower():
             raise ValueError("unsupported or disallowed page")
         return canonical_url(final), BeautifulSoup(body, "html.parser")
 
 def relevant(soup, group, url):
     # Only a bounded paragraph/row with explicit advisor or curated alumni page.
-    curated = canonical_url(url) == canonical_url(group.get("alumni_url", ""))
+    curated = canonical_url(url) == canonical_url(group.get("alumni_url", "")) or url in group.get("alumni_profile_urls", [])
     for el in soup.select("p, tr, li"):
         s = clean(el.get_text(" ", strip=True))
         if 12 <= len(s) <= 650 and (curated or group["name"] in s) and (
@@ -214,9 +216,13 @@ def merge_cases(data, cases):
     added = 0
     for row in cases:
         # Match an existing cohort/firm/location/role independently of generated ID.
+        old = existing.get(row["id"])
+        if old and old.get("tier") == "lead" and row["tier"] == "verified" and old["id"].startswith("alumni-auto-"):
+            old.update(row)
+            continue
         if row["id"] in existing or any(
             r.get("group_id") == row["group_id"] and norm(r.get("employer")) == norm(row["employer"])
-            and r.get("year") == row["year"] and r.get("city") == row["city"]
+            and r.get("year") == row["year"] and r.get("city") == row["city"] and (not r.get("role") or not row.get("role") or norm(r["role"]) == norm(row["role"]))
             for r in existing.values()
         ):
             continue
@@ -285,9 +291,13 @@ def run(force=False):
         record = {"group_id":g["id"], "pages":[], "searches":[], "case_count":0}
         report["groups"].append(record)
         seeds = list(dict.fromkeys(g[k] for k in ("alumni_url","source_url") if g.get(k)))
+        profiles = g.get("alumni_profile_urls", [])
+        if profiles:
+            offset = int(data.get("automation", {}).get("cursor", 0)) % len(profiles)
+            seeds += (profiles[offset:] + profiles[:offset])[:4]
         queue = list(seeds)
         seen = set()
-        while queue and len(seen) < 4:
+        while queue and len(seen) < (6 if profiles else 4):
             url = queue.pop(0)
             if url in seen:
                 continue
@@ -350,6 +360,8 @@ def run(force=False):
                     except Exception as exc:
                         record["pages"].append({"url":url,"status":"FALLBACK_FAILED","error":type(exc).__name__})
                 # Unknown source stays in diagnostic report, not site data.
+                if not approved(url, domains):
+                    record["pages"].append({"url":url,"status":"UNVERIFIED_DOMAIN"})
         except (BudgetBlocked, requests.RequestException, ValueError) as exc:
             record["searches"].append({"status":"FAILED_OR_BUDGET_BLOCKED","error":type(exc).__name__})
     report["new_cases"] = merge_cases(data, cases)
@@ -370,6 +382,8 @@ def run(force=False):
                           "search_queries_succeeded":sum(s["status"]=="OK" for r in report["groups"] for s in r["searches"]),
                           "new_cases":report["new_cases"],"new_targets":len(report["new_target_units"])}
     report["api_usage"] = budget.summary("OK" if report["status"]=="EVIDENCE_READ" else "NO_DIRECT_SOURCE_READ")
+    data["automation"]["api_status"] = report["api_usage"]["status"]
+    data["automation"]["api_attempts"] = budget.attempts
     publish_summary(report["api_usage"])
     save(DATA/"career_alumni_watch.json", data)
     if report["new_target_units"]:
