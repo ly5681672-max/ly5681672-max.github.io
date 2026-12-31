@@ -48,7 +48,11 @@
         "first-principles"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": ["dye-sensitized solar cell", "counter electrode", "graphene composite material"]
+      "exclude_title_terms": [
+        "dye-sensitized solar cell",
+        "counter electrode",
+        "graphene composite material"
+      ]
     },
     "zhao_zhijian": {
       "label": "多尺度理论模拟与机理指导的催化剂设计",
@@ -144,7 +148,12 @@
         "rate control"
       ],
       "adjacent_terms": [],
-      "exclude_title_terms": ["morita-baylis-hillman", "morita–baylis–hillman", "baylis-hillman", "organocatalytic"]
+      "exclude_title_terms": [
+        "morita-baylis-hillman",
+        "morita–baylis–hillman",
+        "baylis-hillman",
+        "organocatalytic"
+      ]
     },
     "li_weixue": {
       "label": "理论计算催化、SISSO与可解释描述符",
@@ -212,7 +221,11 @@
         "spectroscopic characterization",
         "density functional theory"
       ],
-      "adjacent_terms": ["feature importance", "feature stability", "machine learning feature selection"],
+      "adjacent_terms": [
+        "feature importance",
+        "feature stability",
+        "machine learning feature selection"
+      ],
       "exclude_title_terms": []
     },
     "ouyang_runhai": {
@@ -255,7 +268,187 @@
         "molecular dynamics",
         "machine learning potential"
       ],
-      "adjacent_terms": ["raman spectra", "raman spectroscopy", "vanadium oxide", "feature importance"],
+      "adjacent_terms": [
+        "raman spectra",
+        "raman spectroscopy",
+        "vanadium oxide",
+        "feature importance"
+      ],
+      "exclude_title_terms": []
+    },
+    "xu_haoxiang": {
+      "label": "AI辅助催化剂筛选、结构描述符与分子筛氧化",
+      "strong_terms": [
+        "structural descriptor bridging the microstructural feature",
+        "catalysis ai agent",
+        "machine learning-assisted catalyst",
+        "machine-learning-guided catalyst"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "reaction mechanism",
+        "reaction kinetics",
+        "active site",
+        "adsorption",
+        "transition state",
+        "surface energy",
+        "microkinetic",
+        "titanosilicate",
+        "zeolite",
+        "epoxidation",
+        "hydrogen peroxide",
+        "selective oxidation",
+        "alloy",
+        "dehydrogenation"
+      ],
+      "method_terms": [
+        "machine learning",
+        "machine-learning",
+        "deep learning",
+        "active learning",
+        "active-learning",
+        "artificial intelligence",
+        "data-driven",
+        "data driven",
+        "symbolic regression",
+        "graph neural network",
+        "neural network",
+        "foundation model",
+        "machine learning potential",
+        "machine-learning potential",
+        "large language model",
+        "bayesian optimization",
+        "interpretable model",
+        "high-throughput screening",
+        "high-throughput computation",
+        "high throughput screening",
+        "catalysis ai agent"
+      ],
+      "adjacent_terms": [
+        "microkinetic",
+        "structural descriptor",
+        "catalyst screening",
+        "titanosilicate",
+        "epoxidation"
+      ],
+      "exclude_title_terms": []
+    },
+    "zhang_xin_buct": {
+      "label": "数据驱动催化剂设计、主动学习与DFT筛选",
+      "strong_terms": [
+        "machine-learning-assisted catalytic performance",
+        "dft and machine learning synergy",
+        "data-driven design of",
+        "machine learning assisted catalyst",
+        "active learning accelerating"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "reaction mechanism",
+        "reaction kinetics",
+        "active site",
+        "adsorption",
+        "transition state",
+        "surface energy",
+        "microkinetic",
+        "alloy",
+        "hydrogenation",
+        "dehydrogenation",
+        "biomass",
+        "surface reaction"
+      ],
+      "method_terms": [
+        "machine learning",
+        "machine-learning",
+        "deep learning",
+        "active learning",
+        "active-learning",
+        "artificial intelligence",
+        "data-driven",
+        "data driven",
+        "symbolic regression",
+        "graph neural network",
+        "neural network",
+        "foundation model",
+        "machine learning potential",
+        "machine-learning potential",
+        "large language model",
+        "bayesian optimization",
+        "interpretable model",
+        "high-throughput screening",
+        "high-throughput computation",
+        "high throughput screening",
+        "catalysis ai agent"
+      ],
+      "adjacent_terms": [
+        "materials discovery",
+        "materials design",
+        "materials screening"
+      ],
+      "exclude_title_terms": []
+    },
+    "xiaonan_wang": {
+      "label": "AI多相催化、过渡态筛选与科学知识挖掘",
+      "strong_terms": [
+        "cats: toward scalable",
+        "surff:",
+        "catalysis literature",
+        "ai workflow for catalyst",
+        "artificial intelligence (ai) workflow for catalyst",
+        "transforming heterogeneous catalysis with artificial intelligence",
+        "a decade of machine learning for materials development"
+      ],
+      "context_terms": [
+        "catalyst",
+        "catalysis",
+        "catalytic",
+        "reaction mechanism",
+        "reaction kinetics",
+        "active site",
+        "adsorption",
+        "transition state",
+        "surface energy",
+        "microkinetic",
+        "heterogeneous",
+        "chemical reaction",
+        "chemical materials",
+        "materials development",
+        "surface morphology",
+        "materials discovery"
+      ],
+      "method_terms": [
+        "machine learning",
+        "machine-learning",
+        "deep learning",
+        "active learning",
+        "active-learning",
+        "artificial intelligence",
+        "data-driven",
+        "data driven",
+        "symbolic regression",
+        "graph neural network",
+        "neural network",
+        "foundation model",
+        "machine learning potential",
+        "machine-learning potential",
+        "large language model",
+        "bayesian optimization",
+        "interpretable model",
+        "high-throughput screening",
+        "high-throughput computation",
+        "high throughput screening",
+        "catalysis ai agent"
+      ],
+      "adjacent_terms": [
+        "materials informatics",
+        "scientific discovery",
+        "carbon capture",
+        "chemical engineering"
+      ],
       "exclude_title_terms": []
     }
   }
