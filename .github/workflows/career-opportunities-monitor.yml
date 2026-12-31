@@ -20,6 +20,8 @@ on:
       - "tests/test_career_weekly_ingest.py"
       - "tests/test_career_evidence_recheck.py"
       - "scripts/discover_wechat_career_leads.py"
+      - "scripts/discover_career_alumni.py"
+      - "tests/test_discover_career_alumni.py"
       - "scripts/career_api_budget.py"
       - "tests/test_career_api_budget.py"
       - "scripts/sync_career_calendar.py"
@@ -57,13 +59,14 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install DeepSeek HTTP client
-        run: python -m pip install requests
+        run: python -m pip install requests beautifulsoup4
       - name: Validate WeChat discovery script
-        run: python -m py_compile scripts/discover_wechat_career_leads.py
+        run: python -m py_compile scripts/discover_wechat_career_leads.py scripts/discover_career_alumni.py
       - name: Run offline regression tests
         run: |
           python -m unittest discover -s tests -p "test_update_career*.py" -v
           python -m unittest discover -s tests -p "test_discover_wechat*.py" -v
+          python -m unittest discover -s tests -p "test_discover_career_alumni.py" -v
           python -m unittest discover -s tests -p "test_career_api_budget.py" -v
       - name: Run shared career intake and reconciliation regression tests
         run: |
@@ -76,7 +79,7 @@ jobs:
       - name: Discover active jobs and check recruitment-plan channels
         run: python scripts/update_career_jobs.py --apply
       - name: Restore public-source response cache
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]') || contains(github.event.head_commit.message, '[alumni-live]')
         uses: actions/cache/restore@v4
         with:
           path: .career-api-cache
@@ -89,6 +92,21 @@ jobs:
         run: |
           python -m pip install crawl4ai==0.9.6
           python -m playwright install --with-deps chromium
+      - name: Weekly public doctoral alumni discovery
+        id: alumni
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[alumni-live]')
+        continue-on-error: true
+        timeout-minutes: 25
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          CAREER_API_MODE: ${{ inputs.mode || 'daily' }}
+          ALUMNI_FORCE: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[alumni-live]') }}
+        run: |
+          if [[ "$ALUMNI_FORCE" == "true" ]]; then
+            python scripts/discover_career_alumni.py --force
+          else
+            python scripts/discover_career_alumni.py
+          fi
       - name: Run budgeted DeepSeek supplementary recruitment discovery
         id: paid
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[career-live]')
@@ -99,7 +117,7 @@ jobs:
           CAREER_CRAWLER_READY: ${{ steps.crawler.outcome == 'success' && '1' || '0' }}
         run: python scripts/discover_wechat_career_leads.py
       - name: Save public-source response cache
-        if: always() && steps.paid.outcome != 'skipped' && steps.paid.outcome != ''
+        if: always() && ((steps.paid.outcome != 'skipped' && steps.paid.outcome != '') || (steps.alumni.outcome != 'skipped' && steps.alumni.outcome != ''))
         uses: actions/cache/save@v4
         with:
           path: .career-api-cache
@@ -116,6 +134,7 @@ jobs:
           path: |
             career-job-monitor-report.json
             career-deepseek-wechat-report.json
+            career-alumni-discovery-report.json
             _data/career_api_usage.json
           if-no-files-found: ignore
           retention-days: 30
@@ -124,7 +143,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -- _data/career_job_updates.json _data/career_notifications.json _data/career_recruitment_plans.json
+          git add -- _data/career_job_updates.json _data/career_notifications.json _data/career_recruitment_plans.json _data/career_alumni_watch.json _data/career_target_units.json
           if [[ -f _data/career_api_usage.json ]]; then git add -- _data/career_api_usage.json; fi
           if git diff --cached --quiet; then
             echo "No change in the daily career feed."
@@ -166,4 +185,9 @@ jobs:
         if: always() && steps.paid.outcome == 'failure'
         run: |
           echo "::error::Paid supplementary discovery failed or was blocked; see usage and preserved evidence. The independent recruitment results remain separate."
+          exit 1
+      - name: Expose incomplete alumni discovery after preserving evidence
+        if: always() && steps.alumni.outcome == 'failure'
+        run: |
+          echo "::error::Alumni discovery incomplete; inspect the preserved report and shared API usage."
           exit 1
