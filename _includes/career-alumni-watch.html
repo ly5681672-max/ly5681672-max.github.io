@@ -8,6 +8,11 @@ alumni.destinations | where: "tier", "archive" %}
   <p>对口导师 → 博士毕业生 → 广东就业单位 → 研发部门 → 实际岗位 → 招聘渠道 → 持续追踪</p>
   <p><strong>{{ alumni.groups.size }} 个重点对象</strong> · <strong>{{ verified.size }} 条已核实就业案例</strong> · {{ leads.size }} 条待核实线索</p>
   <p class="career-decision-note">优先近五年博士毕业后进入广东正式研发岗位，广州、深圳及央国企优先。历史就业不等于当前招聘。</p>
+  {% if alumni.automation %}
+  <p class="career-decision-note">
+    最近自动检索：{{ alumni.automation.checked_on | escape }} · {{ alumni.automation.groups_checked }} 个团队 · {{ alumni.automation.direct_pages_read }} 个原文回读 · DeepSeek 搜索成功 {{ alumni.automation.search_queries_succeeded }} 次 · 新增 {{ alumni.automation.new_cases }} 条就业记录
+  </p>
+  {% endif %}
   <h3>广东博士就业案例</h3>
   {% if verified.size == 0 %}
   <p>目前尚未核实满足培养关系、工作地点及专业研发职责要求的案例，不以低匹配去向填充。</p>
@@ -38,6 +43,16 @@ alumni.destinations | where: "tier", "archive" %}
     </details>
   </article>
   {% assign previous_tier = item.tier %} {% endfor %}
+  {% if alumni.discovery_sources.size > 0 %}
+  <details>
+    <summary>自动发现的待核验来源（{{ alumni.discovery_sources.size }} 条）</summary>
+    <p>仅为原文核查入口，不计为博士就业案例或当前招聘。</p>
+    {% for item in alumni.discovery_sources %}
+    {% assign group = all_groups | where: "id", item.group_id | first %}
+    <p><strong>{{ group.name | escape }}</strong> · {{ item.status | escape }} · <a href="{{ item.source_url | escape }}" target="_blank" rel="noopener noreferrer">来源</a></p>
+    {% endfor %}
+  </details>
+  {% endif %}
   <h3>重点追踪导师与团队</h3>
   {% for group in alumni.groups %}
   <details id="alumni-group-{{ group.id | escape }}" class="career-wb-panel" style="margin-bottom: 12px">
