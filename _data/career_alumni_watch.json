@@ -41,6 +41,46 @@
       "status": "未发现可核实的广东培养成员去向",
       "note": "企业及科研团队观察对象；员工、合作伙伴和导师学生须分别核实，不默认存在正式师生关系。",
       "source_url": "https://sie.pku.edu.cn/xwgg/tzgg/a68c3291c275452ca46e550d2283bf1a.htm"
+    },
+    {
+      "id": "li-weixue",
+      "name": "李微雪",
+      "institution": "中国科学技术大学",
+      "focus": "理论催化、数据驱动催化、合成气转化",
+      "priority": "优先 · 热催化计算",
+      "status": "本轮未核实广东博士就业案例",
+      "note": "沿公开博士毕业名录及正式研发任职追踪。",
+      "source_url": "https://dcp.ustc.edu.cn/4438/list.htm"
+    },
+    {
+      "id": "zhao-zhijian",
+      "name": "赵志坚",
+      "institution": "天津大学",
+      "focus": "AI、计算催化、化学工艺",
+      "priority": "优先 · 热催化与AI",
+      "status": "本轮未核实广东博士就业案例",
+      "note": "优先核查热催化计算方向博士及工业研发去向。",
+      "source_url": "https://scet.tju.edu.cn/info/1162/2643.htm"
+    },
+    {
+      "id": "xiao-jianping",
+      "name": "肖建平",
+      "institution": "中国科学院大连化学物理研究所",
+      "focus": "多相催化、微观动力学、数据驱动催化",
+      "priority": "优先 · 动力学与AI",
+      "status": "本轮未核实广东博士就业案例",
+      "note": "团队含电催化，逐人核查独立热催化或非电催化计算方向。",
+      "source_url": "https://www.sklc.dicp.ac.cn/info/1016/4411.htm"
+    },
+    {
+      "id": "ouyang-runhai",
+      "name": "欧阳润海",
+      "institution": "同济大学",
+      "focus": "SISSO、第一性原理、构效关系建模",
+      "priority": "优先 · 可解释机器学习",
+      "status": "本轮未核实广东博士就业案例",
+      "note": "优先追踪有催化材料计算或相关科学建模职责的博士去向。",
+      "source_url": "https://smse.tongji.edu.cn/info/1824/7466.htm"
     }
   ],
   "reference_groups": [
@@ -74,7 +114,9 @@
       "status": "公开去向已核实；现状待核实",
       "fit": "工业催化相关。校友页明确列出广州单位；2017年前后论文佐证SCR催化剂业务，当前岗位及企业现状未核实。",
       "source_url": "https://taozhang.dicp.ac.cn/Personnel/Alumni.htm",
-      "corroboration_url": "https://xbzrb.gdut.edu.cn/article/doi/10.12052/gdutxb.160093"
+      "corroboration_url": "https://xbzrb.gdut.edu.cn/article/doi/10.12052/gdutxb.160093",
+      "tier": "archive",
+      "archive_reason": "2010年历史去向；计算催化岗位及当前研发业务未证实。"
     },
     {
       "id": "sslab-li-2023",
@@ -88,7 +130,9 @@
       "status": "公开去向已核实；当前任职待核实",
       "fit": "计算与分子模拟方法匹配；实验室新闻佐证同年科研活动。不是博士毕业直接就业，也不代表现在招人；已列入目标单位。",
       "source_url": "https://q2chemistry.net/members.html",
-      "corroboration_url": "https://sslab.org.cn/news/newsdetail?id=2312281532065801961694B46"
+      "corroboration_url": "https://sslab.org.cn/news/newsdetail?id=2312281532065801961694B46",
+      "tier": "archive",
+      "archive_reason": "博士后或离组科研成员，并非博士毕业直接就业。"
     },
     {
       "id": "transsion-li-2017",
@@ -101,7 +145,39 @@
       "kind": "跨行业历史去向",
       "status": "公开去向已核实；岗位专业及工作地待核实",
       "fit": "理论化学转工业工程的旁证；不是热催化研发岗位证据，不优先推荐。",
-      "source_url": "https://q2chemistry.net/members.html"
+      "source_url": "https://q2chemistry.net/members.html",
+      "tier": "archive",
+      "archive_reason": "硕士跨行业去向；实际工作地点、计算催化职责未证实。"
     }
-  ]
+  ],
+  "tracking_rules": {
+    "version": "2026-12-31-v2",
+    "route": "对口导师 → 博士毕业生 → 广东就业单位 → 研发部门 → 实际岗位 → 招聘渠道 → 持续追踪",
+    "primary": "优先近五年博士毕业后进入广东企业正式研发岗位；广州深圳优先，央国企研发优先；热催化、DFT、微观动力学、AI辅助催化及非电催化通用计算须有实质交集。",
+    "tiers": {
+      "verified": "培养关系、博士毕业、广东实际工作地、单位及实际研发岗位/任务均有公开证据；非当前招聘证明。",
+      "lead": "博士培养及广东就业有证据但部门、岗位或任务尚缺，单列待核实。",
+      "archive": "陈旧低价值、硕士、博士后、跨行业或专业证据不足的历史资料，折叠保留，不作为正式博士就业主线。"
+    },
+    "required_fields": [
+      "group_id",
+      "training",
+      "year",
+      "employer",
+      "city",
+      "department",
+      "role",
+      "work_content",
+      "employment_type",
+      "fit",
+      "source_url",
+      "corroboration_url",
+      "checked_on",
+      "recruitment_url",
+      "tier"
+    ],
+    "privacy": "公开页面仅保留单位级职业信息及公开来源，不新增毕业生个人姓名或联系方式；不联系个人。",
+    "recruitment": "实际岗位、现状、招聘渠道独立核实；符合原有目标单位准入时同步投递日历；未确认招聘不得标为在招。",
+    "exclusions": "排除电催化及无专业交集的岗位；合作署名、企业总部、集团业务均不能证明真实任职。"
+  }
 }
